@@ -297,6 +297,77 @@ language breakdown) is cited above. Gemma-3-12B's tokenizer is gated on HuggingF
 downloaded without a granted license — also **not** directly tested. Both are marked as untested
 rather than assumed to behave like the others.
 
+### 2a-verify-causal. Does fragmentation actually predict the error? A per-finding check
+
+Sections 2a/2a-verify establish that tokenizers fragment Hebrew clitics in the abstract. That is not
+the same claim as "fragmentation causes the specific errors in our 501-finding catalog" — the
+difference between a plausible mechanism and a demonstrated one. This subsection tries to close that
+gap directly: for individual confirmed findings, does the specific clitic the model got wrong
+correspond to a token boundary that failed to isolate it?
+
+**First attempt (automated, discarded as unreliable)**: matching Hebrew words between each finding's
+`source_claim` and `false_claim` by edit-distance similarity, then checking isolation on the matched
+pairs. Across 320 findings / 464 pairs this gave 47.6% fused / 52.4% isolated — but spot-checking the
+matches showed the heuristic was pairing *unrelated words that happen to share letters*
+(e.g. matching "הנטייה" ↔ "החניה" — "the tendency" vs. "the parking", different roots entirely — as
+if it were a morphological swap). A second attempt restricted to findings whose metadata explicitly
+names a word pair (e.g. "תפקידו → תפקידה") fared no better: several "pairs" turned out to be
+grammar-category labels from the error description (e.g. "רבים→שלישי", literally "plural"→"third
+person," describing the *type* of error, not actual text). **Both automated attempts are discarded
+here as unreliable** rather than reported as evidence — this is stated plainly so the number isn't
+mistaken for a result.
+
+**Second attempt (manual, trustworthy but small)**: 14 findings, hand-read end to end, where the
+source text contains a word whose confirmed-wrong form in the summary is a genuine same-root
+inflectional variant (not a different word, not a discourse-level reattribution). Most of the ~45
+candidate findings read did **not** qualify — most confirmed errors in the catalog are lexical
+substitutions or discourse-level misattributions with no single visible word-form swap to test, which
+is itself worth noting: a word-level fragmentation story cannot even be checked against the majority
+of this project's own findings, because most of them aren't word-level errors in the first place.
+
+**[REPRODUCED] Result — each model's own real tokenizer, run on the word it actually produced:**
+
+| Model | Correct word → model's word | Changed span | Tokenizer pieces | Isolated? |
+|---|---|---|---|---|
+| GPT-3.5-Turbo | התעקש → התעקשה | ה | ה/ת/ע/`�`/`�`/ש/ה | ✅ isolated |
+| DictaLM 2.0 | הודה → הודתה | ת | הו/דת/ה | ❌ fused |
+| gpt-oss-20B | מחלים → מחלה | ה | מח/לה | ❌ fused |
+| Qwen3-14B | אותי → אותה | ה | אות/ה | ✅ isolated |
+| Qwen3-14B | זכה → זכתה | ת | ז/כת/ה | ❌ fused |
+| Ministral-3-14B | לי → לה | ה | לה (1 token) | ❌ fused |
+| Ministral-3-14B | שינתה → שיננה (root confusion, not clitic) | נ | ש/ינ/נה | ❌ fused |
+| DeepSeek V4 Pro 0813 | לדודי → לדודה | ה | לד/ודה | ❌ fused |
+| Qwen3-32B-v1.0 | אותי → אותה | ה | אות/ה | ✅ isolated |
+| Qwen3.8-Flash¹ | מהעיר → לעיר | ל | ל/עיר | ✅ isolated |
+| Qwen3.8-Flash¹ | חברה → חברו | ו | חבר/ו | ✅ isolated |
+| Qwen3.8-Flash¹ | השלושה → השלושים | ים | ה/שלוש/ים | ✅ isolated |
+| GPT-5.6-Luna | לי → לה | ה | לה (1 token) | ❌ fused |
+| DictaLM 3.0 | שהואשמו → והואשמו | ו | וה/וא/שמו | ❌ fused |
+
+¹ Qwen3.8-Flash's exact tokenizer could not be downloaded (same limitation as elsewhere in this
+document); Qwen3-14B's tokenizer is used as the closest available proxy, since both are documented as
+the same architecture family.
+
+**Total: 6 isolated / 8 fused (57% fused).** Leans toward supporting the hypothesis, but is not
+decisive, and the detail matters more than the ratio:
+
+- **The cleanest textbook case in the set supports it.** DictaLM 3.0's `שהואשמו → והואשמו` — the
+  single bound consonant that flips a relative clause into a coordinated one — is fused: the ו that
+  changes meaning is absorbed into a two-character chunk ("וה") that also contains the next, unrelated
+  letter. The model never saw that consonant as its own unit.
+- **Three isolated cases are direct counter-evidence to a strong causal reading.** `אותי→אותה`
+  (two different models, same clean isolation, same error), `מהעיר→לעיר`, `חברה→חברו`, and
+  `השלושה→השלושים` all had the changed morpheme sitting on a clean token boundary — and the model
+  still produced the error anyway. If an intact token boundary were sufficient to prevent the error,
+  these cases shouldn't exist.
+- **[INFERENCE]**: the honest reading is that tokenizer fragmentation is a real, contributing
+  ingredient (it's present in several of the clearest cases, including the single best-matched
+  textbook example) but is **not sufficient on its own** to explain the error. Something else —
+  plausibly frequency bias (e.g. "לה" and "מחלה" are far more common tokens than their correct
+  counterparts, so the model may default to the frequent reading regardless of what boundary is
+  available) or imperfect use of an available token-level signal during generation — must also be
+  contributing, since the model fails even when the structural signal is present.
+
 ### 2b. The control case that rules out "just needs more Hebrew training data"
 
 **Claim**: DictaLM 2.0's much denser Hebrew training-data share does not translate into a
@@ -447,3 +518,46 @@ Extending that mechanism to multi-sentence Hebrew referent-gender tracking durin
 Section 2c does — is a **plausible analogy, not an established, literature-backed fact**. This
 document now treats claim 2c as a hypothesis worth stating, not a finding on the same evidentiary
 footing as Sections 1, 2a, or 2d.
+
+## 5. Contribution and verdict for the paper
+
+**Is there a paper contribution here? Yes — but a narrower one than "we found the root cause," and it
+belongs in a Discussion/Limitations section, not presented as a proven causal mechanism.**
+
+**Solid enough to state as fact, with evidence:**
+1. **Cross-model mechanism-distribution consistency** ([DATASET], Section 1) — gender-agreement
+   and/or possessive-clitic errors rank #1 or #2 for every one of 11 ranked models, spanning 9 labs
+   and 2023–2026. The 501-finding master catalog itself (`all_models_all_findings_master.json`) is a
+   reusable dataset contribution independent of any causal claim about *why* this happens.
+2. **No studied tokenizer represents Hebrew bound morphology as anything but arbitrary fragments**
+   ([EXTERNAL] + [REPRODUCED], Sections 2a/2a-verify) — confirmed both from 9 labs' own documentation
+   and by directly downloading and running 7 of those tokenizers twice, on two independently-sourced
+   word sets. GLM-4.6 ≡ cl100k_base byte-for-byte; Qwen3-14B/32B ≡ DictaLM-3.0 byte-for-byte. These
+   are reproducible facts, not inference, and the test script/data are committed alongside this
+   document.
+3. **The "just needs more Hebrew training data" explanation is weakened, not confirmed-or-refuted**
+   ([EXTERNAL]+[DATASET], Section 2b) — DictaLM 2.0's dense Hebrew training does not give it a
+   reliable fragmentation or error-rate advantage. This is an informal comparison, stated as such.
+
+**Not solid enough to claim as fact — stays a hedged hypothesis:**
+4. **That tokenizer fragmentation *causes* these errors** (Section 2a-verify-causal). The one test
+   designed specifically to check this — 14 hand-verified word pairs, each model's own real tokenizer
+   — came back 57% fused / 43% isolated, and three of the six isolated cases still produced the error
+   anyway. An intact token boundary not preventing the error directly contradicts a strong causal
+   reading. Fragmentation looks like a real, contributing ingredient — not spurious, since the single
+   cleanest textbook case (DictaLM 3.0's ש-/ו- clitic swap) supports it — but it is demonstrably **not
+   sufficient on its own**.
+5. **Long-range dependency as a mechanism** (Section 2c) — explicitly flagged earlier in this
+   document as a plausible analogy with no literature support for the actual (multi-sentence,
+   generation-time) version of the claim needed.
+6. **Reasoning-token starvation** (Section 2d) — solid and independently confirmed, but an orthogonal
+   API/engineering issue, not part of the Hebrew-morphology root-cause story itself.
+
+**Recommended framing for the paper, if this is folded in**: state findings 1–3 as results. State
+finding 4 explicitly as a hypothesis with the counter-evidence shown, in language close to — *"the
+error profile is consistent with a tokenizer-representation bottleneck shared across every studied
+architecture, though a controlled per-finding check shows an isolated token boundary alone does not
+reliably prevent the error, indicating at least one additional mechanism (e.g. frequency bias, or
+imperfect use of an available structural signal during generation) must also contribute."* Do not
+state finding 4 as "the cause" — the evidence base here does not support that claim, and a reviewer
+checking Section 2a-verify-causal's own table would find the counter-examples immediately.
