@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>*{margin:0;box-sizing:border-box}body{background:transparent;font-family:Inter,sans-serif}
+.card{padding:22px 24px;background:#fff;border:1px solid #dcdad3;border-radius:14px}svg{display:block;width:100%;height:auto}
+text{font-family:Inter,sans-serif;fill:#1d1c1a}.m{font-family:'JetBrains Mono',monospace}.s{fill:#52514e}.h{font-weight:600}.w{fill:#fff}</style></head><body>
+<div class="card" style="width:820px"><svg viewBox="0 0 770 520" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker></defs>
+<rect x="235" y="10" width="300" height="44" rx="22" fill="#1d1c1a"/>
+<text x="385" y="37" text-anchor="middle" class="h w" font-size="13">I need a faithfulness judge for language X</text>
+<line x1="385" y1="54" x2="385" y2="80" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="175" y="84" width="420" height="58" rx="8" fill="#f2f1ed" stroke="#c9c7bf"/>
+<text x="385" y="108" text-anchor="middle" class="h" font-size="12.5">Do I have thousands of labeled (article, summary) pairs</text>
+<text x="385" y="127" text-anchor="middle" class="h" font-size="12.5">in X, and a GPU to fine-tune?</text>
+<line x1="595" y1="113" x2="640" y2="113" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/><text x="604" y="106" font-size="11" class="s">yes</text>
+<rect x="644" y="84" width="118" height="58" rx="8" fill="#2a78d6"/>
+<text x="703" y="108" text-anchor="middle" class="h w" font-size="12">Fine-tune an</text><text x="703" y="125" text-anchor="middle" class="h w" font-size="12">encoder</text>
+<line x1="385" y1="142" x2="385" y2="176" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/><text x="393" y="164" font-size="11" class="s">no / not yet</text>
+<rect x="225" y="180" width="320" height="44" rx="8" fill="#eb6834"/>
+<text x="385" y="207" text-anchor="middle" class="h w" font-size="12.5">Start with a decision model, zero-shot</text>
+<line x1="385" y1="224" x2="385" y2="252" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="175" y="256" width="420" height="58" rx="8" fill="#f2f1ed" stroke="#c9c7bf"/>
+<text x="385" y="280" text-anchor="middle" class="h" font-size="12.5">Are the errors I care about one-word or morphological</text>
+<text x="385" y="299" text-anchor="middle" class="h" font-size="12.5">(tense, gender, binyan), not entity or number swaps?</text>
+<line x1="595" y1="285" x2="640" y2="285" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/><text x="604" y="278" font-size="11" class="s">yes</text>
+<rect x="644" y="256" width="118" height="58" rx="8" fill="#fff" stroke="#eb6834" stroke-width="1.5"/>
+<text x="703" y="278" text-anchor="middle" class="h" font-size="11.5">Expect misses;</text><text x="703" y="295" text-anchor="middle" class="h" font-size="11.5">add a human or</text><text x="703" y="309" text-anchor="middle" class="h" font-size="11.5">specialist check</text>
+<line x1="385" y1="314" x2="385" y2="348" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/><text x="393" y="336" font-size="11" class="s">no</text>
+<rect x="175" y="352" width="420" height="58" rx="8" fill="#f2f1ed" stroke="#c9c7bf"/>
+<text x="385" y="376" text-anchor="middle" class="h" font-size="12.5">Will I act on the probability itself (a fixed cut-off,</text>
+<text x="385" y="395" text-anchor="middle" class="h" font-size="12.5">or "accept if p &gt; 0.7"), not only rank summaries?</text>
+<line x1="595" y1="381" x2="640" y2="381" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/><text x="604" y="374" font-size="11" class="s">yes</text>
+<rect x="644" y="352" width="118" height="58" rx="8" fill="#fff" stroke="#1baf7a" stroke-width="1.5"/>
+<text x="703" y="374" text-anchor="middle" class="h" font-size="11.5">Recalibrate on a</text><text x="703" y="391" text-anchor="middle" class="h" font-size="11.5">few hundred local</text><text x="703" y="405" text-anchor="middle" class="h" font-size="11.5">labels first</text>
+<line x1="385" y1="410" x2="385" y2="446" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/><text x="393" y="432" font-size="11" class="s">no, ranking / filtering only</text>
+<path d="M703,410 L703,472 L537,472" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="233" y="450" width="304" height="48" rx="24" fill="#1baf7a"/>
+<text x="385" y="479" text-anchor="middle" class="h w" font-size="12.5">Use it as the judge; collect labels as you go</text>
+</svg></div></body></html>

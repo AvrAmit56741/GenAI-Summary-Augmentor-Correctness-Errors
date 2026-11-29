@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>*{margin:0;box-sizing:border-box}body{background:transparent;font-family:Inter,sans-serif}
+.card{padding:22px 24px;background:#fff;border:1px solid #dcdad3;border-radius:14px}svg{display:block;width:100%;height:auto}
+text{font-family:Inter,sans-serif;fill:#1d1c1a}.m{font-family:'JetBrains Mono',monospace}.s{fill:#52514e}.h{font-weight:600}.w{fill:#fff}</style></head><body>
+<div class="card" style="width:960px"><svg viewBox="0 0 910 470" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker></defs>
+<!-- column titles -->
+<text x="145" y="22" text-anchor="middle" class="h" font-size="15">Generative LLM judge</text>
+<text x="455" y="22" text-anchor="middle" class="h" font-size="15">Fine-tuned cross-encoder</text>
+<text x="765" y="22" text-anchor="middle" class="h" font-size="15">Decision model (Jev)</text>
+<text x="145" y="41" text-anchor="middle" class="s" font-size="11.5">e.g. zero-shot GPT-4o-mini judge</text>
+<text x="455" y="41" text-anchor="middle" class="s" font-size="11.5">e.g. NeoDictaBERT (MorphEvalHeb)</text>
+<text x="765" y="41" text-anchor="middle" class="s" font-size="11.5">typesafe/jev-1.14 via API</text>
+<!-- inputs -->
+<rect x="20" y="58" width="250" height="70" rx="8" fill="#f2f1ed" stroke="#c9c7bf"/>
+<text x="32" y="80" font-size="12" class="h">Prompt (free text)</text>
+<text x="32" y="99" font-size="11" class="s">rubric + article + summary +</text>
+<text x="32" y="115" font-size="11" class="s">"explain, then give a score 1–5"</text>
+<rect x="330" y="58" width="250" height="70" rx="8" fill="#f2f1ed" stroke="#c9c7bf"/>
+<text x="342" y="80" font-size="12" class="h">One token sequence</text>
+<text x="342" y="101" font-size="11" class="m">[CLS] article [SEP] summary</text>
+<text x="342" y="117" font-size="11" class="s">no instructions, no question</text>
+<rect x="640" y="58" width="250" height="70" rx="8" fill="#f2f1ed" stroke="#c9c7bf"/>
+<text x="652" y="80" font-size="12" class="h">State + typed question</text>
+<text x="652" y="99" font-size="11" class="s">state = article + summary</text>
+<text x="652" y="115" font-size="11" class="m">{type: noul, criteria: true/false}</text>
+<line x1="145" y1="128" x2="145" y2="156" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="455" y1="128" x2="455" y2="156" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="765" y1="128" x2="765" y2="156" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- models -->
+<rect x="20" y="160" width="250" height="96" rx="8" fill="#a3a29c"/>
+<text x="145" y="186" text-anchor="middle" class="h w" font-size="13">Decoder LLM</text>
+<text x="145" y="206" text-anchor="middle" class="w" font-size="11">generates token by token</text>
+<text x="145" y="223" text-anchor="middle" class="w m" font-size="10.5">"The summary states... Score: 4"</text>
+<text x="145" y="242" text-anchor="middle" class="w" font-size="11">~100s of output tokens</text>
+<rect x="330" y="160" width="250" height="96" rx="8" fill="#2a78d6"/>
+<text x="455" y="186" text-anchor="middle" class="h w" font-size="13">Bidirectional encoder</text>
+<text x="455" y="206" text-anchor="middle" class="w" font-size="11">28 layers, every token sees every token</text>
+<text x="455" y="225" text-anchor="middle" class="w" font-size="11">linear head on the [CLS] vector</text>
+<text x="455" y="244" text-anchor="middle" class="w" font-size="11">fine-tuned on 18,238 labeled Hebrew pairs</text>
+<rect x="640" y="160" width="250" height="96" rx="8" fill="#eb6834"/>
+<text x="765" y="186" text-anchor="middle" class="h w" font-size="13">Reader + decision head</text>
+<text x="765" y="206" text-anchor="middle" class="w" font-size="11">backbone undisclosed for Jev</text>
+<text x="765" y="225" text-anchor="middle" class="w" font-size="11">scores the declared answers directly</text>
+<text x="765" y="244" text-anchor="middle" class="w" font-size="11">post-trained with RLCD</text>
+<line x1="145" y1="256" x2="145" y2="284" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="455" y1="256" x2="455" y2="284" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="765" y1="256" x2="765" y2="284" stroke="#52514e" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- outputs -->
+<rect x="20" y="288" width="250" height="56" rx="8" fill="#fff" stroke="#a3a29c" stroke-width="1.5"/>
+<text x="145" y="311" text-anchor="middle" font-size="12" class="h">Regex parse → 4 / 5</text>
+<text x="145" y="330" text-anchor="middle" font-size="11" class="s">coarse; parsing can fail</text>
+<rect x="330" y="288" width="250" height="56" rx="8" fill="#fff" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="455" y="311" text-anchor="middle" font-size="12" class="h">softmax → P(faithful) = 0.97</text>
+<text x="455" y="330" text-anchor="middle" font-size="11" class="s">one forward pass</text>
+<rect x="640" y="288" width="250" height="56" rx="8" fill="#fff" stroke="#eb6834" stroke-width="1.5"/>
+<text x="765" y="311" text-anchor="middle" font-size="12" class="h m">{"noul": 0.11}</text>
+<text x="765" y="330" text-anchor="middle" font-size="11" class="s">typed answer, no text to parse</text>
+<!-- footers -->
+<text x="145" y="378" text-anchor="middle" font-size="11.5" class="h">Needs</text>
+<text x="145" y="397" text-anchor="middle" font-size="11" class="s">a prompt and an API</text>
+<text x="145" y="422" text-anchor="middle" font-size="11.5" class="h">Here</text>
+<text x="145" y="441" text-anchor="middle" font-size="11" class="s">Kendall τ 0.60 (best LLM judge)</text>
+<text x="455" y="378" text-anchor="middle" font-size="11.5" class="h">Needs</text>
+<text x="455" y="397" text-anchor="middle" font-size="11" class="s">labeled data, a GPU, a training pipeline</text>
+<text x="455" y="422" text-anchor="middle" font-size="11.5" class="h">Here</text>
+<text x="455" y="441" text-anchor="middle" font-size="11" class="s">AUC 0.992, τ 0.69</text>
+<text x="765" y="378" text-anchor="middle" font-size="11.5" class="h">Needs</text>
+<text x="765" y="397" text-anchor="middle" font-size="11" class="s">one JSON schema, zero training</text>
+<text x="765" y="422" text-anchor="middle" font-size="11.5" class="h">Here</text>
+<text x="765" y="441" text-anchor="middle" font-size="11" class="s">AUC 0.963, τ 0.66, $0.62 for 4,024 pairs</text>
+<line x1="300" y1="58" x2="300" y2="450" stroke="#e6e5e0"/><line x1="610" y1="58" x2="610" y2="450" stroke="#e6e5e0"/>
+</svg></div></body></html>

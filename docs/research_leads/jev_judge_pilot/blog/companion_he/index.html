@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>צלילה לעומק: מודלי החלטה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: reference document. Sticky-free, one 820px column with a contents list; dense tables, every claim tagged Verified / Vendor claim / Interpretation. RTL version. */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --fg:#17191c; --muted:#5a5f66; --rule:#dfe2e7;
+  --accent:#2a78d6; --jev:#d9582a; --ok:#14966a; --warn:#a36a00; --code-bg:#eef1f5;
+  --display:"Frank Ruhl Libre","Newsreader",Georgia,serif; --body:"Noto Sans Hebrew","IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417; --paper:#1a1d21; --fg:#e8eaed; --muted:#a3a9b1; --rule:#2c3037; --accent:#6aa6ec; --jev:#f08a5d; --ok:#45c493; --warn:#e0a83c; --code-bg:#20242a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121417; --paper:#1a1d21; --fg:#e8eaed; --muted:#a3a9b1; --rule:#2c3037; --accent:#6aa6ec; --jev:#f08a5d; --ok:#45c493; --warn:#e0a83c; --code-bg:#20242a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.62;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+main{max-width:820px;margin:0 auto;padding-block:48px 80px}
+.kicker{font-family:var(--body);font-size:12.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4.6vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.stand{color:var(--muted);font-size:17.5px;margin:0 0 22px}
+h2{font-family:var(--display);font-weight:600;font-size:26px;margin:50px 0 10px;padding-top:14px;border-top:1px solid var(--rule);text-wrap:balance}
+h3{font-size:16.5px;font-weight:600;margin:26px 0 6px}
+p{margin:0 0 15px} a{color:var(--accent);text-underline-offset:2px} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+pre,code{direction:ltr;unicode-bidi:isolate}
+code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--code-bg);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin-block:0 20px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible;margin-inline:max(-70px,min(0px,calc((820px - 100vw)/2 + 16px)))}
+pre code{background:none;padding:0;font-size:inherit}
+.c{color:var(--muted)}
+figure{margin:24px 0 28px} figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+.tag{font-family:var(--body);font-size:11.5px;letter-spacing:0;padding:1px 6px;border-radius:4px;border:1px solid currentColor;margin-inline-end:6px;vertical-align:1px;white-space:nowrap}
+.tag.m{color:var(--ok)} .tag.s{color:var(--muted)} .tag.v{color:var(--accent)} .tag.vc{color:var(--warn)} .tag.i{color:var(--jev)}
+.table-wrap{overflow-x:auto;margin:4px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:0}
+td.n,th.n{text-align:end;white-space:nowrap}
+.toc{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:0 0 10px;font-size:15px}
+.toc ol{margin:0;padding-inline-start:20px;columns:2;column-gap:28px} .toc li{margin-bottom:4px;break-inside:avoid}
+.box{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:18px 0}
+.box p:last-child{margin-bottom:0}
+blockquote{margin:0 0 16px;padding-block:4px;padding-inline:16px 0;border-inline-start:3px solid var(--rule);color:var(--muted)}
+blockquote .en{display:block}
+blockquote .tr{display:block;margin-top:4px}
+blockquote cite{display:block;font-style:normal;font-size:13px;margin-top:4px}
+ul,ol{padding-inline-start:22px;margin:0 0 16px} li{margin-bottom:5px}
+.legend{font-size:14px;color:var(--muted);margin:0 0 6px}
+@media (max-width:600px){.toc ol{columns:1}pre{margin-inline:0}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">מסמך נלווה פנימי · לא לפרסום</p>
+<h1>מודלי החלטה כשופטים: הבסיס הטכני מאחורי הפוסט</h1>
+<p class="stand">כל מה שהפוסט הציבורי נשען עליו: איך בונים ומאמנים מודלי החלטה, המתמטיקה של כללי ניקוד, כל מספר מהניסוי בעברית עם הפלח והמבחן שלו, טענות הספקים בנפרד ממה שאימתתי, ואיפה להמשיך לקרוא.</p>
+<p class="legend"><span class="tag v">מאומת</span> מדדתי בעצמי או קראתי במקור ראשוני. <span class="tag vc">טענת ספק</span> נטען על ידי TypeSafe או Fastino, ולא נבדק באופן עצמאי. <span class="tag i">פרשנות</span> הקריאה שלי של הראיות.</p>
+
+<nav class="toc" aria-label="תוכן עניינים"><ol>
+<li><a href="#what">מה זה מודל החלטה</a></li>
+<li><a href="#arch">משפחות ארכיטקטורה</a></li>
+<li><a href="#rlcd">RLCD וכללי ניקוד נאותים</a></li>
+<li><a href="#vs">RLCD מול SFT, RLHF, DPO, GRPO</a></li>
+<li><a href="#conf">ה-API של Jev, הפלטים ומתמטיקת הביטחון</a></li>
+<li><a href="#setup">מערך הניסוי והפרוטוקול</a></li>
+<li><a href="#results">כל התוצאות</a></li>
+<li><a href="#calib">כיול לעומק</a></li>
+<li><a href="#single">מבחן המילה השגויה האחת</a></li>
+<li><a href="#lit">מה מצאו מחקרים אחרים</a></li>
+<li><a href="#limits">חולשות ידועות והסתייגויות</a></li>
+<li><a href="#defend">הגנה על כל טענה בבלוג</a></li>
+<li><a href="#files">נתונים וקוד</a></li>
+<li><a href="#more">מקורות נוספים</a></li>
+</ol></nav>
+
+<h2 id="what">1. מה זה מודל החלטה</h2>
+<p>מודל החלטה ממפה <em>(מצב, שאלה מוגדרת-טיפוס)</em> להתפלגות הסתברות על קבוצת תשובות <strong>מוצהרת</strong>. שלוש תכונות מבדילות אותו מ-LLM של צ'אט:</p>
+<ul>
+<li><strong>פלט חסום.</strong> המודל נותן ציון לתשובות שהצהרת עליהן. הוא אף פעם לא דוגם טקסט חופשי, ולכן הפלט לא יכול לצאת פגום. TypeSafe: <q dir="ltr" lang="en">The model never makes type errors.</q> (״המודל אף פעם לא עושה שגיאות טיפוס.״) <span class="tag vc">טענת ספק</span>. הטענה הזו נובעת מהמבנה, ולכן היא אמינה.</li>
+<li><strong>המשימה כקלט.</strong> השאלה והקריטריונים שלה מגיעים בזמן הקריאה. בניגוד למסווג שעבר fine-tuning (כוונון עדין), המשימה לא צרובה במשקלים.</li>
+<li><strong>ההסתברות היא המוצר.</strong> ההסתברות היא הפלט המיועד, והיא אמורה להיות מכוילת. בשופט LLM, הסתברות היא תוצר לוואי של ה-logits של הטוקנים.</li>
+</ul>
+<blockquote><span class="en" dir="ltr" lang="en">"given a state and one or more user-defined questions, returns bounded, typed decisions and probabilities."</span><span class="tr">(״בהינתן מצב ושאלה אחת או יותר שהמשתמש מגדיר, מחזיר החלטות חסומות ומוגדרות-טיפוס, יחד עם הסתברויות.״)</span><cite>Fastino, <a href="https://fastino.ai/blog/rlcd-decision-model-training-method-explained"><bdi>What is RLCD?</bdi></a></cite></blockquote>
+<blockquote><span class="en" dir="ltr" lang="en">"a new class of frontier models built to make fast, structured decisions that software can use directly."</span><span class="tr">(״מחלקה חדשה של מודלי חזית, שנבנו כדי לקבל החלטות מהירות ומובנות שתוכנה יכולה להשתמש בהן ישירות.״)</span><cite>TypeSafe, <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev"><bdi>Introducing System One models and Jev</bdi></a></cite></blockquote>
+<p>כך הייתי מנסח את זה בראיון. <strong>מודל החלטה הוא מסווג שקבוצת התוויות ותיאור המשימה שלו הם קלטים ולא משקלים.</strong> האימון לא מכוון למשימה אחת. הוא מכוון לתשובות מכוילות על פני הרבה משימות. מסווגי NLI מסוג zero-shot (בלי דוגמאות אימון למשימה), שמציגים כל תווית כהשערת היסק (<a href="https://arxiv.org/abs/1909.00161">Yin et al., 2019</a>), הם האב הקדמון הרעיוני. ההבדל הוא במטרת האימון (ניקוד נאות על פני הרבה שאלות מוגדרות-טיפוס) ובחוזה של המוצר (פלט מוגדר-טיפוס שתואם סכמה, עם הסתברות).</p>
+
+<figure><img src="fig_three_judges.png" alt="השוואה בין שופט LLM גנרטיבי, cross-encoder שעבר fine-tuning ומודל החלטה."><figcaption><span class="tag s">סכמטי</span>שלושת סוגי השופטים, עם תוצאות מדודות על ה-benchmark (מערך המבחן) בעברית.</figcaption></figure>
+
+<h2 id="arch">2. משפחות ארכיטקטורה</h2>
+<p>המבנה הפנימי של Jev לא נחשף. TypeSafe אומרת רק <q dir="ltr" lang="en">a new model architecture, parallel sampler</q> (״ארכיטקטורת מודל חדשה, דוגם מקבילי״) ו-<q dir="ltr" lang="en">Parallel. Generates all outputs in a single query.</q> (״מקבילי. מייצר את כל הפלטים בשאילתה אחת.״) <span class="tag vc">טענת ספק</span>. המימושים הפתוחים מראים אילו תכנונים אפשריים. מקור: <a href="https://trilogyai.substack.com/p/jev-open-decision-models">Gonzalez, Trilogy AI</a>, וגם ה-README של כל פרויקט.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>מודל</th><th>Backbone (רשת בסיס)</th><th>קריאת הפלט</th><th>מעברים לבקשה</th><th>גודל / הקשר</th><th>אימון</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/NandhaKishorM/laya/blob/main/README.md">Laya</a> (קלאסי)</td><td>encoder (מקודד) דו-כיווני, משפחת ModernBERT</td><td>decision head (ראש החלטה) מאומן מעל סמני האפשרויות (<bdi>"packed decision-head projections"</bdi>, ״הטלות ארוזות של ראש ההחלטה״)</td><td>מעבר קדימה אחד באצווה לכל השאלות</td><td><bdi>~150M–421M</bdi>; <bdi>512–8,192</bdi> טוקנים</td><td><bdi>"reinforcement learning against strictly proper scoring rules (RLCD)"</bdi> (״למידת חיזוק מול כללי ניקוד נאותים במובן החזק״)</td></tr>
+<tr><td>Laya (מנוע vega)</td><td>decoder (מפענח) קפוא בגודל <bdi>0.8B–27B</bdi> בתפקיד קורא</td><td><bdi>"small physics engine on top"</bdi> (״מנוע פיזיקה קטן מעל״): כל תשובה היא עמק שהקלט מתייצב לתוכו</td><td>מעבר אחד</td><td>הקשר של <bdi>73,728</bdi> טוקנים</td><td>רק ה-head; הקורא קפוא</td></tr>
+<tr><td><a href="https://github.com/jaredpalmer/kev/blob/main/README.md">Kev</a></td><td>decoder של Qwen + adapter מאומן</td><td>Pointer head: ה-hidden state בטוקן ההחלטה הסוגר מול הטוקן של כל אפשרות</td><td>שורה אחת לכל שאלה; שימוש חוזר ב-KV-cache של המצב</td><td><bdi>0.8B–27B</bdi></td><td>adapter + head</td></tr>
+<tr><td><a href="https://github.com/nokia-applied-research/AnyJev/blob/main/README.md">AnyJev</a></td><td>causal LM ללא שינוי (למשל <bdi>Qwen3-8B</bdi>)</td><td>L0: הסתברויות next-token מוגבלות, עם תיקון לסדר האפשרויות ולהטיה המוקדמת של התוויות. L1: התאמת טמפרטורה. L2: head ייעודי לשאלה, על hidden state בערך ב-<bdi>~2/3</bdi> מעומק הרשת</td><td>L0 צריך K מעברי prefill עבור K אפשרויות</td><td>כל מודל</td><td>ה-head של L2 <bdi>"solved in closed form from 100-300 labeled examples per question, without gradient updates"</bdi> (״נפתר בצורה סגורה מ-100-300 דוגמאות מתויגות לכל שאלה, בלי עדכוני גרדיאנט״)</td></tr>
+<tr><td>DiffusionGemma structured reads</td><td>LM דיפוזיה, <bdi>25.2B</bdi> בסך הכול / <bdi>3.85B</bdi> פעילים</td><td>קנבס מאותחל עם משבצות תשובה קבועות; צעד denoising יחיד לקריאה בלבד מחזיר log-probabilities</td><td>צעד אחד</td><td>ראו <a href="https://arxiv.org/abs/2608.00146">דוח טכני</a></td><td>מודל הבסיס ללא שינוי</td></tr>
+<tr><td><strong>Jev</strong></td><td>לא נחשף</td><td>תשובות מוגדרות-טיפוס (choice / score / noul: סוגי שאלות של בחירה מרובה, ציון בסולם, וכן/לא) עם הסתברויות</td><td><bdi>"single query"</bdi> (״שאילתה אחת״) <span class="tag vc">טענת ספק</span></td><td>הקשר <bdi>32K–262K</bdi>, המקורות סותרים; אימתתי <bdi>≥17K</bdi> תווים</td><td>RLCD (אימון בלמידת חיזוק מול כללי ניקוד נאותים) <span class="tag vc">טענת ספק</span></td></tr>
+</tbody></table></div>
+<div class="box">
+<p><strong>המתכון הכללי</strong> <span class="tag i">פרשנות</span>. כל התכנונים מצטמצמים ל-<code>h = Reader(state ⊕ question ⊕ options)</code> ואחריו <code>p(option) = softmax(score(h, option))</code>, כשרק האפשרויות המוצהרות מקבלות ציון. ההחלטות התכנוניות הן:</p>
+<ol><li><strong>קורא encoder או decoder.</strong> encoder מאפשר לכל טוקן של המצב לשים attention על השאלה ועל האפשרויות. decoder קורא באופן סיבתי, ולכן השאלה חייבת להגיע אחרי המצב, או להיקרא מחדש לכל שאלה.</li>
+<li><strong>מאיפה לקרוא.</strong> מה-logits של הטוקן האחרון, מ-hidden state בשכבת אמצע (AnyJev L2), או ממצביע בין עמדת ההחלטה לעמדות האפשרויות (Kev).</li>
+<li><strong>מה מאומן.</strong> הטווח הוא מכלום (AnyJev L0), דרך head שנפתר בצורה סגורה, דרך adapter ועוד head, ועד המודל המלא עם RL (RLCD כפי שהוא מתואר).</li></ol>
+<p>ה-NeoDictaBERT שאימנתי ב-fine-tuning הוא המקרה המנוון של תכנון ה-encoder: שאלה קבועה אחת וקבוצת אפשרויות קבועה אחת, וה-head מאומן עם cross-entropy על משימה אחת.</p>
+</div>
+
+<h2 id="rlcd">3. RLCD וכללי ניקוד נאותים</h2>
+<h3>הלולאה</h3>
+<p>שמונת השלבים של Fastino, בתמצית <span class="tag v">מאומת</span>, כפי שהם מופיעים בפוסט:</p>
+<ol>
+<li>מגדירים את התוצאה: <bdi>"an observed event, an answer key, a business rule, or a human label."</bdi> (״אירוע שנצפה, מפתח תשובות, כלל עסקי או תווית אנושית.״)</li>
+<li>אוספים דוגמאות מתויגות של המצב, השאלה, התשובות המותרות והתוצאה הידועה. המצב יכול לכלול רק מידע שזמין בזמן החיזוי.</li>
+<li>המודל מפיק את ההתפלגות המלאה שלו על התשובות המותרות.</li>
+<li>נותנים לה ציון עם <bdi>"a proper scoring rule such as the Brier score or log score"</bdi> (״כלל ניקוד נאות, כמו ציון Brier או ציון לוג״). ציון Brier (ממוצע ריבועי ההפרש בין ההסתברות לתוצאה) הוא הדוגמה העיקרית בהמשך.</li>
+<li>מעדכנים את המשקלים, כשהציון משמש כתגמול או כהפסד.</li>
+<li>חוזרים על זה על הרבה דוגמאות.</li>
+<li>מעריכים דיוק, כיול ודירוג <em>בנפרד</em>.</li>
+<li>מאמתים מקומית: <bdi>"fit a local calibrator and choose thresholds using held-out local data."</bdi> (״להתאים מכייל מקומי ולבחור thresholds (ספים) בעזרת נתונים מקומיים שהוחזקו בצד.״) וגם: <bdi>"Recalibration can correct the probability scale, but it cannot repair poor ranking or a badly defined target."</bdi> (״כיול מחדש יכול לתקן את סקאלת ההסתברות, אבל הוא לא יכול לתקן דירוג גרוע או מטרה שהוגדרה רע.״)</li>
+</ol>
+<figure><img src="fig_rlcd.png" alt="תרשים של לולאת RLCD."><figcaption><span class="tag s">סכמטי</span>לולאת RLCD. Fastino לא מציינת אופטימייזר, תמהיל נתונים או רשימה של הפרמטרים שמאומנים. גם ה-README של Laya קורא לשיטה שלו RLCD עם כללי ניקוד נאותים במובן החזק.</figcaption></figure>
+
+<h3>למה "נאות" חשוב, מתמטית</h3>
+<p>כלל ניקוד <code>S(p, y)</code> הוא <strong>נאות במובן החזק</strong> (strictly proper) אם, עבור תוצאה שנדגמת מהתפלגות אמיתית <code>q</code>, הציון הצפוי <code>E_{y~q}[S(p, y)]</code> מגיע לאופטימום <em>רק</em> ב-<code>p = q</code> (<a href="https://doi.org/10.1198/016214506000001437">Gneiting &amp; Raftery, 2007</a>). עבור תוצאה בינארית עם תחזית <code>p</code>:</p>
+<pre><code><span class="c"># Brier (Brier, 1950), lower is better</span>
+BS(p, y) = (p − y)²
+E[BS] = q(p − 1)² + (1 − q)p²
+d/dp E[BS] = 2(p − q) = 0   →   p* = q      <span class="c"># reporting your true belief is optimal</span>
+
+<span class="c"># Log score, lower is better</span>
+LS(p, y) = −[y log p + (1 − y) log(1 − p)]
+d/dp E[LS] = −q/p + (1 − q)/(1 − p) = 0   →   p* = q
+
+<span class="c"># Multi-class Brier over K declared answers (what a choice question needs)</span>
+BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
+<p>דוגמת ה-Brier של Fastino: ב-<code>p = 0.8</code>, תשובה נכונה עולה <code>0.04</code> ותשובה שגויה עולה <code>0.64</code>, פי 16. log loss (הפסד לוגריתמי) מעניש טעויות בביטחון גבוה עוד יותר: <bdi>−log(0.2) ≈ 1.61</bdi> לעומת <bdi>−log(0.8) ≈ 0.22</bdi>, בערך פי 7 על סקאלה אחרת, והוא שואף לאינסוף כש-<bdi>p → 1</bdi> על תשובה שגויה. לכן log loss סלחני פחות לביטחון קיצוני. היחס <bdi>16×</bdi> ספציפי ל-Brier.</p>
+<p>שלוש עובדות שכדאי לקחת לראיון:</p>
+<ul>
+<li><strong>Cross-entropy הוא ציון הלוג.</strong> fine-tuning רגיל של מסווג כבר ממזער ציון נאות. RLCD לא חדש ב<em>מה</em> שהוא מודד. החידוש הוא במתן ציון להתפלגות על תשובות <em>מוצהרות</em> לשאלות <em>משתנות</em>, בשימוש בציון הזה כתגמול RL על מדיניות גנרטיבית או מדיניות החלטה, ובהפיכת הכיול להבטחה של המוצר.</li>
+<li><strong>נאות ≠ מכויל על הנתונים שלך.</strong> ציון נאות מוביל לכיול על <em>התפלגות האימון</em>. בדומיין חדש מפת הכיול יכולה לזוז, והתוצאות שלי בעברית מראות בדיוק את זה (§8). גם הכיול של רשתות מודרניות נפגע תחת הסטת התפלגות (<a href="https://proceedings.mlr.press/v70/guo17a.html">Guo et al., 2017</a>).</li>
+<li><strong>Brier מתפרק.</strong> הפירוק של Murphy: <bdi>Brier = reliability − resolution + uncertainty</bdi> (אמינות, פחות כושר הפרדה, ועוד אי-ודאות). ה-reliability היא שגיאת הכיול. ה-resolution היא עד כמה שיעורי התוצאה בכל bin רחוקים משיעור הבסיס, וזה קרוב ל"דירוג". כיול מחדש עם isotonic regression (רגרסיה איזוטונית) מתקן את ה-reliability בלי לגעת ב-resolution. זו הסיבה שה-AUC (השטח מתחת לעקומת ROC) שלי לא זז, בזמן שה-ECE (שגיאת הכיול הצפויה) ירד פי 13.</li>
+</ul>
+
+<h2 id="vs">4. RLCD מול SFT, RLHF, DPO, GRPO</h2>
+<p>הפוסט של Fastino לא משווה בין השיטות האלה. הטבלה היא הסינתזה שלי מהמאמרים המקוריים <span class="tag i">פרשנות</span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>שיטה</th><th>אות</th><th>מה ממוטב</th><th>כיול?</th></tr></thead>
+<tbody>
+<tr><td>SFT (כוונון מפוקח; cross-entropy)</td><td>הטוקן / התווית הנכונים</td><td>ה-log-likelihood של התשובה הנכונה</td><td>נאות (ציון לוג) על התפלגות האימון, אבל בדרך כלל ביטחון יתר אחרי אימון ארוך (Guo et al.)</td></tr>
+<tr><td>RLHF (למידת חיזוק ממשוב אנושי; <a href="https://arxiv.org/abs/2203.02155">Ouyang et al., 2022</a>)</td><td>מודל תגמול שנלמד מהעדפות אנושיות</td><td>תגמול צפוי פחות KL מול מודל הייחוס (PPO)</td><td>לא. הדוח הטכני של <bdi>GPT-4</bdi> מראה שה-post-training פגע בכיול</td></tr>
+<tr><td>DPO (אופטימיזציית העדפות ישירה; <a href="https://arxiv.org/abs/2305.18290">Rafailov et al., 2023</a>)</td><td>זוגות העדפה</td><td>מטרת RLHF בצורה סגורה, בלי מודל תגמול</td><td>אין מטרת כיול</td></tr>
+<tr><td>GRPO (אופטימיזציית מדיניות יחסית לקבוצה; <a href="https://arxiv.org/abs/2402.03300">Shao et al., 2024</a>)</td><td>תגמול שאפשר לאמת, advantage מנורמל לפי קבוצה</td><td>Policy gradient בלי critic</td><td>לא. התגמול הוא בדרך כלל נכונות בלבד</td></tr>
+<tr><td><strong>RLCD</strong></td><td>תוצאה ידועה + ציון נאות במובן החזק של ההתפלגות המלאה</td><td>ציון נאות צפוי על פני הרבה שאלות מוגדרות-טיפוס</td><td>כן, מעצם הבנייה, על התפלגות האימון</td></tr>
+</tbody></table></div>
+<p>דרך להגיד את זה בשורה אחת: <strong>RLCD הוא RL שהתגמול שלו הוא כלל ניקוד נאות על קבוצת תשובות מוצהרת.</strong> התגמול משלם על אי-ודאות כנה, לא רק על תשובה נכונה. Policy gradient בסגנון GRPO עם תגמול Brier הוא מימוש טבעי אחד. המאמר של Trilogy מייחס את הניסוח הזה ל-README של Laya, אבל לא הצלחתי לאשר אותו בחלק של ה-README שקראתי. כדאי להתייחס לזה כסביר, לא כמתועד.</p>
+
+<h2 id="conf">5. ה-API של Jev, הפלטים ומתמטיקת הביטחון</h2>
+<p>מבנה הקריאה <span class="tag v">מאומת</span> (שלחתי <bdi>4,024 + 420</bdi> קריאות כאלה):</p>
+<pre><code>POST https://openrouter.ai/api/alpha/decisions        <span class="c"># chat/completions rejects decision models:</span>
+                                                       <span class="c"># 400 "... is a decisions model and cannot be used with the chat/completions endpoint"</span>
+{ "model": "typesafe/jev-1.14",                        <span class="c"># resolved to snapshot typesafe/jev-1.14-20261014</span>
+  "state": "Source document:\n…\n\nGenerated summary:\n…",
+  "questions": { "faithful": { "type": "noul", "instructions": "…",
+                 "criteria": {"true": "…", "false": "…"} } } }
+→ {"model":"typesafe/jev-1.14-20261014","answers":{"faithful":{"type":"noul","noul":0.02}},
+   "usage":{"input_tokens":4737,"output_tokens":22,"cost":0.000198954}}</code></pre>
+<p>כמה שאלות יכולות לחלוק מצב אחד, והן <bdi>"evaluated independently"</bdi> (״מוערכות באופן עצמאי״). הפלט תמיד עולה 22 טוקנים, בלי קשר לאורך הקלט.</p>
+<h3>מה בדיוק <code>noul</code> אומר</h3>
+<blockquote><span class="en" dir="ltr" lang="en">"A Noul question asks Jev to evaluate a yes/no question and return the probability that the answer is yes." … "where 0 means no and 1 means yes." … "The number is the answer and the certainty in one."</span><span class="tr">(״שאלת Noul מבקשת מ-Jev להעריך שאלת כן/לא ולהחזיר את ההסתברות שהתשובה היא כן.״ … ״כאשר 0 פירושו לא ו-1 פירושו כן.״ … ״המספר הוא התשובה והוודאות גם יחד.״)</span><cite><a href="https://docs.typesafe.ai/primitives/noul.md"><bdi>docs.typesafe.ai/primitives/noul</bdi></a></cite></blockquote>
+<ul>
+<li><strong><code>instructions</code></strong> היא שאלת הכן/לא. <strong><code>criteria.true</code> / <code>criteria.false</code></strong> הן הגדרות אופציונליות, בשפה פשוטה, של מה ש"כן" ו"לא" אומרים. התיעוד ממליץ להוסיף אותן <bdi>"when the boundary is subtle"</bdi> (״כשהגבול עדין״). בהרצה הזו, "כן" = כל טענה נתמכת.</li>
+<li>ה-<code>noul</code> שחוזר הוא <bdi>P(yes)</bdi>. כאן, 0.11 פירושו "סיכוי של 11% שהסיכום נאמן". השתמשתי בו ישירות כציון הנאמנות, כך שגבוה יותר = נאמן יותר, באותו כיוון כמו ההסתברות של ה-encoder. לכן אפשר לחשב עליו AUC בלי שום טרנספורמציה.</li>
+<li>זה לא מדד של מידה: <bdi>"If the question is really about degree, the value does not measure the degree."</bdi> (״אם השאלה היא בעצם על מידה, הערך לא מודד את המידה.״) 0.5 פירושו "כן ולא סבירים באותה מידה", לא "חצי נאמן".</li>
+<li>התיעוד לא מציין מאיפה בא השם.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>סוג</th><th>מחזיר</th><th>ביטחון (לפי התיעוד)</th><th>threshold מוצע (לפי התיעוד)</th></tr></thead>
+<tbody>
+<tr><td><code>noul</code></td><td>סקלר <bdi>p ∈ [0,1]</bdi></td><td>לא מוחזר שדה; התיעוד מציע <code>|2p − 1|</code></td><td>כן מעל 0.7, לא מתחת ל-0.3, ולהשאיר את <bdi>0.3–0.7</bdi> כתוצאה נפרדת של "לא בטוח"</td></tr>
+<tr><td><code>choice</code></td><td>התפלגות על <bdi>≤255</bdi> אפשרויות</td><td><code>(p_max − 1/n) / (1 − 1/n)</code></td><td>לשים סף על ההסתברות של האפשרות שנבחרה, למשל 0.67, או 0.93 לפעולות הרסניות</td></tr>
+<tr><td><code>score</code></td><td>התפלגות על רמות מסודרות</td><td><bdi>1 −</bdi> (המרחק מהשכיח, משוקלל בהסתברות) / (אותו גודל עבור התפלגות אחידה), עם רצפה ב-0</td><td>להעביר לאדם כשהביטחון <bdi>&lt; 0.5</bdi></td></tr>
+</tbody></table></div>
+<blockquote><span class="en" dir="ltr" lang="en">"It is 1 when all the probability is on one outcome and 0 when the probability is spread evenly."</span><span class="tr">(״הוא 1 כשכל ההסתברות על תוצאה אחת, ו-0 כשההסתברות מפוזרת באופן שווה.״) ביטחון הוא לא ההסתברות שהתשובה נכונה.</span><cite><a href="https://docs.typesafe.ai/confidence"><bdi>docs.typesafe.ai/confidence</bdi></a></cite></blockquote>
+<p>דוגמה מחושבת מהתיעוד: התפלגות score של <bdi>(0, 0.52, 0.48)</bdi> נותנת ביטחון של <bdi>≈ 0.28</bdi>. מסת ההסתברות מפוצלת בין שתי רמות סמוכות, וזה נענש רק במידה מתונה כי הן שכנות.</p>
+<p><strong>עלות וזמן תגובה</strong> <span class="tag vc">טענת ספק</span>, חוץ מהעלות שלי: TypeSafe מציינת <bdi>70–500 ms</bdi> מקצה לקצה, קלט ב-<bdi>$0.042</bdi> למיליון טוקנים, ופלט <bdi>"FREE (too cheap to meter)"</bdi> (״חינם, זול מכדי למדוד״). העלות שמדדתי הייתה <bdi>$0.62</bdi> עבור 4,024 זוגות בעברית (בערך <bdi>$0.15</bdi> לכל 1,000), ועוד <bdi>$0.10</bdi> עבור 420 קריאות במבחן השגיאה הבודדת. JEV-as-a-Judge מדדו חציון של <bdi>0.152 s</bdi> ו-<bdi>$0.044</bdi> לכל 1,000 שיפוטים, לעומת <bdi>1.885 s</bdi> ו-<bdi>$12.18</bdi> עבור <bdi>GPT-6</bdi>.</p>
+
+<h2 id="setup">6. מערך הניסוי והפרוטוקול</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>חלק</th><th class="n">זוגות</th><th class="n">נאמנים</th><th>מקור</th><th>שגיאות</th><th>אורך כתבה</th></tr></thead>
+<tbody>
+<tr><td>מוזרק (MAFAT-Aug)</td><td class="n">1,889</td><td class="n">639</td><td>303 כתבות שנכתבו במקור בעברית: חדשות ישראל היום 864, ויקיפדיה 655, ויצמן 199, כנסת 141, בג"ץ 30</td><td>הוזרקו מטקסונומיה של 26 משפחות שגיאה בעברית</td><td>עד <bdi>13,240</bdi> תווים</td></tr>
+<tr><td>טבעי (mFACT-He)</td><td class="n">2,135</td><td class="n">1,077</td><td>תרגום לעברית של mFACT</td><td>טבעיות, ממערכות סיכום</td><td>עד <bdi>2,935</bdi> תווים</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>המודל שעבר fine-tuning.</strong> NeoDictaBERT (ארכיטקטורת NeoBERT, 28 שכבות, hidden size של 768, חלון הקשר של עד 3,072 טוקנים במערך הזה) בתור cross-encoder (מקודד צולב, שמקבל את הכתבה והסיכום יחד) עם head בינארי, אחרי fine-tuning על 18,238 זוגות. <strong>בדיקה פתוחה:</strong> בקוד המקור של המאמר עדיין יש הערה לוודא שה-benchmark זר לזוגות האימון האלה. עד שזה יאושר, ה-0.992 של ה-encoder עשוי להיות מעט אופטימי, ואז התוצאה של Jev נראית טובה עוד יותר יחסית.</li>
+<li><strong>Jev.</strong> שאלת <code>noul</code> אחת, הכתבה המלאה בלי קיצוץ, בלי דוגמאות, בלי כוונון של ה-prompt (ההנחיה). הסתברות ה-noul משמשת ישירות כציון.</li>
+<li><strong>מדדים.</strong> ROC AUC. Kendall τ<sub>b</sub>. Balanced accuracy בסף שכוונן על folds מוחזקים (5-fold, מקובץ לפי כתבה). רווחי סמך של 95% מ-bootstrap (דגימה חוזרת) של כתבות. Paired bootstrap על הפרש ה-AUC, חד-צדדי ועם תיקון Holm במאמר. "זיהוי ב-5% התרעות שווא" קובע את הסף באחוזון ה-5 של ציוני השופט על סיכומים נאמנים, ומדווח איזה חלק מהסיכומים המשובשים נמצא מתחתיו.</li>
+<li><strong>עמידות.</strong> Canary לקיצוץ: מסמך של <bdi>17,327</bdi> תווים (<bdi>13,629</bdi> טוקנים) עם עובדה מומצאת במשפט האחרון. הסיכום התואם קיבל 0.92 והסותר קיבל 0.02. אצווה של 35 זוגות שמכסה כל ז'אנר, מוטה לכיוון המסמכים הארוכים ביותר, נתנה AUC של 0.964.</li>
+</ul>
+
+<h2 id="results">7. כל התוצאות</h2>
+<figure><img src="fig_auc.png" alt="עמודות AUC לכל המדדים."><figcaption><span class="tag m">נמדד</span>ROC AUC, <bdi>n = 4,024</bdi>.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>פלח</th><th class="n">n</th><th class="n">AUC של ה-encoder אחרי fine-tuning</th><th class="n">AUC של Jev</th><th>הערה</th></tr></thead>
+<tbody>
+<tr><td><strong>הכול</strong></td><td class="n">4,024</td><td class="n">0.992</td><td class="n"><bdi>0.963 [0.958, 0.969]</bdi></td><td>Jev: <bdi>BAcc 0.893, τ<sub>b</sub> 0.660</bdi>; encoder: <bdi>BAcc 0.969, τ<sub>b</sub> 0.689</bdi></td></tr>
+<tr><td>מוזרק (עברית מקורית)</td><td class="n">1,889</td><td class="n">0.995</td><td class="n">0.988</td><td>Jev: <bdi>BAcc 0.946, τ<sub>b</sub> 0.688</bdi></td></tr>
+<tr><td>טבעי (מתורגם)</td><td class="n">2,135</td><td class="n">0.995</td><td class="n">0.942</td><td>Jev: <bdi>BAcc 0.868, τ<sub>b</sub> 0.630</bdi></td></tr>
+<tr><td>· בג"ץ (בית משפט)</td><td class="n">30</td><td class="n">0.989</td><td class="n">1.000</td><td>n זעיר</td></tr>
+<tr><td>· כנסת (פרלמנט)</td><td class="n">141</td><td class="n">1.000</td><td class="n">1.000</td><td></td></tr>
+<tr><td>· ויקיפדיה</td><td class="n">655</td><td class="n">0.997</td><td class="n">0.998</td><td></td></tr>
+<tr><td>· ישראל היום (חדשות)</td><td class="n">864</td><td class="n">0.994</td><td class="n">0.990</td><td></td></tr>
+<tr><td>· ויצמן (מדע)</td><td class="n">199</td><td class="n">0.984</td><td class="n">0.952</td><td>הז'אנר החלש ביותר לשניהם</td></tr>
+</tbody></table></div>
+<h3>Paired bootstrap: ה-AUC של ה-encoder פחות ה-AUC של Jev</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>פלח</th><th class="n">Δ AUC</th><th class="n">רווח סמך 95%</th><th class="n">p חד-צדדי (ללא תיקון)</th></tr></thead>
+<tbody>
+<tr><td>הכול</td><td class="n"><bdi>+0.029</bdi></td><td class="n"><bdi>[0.021, 0.036]</bdi></td><td class="n"><bdi>&lt; 0.001</bdi></td></tr>
+<tr><td>מוזרק (עברית מקורית)</td><td class="n"><bdi>+0.007</bdi></td><td class="n"><bdi>[0.000, 0.015]</bdi></td><td class="n"><bdi>0.025</bdi> (במאמר, אחרי Holm: <bdi>0.017</bdi>)</td></tr>
+<tr><td>טבעי (מתורגם)</td><td class="n"><bdi>+0.053</bdi></td><td class="n"><bdi>[0.044, 0.062]</bdi></td><td class="n"><bdi>&lt; 0.001</bdi></td></tr>
+</tbody></table></div>
+<p>קיבוץ: לפי כתבות בחלק המוזרק. לחלק הטבעי אין מזהה כתבה, וכל 2,135 ההנחות (premises) ייחודיות, כך שכל זוג הוא קבוצה בפני עצמו. קיבוץ לפי hash מסוג md5 של ההנחה נתן רווחים זהים.</p>
+
+<h3>לפי סוג שגיאה (מוזרק, זיהוי ב-5% התרעות שווא)</h3>
+<figure><img src="fig_error_types.png" alt="זיהוי לפי סוג שגיאה."><figcaption><span class="tag m">נמדד</span>סוגים עם <bdi>n ≥ 100</bdi>. השורות חופפות כי סיכום יכול להכיל כמה סוגים. החלפת מילת יחס כיוונית (<bdi>n = 45</bdi>): Jev <bdi>0.91</bdi> לעומת <bdi>0.96</bdi>. מגדר הומוגרפי (<bdi>n = 28</bdi>): שניהם 1.00.</figcaption></figure>
+<p>ממוצעים לפי קבוצה: <strong>מורפולוגיה וניסוח</strong> (זמן, כינוי גוף, בניין, ספציפיות, מגדר של פועל/שם עצם, סמיכות, מילת קישור, ניב): Jev <bdi>0.91–0.94</bdi>, encoder <bdi>0.96–1.00</bdi>. <strong>החלפות של ישויות, מספרים ועובדות</strong> (תאריך, מספר, מיקום, ארגון, תואר, יחידת מידה, שלילה, אירוע, אדם): Jev <bdi>0.98–1.00</bdi>, encoder <bdi>0.94–1.00</bdi>. Jev עוקף את ה-encoder בתאריכים (<bdi>+0.05</bdi>) ובאירועים (<bdi>+0.04</bdi>). למה <span class="tag i">פרשנות</span>: אלה אי-התאמות בין שני הטקסטים. הישות השגויה שהוזרקה פשוט לא מופיעה בכתבה, וכל קורא טוב יזהה את זה. שגיאות מורפולוגיה שומרות על הלמה ומשנות אות או שתיים, כך שכדי לזהות אותן צריך ידע על התאמה דקדוקית, והמודל שעבר fine-tuning למד את זה ישירות מאלפי דוגמאות מוזרקות.</p>
+
+<h3>לפי חלק ואורך</h3>
+<figure><img src="fig_part_length.png" alt="זיהוי לפי חלק, ו-AUC לפי אורך הכתבה."><figcaption><span class="tag m">נמדד</span>זיהוי ב-5% התרעות שווא: מוזרק 97% (encoder) לעומת 95% (Jev), טבעי 99% לעומת 70%.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>רבעון אורך</th><th class="n">מוזרק: מקסימום תווים</th><th class="n"><bdi>encoder / Jev</bdi></th><th class="n">טבעי: מקסימום תווים</th><th class="n"><bdi>encoder / Jev</bdi></th></tr></thead>
+<tbody>
+<tr><td>Q1 (קצר)</td><td class="n">4,889</td><td class="n"><bdi>0.989 / 0.983</bdi></td><td class="n">719</td><td class="n"><bdi>0.996 / 0.981</bdi></td></tr>
+<tr><td>Q2</td><td class="n">5,982</td><td class="n"><bdi>1.000 / 0.986</bdi></td><td class="n">1,343</td><td class="n"><bdi>0.996 / 0.926</bdi></td></tr>
+<tr><td>Q3</td><td class="n">7,558</td><td class="n"><bdi>0.992 / 0.993</bdi></td><td class="n">2,201</td><td class="n"><bdi>0.987 / 0.902</bdi></td></tr>
+<tr><td>Q4 (ארוך)</td><td class="n">13,240</td><td class="n"><bdi>0.998 / 0.994</bdi></td><td class="n">2,935</td><td class="n"><bdi>0.991 / 0.919</bdi></td></tr>
+</tbody></table></div>
+<p>שימו לב לאסימטריה <span class="tag i">פרשנות</span>. בעברית מקורית, Jev לא נחלש עם האורך, גם ב-13K תווים. בטקסט מתורגם הוא נחלש כבר בסביבות 1.3K. לכן "context rot" (שחיקת הקשר) לא יכול להיות כל הסיפור. השגיאות בחלק הטבעי הן מסוג אחר (תוספות לא נתמכות, לא החלפות), והטקסט מתורגם. אפשר להגן על הטענה שיש השפעת אורך על סוג השגיאה <em>הזה</em>. על חולשה כללית באורך, לא.</p>
+
+<h2 id="calib">8. כיול לעומק</h2>
+<figure><img src="fig_calibration.png" alt="דיאגרמת reliability."><figcaption><span class="tag m">נמדד</span>ההסתברויות הגולמיות של Jev מול השכיחות שנצפתה, ואחרי כיול מחדש איזוטוני ב-5-fold מקובץ לפי כתבה.</figcaption></figure>
+<figure><img src="fig_hist.png" alt="היסטוגרמות של הסתברות Jev לסיכומים נאמנים מול שגויים, לפי חלק."><figcaption><span class="tag m">נמדד</span>התפלגויות הציונים. הקווים המנוקדים הם ספי ה-noul שמציעה TypeSafe, <bdi>0.3 / 0.7</bdi>. סיכומים נאמנים בעברית מקורית מצטברים ברצועה <bdi>0.3–0.7</bdi>.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>מדד</th><th class="n">Jev גולמי</th><th class="n">Jev + איזוטוני</th><th class="n">encoder אחרי fine-tuning</th></tr></thead>
+<tbody>
+<tr><td>ECE (10 bins ברוחב שווה)</td><td class="n">0.104</td><td class="n">0.008</td><td class="n">0.026</td></tr>
+<tr><td>ציון Brier (שיעור בסיס 0.426)</td><td class="n">0.094</td><td class="n">0.075</td><td class="n">0.028</td></tr>
+<tr><td>דיוק ב-<bdi>p &gt; 0.5</bdi>, מוזרק / טבעי</td><td class="n"><bdi>0.873 / 0.861</bdi></td><td class="n">לא רלוונטי</td><td class="n">לא רלוונטי</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>רצועת TypeSafe</th><th class="n">מוזרק: n</th><th class="n">שיעור נאמנים</th><th class="n">טבעי: n</th><th class="n">שיעור נאמנים</th></tr></thead>
+<tbody>
+<tr><td>"לא" (<bdi>p &lt; 0.3</bdi>)</td><td class="n">1,318</td><td class="n">6.9%</td><td class="n">986</td><td class="n">11.6%</td></tr>
+<tr><td>"לא בטוח" (<bdi>0.3–0.7</bdi>)</td><td class="n">311</td><td class="n">93.2%</td><td class="n">481</td><td class="n">65.9%</td></tr>
+<tr><td>"כן" (<bdi>p &gt; 0.7</bdi>)</td><td class="n">260</td><td class="n">99.2%</td><td class="n">668</td><td class="n">96.7%</td></tr>
+</tbody></table></div>
+<p>קריאה <span class="tag i">פרשנות</span>. Jev <strong>חסר ביטחון לגבי נאמנות</strong> בעברית. ה"כן" שלו אמין מאוד (99%), אבל הוא לא נותן "כן" להרבה סיכומים נאמנים. בעברית מקורית, 290 מתוך 639 סיכומים נאמנים (45%) נופלים ב"לא בטוח" ו-91 (14%) ב"לא". סיבה סבירה היא שהסיכומים הם פרפרזות מופשטות של כתבות ארוכות בעברית, כך שהמודל לא יכול לאשר כל טענה. גם פער בין ה-prior שהמודל למד באימון לבין שיעור הבסיס בדומיין הזה (43% נאמנים) מזיז את עקומת הכיול. isotonic regression (<a href="https://scikit-learn.org/stable/modules/calibration.html">מדריך הכיול של scikit-learn</a>; Zadrozny &amp; Elkan, 2002) מתקנת את זה כי הדירוג טוב. זה פירוק ה-Brier בפעולה: ה-reliability תוקן, וה-resolution לא השתנה.</p>
+<blockquote><span class="en" dir="ltr" lang="en">"Recalibration can correct the probability scale, but it cannot repair poor ranking or a badly defined target."</span><span class="tr">(״כיול מחדש יכול לתקן את סקאלת ההסתברות, אבל הוא לא יכול לתקן דירוג גרוע או מטרה שהוגדרה רע.״)</span><cite>Fastino, שלב 8</cite></blockquote>
+
+<h2 id="single">9. מבחן המילה השגויה האחת</h2>
+<figure><img src="fig_single_error.png" alt="שיעורי סימון של שגיאה בודדת."><figcaption><span class="tag m">נמדד</span>140 כתבות; גרסה נאמנה, לעומת עריכה מינימלית של מילה אחת, לעומת הרבה שגיאות מוזרקות. סף = האחוזון ה-5 של ציוני כל מדד על הגרסאות הנאמנות.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>מדד</th><th class="n">מילה שגויה אחת סומנה</th><th class="n">הרבה שגיאות סומנו</th><th class="n">AUC נאמן מול מילה אחת</th><th class="n">ציון המילה האחת נמוך מהנאמן</th></tr></thead>
+<tbody>
+<tr><td>encoder אחרי fine-tuning</td><td class="n"><bdi>12.1% [7.7, 18.6]</bdi></td><td class="n">100%</td><td class="n">0.589</td><td class="n">84%</td></tr>
+<tr><td>Jev</td><td class="n"><bdi>15.0% [10.0, 21.8]</bdi></td><td class="n"><bdi>83.6% [76.6, 88.8]</bdi></td><td class="n">0.595</td><td class="n">68%</td></tr>
+<tr><td>FactCG</td><td class="n">6.4%</td><td class="n">12.1%</td><td class="n">0.503</td><td class="n">לא רלוונטי (83% שוויונות)</td></tr>
+<tr><td>SummaC-ZS</td><td class="n">5.7%</td><td class="n">17.1%</td><td class="n">0.501</td><td class="n">45%</td></tr>
+</tbody></table></div>
+<p>שני השופטים החזקים <em>מבחינים</em> בעריכה: הציון יורד ב-<bdi>68–84%</bdi> מהמקרים. אבל הירידה קטנה מכדי לחצות סף ששומר על 5% התרעות שווא. האות של מילה בודדת מתדלל כשכל הסיכום מתכנס לציון אחד. Probes על שכבות האמצע של ה-encoder מפרידים את הזוג טוב יותר, אבל probe מסוג max-over-tokens הגיע רק ל-AUC של 0.63, לא גבוה באופן מובהק מהציון של המודל עצמו.</p>
+
+<h2 id="lit">10. מה מצאו מחקרים אחרים</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>מחקר</th><th>מערך</th><th>מספרים מרכזיים</th></tr></thead>
+<tbody>
+<tr><td><a href="https://arxiv.org/html/2609.26550v1">JEV-as-a-Judge</a> (Li, Miao, Krishnan, Padman, CMU, 2026)</td><td>העדפה בין זוגות, עובדתיות והכרעה בין תשובות, מול <bdi>GPT-6 Astra</bdi>; <bdi>Jev 1.13</bdi>, שאלות choice, ממוצע על שני הסדרים</td><td>RewardBench <bdi>92.2</bdi> לעומת <bdi>93.5</bdi>; JudgeBench <bdi>78.6</bdi> לעומת <bdi>93.1</bdi>; HaluEval <bdi>87.5</bdi> לעומת <bdi>86.7</bdi>; RM-Bench hard <bdi>74.8</bdi> לעומת <bdi>94.6</bdi>. <bdi>"Within three percentage points"</bdi> (״בטווח של שלוש נקודות אחוז״) בסך הכול, ב-0.36% מהמחיר. Cascade שמעביר הלאה כש-<bdi>p &lt; 0.9</bdi> שמר על דיוק של 92.5% לעומת 93.1%, ב-56.8% מהעלות.</td></tr>
+<tr><td><bdi>Jev vs LLMs as Rubric Judges</bdi> (<a href="https://arxiv.org/html/2609.29769v1">arXiv 2609.29769</a>)</td><td>5,003 זוגות, 9 פאנלים, 7 benchmarks ציבוריים</td><td>על 84 שגיאות של Jev בביטחון גבוה, שופטי LLM הסכימו עם התשובה השגויה ב-242 מתוך 252 פסיקות (96%). אף cascade לא עקף את השופט הבודד הטוב ביותר ביותר מ-1.5 נקודות בממוצע. (מיד שנייה, דרך Gonzalez; לא קראתי את המאמר.)</td></tr>
+<tr><td>ה-README של Kev (דרך Gonzalez)</td><td>הערכה על מקור חדש, כיסוי ב-5% שגיאה במקרים שהתקבלו</td><td>Kev <bdi>45–57%</bdi> לעומת Jev 70%</td></tr>
+<tr><td>ה-README של Laya</td><td>דיווח עצמי, banking77</td><td>Laya 87.5% לעומת Jev 79.4%</td></tr>
+<tr><td><strong>העבודה הזו</strong></td><td>NLI ברמת מסמך בעברית, noul ב-zero-shot</td><td>AUC <bdi>0.963</bdi> לעומת <bdi>0.992</bdi> של המודל שעבר fine-tuning; המורפולוגיה היא הפער</td></tr>
+</tbody></table></div>
+<p>התמונה העקבית: Jev קרוב לשופטי LLM מהחזית בשיפוט קל ובינוני, ונשאר מאחור בפריטים הקשים ביותר (JudgeBench, RM-Bench hard; וכאן, מורפולוגיה ועריכות בודדות). השגיאות שלו בביטחון גבוה הן לרוב שגיאות ששופטי LLM עושים גם. לכן "להעביר הלאה כשלא בטוחים" עוזר פחות ממה שהיינו רוצים.</p>
+
+<h2 id="limits">11. חולשות ידועות והסתייגויות</h2>
+<p><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13">רשימת ה-jaggedness (נקודות החולשה הלא-אחידות) של TypeSafe עצמה עבור <bdi>Jev 1.13</bdi></a> <span class="tag v">מאומת</span>, כפי שהיא מופיעה בתיעוד:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>מצב כשל</th><th>הניסוח של הספק</th><th>נראה בנתונים שלי?</th></tr></thead>
+<tbody>
+<tr><td>קריאה מילולית</td><td><bdi>reads criteria literally</bdi> (קורא את הקריטריונים באופן מילולי)</td><td>סיבה סבירה לכך שפרפרזות נאמנות קיבלו "לא בטוח"</td></tr>
+<tr><td>מתמטיקה ומספרים</td><td><bdi>"Jev does not count reliably." "Jev is not a calculator."</bdi> (״Jev לא סופר באופן אמין.״ ״Jev הוא לא מחשבון.״)</td><td>לא. החלפות מספרים נתפסו ב-100%, אבל הן דורשות התאמה, לא חשבון</td></tr>
+<tr><td>השוואת תאריכים וזמנים</td><td><bdi>"Jev reads dates as text, not as ordered quantities."</bdi> (״Jev קורא תאריכים כטקסט, לא כגדלים מסודרים.״)</td><td>לא. החלפות תאריכים נתפסו ב-100%, מאותה סיבה</td></tr>
+<tr><td>הפניה עקיפה</td><td><bdi>multi-hop references</bdi> (הפניות בכמה שלבים)</td><td>אולי שגיאות בהפניה של כינויי גוף (92%)</td></tr>
+<tr><td>מצב גדול עם פרטים לא רלוונטיים</td><td><bdi>"Jev suffers from context rot"</bdi> (״Jev סובל משחיקת הקשר״)</td><td>חלקית: בחלק הטבעי אבל לא במוזרק (ראו §7)</td></tr>
+<tr><td>תוכן עוין, קריטריונים סותרים, סדר אפשרויות (<bdi>"leans toward the option that comes first"</bdi>, ״נוטה לאפשרות שמופיעה ראשונה״), יצירה</td><td>ראו בתיעוד</td><td>לא נבדק; ל-noul אין סדר אפשרויות</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>סגור ומנוהל בגרסאות.</strong> הוא יושב מאחורי endpoint מסוג "alpha", ונתוני האימון שלו לא נחשפו. אי אפשר לשלול חפיפה עם הטקסט הציבורי של MAFAT ו-mFACT. התוצאות קשורות ל-snapshot <code>jev-1.14-20261014</code>.</li>
+<li><strong>אקוסיסטם שאי אפשר לאמת.</strong> כמה טענות על "מודלי החלטה" סביב Jev (רשומות בטבלאות דירוג, preprints שמצטטים זה את זה) לא היה אפשר לבדוק. רק ה-API והמדידות שלי הם ממקור ראשון.</li>
+<li><strong>יתרון הבית עובד בכיוון אחד.</strong> המודל שעבר fine-tuning ראה נתונים בצורה של החלק המוזרק, ו-Jev לא ראה כלום. ההשוואה מודדת "גנרליסט ב-zero-shot מול מומחה בתוך הדומיין", לא ארכיטקטורה מול ארכיטקטורה.</li>
+<li><strong>Benchmark אחד, שפה אחת.</strong> הרצה אחת לכל זוג. לא בדקתי אם קריאות חוזרות מחזירות אותו ציון, או אם הציון נשאר יציב לאורך זמן.</li>
+</ul>
+
+<h2 id="defend">12. הגנה על כל טענה בבלוג</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>טענה בבלוג</th><th>ראיה</th><th>סטטוס</th></tr></thead>
+<tbody>
+<tr><td><bdi>"within 3 AUC points"</bdi> (״בטווח של 3 נקודות AUC״), <bdi>0.963 vs 0.992</bdi></td><td><code>scores.csv</code>, 4,024 שורות, חושב מחדש עם <code>analyze_jev.py</code></td><td><span class="tag v">מאומת</span></td></tr>
+<tr><td>הפער בעברית מקורית על גבול המובהקות</td><td><bdi>Δ +0.007, CI [0.000, 0.015]</bdi></td><td><span class="tag v">מאומת</span></td></tr>
+<tr><td><bdi>$0.62</bdi> עבור 4,024 זוגות</td><td>סכום <code>usage.cost</code> בתגובות הגולמיות</td><td><span class="tag v">מאומת</span></td></tr>
+<tr><td>קורא את הכתבה המלאה</td><td>Canary של <bdi>17,327</bdi> תווים, 0.92 לעומת 0.02</td><td><span class="tag v">מאומת</span> עבור בדיקה אחת</td></tr>
+<tr><td>מורפולוגיה <bdi>91–94%</bdi> לעומת ישויות <bdi>98–100%</bdi></td><td><code>jev_by_error_type.csv</code></td><td><span class="tag v">מאומת</span>; הסוגים חופפים בתוך סיכום</td></tr>
+<tr><td>זיהוי של 70% לעומת 99% בחדשות מתורגמות</td><td><code>jev_analysis.txt</code></td><td><span class="tag v">מאומת</span></td></tr>
+<tr><td><bdi>"too pessimistic"</bdi> (״פסימי מדי״); <bdi>ECE 0.104 → 0.008</bdi></td><td>bins של reliability, isotonic ב-5-fold מקובץ</td><td><span class="tag v">מאומת</span></td></tr>
+<tr><td>מילה שגויה אחת: 15% לעומת 12%</td><td><code>jev_single_edit_summary.csv</code>, <bdi>n = 140</bdi></td><td><span class="tag v">מאומת</span>; רווחי הסמך חופפים</td></tr>
+<tr><td>RLCD משתמש בכללי ניקוד נאותים</td><td>Fastino וה-README של Laya</td><td><span class="tag vc">טענת ספק</span>; המתכון המדויק של Jev לא ידוע</td></tr>
+<tr><td>למה זה עובד (אי-התאמה בין הטקסטים)</td><td>דפוס על פני סוגי השגיאה</td><td><span class="tag i">פרשנות</span></td></tr>
+</tbody></table></div>
+
+<h2 id="files">13. נתונים וקוד (ב-repo של המחקר)</h2>
+<ul>
+<li><code>docs/research_leads/jev_judge_pilot/pilot.py</code>: כל קריאות ה-API (smoke, batch, diverse, canary, full, diag). המפתח נקרא מ-<code>.env</code> ואף פעם לא מודפס.</li>
+<li><code>jev_full_raw_data.{csv,json}</code>: 4,024 שורות של כתבה, סיכום, תווית וציון Jev, עם טוקנים ועלות. <code>jev_full_results.jsonl</code>: התגובות הגולמיות, כולל ניסיונות חוזרים.</li>
+<li><bdi><code>analyze_jev.py</code> → <code>jev_analysis.txt</code>, <code>jev_by_error_type.csv</code></bdi>: כל פלח, bootstrap ומספר זיהוי שמופיעים למעלה.</li>
+<li><bdi><code>jev_single_edit.py</code> → <code>jev_single_edit.jsonl</code>, <code>jev_single_edit_summary.csv</code></bdi>: מבחן המילה השגויה האחת.</li>
+<li><code>paper/results/eval/scores.csv</code>: כל המדדים זה לצד זה. <code>analyze.py</code>: הפרוטוקול של המאמר.</li>
+</ul>
+<p>קטע קוד לשחזור מספרי הכיול:</p>
+<pre><code>import numpy as np, pandas as pd
+from sklearn.isotonic import IsotonicRegression
+from sklearn.model_selection import GroupKFold
+s = pd.read_csv("paper/results/eval/scores.csv")
+grp = np.where(s.doc_id.notna(), s.doc_id.astype(str), "u" + s.uid.astype(str))
+pr = np.zeros(len(s))
+for tr, te in GroupKFold(5).split(s, s.y, grp):
+    pr[te] = IsotonicRegression(out_of_bounds="clip").fit(s.Jev[tr], s.y[tr]).predict(s.Jev[te])
+def ece(p, y, k=10):
+    b = np.clip((p * k).astype(int), 0, k - 1)
+    return sum(abs(p[b == i].mean() - y[b == i].mean()) * (b == i).sum() for i in range(k) if (b == i).any()) / len(p)
+print(ece(s.Jev.values, s.y.values), ece(pr, s.y.values))   # 0.104 -> 0.008</code></pre>
+
+<h2 id="more">14. מקורות נוספים, לפי תפקיד</h2>
+<h3>AI / מחקר יישומי</h3>
+<ul>
+<li><a href="https://arxiv.org/html/2609.26550v1">JEV-as-a-Judge</a> ו-<a href="https://arxiv.org/html/2609.29769v1"><bdi>Jev vs LLMs as Rubric Judges</bdi></a>: ההערכות העצמאיות היחידות של Jev שמצאתי.</li>
+<li><a href="https://trilogyai.substack.com/p/jev-open-decision-models"><bdi>Gonzalez, Jev's open rivals</bdi></a>: המפה הטובה ביותר של ארכיטקטורות של מודלי החלטה.</li>
+<li><a href="https://arxiv.org/abs/1909.00161">Yin et al., 2019</a>: סיווג zero-shot כבעיית היסק (entailment), האב הקדמון הרעיוני.</li>
+</ul>
+<h3>מחקר ML: כיול וכללי ניקוד</h3>
+<ul>
+<li><a href="https://doi.org/10.1198/016214506000001437"><bdi>Gneiting &amp; Raftery, 2007, Strictly proper scoring rules</bdi></a>: התאוריה שמתחת ל-RLCD.</li>
+<li><a href="https://proceedings.mlr.press/v70/guo17a.html"><bdi>Guo et al., 2017, On calibration of modern neural networks</bdi></a>: temperature scaling, ECE.</li>
+<li><a href="https://arxiv.org/abs/1705.08500"><bdi>Geifman &amp; El-Yaniv, 2017, Selective classification</bdi></a>: התאוריה שמאחורי "לקבל כשבטוחים, להעביר הלאה כשלא בטוחים".</li>
+</ul>
+<h3>מחקר LLM: post-training</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2203.02155"><bdi>InstructGPT / RLHF</bdi></a>, <a href="https://arxiv.org/abs/2305.18290">DPO</a>, <a href="https://arxiv.org/abs/2402.03300"><bdi>GRPO (DeepSeekMath)</bdi></a>: השיטות ש-RLCD יושב לצידן.</li>
+<li><a href="https://lilianweng.github.io/">ה-Lil'Log של Lilian Weng</a>: סקירות ברורות של RL עבור LLMs ושל reward hacking.</li>
+</ul>
+<h3>הנדסת ML</h3>
+<ul>
+<li><a href="https://docs.typesafe.ai/introduction">התיעוד של TypeSafe</a>, במיוחד <a href="https://docs.typesafe.ai/confidence">confidence</a> ו-<a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13">jaggedness</a>.</li>
+<li><a href="https://github.com/NandhaKishorM/laya/blob/main/README.md">Laya</a>, <a href="https://github.com/jaredpalmer/kev/blob/main/README.md">Kev</a>, <a href="https://github.com/nokia-applied-research/AnyJev/blob/main/README.md">AnyJev</a>: מודלי החלטה פתוחים שאפשר להריץ ולבחון.</li>
+<li><a href="https://huggingface.co/docs/transformers/index">התיעוד של Hugging Face Transformers</a>: fine-tuning של cross-encoder, למסלול של המודל המומחה.</li>
+</ul>
+<h3>מדע נתונים</h3>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/calibration.html"><bdi>scikit-learn: probability calibration</bdi></a>: isotonic מול sigmoid, עקומות reliability.</li>
+<li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#roc-metrics"><bdi>scikit-learn: ROC metrics</bdi></a>.</li>
+</ul>
+<h3>MLOps</h3>
+<ul>
+<li>לנעוץ את מזהה ה-snapshot (<code>jev-1.14-20261014</code>) ולהריץ מחדש סט canary קבוע בכל שינוי גרסה. שלב 8 של Fastino הוא רשימת הבדיקות לפריסה.</li>
+<li><a href="https://madewithml.com/">Made With ML</a>: ניטור והערכה בפרודקשן.</li>
+</ul>
+</main>
+</body>
+</html>

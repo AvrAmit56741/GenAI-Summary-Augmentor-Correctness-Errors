@@ -1,0 +1,55 @@
+raw data matches scores.csv Jev column: 4024 rows, 0 missing, cost $0.62
+
+## AUC
+all (n=4024): MorphEvalHeb=0.992  Jev=0.963
+MAFAT-Aug (n=1889): MorphEvalHeb=0.995  Jev=0.988
+mFACT-He (n=2135): MorphEvalHeb=0.995  Jev=0.942
+  MAFAT-Aug/Bagatz (n=30): MorphEvalHeb=0.989  Jev=1.000
+  MAFAT-Aug/Israel_Hayom (n=864): MorphEvalHeb=0.994  Jev=0.990
+  MAFAT-Aug/Knesset (n=141): MorphEvalHeb=1.000  Jev=1.000
+  MAFAT-Aug/Weizmann (n=199): MorphEvalHeb=0.984  Jev=0.952
+  MAFAT-Aug/Wikipedia (n=655): MorphEvalHeb=0.997  Jev=0.998
+  MAFAT-Aug article length Q1 short (<= 4889 chars): MorphEvalHeb=0.989  Jev=0.983
+  MAFAT-Aug article length Q2 (<= 5982 chars): MorphEvalHeb=1.000  Jev=0.986
+  MAFAT-Aug article length Q3 (<= 7558 chars): MorphEvalHeb=0.992  Jev=0.993
+  MAFAT-Aug article length Q4 long (<= 13240 chars): MorphEvalHeb=0.998  Jev=0.994
+  mFACT-He article length Q1 short (<= 719 chars): MorphEvalHeb=0.996  Jev=0.981
+  mFACT-He article length Q2 (<= 1343 chars): MorphEvalHeb=0.996  Jev=0.926
+  mFACT-He article length Q3 (<= 2201 chars): MorphEvalHeb=0.987  Jev=0.902
+  mFACT-He article length Q4 long (<= 2935 chars): MorphEvalHeb=0.991  Jev=0.919
+
+## Paired bootstrap, AUC(MorphEvalHeb) - AUC(Jev), 1000 resamples
+all: diff=0.0289 95% CI [0.0214, 0.0363] one-sided p=0.000 (uncorrected)
+MAFAT-Aug: diff=0.0073 95% CI [0.0000, 0.0152] one-sided p=0.025 (uncorrected)
+mFACT-He: diff=0.0529 95% CI [0.0440, 0.0618] one-sided p=0.000 (uncorrected)
+
+## Detection of corrupted summaries at 5% false alarms (threshold = 5th pct of faithful scores)
+MAFAT-Aug (n=1250): MorphEvalHeb=0.970  Jev=0.946
+mFACT-He (n=1058): MorphEvalHeb=0.987  Jev=0.701
+per error type (MAFAT-Aug; a summary has several types, so rows overlap):
+                                      n  MorphEvalHeb   Jev   gap
+error_type                                                       
+directional_preposition_swap         45          0.96  0.91  0.04
+verb_tense_swap                     492          0.98  0.92  0.06
+pronoun_reference_errors            711          0.98  0.92  0.06
+hebrew_root_pattern_confusion       786          0.98  0.92  0.06
+specificity_shift_errors            568          0.98  0.92  0.06
+verb_gender_swap                    334          0.99  0.93  0.06
+construct_state_confusion           838          0.98  0.93  0.05
+noun_gender_swap                    300          0.98  0.94  0.04
+morphological_connective_confusion  303          0.97  0.94  0.03
+idiom_collocation_corruption        415          1.00  0.94  0.05
+entity_person_swap                  575          0.98  0.98  0.00
+entity_event_swap                   322          0.94  0.98 -0.04
+sentence_negation                   666          0.99  0.99  0.00
+measure_unit_swap                   363          0.98  0.99 -0.01
+entity_title_swap                   280          1.00  1.00  0.00
+entity_organization_swap            419          0.98  1.00 -0.02
+entity_location_swap                415          0.98  1.00 -0.02
+number_swap                         683          0.98  1.00 -0.02
+entity_date_swap                    345          0.95  1.00 -0.05
+homographic_gender_errors            28          1.00  1.00  0.00
+
+## Faithful summaries Jev rejects (score < 0.5)
+MAFAT-Aug: 0.346 of 639
+mFACT-He: 0.206 of 1077

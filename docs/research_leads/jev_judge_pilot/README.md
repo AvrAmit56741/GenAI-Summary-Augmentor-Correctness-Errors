@@ -144,3 +144,25 @@ binary `noul`) to see if finer-grained outputs correlate with MorphEvalHeb's mul
 families; (2) re-run after some time has passed to check whether the model snapshot changed and
 whether results are stable; (3) a lightweight contamination check (e.g., canary strings or
 membership-inference-style probing) given the data-overlap caveat above.
+
+## Follow-up (2026-11-26): re-analysis and the one-wrong-word test
+
+**Re-analysis** (`analyze_jev.py` → `jev_analysis.txt`, `jev_by_error_type.csv`; saved scores only, no API calls):
+- The raw data matches the `Jev` column of `scores.csv` exactly (4,024 rows, none missing).
+- **Significance (paired bootstrap):** MorphEvalHeb minus Jev AUC is +0.029 overall (95% CI 0.021–0.036), +0.007 on Injected (CI 0.000–0.015, borderline), and +0.053 on Natural.
+- **Detection at 5% false alarms:** Injected 97% (MorphEvalHeb) vs. 95% (Jev); Natural 99% vs. **70%**.
+- **By error type (Injected):** Jev detects 98–100% of entity, number and date errors but 91–94% of morphological errors (tense, gender, root pattern, construct state, pronouns). MorphEvalHeb detects 96–100% of both.
+- **By article length (Natural):** Jev's AUC is 0.98 on the shortest quarter of articles and 0.90–0.93 on the rest. MorphEvalHeb stays at about 0.99.
+- **Faithful summaries Jev scores below 0.5:** 35% on Injected, 21% on Natural.
+
+**One-wrong-word test** (`jev_single_edit.py` → `jev_single_edit.jsonl`, `jev_single_edit_summary.csv`):
+- Same 140 units and protocol as `paper/results/eval/exp_single_edit_baselines.py`: the faithful summary, the same summary with one minimal word edit, and the multi-error Injected summary. Threshold = 5th percentile of the faithful scores. Cost $0.10.
+
+| Metric | One wrong word flagged | Multi-error flagged | AUC, faithful vs. one wrong word |
+|---|---|---|---|
+| MorphEvalHeb | 12.1% [7.7–18.6] | 100% | 0.589 |
+| **Jev** | **15.0% [10.0–21.8]** | 83.6% | 0.595 |
+| FactCG | 6.4% | 12.1% | 0.503 |
+| SummaC-ZS | 5.7% | 17.1% | 0.501 |
+
+Jev also misses almost all single-word errors, so the single-error gap is shared by every metric we tested, including the strongest commercial judge.
