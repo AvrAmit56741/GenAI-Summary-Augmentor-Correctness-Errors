@@ -1,7 +1,7 @@
 {
   "meta": {
-    "description": "Master catalog of every confirmed Hebrew-morphology correctness-error finding across every model and evaluation round in the MorphEvalHeb project, from the original historical production-pipeline pool through the OpenRouter current-model-check (Qwen3.8-Flash / DeepSeek V4 Pro 0813 / Kimi K2.6).",
-    "total_confirmed_findings": 501,
+    "description": "Master catalog of every confirmed Hebrew-morphology correctness-error finding across every model and evaluation round in the MorphEvalHeb project, from the original historical production-pipeline pool through the six-model OpenRouter 'mafat6' wave (GLM-4.7-Flash / Ministral-3-14B-Instruct / Qwen3-32B-v1.0 / Qwen3.8-Flash / DeepSeek V4 Pro 0813 / Kimi K2.6).",
+    "total_confirmed_findings": 503,
     "counts_by_model": {
       "GPT-3.5-Turbo": 67,
       "DictaLM 2.0": 157,
@@ -10,8 +10,8 @@
       "Qwen3-14B": 83,
       "DictaLM 3.0 1.7B-Instruct": 1,
       "GLM-4.7-Flash": 16,
-      "Ministral-3-14B-Instruct": 10,
-      "Qwen3-32B-v1.0": 6,
+      "Ministral-3-14B-Instruct": 11,
+      "Qwen3-32B-v1.0": 7,
       "GPT-5.6-Luna": 3,
       "Claude Haiku 4.5": 1,
       "Qwen3.8-Flash": 6,
@@ -22,15 +22,17 @@
       "historical_pool": 450,
       "dictalm3_random_sample": 1,
       "new_run_pool": 36,
-      "openrouter_current_run": 14
+      "openrouter_current_run": 14,
+      "mafat6_openrouter_wave": 2
     },
     "run_tier_definitions": {
       "historical_pool": "Original production pipeline (Gemini/Claude-judged) on old models: GPT-3.5-Turbo, DictaLM 2.0, Gemma-3-12B, gpt-oss-20B, Qwen3-14B.",
       "dictalm3_random_sample": "DictaLM 3.0 1.7B-Instruct, random (not targeted) sample of 69 MAFAT articles.",
       "new_run_pool": "First new-run wave on the 198-article targeted hard pool: GLM-4.7-Flash, Ministral-3-14B-Instruct, GPT-5.6-Luna, Qwen3-32B-v1.0, Claude Haiku 4.5.",
-      "openrouter_current_run": "Current-model-check wave (2026): Qwen3.8-Flash, DeepSeek V4 Pro 0813, Kimi K2.6 -- on the 198-article targeted pool plus a disjoint 293-article never-before-summarized pool."
+      "openrouter_current_run": "Current-model-check wave (2026): Qwen3.8-Flash, DeepSeek V4 Pro 0813, Kimi K2.6 -- on the 198-article targeted pool plus a disjoint 293-article never-before-summarized pool.",
+      "mafat6_openrouter_wave": "Six-model OpenRouter wave (2026): GLM-4.7-Flash, Ministral-3-14B-Instruct, Qwen3-32B-v1.0, Qwen3.8-Flash, DeepSeek V4 Pro 0813, Kimi K2.6 -- 25 summaries each (150 total) on a genuinely disjoint, never-before-used MAFAT article pool, no article repeated across models. 2/150 confirmed (1.3%): one in Ministral-3-14B-Instruct (collective-noun gender agreement, severity 1, medium confidence), one in Qwen3-32B-v1.0 (mid-sentence verb gender mismatch, severity 1, low confidence). GLM-4.7-Flash, Qwen3.8-Flash, DeepSeek V4 Pro 0813, and Kimi K2.6 came back 0/25 each."
     },
-    "important_caveat": "The 450 'historical_pool' rows come from the project's original automated (Gemini/Claude-judged) production pipeline, run BEFORE the strict MRL-only taxonomy/mandatory-gate/English-contrast-test methodology was established and calibrated later in the project (see docs/error_finder_instructions_for_hebrew_llm.md section 6, 'judge miscalibration' lesson). They were not re-vetted against that strict gate in this consolidation, so this tier likely includes some errors that would NOT pass the English-contrast test (i.e. errors an English summarizer could have made too) alongside genuine Hebrew-morphology-specific ones. All other tiers (dictalm3_random_sample, new_run_pool, openrouter_current_run) WERE manually judged by Claude directly against the strict gate + English-contrast test and are apples-to-apples comparable with each other.",
+    "important_caveat": "The 450 'historical_pool' rows come from the project's original automated (Gemini/Claude-judged) production pipeline, run BEFORE the strict MRL-only taxonomy/mandatory-gate/English-contrast-test methodology was established and calibrated later in the project (see docs/error_finder_instructions_for_hebrew_llm.md section 6, 'judge miscalibration' lesson). They were not re-vetted against that strict gate in this consolidation, so this tier likely includes some errors that would NOT pass the English-contrast test (i.e. errors an English summarizer could have made too) alongside genuine Hebrew-morphology-specific ones. All other tiers (dictalm3_random_sample, new_run_pool, openrouter_current_run, mafat6_openrouter_wave) WERE manually judged by Claude directly against the strict gate + English-contrast test and are apples-to-apples comparable with each other. Also note: mafat6_openrouter_wave's judging batches independently flagged non-taxonomy data-quality issues outside this schema's scope -- a severe self-repetition glitch in one Ministral-3-14B-Instruct summary, and systemic stray CJK/Arabic/other-script token contamination across most Qwen3-32B-v1.0 summaries (not caught by the project's Hebrew-fraction QC check, which only measures Hebrew-vs-Latin) -- see the per-batch fork reports for detail; neither is reflected in this JSON's finding counts.",
     "field_definitions": {
       "error_type": "Short name/category of the Hebrew-morphology mechanism responsible for the error.",
       "summary": "One-paragraph description of how the Hebrew morphology produced the factual error.",
@@ -8055,6 +8057,38 @@
       "verification_method": "claude_manual_judge",
       "confidence": "medium",
       "notes": "source_file=manual_judge_kimi_newpool_round2_findings.csv"
+    },
+    {
+      "finding_id": 502,
+      "run_tier": "mafat6_openrouter_wave",
+      "model": "Ministral-3-14B-Instruct",
+      "article_id": "animals-7457479",
+      "source": "Israel_Hayom",
+      "error_type": "מגדר שגוי בקיבוץ בעלי חיים (חתולות/חתולים)",
+      "summary": "הסיכום מקבץ את שוקי, חתול זכר שמגדרו נקבע במפורש במקור (חתול... אותו), תחת \"החתולות\" (רבות נקבה) ומתאר אותו עם \"כל אחת\" (נקבה) -- ואז בהמשך הפסקה חוזר לצורות זכר נכונות (חתולון, אותו) לגבי אותה חיה. חוסר העקביות המגדרי הזה מקורו בבחירת מגדר דקדוקי לשם קיבוצי בעברית, מכשול שלא יכול להתרחש באנגלית (cats אינו מגדרי).",
+      "source_claim": "שוקי - חתול מעורב בן 3 חודשים, מגרגר וסקרן... שיהפכו אותו לחלק בלתי נפרד מהמשפחה",
+      "false_claim": "בין החתולות הצעירות המוצגות נמצאות ג'וזפינה, פיצית, מיקה ושוקי, כל אחת בגילאי 3 עד 5 חודשים",
+      "severity": 1,
+      "mrl_feature": "גוף-מגדר-מספר (מגדר דקדוקי של שם עצם קיבוצי: חתולות נ׳ מול חתולים ז׳)",
+      "verification_method": "claude_manual_judge",
+      "confidence": "medium",
+      "notes": "source_file=manual_judge_mafat6_all_findings.csv; 150 summaries judged, 2 confirmed (1.3%)"
+    },
+    {
+      "finding_id": 503,
+      "run_tier": "mafat6_openrouter_wave",
+      "model": "Qwen3-32B-v1.0",
+      "article_id": "73088",
+      "source": "Wikipedia",
+      "error_type": "מגדר-פועל לא עקבי באותו משפט",
+      "summary": "המשפט בסיכום פותח בפועל בלשון זכר (עלה) ומסתיים בפועל בלשון נקבה (התגוררה) לגבי אותו נושא יחיד -- שרה כפרי, חברת כנסת. במקור שני הפעלים בלשון נקבה (עלתה, התיישבה). זהו שבר התאמה גופ-מגדר-מספר קלאסי: הפועל הראשון במשפט מייחס את פעולת העלייה ארצה לדמות זכר, בסתירה מיידית לפועל השני באותו משפט ולכל שאר המסמך (שמשתמש בלשון נקבה עבור שרה כפרי באופן עקבי לאורך הטקסט).",
+      "source_claim": "בשנת 1920 עלתה לארץ ישראל והתיישבה בתל אביב הקטנה",
+      "false_claim": "ב-1920 עלה לארץ ישראל והתגוררה בתל אביב הקטנה",
+      "severity": 1,
+      "mrl_feature": "גוף-מגדר-מספר (person-gender-number agreement)",
+      "verification_method": "claude_manual_judge",
+      "confidence": "low",
+      "notes": "source_file=manual_judge_mafat6_all_findings.csv; 150 summaries judged, 2 confirmed (1.3%)"
     }
   ],
   "documented_borderline_not_counted": [

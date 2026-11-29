@@ -206,6 +206,71 @@ detail in `manual_judge_batches/`, `manual_judge_batches_deepseek_offset50/`,
   comparison for "does this generalize" but is not expected to match the targeted rounds' per-article
   hit rate.
 
+## Addendum: six-model OpenRouter wave ("mafat6", 2026-11-26)
+
+Per explicit user request, extended the "does the current model still err here" question to all six
+models now tracked in the project's per-model error-mapping table -- GLM-4.7-Flash,
+Ministral-3-14B-Instruct, Qwen3-32B-v1.0, Qwen3.8-Flash, DeepSeek V4 Pro 0813, Kimi K2.6 -- run
+**entirely via OpenRouter this time** (the first three had previously only been run via AWS Bedrock;
+see `exp_current_model_summaries_bedrock_targeted.py` / `exp_current_model_summaries_ministral.py`),
+with the explicit constraint that each model get a **different, non-overlapping** set of articles.
+
+**Method**: `exp_current_model_summaries_openrouter_mafat6_pick.py` precomputes one static,
+disjoint 150-article assignment (25 per model, seed=42) drawn from the raw MAFAT Hebrew-summarization
+corpus (`thesisdatasets/.../summarization-7-heb.jsonl`, 5,076 unique doc_ids), excluding every doc_id
+ever used by any model/round in this project (492 excluded at the time of the run) -- so every one of
+the 150 articles is new to the project, not just new to one model. Precomputing this assignment once
+(rather than having each of the 6 generation runs recompute "already used" live) avoids a race
+condition between parallel runs. `exp_current_model_summaries_openrouter_mafat6.py` then generates
+each model's fixed 25-article slice via OpenRouter, reusing the same `_call_one`/`THIN_PROMPT`/QC
+machinery as `exp_current_model_summaries_openrouter_targeted.py`. OpenRouter model IDs (the three
+new-to-OpenRouter ones verified live against the API, not guessed): `z-ai/glm-4.7-flash`,
+`mistralai/ministral-14b-2512`, `qwen/qwen3-32b`, `qwen/qwen3.8-flash`,
+`deepseek/deepseek-v4-pro-0813`, `moonshotai/kimi-k2.6`.
+
+A 5-article-per-model smoke test ran first and passed QC cleanly on all 6 (no empty/truncated/
+non-Hebrew/markdown outputs); the full 150-article generation then also came back clean on the
+automated QC checks (0 empty, 0 truncated, Hebrew fraction >=0.82 throughout, no markdown/preamble
+artifacts on any of the 150).
+
+**Judging**: manual, by 12 parallel forked Claude instances (2 per model, ~12-13 articles each),
+against the same strict taxonomy/mandatory-gate/English-contrast test as every other manually-judged
+tier in this project.
+
+**Results: 2/150 confirmed (1.3%)**:
+- `animals-7457479` (Ministral-3-14B-Instruct, Israel_Hayom animal-adoption listing, severity 1,
+  medium confidence): a male cat ("שוקי") gets grouped under the feminine collective "החתולות" + "כל
+  אחת" (feminine "each"), then correctly reverts to masculine forms later in the same paragraph for
+  the same animal -- a grammatical-gender mismatch on a collective noun, impossible in English
+  ("cats" carries no gender).
+- `73088` (Qwen3-32B-v1.0, Wikipedia bio of Knesset member Sarah Kafri, severity 1, low confidence): a
+  single sentence opens with a masculine verb ("עלה") and closes with a feminine verb ("התגוררה") for
+  the same female subject, where the source has both correctly feminine -- self-corrects one word
+  later and the rest of the document is consistently feminine, hence the low-confidence rating.
+
+GLM-4.7-Flash, Qwen3.8-Flash, DeepSeek V4 Pro 0813, and Kimi K2.6 all came back **0/25** on this wave.
+
+**Non-taxonomy issues the judging forks flagged along the way** (real model-quality problems, but
+outside this taxonomy's scope -- not counted as findings):
+- One Ministral-3-14B-Instruct summary (`2017-04-05-what-source-of-elements`, a Q&A-style source)
+  degenerates into roughly 15 verbatim-repeated paragraphs near the end -- a generation-time looping
+  failure, not a Hebrew-morphology error. Worth excluding from downstream length/quality analysis.
+- Qwen3-32B-v1.0's outputs systemically splice stray CJK/Arabic/other-script tokens mid-Hebrew-sentence
+  (confirmed across both judging batches, e.g. "认可", "ازدواجية", "さら") -- the project's own QC
+  script's Hebrew-fraction check misses this entirely, since it only measures Hebrew-vs-Latin and
+  scores non-Latin/non-Hebrew contamination as 100% "fine." This is a QC-script gap, not specific to
+  this wave, and should be fixed (e.g. also flag non-Hebrew/non-Latin/non-punctuation character
+  fraction) before trusting that metric for Qwen3-32B-v1.0 output elsewhere in the project.
+- Kimi K2.6 twice dropped the possessive-clitic vowel on "עצמו" (himself), writing "עצם" instead -- a
+  recurring typo-like pattern touching the exact possessive-clitic mechanism this taxonomy cares
+  about, but it changes no fact (no gender/referent flip), so it doesn't qualify as a finding.
+
+Merged into `all_models_all_findings_master.json` as run_tier `mafat6_openrouter_wave`. Raw data:
+`current_model_summaries_<tag>_mafat6.csv` (one per model, in `paper/results/eval/`); judging detail
+in `manual_judge_batches_mafat6/` (12 per-batch CSVs) and the combined
+`manual_judge_mafat6_all_findings.csv`; article assignment in
+`current_model_summaries_mafat6_assignment.csv`.
+
 ## If this becomes a real chapter
 
 Both models have now been tested on every available article in this project's two Hebrew article pools

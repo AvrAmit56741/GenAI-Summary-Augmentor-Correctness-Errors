@@ -247,6 +247,35 @@ for fname in openrouter_files:
             notes=f"source_file={fname}",
         )
 
+# ---------------------------------------------------------------------------
+# TIER 5: six-model OpenRouter "mafat6" wave -- GLM-4.7-Flash, Ministral-3-14B-Instruct,
+# Qwen3-32B-v1.0, Qwen3.8-Flash, DeepSeek V4 Pro 0813, Kimi K2.6, ALL SIX run via OpenRouter
+# (including the three previously only run via Bedrock), per explicit user request, each on 25
+# new, mutually disjoint, never-before-used MAFAT articles (150 summaries total, manually judged
+# by 12 parallel forked Claude instances, ~12-13 articles each -- see
+# exp_current_model_summaries_openrouter_mafat6_pick.py / _mafat6.py and
+# manual_judge_batches_mafat6/).
+# ---------------------------------------------------------------------------
+mafat6_path = os.path.join(HERE, "manual_judge_mafat6_all_findings.csv")
+if os.path.exists(mafat6_path):
+    df = pd.read_csv(mafat6_path)
+    for _, r in df.iterrows():
+        add(
+            run_tier="mafat6_openrouter_wave",
+            model=r.get("model"),
+            doc_id=r.get("doc_id"),
+            source=r.get("source"),
+            error_type=r.get("correctness_error_name"),
+            summary=r.get("correctness_error_reasoning"),
+            source_claim=r.get("evidence_from_source_article"),
+            false_claim=r.get("evidence_from_summary"),
+            severity=r.get("severity"),
+            mrl_feature=r.get("mrl_unique_hebrew_features"),
+            verification_method="claude_manual_judge",
+            confidence=r.get("confidence") if "confidence" in df.columns else None,
+            notes="source_file=manual_judge_mafat6_all_findings.csv; 150 summaries judged, 2 confirmed (1.3%)",
+        )
+
 # borderline case (documented, NOT counted as a confirmed finding -- kept out of `findings`,
 # written to a separate top-level key instead)
 borderline_path = os.path.join(HERE, "manual_judge_kimi_newpool_round2_borderline.csv")
@@ -281,7 +310,8 @@ output = {
         "description": "Master catalog of every confirmed Hebrew-morphology correctness-error "
                         "finding across every model and evaluation round in the MorphEvalHeb project, "
                         "from the original historical production-pipeline pool through the "
-                        "OpenRouter current-model-check (Qwen3.8-Flash / DeepSeek V4 Pro 0813 / Kimi K2.6).",
+                        "six-model OpenRouter 'mafat6' wave (GLM-4.7-Flash / Ministral-3-14B-Instruct / "
+                        "Qwen3-32B-v1.0 / Qwen3.8-Flash / DeepSeek V4 Pro 0813 / Kimi K2.6).",
         "total_confirmed_findings": len(findings),
         "counts_by_model": by_model,
         "counts_by_run_tier": by_tier,
@@ -290,6 +320,7 @@ output = {
             "dictalm3_random_sample": "DictaLM 3.0 1.7B-Instruct, random (not targeted) sample of 69 MAFAT articles.",
             "new_run_pool": "First new-run wave on the 198-article targeted hard pool: GLM-4.7-Flash, Ministral-3-14B-Instruct, GPT-5.6-Luna, Qwen3-32B-v1.0, Claude Haiku 4.5.",
             "openrouter_current_run": "Current-model-check wave (2026): Qwen3.8-Flash, DeepSeek V4 Pro 0813, Kimi K2.6 -- on the 198-article targeted pool plus a disjoint 293-article never-before-summarized pool.",
+            "mafat6_openrouter_wave": "Six-model OpenRouter wave (2026): GLM-4.7-Flash, Ministral-3-14B-Instruct, Qwen3-32B-v1.0, Qwen3.8-Flash, DeepSeek V4 Pro 0813, Kimi K2.6 -- 25 summaries each (150 total) on a genuinely disjoint, never-before-used MAFAT article pool, no article repeated across models. 2/150 confirmed (1.3%): one in Ministral-3-14B-Instruct (collective-noun gender agreement, severity 1, medium confidence), one in Qwen3-32B-v1.0 (mid-sentence verb gender mismatch, severity 1, low confidence). GLM-4.7-Flash, Qwen3.8-Flash, DeepSeek V4 Pro 0813, and Kimi K2.6 came back 0/25 each.",
         },
         "important_caveat": "The 450 'historical_pool' rows come from the project's original "
                              "automated (Gemini/Claude-judged) production pipeline, run BEFORE the "
@@ -300,9 +331,16 @@ output = {
                              "in this consolidation, so this tier likely includes some errors that would "
                              "NOT pass the English-contrast test (i.e. errors an English summarizer could "
                              "have made too) alongside genuine Hebrew-morphology-specific ones. All other "
-                             "tiers (dictalm3_random_sample, new_run_pool, openrouter_current_run) WERE "
-                             "manually judged by Claude directly against the strict gate + English-contrast "
-                             "test and are apples-to-apples comparable with each other.",
+                             "tiers (dictalm3_random_sample, new_run_pool, openrouter_current_run, "
+                             "mafat6_openrouter_wave) WERE manually judged by Claude directly against the "
+                             "strict gate + English-contrast test and are apples-to-apples comparable with "
+                             "each other. Also note: mafat6_openrouter_wave's judging batches independently "
+                             "flagged non-taxonomy data-quality issues outside this schema's scope -- a severe "
+                             "self-repetition glitch in one Ministral-3-14B-Instruct summary, and systemic "
+                             "stray CJK/Arabic/other-script token contamination across most Qwen3-32B-v1.0 "
+                             "summaries (not caught by the project's Hebrew-fraction QC check, which only "
+                             "measures Hebrew-vs-Latin) -- see the per-batch fork reports for detail; neither "
+                             "is reflected in this JSON's finding counts.",
         "field_definitions": {
             "error_type": "Short name/category of the Hebrew-morphology mechanism responsible for the error.",
             "summary": "One-paragraph description of how the Hebrew morphology produced the factual error.",
