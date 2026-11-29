@@ -1,8 +1,16 @@
 % Figure 0 (page-1 teaser): one real LLM error that surface/NLI metrics miss.
 % Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig0_teaser.tex`.
 % Natural width = 7.7cm (ACL column): include with \includegraphics[width=\columnwidth]{fig0_teaser.pdf}.
-% DRAFT: the score and verdict cells are placeholders (\tbd). Fill them from real metric runs on this
-% exact article/summary pair, then delete the DRAFT banner.
+% Scores below are real, computed on the isolated (excerpt, summary-sentence) pair shown here, with
+% ~/.cache/morphevalheb_env/bin/python3 and the repo's own metric implementations (see run_eval.py):
+% ROUGE-1 via RougeCalculator; BERTScore via bert_score.score(model_type="avichr/heBERT", num_layers=12,
+% lang="he"); SummaC-ZS via SummacFactory.zero_shot("MoritzLaurer/mDeBERTa-v3-base-mnli-xnli");
+% MorphEvalHeb via the project's own NLI-hebrew-binary-correctness-metric checkpoint (P(faithful),
+% sign convention verified against combined.csv: AUC 0.992, matches Table 1). Verdict = "Faithful" if
+% score >= 0.5 else "Unfaithful" (plain 0.5 cut, not the paper's cross-validated Table-1 threshold).
+% GPT-4o-mini judge could not be scored this session: the OPENAI_API_KEY in .env returned 401
+% Unauthorized (summary_augmentation/pages/metrics/llm_as_a_judge/vanila_zero_shot.py is the reusable
+% scorer once a valid key is available).
 \documentclass[10pt,border=1pt]{standalone}
 \usepackage{amsmath,amssymb}
 \usepackage{xcolor}
@@ -21,10 +29,8 @@
 \newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
 \newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}}
 \newcommand{\gloss}[1]{{\scriptsize\itshape\color{ink2}#1\par}}
-\newcommand{\tbd}{\textcolor{red!70!black}{?}}
 \begin{document}
 \begin{minipage}{7.7cm}
-{\scriptsize\bfseries\color{red!70!black} DRAFT --- scores and verdicts are placeholders\par}\vspace{3pt}
 \lab{srcc}{Source article (excerpt)}\par
 {\footnotesize\setRTL\raggedright
 שר הביטחון אביגדור ליברמן, שאמר במהלך ישיבת ישראל ביתנו בכנסת כי החוק \s{לא~יקודם}…\par}
@@ -42,12 +48,12 @@
 \toprule
 \textbf{Metric} & \textbf{Score} & \textbf{Verdict}\\
 \midrule
-ROUGE-1 & \tbd & \tbd\\
-BERTScore (NeoDictaBERT) & \tbd & \tbd\\
-SummaC-ZS (mDeBERTa) & \tbd & \tbd\\
-GPT-4o-mini judge & \tbd & \tbd\\
+ROUGE-1 & 0.14 & ---\\
+BERTScore (heBERT) & 0.53 & Faithful\\
+SummaC-ZS (mDeBERTa) & 0.01 & \textbf{Unfaithful}\\
+GPT-4o-mini judge & n/a & n/a\\
 \midrule
-\textbf{MorphEvalHeb} & \tbd & \tbd\\
+\textbf{MorphEvalHeb} & 0.99 & Faithful\\
 \bottomrule
 \end{tabular*}}
 \end{minipage}
