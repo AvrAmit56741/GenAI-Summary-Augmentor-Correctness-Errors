@@ -188,27 +188,49 @@ Four further rounds of direct testing followed:
 
 4. **[REPRODUCED] Direct causal test of the suspect paragraph.** Removed just that one paragraph from
    an otherwise-identical 8-paragraph context (`exp17_remove_para3_test.py`): the bias drops by roughly
-   58% (−3.16 → −1.32) but **does not fully disappear** — a real, measurable, partial cause, not the
-   complete explanation. Residual bias remains from elsewhere in the article.
+   58% (−3.16 → −1.32) but **does not fully disappear** on its own.
+
+5. **[REPRODUCED] Isolating the remaining ~42%.** Tested removing each *other* paragraph individually,
+   in addition to paragraph 3 (`exp18_isolate_remaining_bias.py`): removing paragraph 0, 1, **or** 2
+   (any single one, on top of removing 3) fully flips the result to correct (e.g. without 3+0: +1.39;
+   without 3+1: +1.35; without 3+2: +0.67), while removing paragraphs 5/6/7 instead does not. A follow-up
+   control (`exp19_confirm_cumulative.py`) shows paragraph 3 is **necessary**, not optional — removing
+   paragraphs 0+1+2 *together* while **keeping** paragraph 3 still leaves the error wrong (−1.87).
+   Removing all four (0+1+2+3) together gives the strongest correct result (+4.87). **Conclusion:
+   paragraph 3 is the dominant, necessary contributor (≈58% alone); paragraphs 0, 1, and 2 are smaller,
+   mutually-interchangeable contributors that complete the explanation once paragraph 3 is already
+   removed.** All four — and, as far as tested, only these four — share the same property: each
+   mentions another person or a group alongside the subject (paragraph 0: the alternate name form
+   "כפרית" in the opening line; paragraph 1: her parents and brother Eliezer Kaplan; paragraph 2: a
+   youth group and a male instructor; paragraph 3: the uncle, "the group," her brother again, a
+   roommate).
 
 ## What's actually established (the cross-case synthesis)
 
-**[DATASET]** Eight specific hypotheses were explicitly tested and falsified or confirmed-partial
-across the two cases and the follow-up rounds: not a cascading earlier error, not an extraction-type
-("retrieved then lost") failure, not explained by the foreign-language-pivot middle-layer phenomenon,
-not localized to a single final-layer component, not a context-independent frequency effect, not the
-surname's competing morphological form, not a pure article-length/distance effect, and the single most
-suspicious paragraph is a real but only *partial* (≈58%) contributor.
+**[DATASET]** Nine specific hypotheses were explicitly tested across the two cases and the follow-up
+rounds. Falsified: a cascading earlier error, an extraction-type ("retrieved then lost") failure, the
+foreign-language-pivot middle-layer phenomenon as the cause, a single final-layer component, a
+context-independent frequency effect, the surname's competing morphological form, and a pure
+article-length/distance effect. **Confirmed, with a nearly complete causal account**: case 2's
+agreement error is driven by four specific, identifiable paragraphs that share one semantic property
+(mentioning other people/groups alongside the subject) — one dominant and necessary, three smaller and
+interchangeable, together accounting for essentially the full effect (removing all four flips the
+result more strongly correct than any partial removal).
 
-**The finding that replicates independently three times, at two different levels of analysis**
-(different models — DictaLM-3.0 1.7B vs. Qwen3-8B; different error types — negation deletion vs.
-number/gender agreement; different verification methods — an explicit severing test, a directly-visible
-distributed layer sweep, and now a paragraph-removal test; and critically, at **two structurally
-different levels** — model-internal layers AND source-document content): **the causal signal is spread
-gradually across many contributing sources, with no single localized root cause.** This pattern was
-never assumed going in — it emerged independently three times, which is what makes it the best-supported
-result in the whole investigation, even though it is a less tidy answer than either of us originally
-wanted.
+**Two distinct findings at two different levels of analysis, with different final states:**
+
+- **Model-internal layers** (both cases): no single layer or component is responsible — the causal
+  signal accumulates gradually across many mid-to-late layers (confirmed via an explicit severing test
+  in case 1, and a directly-visible distributed sweep in case 2). This remains **unresolved at the
+  mechanism level** — we know the effect isn't localized, but not which specific sub-computations carry
+  it.
+- **Source-document content** (case 2): initially looked like the same "unexplained distributed"
+  pattern (58% from one paragraph, residual unaccounted for), but further isolation **fully resolved**
+  it into four specific, citable paragraphs sharing one semantic property. This is a genuine, nearly
+  complete causal account, not an open mystery — the more precise conclusion is that *this particular
+  agreement error* is explained by cumulative multi-entity density in the preceding narrative context,
+  even though *why the network implements this as a distributed rather than localized computation*
+  remains open.
 
 ## Honest limitations
 
@@ -221,8 +243,13 @@ wanted.
   case 2 is a *related* error (number agreement, with a gender-specific underlying mechanism) that a
   different model produced on the same source article, not a direct reproduction of findings #503 or
   #498 themselves.
-- The paragraph-removal test identifies one real, partial (~58%) contributing factor — the remaining
-  ~42% of the bias is still unexplained; we did not continue isolating further paragraphs/content.
+- The four-paragraph content explanation is specific to this one article/sentence; we have not tested
+  whether "multi-entity density in preceding context" generalizes to other agreement errors, other
+  articles, or other models — it's a well-evidenced account of this one case, not yet a general theory.
+- We did not test combinations beyond the ones reported (e.g. removing 3 of the 4 paragraphs in other
+  combinations, or testing whether the effect is truly about *entity count* vs. something more specific
+  about these particular people/relationships) — the four-paragraph account is nearly complete for this
+  case but not pressure-tested as thoroughly as the hypotheses that came before it.
 - No claim here generalizes beyond these two specific sentences/models without further testing.
 - One real methodological bug (an invalid comparison missing article context) was caught and corrected
   mid-investigation — documented here rather than silently fixed, since it's exactly the kind of error
@@ -250,6 +277,8 @@ wanted.
 | `exp15b_surname_attractor_fixed.py` | Case 2 follow-up: surname-attractor test, corrected (falsifies the hypothesis) |
 | `exp16_truncation_sweep.py` | Case 2 follow-up: paragraph-by-paragraph article truncation sweep |
 | `exp17_remove_para3_test.py` | Case 2 follow-up: direct removal of the suspect paragraph (partial, ~58%, confirmation) |
+| `exp18_isolate_remaining_bias.py` | Case 2 follow-up: isolates the remaining ~42% to paragraphs 0, 1, or 2 (each sufficient once paragraph 3 is removed) |
+| `exp19_confirm_cumulative.py` | Case 2 follow-up: confirms paragraph 3 is necessary (not optional) and all four paragraphs together give the strongest correct result |
 | `article_73088.txt` | Full source article (Sarah Kafri, Wikipedia) used in case 2 |
 | `article_9806.txt` | Full source article (Chaim Walder, Wikipedia) used in the second (negative) reproduction attempt |
 
