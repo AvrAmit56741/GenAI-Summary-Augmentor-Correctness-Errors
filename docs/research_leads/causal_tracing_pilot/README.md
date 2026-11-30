@@ -319,6 +319,82 @@ effects between sentences rather than a small set of independent causes.
   irrelevant boilerplate disclaimer. So case 1 stays a **partial** content-level account, genuinely less
   complete than case 2's, not just a smaller version of the same story.
 
+## Reframing the goal: from "find the universal cause" to "diagnose, then repair"
+
+A single mechanism that explains *every* morphological/factual error does not appear to exist, and
+chasing one risks overclaiming — this is not unique to this project. The published model-editing
+literature found the same thing at a much larger scale: Hase et al. (2023) showed that which layer
+causal tracing localizes a fact to is **not correlated with** which layer successfully edits it. Lack
+of a single universal mechanism is the normal finding in this field, not a gap in this investigation's
+rigor.
+
+**What *is* achievable, and what this project's goal is reframed to, is a universal method, not a
+universal mechanism**: a repeatable diagnostic procedure (causal tracing → content isolation →
+tokenization intervention, as built across cases 1 and 2 and the tokenization test above) that, applied
+to any new error, routes it into one of a small number of causal categories — each with its own matching
+repair strategy. The goal statement for this research lead is accordingly expanded to two parts:
+
+1. **Diagnose**: why does a Hebrew summarization model generate this specific morphological/factual
+   error? (what this document has covered so far)
+2. **Repair**: given that diagnosis, what intervention — tokenizer-side, activation-side, or
+   prompt-side — actually removes the error, and does the fix generalize beyond the one case it was
+   found on? (what this section opens up)
+
+### What the published literature offers for each repair category
+
+**If the diagnosed cause is tokenization** (as causally demonstrated for 2 of 4 real word pairs in the
+test above):
+- [MorphBPE](https://arxiv.org/abs/2502.00894) (Asgari et al., 2025) — a morphology-aware BPE
+  extension; reports gains specifically for Arabic/Hebrew-type root-and-pattern (non-concatenative)
+  morphology, which the authors note standard BPE struggles with.
+- [SPLINTER](https://arxiv.org/pdf/2503.14433) (ACL Findings 2025, already in `docs/parsed_papers/`) —
+  preprocesses Hebrew/Arabic/Malay text into a linearized form *before* tokenizer training so standard
+  BPE finds real morpheme boundaries. The most directly actionable candidate: it's a preprocessing step,
+  not a full retrain.
+- [Explicit Morphological Knowledge Improves Hebrew PLMs](https://arxiv.org/pdf/2311.00658) —
+  morphologically-driven tokenization proposed specifically for Hebrew.
+- An EMNLP 2025 morphology-aware tokenization paper reports an actual **accuracy gain on
+  morpho-syntactic agreement** from a morphology-first tokenizer pipeline — the closest existing
+  evidence that this repair category works on exactly this project's error type.
+
+**If the diagnosed cause is activation-space/distributed-across-layers** (as found in both cases'
+severing/sweep tests):
+- [DoLa](https://arxiv.org/abs/2309.03883) (Chuang et al., ICLR 2024) — training-free, decoding-time
+  method that contrasts a later layer's logits against an earlier layer's, built on the same premise our
+  own logit-lens traces found directly: correct answers "emerge" gradually across layers rather than
+  being decided at one point.
+- [Inference-Time Intervention / activation steering](https://arxiv.org/pdf/2507.18043) — add a learned
+  "correct" direction to activations at inference time, no retraining required.
+- **Most directly relevant single paper found**: ["On the Similarity of Circuits across Languages: a
+  Case Study on Subject-Verb Agreement"](https://arxiv.org/html/2410.06496) (EMNLP Findings 2024) —
+  found a *specific attention head* (L13H7 in Gemma-2B) that writes a "subject number" signal into the
+  residual stream, and showed a steering vector built from it causally flips verb-number predictions,
+  including cross-lingually. This is a near-exact template for repairing this project's case 2 finding.
+
+**Confirmed research gap**: no published result tests gender/morphological-agreement repair via
+activation steering specifically (a literature search returned nothing on this), and no published
+comparison exists of DictaLM's actual tokenizer against MorphBPE or SPLINTER on a real downstream task.
+Both gaps map directly onto this project's two open cases.
+
+### Concrete next experiments, each directly testable with what this project already has
+
+1. **Tokenizer repair test**: apply SPLINTER's preprocessing logic to the real fused words found in
+   `exp25_tokenization_causal_test.py` (ציירת, עובדת, מנהלת) and re-run the same causal test — does a
+   *real* morphology-aware segmentation repair more of the 4 cases than the hand-forced splits did?
+2. **Activation repair test**: build a steering vector from several correct-vs-incorrect gender/number
+   cases (mirroring the Gemma-2B L13H7 paper above), and test it on **new, unseen** agreement
+   decisions — the first test that could show a repair generalizing, unlike the diagnosis work above,
+   which did not.
+3. **Decoding repair test**: run DoLa (training-free, drop-in) directly on cases 1 and 2 — the cheapest
+   test to run, and well-matched to the "distributed across layers" finding common to both cases.
+4. **Prompt-side repair test**: for case 2's content-density cause specifically, test whether prompting
+   the model to state the subject's gender/number explicitly before summarizing removes the Kafri-type
+   error — a non-model-touching repair for the one cause category that is neither tokenizer- nor
+   activation-based.
+
+None of these four have been run yet; this section records the plan before execution, per this project's
+practice of documenting intent and literature grounding before running the next experiment.
+
 ## Honest limitations
 
 - n=2 full causal case studies, with 4 additional rounds of follow-up testing on case 2 specifically.
