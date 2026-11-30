@@ -205,17 +205,53 @@ Four further rounds of direct testing followed:
    youth group and a male instructor; paragraph 3: the uncle, "the group," her brother again, a
    roommate).
 
+6. **[REPRODUCED] Generalization test on 4 new real articles — the mechanism does NOT generalize.**
+   The user explicitly requested testing beyond this one case. No other catalog finding matches this
+   exact error shape (checked directly against `paper/results/eval/all_models_all_findings_master.json`
+   — no entry has a feminine-singular-past verb in the source paired with its plural form in the
+   summary), so the test instead picked 4 new real Hebrew Wikipedia biography articles about women with
+   similarly dense multi-person opening paragraphs, two of them structurally very close to Kafri's case
+   (Olivia Wilde — a family of journalists/writers; Aida Touma-Sliman — explicitly "founded [an
+   organization] with a group of women"), via `exp20_generalization_test.py` and
+   `exp21_thematic_generalization_test.py`:
+
+   | Article | Structural similarity to Kafri | diff (fem − plural) | Result |
+   |---|---|---|---|
+   | Sarah Kafri (control) | — | −3.01 | **PLURAL (wrong)** — reproduces exactly |
+   | Olivia Wilde | family of journalists/writers | +0.45 | correct |
+   | Aida Touma-Sliman | founded org "with a group of women" | +8.04 | correct |
+   | Linor Abargil | weak (only two parents mentioned) | +14.48 | correct |
+   | Yael Sharir | weak (no group mentioned) | +6.01 | correct |
+
+   (exp20 first tried a generic, thematically-unrelated test verb — quote attribution, "סיפרה"/"סיפרו"
+   — and found **no bias even in the Kafri control**, showing the effect isn't triggered by just any
+   verb; exp21 corrected this by using a verb thematically matched to each article's own dense
+   paragraph, mirroring Kafri's own immigration-verb/immigration-paragraph match, and is the result
+   reported in the table above.)
+
+   The Kafri control reproduces its known bias exactly (diff matches `exp15b` precisely), confirming
+   the test pipeline is sound — so the 4 clean results on new articles are a real negative finding, not
+   a measurement artifact. **Conclusion: the fully-explained root cause for the Kafri case is specific
+   to that article, not a general mechanism for how this model handles gender/number agreement** — even
+   the two new articles that most closely resemble its structure (a named group acting together near
+   the subject) show no trace of the effect. This is an important, deliberately-sought negative result,
+   not an oversight: it keeps the earlier conclusion properly scoped to "a complete causal account of
+   one real error" rather than overclaiming "a general theory of this error category."
+
 ## What's actually established (the cross-case synthesis)
 
-**[DATASET]** Nine specific hypotheses were explicitly tested across the two cases and the follow-up
+**[DATASET]** Ten specific hypotheses were explicitly tested across the two cases and the follow-up
 rounds. Falsified: a cascading earlier error, an extraction-type ("retrieved then lost") failure, the
 foreign-language-pivot middle-layer phenomenon as the cause, a single final-layer component, a
-context-independent frequency effect, the surname's competing morphological form, and a pure
-article-length/distance effect. **Confirmed, with a nearly complete causal account**: case 2's
-agreement error is driven by four specific, identifiable paragraphs that share one semantic property
+context-independent frequency effect, the surname's competing morphological form, a pure
+article-length/distance effect, and — critically — **generality itself**: the mechanism does not
+reproduce on 4 new real articles, including two structurally similar ones. **Confirmed, with a nearly
+complete causal account scoped to one specific case**: case 2's agreement error, on this one article
+and model, is driven by four specific, identifiable paragraphs that share one semantic property
 (mentioning other people/groups alongside the subject) — one dominant and necessary, three smaller and
 interchangeable, together accounting for essentially the full effect (removing all four flips the
-result more strongly correct than any partial removal).
+result more strongly correct than any partial removal) — but this is a complete explanation of *one
+error*, not a general theory of how the model handles gender/number agreement.
 
 **Two distinct findings at two different levels of analysis, with different final states:**
 
@@ -243,13 +279,18 @@ result more strongly correct than any partial removal).
   case 2 is a *related* error (number agreement, with a gender-specific underlying mechanism) that a
   different model produced on the same source article, not a direct reproduction of findings #503 or
   #498 themselves.
-- The four-paragraph content explanation is specific to this one article/sentence; we have not tested
-  whether "multi-entity density in preceding context" generalizes to other agreement errors, other
-  articles, or other models — it's a well-evidenced account of this one case, not yet a general theory.
+- The four-paragraph content explanation is specific to this one article/sentence. This was directly
+  tested, not left as an open question: on 4 new real articles, including two structurally similar to
+  Kafri's case, the mechanism did **not** reproduce. So "multi-entity density in preceding context" is
+  a complete, well-evidenced account of this one case, and a confirmed *non*-general one — not a
+  general theory, and not merely an untested generalization claim.
 - We did not test combinations beyond the ones reported (e.g. removing 3 of the 4 paragraphs in other
   combinations, or testing whether the effect is truly about *entity count* vs. something more specific
   about these particular people/relationships) — the four-paragraph account is nearly complete for this
   case but not pressure-tested as thoroughly as the hypotheses that came before it.
+- The generalization test (point 6 above) used only 4 new articles and one thematically-matched verb
+  per article; it rules out the simplest "any dense multi-person paragraph biases any related verb"
+  reading, but doesn't pin down what made Kafri's case different from the other 4 — that remains open.
 - No claim here generalizes beyond these two specific sentences/models without further testing.
 - One real methodological bug (an invalid comparison missing article context) was caught and corrected
   mid-investigation — documented here rather than silently fixed, since it's exactly the kind of error
@@ -279,6 +320,9 @@ result more strongly correct than any partial removal).
 | `exp17_remove_para3_test.py` | Case 2 follow-up: direct removal of the suspect paragraph (partial, ~58%, confirmation) |
 | `exp18_isolate_remaining_bias.py` | Case 2 follow-up: isolates the remaining ~42% to paragraphs 0, 1, or 2 (each sufficient once paragraph 3 is removed) |
 | `exp19_confirm_cumulative.py` | Case 2 follow-up: confirms paragraph 3 is necessary (not optional) and all four paragraphs together give the strongest correct result |
+| `exp20_generalization_test.py` | Case 2 follow-up: generalization test with a generic verb (negative even on the Kafri control — shows the probe verb must be thematically matched) |
+| `exp21_thematic_generalization_test.py` | Case 2 follow-up: generalization test with thematically-matched verbs on 4 new real articles (Kafri control reproduces; all 4 new articles correct — **mechanism does not generalize**) |
+| `generalization_articles.json` | The 4 new real articles (Abargil, Touma-Sliman, Wilde, Sharir) used in exp20/exp21, pulled from `thesisdatasets/train_datasets/Correctness/data/benchmark/combined.csv` |
 | `article_73088.txt` | Full source article (Sarah Kafri, Wikipedia) used in case 2 |
 | `article_9806.txt` | Full source article (Chaim Walder, Wikipedia) used in the second (negative) reproduction attempt |
 
