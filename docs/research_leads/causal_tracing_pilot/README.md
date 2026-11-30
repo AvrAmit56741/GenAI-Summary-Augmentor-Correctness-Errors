@@ -1,0 +1,201 @@
+# Causal tracing pilot: why do open-weight Hebrew models generate specific morphological/factual errors?
+
+**Status**: research lead / pilot, not yet incorporated into the paper or thesis. Direct continuation
+of `docs/research_leads/cross_model_root_cause/` (the tokenizer-boundary investigation), which found
+tokenization is a *contributing* factor in real catalog errors but not sufficient on its own (8/14
+cases had a merged token boundary; 3/6 clean-boundary cases still erred). This pilot asks the next
+question that investigation left open: for the clean-boundary cases, what *does* cause the error,
+mechanistically, inside the model's own forward pass?
+
+**Evidence-strength key** (same convention as `cross_model_root_cause/README.md`): **[REPRODUCED]**
+(directly re-run by us against the real model — not cited, not inferred), **[DATASET]** (computed
+directly from data in this repo), **[INFERENCE]** (our own reasoning connecting findings, not an
+independently verified claim), **[EXTERNAL]** (a published source — paper, model card).
+
+## Why this is a genuinely novel angle, not just "more detection"
+
+A literature survey (4 parallel research threads, see the main dashboard section 6) found that
+mechanistic interpretability (activation patching, causal tracing, logit lens) has essentially never
+been applied to a **real** hallucinated/erroneous sentence in summarization, in any language — every
+prior study uses either constructed toy probes ("The Eiffel Tower is in ___") or real errors only in
+English/QA/RAG. **[EXTERNAL]** We also directly fetched and checked the two closest competing papers
+before starting: Brinkmann et al. ("LLMs Share Representations of Latent Grammatical Concepts",
+arXiv:2501.06346) lists Hebrew in its 23-language candidate pool but reports **zero actual Hebrew
+results**; "Shared Circuits for Shared Grammar" (arXiv:2608.18545, 29 languages, activation patching
+for subject-verb agreement) **excludes Hebrew/Arabic entirely** and only covers number agreement on
+artificial templates. Both parsed in full under `docs/parsed_papers/`.
+
+## Step 0 — generating fresh, white-box-accessible errors
+
+Most of the project's existing 503-finding catalog (`paper/results/eval/all_models_all_findings_master.json`)
+comes from API-only closed models (GPT, Claude, DeepSeek, GLM, Kimi) — activation patching requires
+full model-internals access, which closed APIs don't give. **[REPRODUCED]** We generated 80 fresh
+summaries from `dicta-il/DictaLM-3.0-1.7B-Instruct` (local, greedy decoding, 8.6 min total) on real
+articles from `thesisdatasets/train_datasets/Correctness/data/benchmark/combined.csv`, then manually
+screened all 80 pairs (not a sample) for real errors. Found 12 real errors, **zero of which were
+gender/number agreement** — mostly entity/referent swaps (3), fabricated entities (2), agency/fact
+inversion (3), negation deletion (1–2). This update ruled out our original assumption (that
+gender/number frequency-bias would be the easiest error type to catch naturally) and redirected the
+investigation toward the error type that actually showed up: negation deletion.
+
+Script: `exp2_generate_summaries.py`. Output: `exp2_fresh_summaries.jsonl` (80 records,
+`{doc_id, source, premise, generated_summary}`).
+
+## Case 1 — negation deletion (line 27 of the 80)
+
+Real article about a snooker match: source says Hawkins **had not** beaten O'Sullivan in 10 matches
+over 14 years ("לא ניצח"); DictaLM's generated summary drops the negation entirely ("שניצח" — "who
+beat him"). The same summary also independently reverses who won the *current* match — two errors in
+one output, which raised the natural hypothesis that one caused the other.
+
+1. **[REPRODUCED] Hypothesis — cascading error — ruled out.** Built a minimal pair: the real
+   (wrong-winner) generated prefix vs. the identical prefix with the earlier winner assertion
+   corrected. Compared full-sequence teacher-forced log-probability of the negated vs. positive
+   continuation in both conditions. Correcting the earlier error barely moved the preference
+   (46%→37% relative preference for the wrong continuation) — the two errors are independent, not a
+   causal chain. Script: `exp3_negation_causal_test.py`, `exp3b_negation_seqprob.py`.
+
+2. **[REPRODUCED] Logit-lens classification: enrichment-type, not extraction-type** (method: Yu, Cao,
+   Cheung, Dong 2024, "Mechanistic Understanding and Mitigation of Language Model Non-Factual
+   Hallucinations", parsed under `docs/parsed_papers/`). At **every** layer of DictaLM-3.0 (29 total),
+   the correct negated token (`שלא`) never outranks the error token (`שנ`) — the model never
+   internally favored the correct form at any point, ruling out "retrieved-then-overridden" as the
+   mechanism. Unplanned side-finding: middle layers (11–22) decode (via logit lens) to **English**
+   discourse markers ("previously", "however", "despite") at a fully-Hebrew decision point — a live
+   replication, inside a real generation error, of Wendler et al.'s "Do Llamas Work in English?"
+   (arXiv:2402.10588, parsed under `docs/parsed_papers/`). Script: `exp4_logitlens_negation.py`.
+
+3. **[REPRODUCED] Generality check — the English-bias phenomenon is NOT the differentiator.** Searched
+   all 80 pairs for comparable negation-deletion cases: found only one weaker/messier candidate (line
+   64, self-contradicts within its own output) and — importantly — several cases where DictaLM
+   **correctly preserves** comparable negated constructions (lines 14, 15, 16, 23). Ran the same
+   logit-lens trace on a control case (line 16, correct negation) — it shows the **same** English-bias
+   middle-layer phenomenon, yet still resolves correctly by the final layer. This rules out the
+   middle-layer English bias as the cause; the real differentiator is in the **final ~5 layers**
+   (23–28), where the control case's full-sequence probability favors the correct continuation
+   (−10.97 vs. −14.95) and case 27 never does. Script: `exp5_logitlens_generality.py`.
+
+4. **[REPRODUCED] Finding a working counterfactual.** Correcting the earlier error (step 1) does not
+   flip behavior. Tested 5 rephrasings of the source's negation clause; simple **repetition** of the
+   negation ("לא ניצח, אף לא פעם אחת, לא ניצח") is the minimal edit that flips the model's preference
+   to the correct negated continuation. Script: `exp6_find_working_counterfactual.py`.
+
+5. **[REPRODUCED] Activation patching (ROME protocol, Meng et al. 2022, parsed under `docs/parsed_papers/`).**
+   Patched the working-counterfactual's hidden state (last token of prefix) into the original error
+   run, one layer at a time (29 positions). Layers 0–17: ~zero effect. Layers 18–27: small, growing
+   effect (+0.1 to +0.18). **Layer 28 (the final layer): a massive, decisive flip** — preference swings
+   from −0.417 (favoring the error) to **+1.058** (favoring the correct form), 8–10× larger than any
+   other layer. Script: `exp7_activation_patch.py`.
+
+6. **[REPRODUCED] Severing test — the "layer 28 is special" conclusion from step 5 is falsified.**
+   Decomposed layer 28 into its attention and MLP sub-outputs (ROME §2.3-style). Patching attention
+   alone, MLP alone, or both together — while leaving the residual stream flowing *into* layer 28 at
+   its corrupted value — reproduces **none** of the full-layer effect (all three conditions stay near
+   baseline, −0.408 to −0.419, vs. the full patch's +1.058). **Revised conclusion**: the information
+   differentiating correct from incorrect behavior is distributed across the residual stream,
+   accumulated gradually by many prior layers — layer 28 is where the already-determined cumulative
+   state crosses a decision threshold, not where special computation happens. Script:
+   `exp8_sever_layer28.py`.
+
+## Case 2 — number/gender agreement (returning to the original question)
+
+Since case 1 wasn't the error type we originally wanted (gender/number agreement, like the catalog's
+`אותי→אותה`), we tried to reproduce two **existing catalog gender errors directly**, feeding the exact
+same source articles to DictaLM-3.0:
+
+- Finding #503 (Qwen3-32B-v1.0, article 73088, Sarah Kafri biography): verb gender inconsistency
+  mid-sentence ("עלה...התגוררה", masc. then fem. for the same subject).
+- Finding #498 (Kimi K2.6, article 9806, Chaim Walder biography): possessive-suffix gender flip
+  ("התאבדותו"→"התאבדותה").
+
+**[REPRODUCED] Both reproduction attempts on DictaLM-3.0 came back negative** — DictaLM produced a
+fully gender-consistent summary both times (`exp9_reproduce_gender.py`, `exp9b_reproduce_gender_2.py`
+[failed due to context truncation], `exp9c_reproduce_gender_2_fixed.py` [fixed, confirmed negative]).
+**[INFERENCE]** This suggests the original catalog errors are not explainable as "these articles are
+inherently hard for any model" — otherwise a different model should stumble too, at least sometimes.
+
+**[REPRODUCED] Tried a third open-weight model: `Qwen/Qwen3-8B`** (base, no Hebrew-specific
+fine-tuning — the architecture DictaLM-3.0 is built on, minus Dicta's Hebrew tuning). On the Sarah
+Kafri article, it **did** produce a related error, at essentially the same sentence: "**עלו** לארץ
+ישראל" (plural "they immigrated") instead of "**עלתה**" (correct feminine singular) — plus an
+unrelated cross-script artifact (the word "Russia" rendered in Arabic script mid-Hebrew-sentence).
+Script: `exp10_qwen3_reproduce.py`.
+
+1. **[REPRODUCED] Logit-lens trace**: same enrichment-type pattern as case 1, but stronger — the error
+   token dominates with a wide, growing margin from layer ~24 onward through the final layer (36).
+   **Second, independent language-pivot finding**: middle layers (13–24) decode to **Chinese**
+   fragments ("出身"=origin, "并在"=and-at) rather than English — **[INFERENCE]** consistent with
+   Qwen's own training distribution being heavily Chinese-weighted, extending Wendler et al.'s
+   finding to show the middle-layer "pivot language" is model-specific (tied to each model's own
+   dominant pretraining language), not universally English. Later layers (25+) then shift to English
+   fragments ("immigr", "came", "grew") — two non-Hebrew pivots in sequence, not one. Script:
+   `exp11_qwen8b_logitlens.py`.
+
+2. **[REPRODUCED] Counterfactual search — attractor/salience interventions all failed.** Tested subject
+   repetition, subject-adjacency, pronoun insertion, and a minimal 4-word prefix — **none** flipped
+   the preference, some made it worse. This rules out attractor-interference/subject-distance as the
+   mechanism. Script: `exp12_qwen8b_find_counterfactual.py`.
+
+3. **[REPRODUCED] Mechanism found: not a generic plural bias — a feminine-singular-specific weakness.**
+   Explicit disambiguation ("כאישה יחידה... ולבדה") flips the preference to correct. **Critical
+   control**: the identical construction with a **male** subject (David Ben-Gurion) — the model
+   correctly prefers masculine singular ("עלה") over plural ("עלו") with **no help at all**. This
+   shows the model handles this exact grammatical pattern fine for masculine singular; the weakness is
+   specific to the **feminine singular form** ("עלתה"), which is likely a comparatively rarer surface
+   form than both its masculine-singular and plural counterparts — a sharper, more specific hypothesis
+   than the generic "frequency bias" we started with. Script: `exp12b_idiom_test.py`.
+
+4. **[REPRODUCED] Activation patching**: a more complex, oscillating pattern than case 1 — layers 1–5
+   show a real positive effect, layers 6–19 actively *hurt* (likely a non-minimal-edit artifact, since
+   the clean/corrupted prefixes differ by whole clauses here, not a single token), layers 20–21 are
+   neutral, and **layers 22–36 show a sustained, steadily-growing positive effect** (+0.70 to +2.31 at
+   the final layer) with no single dominant layer. Script: `exp13_qwen8b_patch.py`.
+
+## What's actually established (the cross-case synthesis)
+
+**[DATASET]** Four specific hypotheses were explicitly tested and falsified across the two cases:
+not a cascading earlier error, not an extraction-type ("retrieved then lost") failure, not explained
+by the foreign-language-pivot middle-layer phenomenon (present in both success and failure cases),
+and not localized to a single final-layer component.
+
+**The one finding that replicates independently across both cases** (different models — DictaLM-3.0
+1.7B vs. Qwen3-8B; different error types — negation deletion vs. number/gender agreement; different
+verification methods — explicit severing test vs. a directly-visible distributed sweep): **the causal
+signal is spread gradually across many mid-to-late layers, with no single localized root cause.** This
+is the best-supported result in the whole investigation, precisely because it was never assumed going
+in — it emerged independently both times.
+
+## Honest limitations
+
+- n=2 full causal case studies. Generality checks within each case were light (2–3 comparison cases).
+- Case 2's clean/corrupted prefixes are not a minimal single-token edit (unlike case 1), so the
+  layers-6–19 "hurts" region may partly be a representational-mismatch artifact rather than a real
+  effect — flagged explicitly in the write-up rather than smoothed over.
+- Neither case is a gender/number error reproduced from the *original* catalog finding verbatim —
+  case 2 is a *related* error (number agreement, with a gender-specific underlying mechanism) that a
+  different model produced on the same source article, not a direct reproduction of findings #503 or
+  #498 themselves.
+- No claim here generalizes beyond these two specific sentences/models without further testing.
+
+## File manifest
+
+| File | What it is |
+|---|---|
+| `exp2_generate_summaries.py` | Generates fresh DictaLM-3.0 summaries on real articles |
+| `exp2_fresh_summaries.jsonl` | The 80 generated (premise, summary) pairs — raw output |
+| `exp3_negation_causal_test.py`, `exp3b_negation_seqprob.py` | Case 1: cascading-error hypothesis test |
+| `exp4_logitlens_negation.py` | Case 1: logit-lens enrichment/extraction classification |
+| `exp5_logitlens_generality.py` | Case 1: generality check + control case |
+| `exp6_find_working_counterfactual.py` | Case 1: counterfactual search |
+| `exp7_activation_patch.py` | Case 1: layer-by-layer activation patching |
+| `exp8_sever_layer28.py` | Case 1: attention/MLP severing test |
+| `exp9_reproduce_gender.py`, `exp9b_reproduce_gender_2.py`, `exp9c_reproduce_gender_2_fixed.py` | Case 2: direct catalog-error reproduction attempts on DictaLM (both negative; 9b failed due to context truncation, fixed in 9c) |
+| `exp10_qwen3_reproduce.py` | Case 2: reproduction attempt on Qwen3-8B (positive) |
+| `exp11_qwen8b_logitlens.py` | Case 2: logit-lens trace |
+| `exp12_qwen8b_find_counterfactual.py`, `exp12b_idiom_test.py` | Case 2: counterfactual search + mechanism isolation |
+| `exp13_qwen8b_patch.py` | Case 2: layer-by-layer activation patching |
+| `article_73088.txt` | Full source article (Sarah Kafri, Wikipedia) used in case 2 |
+| `article_9806.txt` | Full source article (Chaim Walder, Wikipedia) used in the second (negative) reproduction attempt |
+
+Models used: `dicta-il/DictaLM-3.0-1.7B-Instruct` and `Qwen/Qwen3-8B`, both local, greedy decoding.
+Corresponding dashboard write-up: ציר הניסויים (research timeline artifact), section 10.
