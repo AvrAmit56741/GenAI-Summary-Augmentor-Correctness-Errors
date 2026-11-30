@@ -97,6 +97,46 @@ one output, which raised the natural hypothesis that one caused the other.
    state crosses a decision threshold, not where special computation happens. Script:
    `exp8_sever_layer28.py`.
 
+7. **[REPRODUCED] Content-level isolation — the same method used on case 2, applied here for parity.**
+   Case 1's source premise is a short 7-sentence news blurb (not a long multi-paragraph article like
+   case 2's), so the equivalent of paragraph removal is sentence removal. Removed each source sentence
+   individually (always keeping the sentence containing the negation itself) and tested the effect on
+   the NEG-vs-POS preference (`exp22_case1_sentence_removal.py`):
+
+   | Removed | diff (correct − wrong) | Result |
+   |---|---|---|
+   | nothing (baseline) | −0.38 | wrong, reproduces the known error |
+   | sentence 1 (O'Sullivan's comeback stats, "runs of 124, 88, 63") | **+0.49** | correct — biggest single fix |
+   | sentence 2 (Hawkins missed his first chance) | +0.16 | correct, smaller effect |
+   | sentence 4 (a duplicate boilerplate disclaimer) | +0.04 | correct, barely |
+   | sentence 0 (boilerplate disclaimer) | −0.68 | **worse**, not better |
+   | sentence 3 (states outright that Hawkins won this match) | −0.60 | **worse**, not better |
+   | sentence 6 (his only historical win, in 2002) | −0.14 | worse, barely |
+
+   Sentence 1 is the clear single biggest contributor — notably, it repeats almost word-for-word a
+   phrase the model had *already generated itself* earlier in its own output ("O'Sullivan got runs of
+   124, 88, 63"), so removing the source sentence that duplicates the model's own prior text is what
+   helps most.
+
+   A follow-up combination test (`exp23_case1_sentence_combos.py`) shows this does **not** resolve into
+   a clean, additive account the way case 2's four paragraphs did:
+
+   | Condition | diff | Result |
+   |---|---|---|
+   | without sentence 1 alone | +0.49 | correct |
+   | without 1 + 2 | +0.48 | correct, no better than sentence 1 alone |
+   | without 1 + 0 | — | **worse than sentence 1 alone** (removing the boilerplate on top hurts) |
+   | without 1 + 3 | +0.23 | correct, but *weaker* than sentence 1 alone |
+   | **only the target sentence, isolated from everything else** | **+1.45** | strongest result by far |
+
+   **Conclusion: a real, identified major contributor exists (sentence 1), but case 1 does not reduce
+   to a complete, additive account like case 2 did.** Some sentence combinations make the result
+   *worse* than removing sentence 1 alone — including removing a semantically-irrelevant boilerplate
+   disclaimer — showing genuine non-additive interaction between sentences, not a small set of
+   independent contributors that simply sum up. The single strongest result comes from stripping the
+   premise down to just the target sentence in isolation, which is a different, less complete kind of
+   finding than case 2's "these four specific paragraphs account for ~100% of it."
+
 ## Case 2 — number/gender agreement (returning to the original question)
 
 Since case 1 wasn't the error type we originally wanted (gender/number agreement, like the catalog's
@@ -240,7 +280,7 @@ Four further rounds of direct testing followed:
 
 ## What's actually established (the cross-case synthesis)
 
-**[DATASET]** Ten specific hypotheses were explicitly tested across the two cases and the follow-up
+**[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
 rounds. Falsified: a cascading earlier error, an extraction-type ("retrieved then lost") failure, the
 foreign-language-pivot middle-layer phenomenon as the cause, a single final-layer component, a
 context-independent frequency effect, the surname's competing morphological form, a pure
@@ -251,22 +291,33 @@ and model, is driven by four specific, identifiable paragraphs that share one se
 (mentioning other people/groups alongside the subject) — one dominant and necessary, three smaller and
 interchangeable, together accounting for essentially the full effect (removing all four flips the
 result more strongly correct than any partial removal) — but this is a complete explanation of *one
-error*, not a general theory of how the model handles gender/number agreement.
+error*, not a general theory of how the model handles gender/number agreement. **Confirmed, with only a
+partial causal account**: case 1's negation error has one identified major contributor (a source
+sentence duplicating the model's own earlier generated text) but does not reduce to a clean, additive
+explanation — some sentence combinations make the result worse, not better, showing real interaction
+effects between sentences rather than a small set of independent causes.
 
-**Two distinct findings at two different levels of analysis, with different final states:**
+**Three distinct findings at two different levels of analysis, with different final states:**
 
 - **Model-internal layers** (both cases): no single layer or component is responsible — the causal
   signal accumulates gradually across many mid-to-late layers (confirmed via an explicit severing test
   in case 1, and a directly-visible distributed sweep in case 2). This remains **unresolved at the
   mechanism level** — we know the effect isn't localized, but not which specific sub-computations carry
   it.
-- **Source-document content** (case 2): initially looked like the same "unexplained distributed"
+- **Source-document content, case 2**: initially looked like the same "unexplained distributed"
   pattern (58% from one paragraph, residual unaccounted for), but further isolation **fully resolved**
   it into four specific, citable paragraphs sharing one semantic property. This is a genuine, nearly
   complete causal account, not an open mystery — the more precise conclusion is that *this particular
   agreement error* is explained by cumulative multi-entity density in the preceding narrative context,
   even though *why the network implements this as a distributed rather than localized computation*
-  remains open.
+  remains open, and even though (see the generalization test above) the same mechanism does not
+  reproduce on other similar articles.
+- **Source-document content, case 1**: applying the identical sentence-removal method found one real,
+  large contributor (sentence 1, which duplicates text the model had already generated itself earlier)
+  but — unlike case 2 — the full picture does **not** resolve cleanly: removing additional sentences on
+  top of the main contributor sometimes makes the result *worse*, including removing a semantically
+  irrelevant boilerplate disclaimer. So case 1 stays a **partial** content-level account, genuinely less
+  complete than case 2's, not just a smaller version of the same story.
 
 ## Honest limitations
 
@@ -291,6 +342,10 @@ error*, not a general theory of how the model handles gender/number agreement.
 - The generalization test (point 6 above) used only 4 new articles and one thematically-matched verb
   per article; it rules out the simplest "any dense multi-person paragraph biases any related verb"
   reading, but doesn't pin down what made Kafri's case different from the other 4 — that remains open.
+- Case 1's content-level isolation (point 7 in "Case 1" above) found a real major contributor but did
+  not reach a complete account the way case 2's did — the non-additive interactions between sentences
+  (some removals helping, others paradoxically hurting) were not further decomposed; we stopped at
+  identifying that the picture is genuinely messier, not at explaining why.
 - No claim here generalizes beyond these two specific sentences/models without further testing.
 - One real methodological bug (an invalid comparison missing article context) was caught and corrected
   mid-investigation — documented here rather than silently fixed, since it's exactly the kind of error
@@ -308,6 +363,8 @@ error*, not a general theory of how the model handles gender/number agreement.
 | `exp6_find_working_counterfactual.py` | Case 1: counterfactual search |
 | `exp7_activation_patch.py` | Case 1: layer-by-layer activation patching |
 | `exp8_sever_layer28.py` | Case 1: attention/MLP severing test |
+| `exp22_case1_sentence_removal.py` | Case 1 follow-up: sentence-level content isolation (parity with case 2's paragraph removal) — identifies sentence 1 as the biggest single contributor |
+| `exp23_case1_sentence_combos.py` | Case 1 follow-up: sentence-removal combinations — shows the effect does NOT resolve additively (unlike case 2) |
 | `exp9_reproduce_gender.py`, `exp9b_reproduce_gender_2.py`, `exp9c_reproduce_gender_2_fixed.py` | Case 2: direct catalog-error reproduction attempts on DictaLM (both negative; 9b failed due to context truncation, fixed in 9c) |
 | `exp10_qwen3_reproduce.py` | Case 2: reproduction attempt on Qwen3-8B (positive) |
 | `exp11_qwen8b_logitlens.py` | Case 2: logit-lens trace |
