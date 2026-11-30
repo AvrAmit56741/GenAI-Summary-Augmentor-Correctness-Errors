@@ -368,6 +368,51 @@ decisive, and the detail matters more than the ratio:
   available) or imperfect use of an available token-level signal during generation — must also be
   contributing, since the model fails even when the structural signal is present.
 
+### 2a-verify-causal-2. Direct causal intervention: does the token boundary itself cause the error?
+
+Everything above (2a-verify, 2a-verify-causal) is **correlational**: it checks whether a fused/isolated
+boundary co-occurs with an error, never whether the boundary *itself* is what's doing the causing. This
+section closes that gap directly, with a true intervention rather than an observation.
+
+**Method.** A BPE model processes token IDs, not strings. That means a *different*, equally-valid
+sequence of real vocabulary token IDs can be manually spliced together that decodes to the **exact same
+string** the tokenizer would have produced on its own — bypassing the tokenizer's own fixed greedy
+segmentation choice entirely. This holds the actual text 100% fixed and manipulates *only* which token
+boundary the model sees internally — a direct causal lever on the one variable in question, not a
+natural-language rewrite that could introduce other confounds.
+
+**[REPRODUCED]** Tested on `Qwen/Qwen3-8B`, using real Hebrew gender-marked words and that model's own
+tokenizer. For each word, the "natural" condition is the tokenizer's real segmentation; the "forced"
+condition manually re-splices token IDs for an alternate segmentation of the identical string (e.g.
+isolating a fused suffix using the masculine stem's own token + the suffix token). Downstream effect
+measured via the same teacher-forced continuation logprob method used throughout `causal_tracing_pilot/`
+— a neutral prefix, then feminine-singular vs. plural verb-form continuations:
+
+| Word | Manipulation | Natural (correct−wrong) | Forced (correct−wrong) | Effect |
+|---|---|---|---|---|
+| ציירת (painter, fem.) | fused → forced isolated | −6.02 (wrong) | −0.03 (flips to borderline) | **large, predicted direction** |
+| עובדת (worker, fem.) | isolated → forced fused (reverse) | +10.52 (correct) | −0.24 (flips to wrong) | **large, predicted direction** |
+| זמרת (singer, fem.) | fused → forced isolated | +4.25 (correct) | +2.08 (correct) | small, wrong direction |
+| מנהלת (manager, fem.) | fused → forced isolated | +13.82 (correct) | +12.77 (correct) | negligible |
+
+**Neutral control** (`טלפון`/telephone, no gender-agreement decision riding on it, re-split from its
+natural 2-piece tokenization into an unusual-but-valid 4-piece alternative): logprob of an unrelated,
+neutral continuation drops from −17.54 to −20.43 (−2.9) — confirming that forcing *any* unusual
+tokenization carries some generic cost on its own, independent of morphology. Both of the two large
+effects above (−6.0 and −10.8) clearly exceed this ~3-point generic baseline, so they are not explained
+away by "any weird retokenization just confuses the model."
+
+**Conclusion**: this is the **first direct causal demonstration in this investigation that token
+segmentation itself affects the model's morphological agreement processing** — proven by intervention,
+not inferred from correlation. It is real but **not universal**: 2 of the 4 real word pairs tested show
+a large, predicted-direction causal effect; the other 2 show little to no effect. This causally confirms
+— rather than merely assumes — the correlational conclusion already reached in 2a-verify-causal above:
+tokenizer fragmentation is a genuine, now causally-verified contributing factor, but not a complete or
+deterministic explanation on its own. Script: `exp25_tokenization_causal_test.py` (plus
+`exp26d_neutral_control_run.py` for the control), in
+`docs/research_leads/causal_tracing_pilot/` (built on the same token-ID-manipulation infrastructure
+used there, even though it answers this section's question).
+
 ### 2b. The control case that rules out "just needs more Hebrew training data"
 
 **Claim**: DictaLM 2.0's much denser Hebrew training-data share does not translate into a

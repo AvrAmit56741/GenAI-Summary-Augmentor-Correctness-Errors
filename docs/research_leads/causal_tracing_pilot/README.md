@@ -365,6 +365,9 @@ effects between sentences rather than a small set of independent causes.
 | `exp8_sever_layer28.py` | Case 1: attention/MLP severing test |
 | `exp22_case1_sentence_removal.py` | Case 1 follow-up: sentence-level content isolation (parity with case 2's paragraph removal) — identifies sentence 1 as the biggest single contributor |
 | `exp23_case1_sentence_combos.py` | Case 1 follow-up: sentence-removal combinations — shows the effect does NOT resolve additively (unlike case 2) |
+| `exp24_inspect_tokenization.py`, `exp24b_inspect_pieces.py` | Tokenizer inspection: finds real fused vs. isolated Hebrew gender-suffix words and their exact sub-token IDs, for the causal test below |
+| `exp25_tokenization_causal_test.py` | **Direct causal test of the tokenization-boundary hypothesis** (answers the open question from `cross_model_root_cause/README.md` section 2a-verify-causal): forces alternate token-ID segmentations of the identical string, measures the effect on gender agreement. Real effect in 2/4 word pairs, not universal. |
+| `exp26d_neutral_control_run.py` | Neutral control for exp25: confirms forced retokenization has a small generic cost (~3 points) that the two real effects (6 and 10.8 points) clearly exceed |
 | `exp9_reproduce_gender.py`, `exp9b_reproduce_gender_2.py`, `exp9c_reproduce_gender_2_fixed.py` | Case 2: direct catalog-error reproduction attempts on DictaLM (both negative; 9b failed due to context truncation, fixed in 9c) |
 | `exp10_qwen3_reproduce.py` | Case 2: reproduction attempt on Qwen3-8B (positive) |
 | `exp11_qwen8b_logitlens.py` | Case 2: logit-lens trace |
