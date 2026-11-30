@@ -342,39 +342,88 @@ repair strategy. The goal statement for this research lead is accordingly expand
 
 ### What the published literature offers for each repair category
 
-**If the diagnosed cause is tokenization** (as causally demonstrated for 2 of 4 real word pairs in the
-test above):
-- [MorphBPE](https://arxiv.org/abs/2502.00894) (Asgari et al., 2025) — a morphology-aware BPE
-  extension; reports gains specifically for Arabic/Hebrew-type root-and-pattern (non-concatenative)
-  morphology, which the authors note standard BPE struggles with.
-- [SPLINTER](https://arxiv.org/pdf/2503.14433) (ACL Findings 2025, already in `docs/parsed_papers/`) —
-  preprocesses Hebrew/Arabic/Malay text into a linearized form *before* tokenizer training so standard
-  BPE finds real morpheme boundaries. The most directly actionable candidate: it's a preprocessing step,
-  not a full retrain.
-- [Explicit Morphological Knowledge Improves Hebrew PLMs](https://arxiv.org/pdf/2311.00658) —
-  morphologically-driven tokenization proposed specifically for Hebrew.
-- An EMNLP 2025 morphology-aware tokenization paper reports an actual **accuracy gain on
-  morpho-syntactic agreement** from a morphology-first tokenizer pipeline — the closest existing
-  evidence that this repair category works on exactly this project's error type.
+**All six papers below have now been fetched and read in full** (not just abstracts/search snippets —
+see `docs/parsed_papers/pdf/` and `docs/parsed_papers/docling/`), and the summary below is corrected
+against that full read. Two of the four initial claims from the earlier search-snippet pass turned out
+to be **overclaimed**; both corrections are flagged explicitly rather than smoothed over, per this
+project's own stated epistemic standard.
+
+**If the diagnosed cause is tokenization** (as causally demonstrated for 2 of 4 real word pairs in
+`exp25_tokenization_causal_test.py`):
+- [MorphBPE](https://arxiv.org/abs/2502.00894) (Asgari et al., 2025) — gates the BPE merge step so
+  merges can't cross morpheme boundaries. **Correction**: never tested on Hebrew (only English, Russian,
+  Hungarian, Arabic as the closest proxy), reports **zero agreement-specific accuracy numbers** (only
+  tokenizer-intrinsic metrics and LM training loss), and — like SPLINTER below — requires training a
+  new tokenizer and model from scratch; not an inference-time retrofit onto an existing model's
+  vocabulary.
+- [SPLINTER](https://arxiv.org/pdf/2503.14433) (ACL Findings 2025) — preprocesses Hebrew/Arabic/Malay
+  text into a linearized form *before* tokenizer training. Also requires training from scratch (not a
+  drop-in fix for an already-trained model), and its own downstream results (QA, parsing,
+  prefix-segmentation) include **no gender/number agreement evaluation**.
+- [Explicit Morphological Knowledge Improves Hebrew PLMs](https://arxiv.org/pdf/2311.00658) (Gueta,
+  Goldman & Tsarfaty, 2023) — pre-trains Hebrew BERT with morphology-aware tokenization; **correction**:
+  verified against the full paper, it has **no subject-verb or noun-adjective agreement task at all** —
+  its closest metric is single-token morphological-*feature-tagging* F1 (not agreement-*between*
+  tokens). Useful only as one-step-removed, indirect support.
+- ["Exploring morphology-aware tokenization: A case study on Spanish language modeling"](https://aclanthology.org/2025.emnlp-main.1552.pdf)
+  (EMNLP 2025) — **the strongest real evidence in this set**: a clean, same-architecture,
+  tokenizer-only ablation reports a genuine **morpho-syntactic agreement accuracy gain of +6.2 points**
+  (0.864 → 0.926 on a SyntaxGym-style agreement benchmark) from morphology-aware tokenization + the
+  right masking strategy — the single largest gain reported anywhere in that paper. **Important
+  caveat**: Spanish is concatenative; the method (MorphAGram-based surface segmentation) assumes morphs
+  are contiguous substrings, which is exactly the assumption that breaks for Hebrew's interleaved
+  root-template structure. The paper's own Limitations section only speculates forward to agglutinative
+  languages, never non-concatenative ones — this result would need a SPLINTER-style linearization step
+  bolted on before it could even be attempted on Hebrew; it's evidence the *effect* is real, not evidence
+  it transfers as-is.
 
 **If the diagnosed cause is activation-space/distributed-across-layers** (as found in both cases'
 severing/sweep tests):
-- [DoLa](https://arxiv.org/abs/2309.03883) (Chuang et al., ICLR 2024) — training-free, decoding-time
-  method that contrasts a later layer's logits against an earlier layer's, built on the same premise our
-  own logit-lens traces found directly: correct answers "emerge" gradually across layers rather than
-  being decided at one point.
-- [Inference-Time Intervention / activation steering](https://arxiv.org/pdf/2507.18043) — add a learned
-  "correct" direction to activations at inference time, no retraining required.
-- **Most directly relevant single paper found**: ["On the Similarity of Circuits across Languages: a
-  Case Study on Subject-Verb Agreement"](https://arxiv.org/html/2410.06496) (EMNLP Findings 2024) —
-  found a *specific attention head* (L13H7 in Gemma-2B) that writes a "subject number" signal into the
-  residual stream, and showed a steering vector built from it causally flips verb-number predictions,
-  including cross-lingually. This is a near-exact template for repairing this project's case 2 finding.
+- [DoLa](https://arxiv.org/abs/2309.03883) (Chuang et al., ICLR 2024) — fully training-free,
+  inference-time only: picks the early ("premature") layer with maximum Jensen-Shannon divergence from
+  the final layer at each decoding step, contrasts their log-probabilities under an adaptive
+  plausibility constraint. Reports consistent gains (TruthfulQA +12–17 points, FACTOR, StrategyQA,
+  GSM2K) with negligible latency cost (×1.01–1.08). **Important caveat, confirmed from the full method**:
+  DoLa's core step is an *argmax* over a single divergence-maximizing layer — it implicitly assumes a
+  comparatively sharp two-stage "wrong→right" transition exists to find. This is a plausible, but
+  nontrivial, fit for this project's own finding (a *gradual*, distributed shift across many layers, not
+  a single sharp jump) — the paper's own weaker ablations (layer-0-only, all-early-layers-averaged) hint
+  the method works best precisely when a sharp divergence point exists, which is the open question for
+  applying it to these two specific cases.
+- [Inference-Time Intervention (ITI)](https://arxiv.org/pdf/2306.03341) (Li et al., NeurIPS 2023
+  spotlight) — trains a linear probe per attention head on labeled correct/incorrect examples, selects
+  the top-K heads, and adds a calibrated, continuous steering shift (α·σ·θ) at those heads every decoding
+  step. Reports large gains (Alpaca TruthfulQA 32.5%→65.1%). **Correction on data requirements**: the
+  method is empirically data-efficient and its own ablation shows gains plateau early — but the paper
+  never tests below ~300 labeled examples (its smallest setting), so it provides **no direct evidence**
+  the technique works with the handful (2–10) of hand-verified real Hebrew agreement cases this project
+  actually has; a linear probe trained on that few points per class is a real overfitting risk, not a
+  validated use case.
+- ["On the Similarity of Circuits across Languages: a Case Study on Subject-Verb Agreement"](https://aclanthology.org/2024.findings-emnlp.591.pdf)
+  (Ferrando & Costa-jussà, EMNLP Findings 2024). **Major correction — this was overclaimed as "a
+  near-exact template for repairing case 2" from a thin search snippet; verified against the full paper,
+  that framing holds on the method's shape only, not on two of its three key points**:
+  - Confirmed accurate: a specific head (L13H7, Gemma-2B) does carry the causal signal, and a direction
+    extracted from it (PC1 of that head's output activations via PCA — not a mean-difference vector)
+    does cross-lingually flip predictions when injected (English-derived direction flips Spanish
+    predictions).
+  - **Overclaimed**: this is a pure *diagnostic* study on synthetic contrastive pairs — it was never
+    tested as a *repair* that improves accuracy on real, naturally-occurring generation errors. It
+    covers **number agreement only**; gender agreement is never mentioned. It tests **only English and
+    Spanish** (both Indo-European) — no Hebrew, no Semitic language — and its own Limitations section
+    explicitly declines to guarantee generalization to "more linguistically distant" languages.
+  - What genuinely transfers as a template is the *recipe shape* (locate the causal head via activation
+    patching → extract a direction via PCA on that head's outputs → inject the scaled direction at
+    inference) — not a validated gender-agreement or Hebrew-applicable fix. That gap would need to be
+    established fresh, not assumed from this paper.
 
-**Confirmed research gap**: no published result tests gender/morphological-agreement repair via
-activation steering specifically (a literature search returned nothing on this), and no published
-comparison exists of DictaLM's actual tokenizer against MorphBPE or SPLINTER on a real downstream task.
-Both gaps map directly onto this project's two open cases.
+**Confirmed research gaps, now verified rather than assumed**: no published result tests
+gender/morphological-agreement repair via activation steering specifically; no published work tests
+activation steering with as few as 2–10 labeled examples; no published comparison exists of DictaLM's
+actual tokenizer against MorphBPE or SPLINTER on a real downstream task; and no morphology-aware
+tokenization method in this set has been shown to work on non-concatenative (Hebrew-type) morphology
+specifically for agreement accuracy (only for concatenative Spanish, and only for general training
+efficiency on Arabic). All four gaps map directly onto this project's two open cases.
 
 ### Concrete next experiments, each directly testable with what this project already has
 
