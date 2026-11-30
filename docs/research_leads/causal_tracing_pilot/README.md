@@ -151,23 +151,69 @@ Script: `exp10_qwen3_reproduce.py`.
    neutral, and **layers 22–36 show a sustained, steadily-growing positive effect** (+0.70 to +2.31 at
    the final layer) with no single dominant layer. Script: `exp13_qwen8b_patch.py`.
 
+## Case 2, continued — pressure-testing the "feminine-form weakness" hypothesis
+
+The user directly challenged step 3 of case 2 above: "feminine singular is likely rarer, so the model
+falls back to plural" was still an **unproven hypothesis**, not a tested result — the control test
+(male subject working correctly) only showed the bias was *specific* to the feminine form, not *why*.
+Four further rounds of direct testing followed:
+
+1. **[REPRODUCED] Zero-context frequency test.** If the feminine form genuinely has a weaker baseline
+   prior than the plural, it should lose even with **no subject specified at all** ("בשנת 1920, ___",
+   grammatically open to any form). Tested on both models, two unrelated verb pairs (עלה/עלתה/עלו and
+   הגיע/הגיעה/הגיעו): **feminine singular beat plural in all 4 comparisons.** This **falsifies the
+   frequency-weakness hypothesis** — the bias is not a context-independent property of the token
+   itself. Script: `exp14_marginal_frequency_test.py`.
+
+2. **[REPRODUCED] A self-caught methodological bug, and the surname-attractor hypothesis it led to.**
+   "כפרי" (the subject's surname) is also the masculine form of a common Hebrew adjective ("rural");
+   a natural next hypothesis is that it's pulling the model toward masculine/non-feminine processing
+   despite the correctly-feminine first name "שרה." An initial test (`exp15_surname_attractor_test.py`)
+   *without* including the real article as context showed replacing the surname fixed the bias — but
+   this was an invalid comparison (the real error only occurs with the full article in context, which
+   that test had dropped). Re-run correctly with the full article included
+   (`exp15b_surname_attractor_fixed.py`): the original name reproduces the exact same bias found
+   earlier (diff −3.01, confirming the fix was valid), and **replacing the surname with an unambiguous
+   female-only name ("שרה כהן") leaves the bias virtually unchanged** (diff −3.03). **This falsifies
+   the surname-attractor hypothesis.**
+
+3. **[REPRODUCED] Article-truncation sweep.** Since it's not frequency and not the surname, something
+   in the *long article context itself* must be responsible. Fed the real article paragraph-by-paragraph
+   (16 total) and measured the feminine-vs-plural preference at each length. Result (`exp16_truncation_sweep.py`):
+   not a gradual length effect — the model is **correct** with 2–3 paragraphs, then **flips to wrong
+   exactly when paragraph 4 is added** (the 1919 passage describing her plan to immigrate "together
+   with" an uncle who died of typhus, and later "the group" moving to Vienna, living with her brother,
+   and a female roommate — dense with multiple people and an explicit collective noun), and the bias
+   then strengthens steadily as more content is added, through the full 16-paragraph article.
+
+4. **[REPRODUCED] Direct causal test of the suspect paragraph.** Removed just that one paragraph from
+   an otherwise-identical 8-paragraph context (`exp17_remove_para3_test.py`): the bias drops by roughly
+   58% (−3.16 → −1.32) but **does not fully disappear** — a real, measurable, partial cause, not the
+   complete explanation. Residual bias remains from elsewhere in the article.
+
 ## What's actually established (the cross-case synthesis)
 
-**[DATASET]** Four specific hypotheses were explicitly tested and falsified across the two cases:
-not a cascading earlier error, not an extraction-type ("retrieved then lost") failure, not explained
-by the foreign-language-pivot middle-layer phenomenon (present in both success and failure cases),
-and not localized to a single final-layer component.
+**[DATASET]** Eight specific hypotheses were explicitly tested and falsified or confirmed-partial
+across the two cases and the follow-up rounds: not a cascading earlier error, not an extraction-type
+("retrieved then lost") failure, not explained by the foreign-language-pivot middle-layer phenomenon,
+not localized to a single final-layer component, not a context-independent frequency effect, not the
+surname's competing morphological form, not a pure article-length/distance effect, and the single most
+suspicious paragraph is a real but only *partial* (≈58%) contributor.
 
-**The one finding that replicates independently across both cases** (different models — DictaLM-3.0
-1.7B vs. Qwen3-8B; different error types — negation deletion vs. number/gender agreement; different
-verification methods — explicit severing test vs. a directly-visible distributed sweep): **the causal
-signal is spread gradually across many mid-to-late layers, with no single localized root cause.** This
-is the best-supported result in the whole investigation, precisely because it was never assumed going
-in — it emerged independently both times.
+**The finding that replicates independently three times, at two different levels of analysis**
+(different models — DictaLM-3.0 1.7B vs. Qwen3-8B; different error types — negation deletion vs.
+number/gender agreement; different verification methods — an explicit severing test, a directly-visible
+distributed layer sweep, and now a paragraph-removal test; and critically, at **two structurally
+different levels** — model-internal layers AND source-document content): **the causal signal is spread
+gradually across many contributing sources, with no single localized root cause.** This pattern was
+never assumed going in — it emerged independently three times, which is what makes it the best-supported
+result in the whole investigation, even though it is a less tidy answer than either of us originally
+wanted.
 
 ## Honest limitations
 
-- n=2 full causal case studies. Generality checks within each case were light (2–3 comparison cases).
+- n=2 full causal case studies, with 4 additional rounds of follow-up testing on case 2 specifically.
+  Generality checks within each case were light (2–3 comparison cases).
 - Case 2's clean/corrupted prefixes are not a minimal single-token edit (unlike case 1), so the
   layers-6–19 "hurts" region may partly be a representational-mismatch artifact rather than a real
   effect — flagged explicitly in the write-up rather than smoothed over.
@@ -175,7 +221,12 @@ in — it emerged independently both times.
   case 2 is a *related* error (number agreement, with a gender-specific underlying mechanism) that a
   different model produced on the same source article, not a direct reproduction of findings #503 or
   #498 themselves.
+- The paragraph-removal test identifies one real, partial (~58%) contributing factor — the remaining
+  ~42% of the bias is still unexplained; we did not continue isolating further paragraphs/content.
 - No claim here generalizes beyond these two specific sentences/models without further testing.
+- One real methodological bug (an invalid comparison missing article context) was caught and corrected
+  mid-investigation — documented here rather than silently fixed, since it's exactly the kind of error
+  this write-up is trying to avoid making elsewhere without catching it.
 
 ## File manifest
 
@@ -194,6 +245,11 @@ in — it emerged independently both times.
 | `exp11_qwen8b_logitlens.py` | Case 2: logit-lens trace |
 | `exp12_qwen8b_find_counterfactual.py`, `exp12b_idiom_test.py` | Case 2: counterfactual search + mechanism isolation |
 | `exp13_qwen8b_patch.py` | Case 2: layer-by-layer activation patching |
+| `exp14_marginal_frequency_test.py` | Case 2 follow-up: zero-context frequency test (falsifies frequency-weakness hypothesis) |
+| `exp15_surname_attractor_test.py` | Case 2 follow-up: surname-attractor test, **invalid** (missing article context — kept for transparency, see `exp15b`) |
+| `exp15b_surname_attractor_fixed.py` | Case 2 follow-up: surname-attractor test, corrected (falsifies the hypothesis) |
+| `exp16_truncation_sweep.py` | Case 2 follow-up: paragraph-by-paragraph article truncation sweep |
+| `exp17_remove_para3_test.py` | Case 2 follow-up: direct removal of the suspect paragraph (partial, ~58%, confirmation) |
 | `article_73088.txt` | Full source article (Sarah Kafri, Wikipedia) used in case 2 |
 | `article_9806.txt` | Full source article (Chaim Walder, Wikipedia) used in the second (negative) reproduction attempt |
 
