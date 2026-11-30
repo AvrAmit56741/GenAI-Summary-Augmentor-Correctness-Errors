@@ -1,0 +1,32 @@
+## In-context Learning and Induction Heads
+
+## Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma, Tom Henighan, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Scott Johnston, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, Chris Olah
+
+Anthropic. Transformer Circuits Thread, March 8, 2022. Also arXiv:2209.11895.
+
+## Abstract
+
+"Induction heads" are attention heads implementing a simple pattern-completion algorithm: given a sequence `[A][B] … [A]`, predict `[B]` next. This paper presents preliminary, indirect evidence that induction heads might constitute the mechanism underlying the *majority* of all in-context learning (i.e. the phenomenon of a model's loss decreasing as context length increases) in transformer models of any size. Induction heads form at **exactly** the same point in training as a sudden, sharp jump in in-context-learning ability (visible as a bump in the training loss curve). Six complementary lines of evidence are presented: strong, causal evidence for small attention-only models; correlational evidence for larger models with MLPs.
+
+## 1 Background: what an induction head is
+
+From prior work (same group), discovered in 2-layer attention-only models: a **circuit of two attention heads across different layers**. The first ("previous-token head") copies information from the previous token into the current token's representation. The second (the actual "induction head") then searches backward through the context for an earlier occurrence of the *current* token, and attends to whatever token followed it *that* time — copying it forward, boosting the probability the model now repeats the same completion. Formally defined (so it can be measured even in large models where the internal mechanism can't be mathematically pinned down directly) by two empirical properties on a repeated-random-token sequence: **prefix matching** (the head attends back to tokens that were followed by the current/recent tokens) and **copying** (the head's output increases the logit of the attended-to token). This is an *algorithm*, not memorized n-gram statistics — it works for literally any A/B pair, including out-of-distribution ones, as long as the context itself is internally consistent.
+
+## 2 The generalization hypothesis: "fuzzy"/analogical induction
+
+The paper's central hypothesis is that in sufficiently large models, the *same* heads that do literal `[A][B]...[A]→[B]` copying also generalize to a **fuzzy, nearest-neighbor version**: `[A*][B*]...[A]→[B]`, where A* is merely *similar to* A in some embedding space (not identical), and the head completes by producing whatever B* is similar to. The paper's own worked example of this generalized behavior is directly relevant to multilingual processing: **A and A* (and B and B*) might be the same word in different languages** — enabling an induction head to translate a sentence word-by-word by searching for "something like A" earlier in the context, finding its paired completion B* in that other representation, and producing "something like B*" (= B) as the actual output. This is presented as empirically observed (Argument 4 in the paper) on real translation-like behavior, not proven mechanistically for large models the way it is for small ones — the paper is explicit that this generalization claim is evidenced but not fully proven for large, MLP-containing models.
+
+## 3 The six lines of evidence (summary)
+
+1. **Macroscopic co-occurrence**: a training "phase change" where induction heads form coincides exactly with a sharp jump in in-context-learning score (loss at token 500 minus loss at token 50, averaged over examples).
+2. **Macroscopic co-perturbation**: architectural changes that shift *when/whether* induction heads can form shift the in-context-learning jump in matching lockstep.
+3. **Direct ablation**: knocking out induction heads at test time in small models sharply reduces in-context learning.
+4. **Specific examples of generality**: these same narrowly-defined heads are empirically observed performing more abstract behaviors beyond literal copying, including translation-like completions.
+5. **Mechanistic plausibility**: for small models, the exact mechanism by which induction heads work is understood well enough to see natural ways it could generalize to more abstract pattern-completion.
+6. **Continuity from small to large models**: the relevant phenomena (the training bump, head behaviors) are smooth and continuous across model scale, making "same underlying mechanism, larger scale" the simplest unifying explanation even though direct causal proof weakens for larger models with MLPs.
+
+The paper is explicit that the overall case is **circumstantial**, built from indirect evidence, and invites readers to consider alternative explanations — a methodological norm it argues interpretability research should adopt rather than only reporting fully conclusive findings.
+
+## Relevance note (not from the paper)
+
+Induction heads are the most literature-grounded candidate mechanism for entity-copying and pronoun-reference errors in our own Hebrew catalog: if a model generates the wrong entity or pronoun by "completing a pattern" based on a similar-but-wrong earlier occurrence in the source article (e.g. attending to a different, structurally similar mention and copying its gender/number instead of the correct antecedent's), that is exactly the generalized `[A*][B*]...[A]→[B]` behavior this paper describes — a genuinely different causal story from frequency bias (H1) or a parametric-knowledge default (ReDeEP's framing), closer to a *retrieval/binding* failure: attending to the wrong prior instance, not failing to retrieve any instance at all. This gives a fourth concrete causal hypothesis to test via activation patching alongside H1/H2/H6: for entity-swap and pronoun-confusion errors specifically, check whether an induction-head-like attention pattern is attending to a plausible-but-wrong earlier mention in the source article at the moment the error is produced, distinguishable from the ReDeEP-style "ignoring the source entirely in favor of parametric knowledge" account by *where* the attention actually points — at a wrong real span in the source (induction-style binding error) versus nowhere useful in the source at all (parametric-default error).
