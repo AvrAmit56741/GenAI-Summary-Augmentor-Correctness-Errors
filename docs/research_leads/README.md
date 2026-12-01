@@ -77,6 +77,19 @@ before any repair result.
   once** (§2.4's inventory table): four clean negatives (cases 3, 5, 6, 7), and two cases with a
   real, confirmed, generalizing-looking bias toward the error (cases 4 and 8 — case 8 confirmed
   directly on the erring model itself).
+- **Per explicit direction: before any repair work, push the diagnosis further on the 4
+  clean-negative cases, accepting per-category (not universal) causes as a valid outcome (§2.4g).**
+  Checked the real erring models' own tokenizers directly (downloadable without running the full
+  models) for cases 3, 5, 6, and 7. Case 5 is now confirmed clean on the real model's own
+  tokenizer, not just a proxy. **Case 6 splits into two different root causes for its two real
+  erring models**: GLM-4.7-Flash's tokenizer has a genuine, newly-found systematic gap for the
+  Hebrew letter ם that makes the correct spelling the most fragmented of the three candidates (a
+  real tokenizer-fragmentation mechanism); Qwen3-14B's tokenizer — now confirmed byte-identical to
+  the proxy already tested, not just same-family — rules that explanation out, pointing instead to
+  the already-documented frequency bias. Cases 3 (this binyan pair) and 7 remain clean of a
+  tokenizer explanation. This is the clearest demonstration yet that "no universal cause" does not
+  mean "no cause" — the same surface error, in two different models, can have two genuinely
+  different, individually identifiable causes.
 
 ---
 
@@ -460,6 +473,39 @@ logit-lens trace shows the wrong option ahead for almost the entire network, res
 final three layers. This sits with case 4 in the "real, generalizing-looking mechanism" bucket,
 but goes one step further: it is directly confirmed on the model that erred, not inferred from a
 proxy.
+
+### 2.4g Tokenizer checks directly on the real erring models — upgrading cases 3, 5, 6, 7
+
+Full write-up: [`causal_tracing_pilot/README.md`, §"Tokenizer-level checks directly on the real
+erring models"](causal_tracing_pilot/README.md). Cases 3, 5, 6, and 7's "clean negative" verdicts
+were all established on accessible **proxies** (DictaLM-3.0, Qwen3-8B), not the actual closed/large
+models that produced the real errors. That only rules out a *universal* defect, not the real
+model's actual mechanism. One piece of that gap closes without running the real models at all:
+their **tokenizers** are downloadable and inspectable even when the full weights aren't.
+
+- **Case 7** (GPT-3.5-Turbo's real `cl100k_base` tokenizer, חשף/נחשף): no fragmentation asymmetry —
+  the error costs exactly 1 extra token, matching the 1 extra letter added. Still not a tokenizer
+  story, now confirmed on the real model's own tokenizer.
+- **Case 5** (gpt-oss-20B's own real tokenizer, downloaded without the 20B weights, בעלה/בעלתה): no
+  asymmetry either — both forms are 2 tokens, sharing an identical first token. **Directly
+  confirms** case 5's clean-negative on the real erring model, not just a proxy.
+- **Case 6, Qwen3-14B**: its tokenizer turns out to be **byte-for-byte identical** to the Qwen3-8B
+  proxy already used. Case 6's "not a tokenizer-boundary artifact" finding therefore applies
+  **directly** to this real erring model, not merely by family resemblance.
+- **Case 6, GLM-4.7-Flash — the new headline finding**: GLM's own real tokenizer has a
+  **systematic vocabulary gap for the Hebrew letter ם** (always 2 raw byte fragments, confirmed
+  across 7 different contexts). This makes the *correct* spelling the **most fragmented** of the
+  three candidates in the real phrase (9 tokens vs. 8 for GLM's own real error vs. 7 for
+  Qwen3-14B's error, which avoids ם entirely). A genuine, model-specific tokenizer-fragmentation
+  candidate mechanism for GLM's real error — and the first case where two models' identical
+  surface error plausibly has **two different root causes**: tokenizer fragmentation for GLM,
+  ruled out entirely (and pointing instead to the already-confirmed frequency bias) for Qwen3-14B.
+
+**Why this matters for the "per-category, not universal" framing just agreed on**: this is the
+clearest demonstration in the project that "no universal cause" does not mean "no cause" — two
+models can produce the exact same surface error for two genuinely different, individually
+identifiable reasons, and tokenizer access alone (without running the full model) can sometimes
+tell them apart.
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
@@ -1043,7 +1089,7 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Research lead | Folder | What it covers |
 |---|---|---|
 | Cross-model root cause | `cross_model_root_cause/` | §1.1, §1.4 — correlational + causal tokenization analysis across 14 models |
-| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d, §2.4e, §2.4f — cases 1-8 diagnosis, generalization test, DoLa + prompt-side repair tests |
+| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d, §2.4e, §2.4f, §2.4g — cases 1-8 diagnosis, real-erring-model tokenizer checks, generalization test, DoLa + prompt-side repair tests |
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |

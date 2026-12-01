@@ -608,6 +608,56 @@ log-prob point of each other — about as close to a coin flip as any measuremen
 has found. This sits closest to case 4's "a real, generalizing mechanism" bucket, but with direct
 confirmation on the erring model itself rather than a plausibility argument on a proxy.
 
+## Tokenizer-level checks directly on the real erring models (not proxies) — cases 3, 5, 6, 7
+
+Cases 3, 5, 6, and 7 all share one real limitation: the "clean negative" verdict was established
+by testing accessible **open-weight proxies** (DictaLM-3.0, Qwen3-8B), because the models that
+actually produced the errors are closed-weight (GPT-3.5-Turbo, GLM-4.7-Flash) or too large to run
+locally (gpt-oss-20B). That rules out a *universal* vulnerability, but says nothing about the real
+mechanism inside the model that actually erred. Script: `exp36_real_model_tokenizer_checks.py`.
+
+One piece of that gap closes without needing to run the real models at all: tokenizers are
+downloadable and inspectable even when the full weights aren't runnable. This extends case 3's
+original tokenizer-fragmentation check (previously done only for GPT-3.5-Turbo, on the root-pattern
+pair) to the real erring models of cases 5, 6, and 7.
+
+- **Case 7 revisited (GPT-3.5-Turbo, חשף/נחשף)**: `tiktoken`'s `cl100k_base` fragments both forms
+  heavily in absolute terms (4-5 raw tokens), but the error form costs exactly 1 extra token,
+  matching the 1 extra letter (נ) added — no asymmetric over-fragmentation of the shared root.
+  **Not a tokenizer story for this model's real error either.**
+- **Case 5 revisited (gpt-oss-20B, בעלה/בעלתה)**: gpt-oss-20B's own real tokenizer (downloaded
+  directly from HuggingFace, no weights needed) tokenizes both the correct and error forms into
+  exactly 2 tokens, sharing an identical first token. No fragmentation asymmetry at all. **This
+  directly confirms case 5's clean-negative on the real erring model's own tokenizer**, not just the
+  proxies.
+- **Case 6, model A (Qwen3-14B)**: Qwen3-14B's tokenizer turns out to be **byte-for-byte identical**
+  to the Qwen3-8B proxy already used (same vocab size, same token IDs for every probe word). Case
+  6's "' שהם' is a single dedicated token, not a forced split" finding therefore applies **directly**
+  to one of the two real erring models, not merely to a same-family proxy.
+- **Case 6, model B (GLM-4.7-Flash) — the headline new finding**: GLM-4.7-Flash's own real
+  tokenizer has a **systematic vocabulary gap for the Hebrew final-form letter ם (sofit mem)** —
+  confirmed across seven different contexts (standalone, after ה, after ע, inside "שלום"), it is
+  *always* rendered as two raw, non-decodable UTF-8 byte fragments, never a clean token. In the
+  actual three-way phrase comparison, this makes the **correct spelling the most fragmented of the
+  three candidates** (" שהם סמיט" = 9 tokens, vs. GLM's own real error " הם סמיט" = 8 tokens, vs.
+  Qwen3-14B's error " שה סמיט" = 7 tokens, which avoids ם entirely and is cheapest). This is a
+  genuine, model-specific tokenizer-fragmentation candidate mechanism — and the first case in this
+  project where two different models' real errors on the *same* underlying confusion plausibly have
+  **different root causes**: GLM's error is plausibly tokenizer-fragmentation-driven, while
+  Qwen3-14B's identical tokenizer rules that explanation out entirely, so its error must come from
+  something else (most plausibly the zero-context frequency bias already confirmed in §"Case 6" —
+  which, given the now-confirmed identical tokenizer, applies to Qwen3-14B directly rather than by
+  analogy).
+
+**Net effect on the case 3/5/6/7 "clean negative" verdicts**: case 5 is now *more* firmly a clean
+negative (confirmed on the real model's own tokenizer, not just a proxy). Case 6 splits into two
+different stories for its two real erring models — a genuine tokenizer-fragmentation candidate for
+GLM, and a (now directly, not just by-family) confirmed non-tokenizer story for Qwen3-14B. Cases 3
+and 7 remain clean negatives with respect to tokenization specifically, though case 3's original
+GPT-3.5-Turbo check (the root-confusion pair, not this binyan pair) did find real fragmentation
+asymmetry there — so "tokenization doesn't explain it" is not a project-wide rule either, just
+another per-case finding.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
@@ -691,6 +741,15 @@ effects between sentences rather than a small set of independent causes.
   thinnest margin in the project), and Qwen3-8B's logit-lens trace shows the wrong option ahead
   for almost the entire network, resolving only in the final three layers — the latest and weakest
   resolution seen in any case.
+- **The real-erring-model tokenizer checks (above) upgrade 3 of the 4 clean-negative cases from
+  "ruled out as universal" toward an actual per-model account**, directly addressing the gap that
+  proxy testing alone couldn't close. Case 5 is now confirmed clean on the real model's own
+  tokenizer, not just a proxy. Case 6 splits into two distinct stories for its two real erring
+  models: GLM-4.7-Flash has a genuine, newly-found tokenizer-fragmentation candidate (a systematic
+  vocabulary gap for the letter ם), while Qwen3-14B's now-confirmed-identical tokenizer rules that
+  explanation out, pointing instead to the already-documented frequency bias. This is the clearest
+  demonstration yet that "no universal cause" doesn't mean "no cause" — different models reaching
+  the identical surface error can have genuinely different, individually identifiable root causes.
 
 ## Reframing the goal: from "find the universal cause" to "diagnose, then repair"
 
@@ -962,6 +1021,7 @@ only one is what the number above literally measures.
 | `exp33_homographic_shoham_case6.py` | **Case 6**: homographic gender error (שהם → שה / הם, GLM-4.7-Flash and Qwen3-14B both corrupting the same author name) — direct tokenizer-boundary probe (rules out a segmentation artifact), minimal-pair scoring, single-token decision probe, zero-context control (a real frequency prior exists, unlike case 5, but is overridden in-context, unlike case 4), and a logit-lens trace; clean negative on both open-weight models |
 | `exp34_binyan_reversal_case7.py` | **Case 7**: verb-template agency reversal (חשף → נחשף, GPT-3.5-Turbo flipping Schechter from active provocateur to passive victim via a בניין swap on the same root) — real-continuation and verb-only minimal-pair scoring, zero-context control (no confirmed bias, like case 5), and a logit-lens trace revealing a sustained ~16-layer mid-network wobble in Qwen3-8B that fully resolves by the final layers |
 | `exp35_connective_confusion_case8.py` | **Case 8**: morphological connective confusion (שהואשמו → והואשמו, DictaLM-3.0 itself — not a proxy — really swapping the ש- relativizer for the ו- conjunction on the same verb) — real-continuation and single-token minimal-pair scoring (a near-coin-flip in the erring model), zero-context control (confirms a real bias toward the error in both models), and a logit-lens trace where Qwen3-8B's wrong option leads for almost the entire network |
+| `exp36_real_model_tokenizer_checks.py` | **Tokenizer checks on the real erring models of cases 3/5/6/7** (not proxies): GPT-3.5-Turbo's `cl100k_base` on חשף/נחשף (no asymmetry), gpt-oss-20B's own tokenizer on בעלה/בעלתה (no asymmetry, confirms case 5 directly), Qwen3-14B's tokenizer (confirmed byte-identical to the Qwen3-8B proxy, so case 6's finding now applies directly), and GLM-4.7-Flash's own tokenizer on שהם/שה/הם — finds a real, systematic vocabulary gap for the letter ם that makes the correct spelling the most fragmented of the three candidates |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 | `exp30_prompt_repair_case2.py` | **Prompt-side repair test, run**: four summarization-instruction variants on case 2's baseline, no content/model changes — generic gender hint does nothing (+0.01), naming the subject + a correct-form example gives the largest single-lever effect tested on case 2 (+1.77 shift); free generation sidesteps the risky verb rather than resolving it (see write-up above) |
