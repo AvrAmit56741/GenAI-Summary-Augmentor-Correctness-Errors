@@ -436,13 +436,48 @@ efficiency on Arabic). All four gaps map directly onto this project's two open c
    which did not.
 3. **Decoding repair test**: run DoLa (training-free, drop-in) directly on cases 1 and 2 — the cheapest
    test to run, and well-matched to the "distributed across layers" finding common to both cases.
+   **[REPRODUCED] Run — see below.**
 4. **Prompt-side repair test**: for case 2's content-density cause specifically, test whether prompting
    the model to state the subject's gender/number explicitly before summarizing removes the Kafri-type
    error — a non-model-touching repair for the one cause category that is neither tokenizer- nor
    activation-based.
 
-None of these four have been run yet; this section records the plan before execution, per this project's
-practice of documenting intent and literature grounding before running the next experiment.
+Items 1, 2, and 4 have not been run yet. Item 3 has — see below.
+
+### Decoding repair test, run: DoLa flips both cases at once (`exp27_dola_repair_test.py`, `exp28_dola_free_generation_test.py`)
+
+**[REPRODUCED]** DoLa (Chuang et al. 2024) was implemented from scratch (no bucket-selection
+validation phase — a fixed candidate "premature layer" set spanning roughly the first two-thirds of
+depth, even-indexed, is used instead, flagged explicitly as a simplification) and run on the exact same
+forced-candidate comparison already used for each case's baseline, no content editing:
+
+| | Case 1 (negation, DictaLM-3.0) | Case 2 (agreement, Qwen3-8B) |
+|---|---|---|
+| Plain model (final layer only) | wrong, diff −0.528 | wrong, diff −0.296 |
+| DoLa core mechanism (plausibility filter disabled) | **correct**, diff +1.274 (shift +1.802) | **correct**, diff +3.831 (shift +4.127) |
+
+**This is the first intervention in the whole project to flip both diagnosed cases at once** — every
+earlier fix (content removal, token-ID splicing) was scoped to the one case it was built from. Two
+honest caveats, not smoothed over:
+
+- **The paper's own adaptive plausibility constraint (APC), run as published (α=0.1), gives `-inf` for
+  the correct continuation in both cases.** This is not a bug: APC discards any candidate token the
+  final layer considers implausible, which is fine for free generation (the model only ever has to rank
+  its own top candidates) but breaks when scoring a pre-fixed forced continuation, since this project's
+  whole diagnostic method requires exactly that. The positive result above is the core contrastive
+  log-ratio mechanism with APC switched off — a genuine effect, but not the full published recipe
+  verbatim.
+- **Not yet confirmed in free generation.** `exp28_dola_free_generation_test.py` attempted to confirm
+  this with HF's actual, official `dola_layers` implementation on real generated summaries (not just
+  forced two-candidate scoring) — but as of `transformers==5.13.1`, this now requires
+  `trust_remote_code=True` to fetch and execute code from `hf.co/transformers-community/dola` at call
+  time. This was treated as a real security decision (arbitrary third-party code execution), surfaced
+  explicitly rather than run silently, and the user chose to defer it. So this result stands on
+  forced-candidate scoring only, not on confirmed changes to actual generated text.
+
+n=2 cases, no generalization test of this repair yet (unlike case 2's *diagnosis*, which was
+generalization-tested and found not to generalize) — this repair's own generalization status is
+unknown, not negative.
 
 ## Honest limitations
 
@@ -510,6 +545,8 @@ practice of documenting intent and literature grounding before running the next 
 | `generalization_articles.json` | The 4 new real articles (Abargil, Touma-Sliman, Wilde, Sharir) used in exp20/exp21, pulled from `thesisdatasets/train_datasets/Correctness/data/benchmark/combined.csv` |
 | `article_73088.txt` | Full source article (Sarah Kafri, Wikipedia) used in case 2 |
 | `article_9806.txt` | Full source article (Chaim Walder, Wikipedia) used in the second (negative) reproduction attempt |
+| `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
+| `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 
 Models used: `dicta-il/DictaLM-3.0-1.7B-Instruct` and `Qwen/Qwen3-8B`, both local, greedy decoding.
 Corresponding dashboard write-up: ציר הניסויים (research timeline artifact), section 10.
