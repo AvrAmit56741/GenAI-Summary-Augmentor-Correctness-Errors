@@ -278,6 +278,71 @@ Four further rounds of direct testing followed:
    not an oversight: it keeps the earlier conclusion properly scoped to "a complete causal account of
    one real error" rather than overclaiming "a general theory of this error category."
 
+## Case 3 — Hebrew root-pattern confusion (לגבש → גיוס, GPT-3.5-Turbo)
+
+Closes the "third causal category" gap flagged in `../README.md`. **Note on how this case was
+selected**: the first attempt at a third case picked an entity/referent-swap error (a model
+confusing "the Metropolitan Police" with "Manchester Metropolitan Police"). The user correctly
+caught, mid-investigation, that this is **not a Hebrew-specific phenomenon** — generic
+entity-attractor confusion happens identically in any language and tells us nothing about Hebrew
+morphology specifically, the thing this whole research lead is about. That line was dropped before
+any model was run. This case replaces it with a genuinely Hebrew-specific error type already named,
+but never causally traced, in this project's own taxonomy: `hebrew_root_pattern_confusion`
+(`representation_geometry_pilot/dataset.py`).
+
+**The real error** (GPT-3.5-Turbo, doc_id `business-11034367`, Israel_Hayom, found in
+`thesisdatasets/error_finder/finder_20250729_212838_0_10_gpt3.5_summaries_gemini_finder.json`): the
+premise says the PM scheduled a meeting "על מנת **לגבש** תוכנית ממשלתית אחידה" (in order to
+*formulate*, root ג-ב-ש, a unified government plan). The generated summary instead says "על
+**גיוס** תוכנית ממשלתית אחידה" (about *recruiting*, root ג-י-ס, a unified government plan) — two
+completely unrelated triliteral roots, same בניין פיעל, same morphological pattern, confused
+purely because they share letters and sound similar. This has no analog in a concatenative
+language — it is specifically about Hebrew's root-and-template (שורש ותבנית) morphology. Script:
+`exp29_root_confusion_case3.py`.
+
+GPT-3.5-Turbo is closed-weight (no activation access), so this follows the same
+"reproduce on an accessible model first" method already used for case 2 (whose original catalog
+findings were on Qwen3-32B/Kimi K2.6, reproduced instead on Qwen3-8B):
+
+1. **[REPRODUCED] H0 — neither open-weight model reproduces the error.** Fed the exact same
+   premise to DictaLM-3.0-1.7B and Qwen3-8B (greedy decoding). DictaLM omits the clause entirely;
+   Qwen3-8B actually uses the **correct** root ("...כדי לגבש פתרון למשבר"). This is an honest
+   negative, the same shape as case 2's generalization test.
+2. **[REPRODUCED] H1 — teacher-forced minimal-pair scoring: not a close call in either direction.**
+   Both models strongly prefer the correct root over the error root: at the noun level (גיבוש vs.
+   גיוס, holding the surrounding syntax fixed) +7.03 (DictaLM) / +10.37 (Qwen3-8B); at the
+   full-phrase level matching the real error exactly, +17.95 / +21.79. The wrong root is nowhere
+   close to winning for either model.
+3. **[REPRODUCED] H2 — zero-context control: still not close.** Even with no article content at
+   all, the correct root wins by +13.54 (DictaLM) / +8.56 (Qwen3-8B) — ruling out a
+   context-independent frequency bias toward the wrong root (the same falsification shape as case
+   2's "frequency-weakness" hypothesis).
+4. **[REPRODUCED] H3 — logit-lens trace, after fixing a real bug.** Both roots' continuations
+   share an identical first BPE token (" ג," since both גיבוש and גיוס start with the same two
+   letters) — an initial version of this trace compared that shared token to itself at every layer,
+   producing suspicious identical numbers for "correct" and "wrong" that turned out to be a genuine
+   methodological bug, not a null result; caught before being reported, not after. Fixed by locating
+   the true point of divergence (the *second* token: "יב" for גיבוש vs. "י" for גיוס) and tracing
+   that. Result: in both models, the correct-root token out-ranks the wrong-root token from layer 1
+   onward, with the gap widening through the network — by the final layer, correct is rank 0 in
+   both models vs. rank 137 (DictaLM) / 53 (Qwen3-8B) for wrong. The wrong root never becomes a
+   serious contender at any depth, in either model.
+5. **[INFERENCE, correlational only — GPT-3.5-Turbo's weights are not accessible]** Checked
+   GPT-3.5-Turbo's own tokenizer (`cl100k_base`, via `tiktoken`) directly: it fragments both roots
+   far more severely than either open model's tokenizer — גיבוש into 6 raw byte-level pieces, גיוס
+   into 5, versus 3 clean subword tokens each for DictaLM/Qwen3. Consistent with, and offering a
+   plausible explanation via, this project's standing finding (`cross_model_root_cause/README.md`)
+   that `cl100k_base` is a poor fit for Hebrew — but this is a correlational observation, not a
+   causal test, since GPT-3.5-Turbo's internals can't be inspected directly.
+
+**Conclusion**: a genuinely Hebrew-specific morphological error type, investigated as far as
+closed-weight access allows. The result is a clean negative on both accessible models — this
+specific root confusion is not a shared Hebrew-LLM vulnerability; it looks model-specific, plausibly
+tied to GPT-3.5-Turbo's own tokenizer. This is the same shape of finding as case 2's generalization
+test, not a contradiction of it: it reinforces, rather than undermines, this project's standing
+position that no single mechanism is shared across all models and cases (§"What's actually
+established" and the reframe below).
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
@@ -318,6 +383,13 @@ effects between sentences rather than a small set of independent causes.
   top of the main contributor sometimes makes the result *worse*, including removing a semantically
   irrelevant boilerplate disclaimer. So case 1 stays a **partial** content-level account, genuinely less
   complete than case 2's, not just a smaller version of the same story.
+- **Case 3 (a genuinely Hebrew-specific error type — root-pattern confusion)**: a clean negative,
+  structurally the same shape as case 2's generalization test. Neither open-weight model this project
+  can inspect reproduces the error, and both strongly prefer the correct root at every stage tested
+  (in-context, zero-context, and at every layer of a logit-lens trace) — this specific confusion looks
+  tied to the one closed-weight model that actually produced it, not a shared vulnerability. Adds a
+  third data point to the standing conclusion: morphological errors in this project keep turning out to
+  be case- or model-specific rather than instances of one shared mechanism.
 
 ## Reframing the goal: from "find the universal cause" to "diagnose, then repair"
 
@@ -510,6 +582,13 @@ unknown, not negative.
 - One real methodological bug (an invalid comparison missing article context) was caught and corrected
   mid-investigation — documented here rather than silently fixed, since it's exactly the kind of error
   this write-up is trying to avoid making elsewhere without catching it.
+- A second real methodological bug, same discipline applied: case 3's first logit-lens pass compared
+  two continuations' "first tokens," which turned out to be the identical shared BPE token for both
+  roots — caught from the suspicious identical numbers it produced, fixed to compare the true
+  divergence point, before being reported rather than after.
+- Case 3's GPT-3.5-Turbo tokenizer check is correlational only — that model's internals aren't
+  accessible, so the fragmentation finding (6 vs. 3 pieces) explains a plausible mechanism, it doesn't
+  prove one.
 
 ## File manifest
 
@@ -545,6 +624,7 @@ unknown, not negative.
 | `generalization_articles.json` | The 4 new real articles (Abargil, Touma-Sliman, Wilde, Sharir) used in exp20/exp21, pulled from `thesisdatasets/train_datasets/Correctness/data/benchmark/combined.csv` |
 | `article_73088.txt` | Full source article (Sarah Kafri, Wikipedia) used in case 2 |
 | `article_9806.txt` | Full source article (Chaim Walder, Wikipedia) used in the second (negative) reproduction attempt |
+| `exp29_root_confusion_case3.py` | **Case 3**: Hebrew root-pattern confusion (לגבש → גיוס, GPT-3.5-Turbo) — reproduction attempt, minimal-pair scoring, zero-context control, and a (bug-fixed) logit-lens trace on both open-weight models; clean negative on both |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 

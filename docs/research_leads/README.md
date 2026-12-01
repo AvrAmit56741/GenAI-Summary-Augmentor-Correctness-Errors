@@ -272,31 +272,36 @@ left sitting in the catalog:
   strategy alone already fix a given cataloged error?) belongs before attributing that error to a
   representational or tokenization cause.
 
-### 2.4 A third causal category the literature surfaced, not yet diagnosed here: entity-swap/retrieval-binding failures
+### 2.4 A third error category, diagnosed — corrected to stay Hebrew-morphology-specific
 
-Case 1 (negation deletion) and case 2 (gender/number agreement) are the only two errors fully
-diagnosed so far (§1.2, §1.3) — but §1.1's cross-model catalog shows entity/referent swaps are also a
-real, recurring error category in this project's data, and the broader literature pull surfaced methods
-specifically suited to it that neither ROME nor the circuits paper (the two methods this project has
-used/considered so far) are a close match for:
+**Correction, recorded rather than silently fixed**: this section originally proposed
+entity-swap/retrieval-binding failures (e.g. a model confusing "the Metropolitan Police" with
+"Manchester Metropolitan Police") as the third category. The user correctly caught that this is
+**not Hebrew-specific** — generic entity-attractor confusion happens identically in any language
+and doesn't engage Hebrew morphology at all, the actual subject of this research thread. That line
+was dropped before any model was run on it. Induction Heads, "Do I Know This Entity?", and ReDeEP
+(the three papers proposed for it) remain genuinely useful methods for a *separate*,
+entity-swap-focused investigation — just not this one.
 
-- **Induction Heads**: a generalized `[A][B]...[A]→[B]` pattern-completion circuit gives a distinct,
-  testable hypothesis for entity-swap errors — the model attending to a similar-but-wrong earlier
-  mention and copying its gender/number — separable from this project's existing frequency-bias and
-  attractor-interference hypotheses (both already ruled out for case 2, §1.3) by checking whether
-  attention points to a real wrong span in the source, versus nowhere useful at all.
-- **"Do I Know This Entity?"** (SAE-based known/unknown-entity latents): a closer methodological match
-  than ROME for this specific error type — uses two naturally-contrasting real prompts rather than
-  synthetic noise injection, and offers a second hypothesis (an "entity-uncertain" retrieval signal
-  misfiring) directly testable if comparable latents exist or can be built for Hebrew.
-- **ReDeEP**: a concrete mechanistic framing — did the model fail to retain the correct source-document
-  signal ("Copying Heads"), or did it default to an internal parametric guess ("Knowledge FFNs")? — with
-  a reusable, threshold-gated per-token intervention design, directly applicable once an entity-swap
-  case is diagnosed this way.
+**What replaces it**: `hebrew_root_pattern_confusion` — a category already named in this project's
+own taxonomy (`representation_geometry_pilot/dataset.py`) but never causally traced until now.
+Full write-up: [`causal_tracing_pilot/README.md`, §"Case 3"](causal_tracing_pilot/README.md). A
+real GPT-3.5-Turbo error confuses two unrelated triliteral roots — לגבש (ג-ב-ש, "to formulate") and
+גיוס (ג-י-ס, "recruitment") — same בניין, same pattern, confused purely because they share letters
+and sound similar. No analog in a concatenative language; genuinely about Hebrew's root-and-template
+morphology.
 
-**Status**: this is a literature-identified gap, not yet a result — no entity-swap case in this
-project's catalog has been put through causal tracing yet. Recorded here as a third open diagnosis
-track, parallel to §1.2/§1.3, before it can produce its own repair.
+**Result: a clean negative, the same shape as case 2's generalization test.** GPT-3.5-Turbo is
+closed-weight, so this was tested on the two open-weight models this project can inspect
+(DictaLM-3.0, Qwen3-8B): neither reproduces the error, and both strongly prefer the correct root at
+every stage tested — in the article's context (+7 to +10 log-prob points), with zero context at all
+(+8.6 to +13.5 points), and at every single layer of a logit-lens trace (correct out-ranks wrong from
+layer 1 onward in both models). A correlational check (GPT-3.5-Turbo's own `cl100k_base` tokenizer,
+inspected directly via `tiktoken` since weights aren't accessible) found it fragments both roots far
+more severely than either open model's tokenizer (6–5 raw pieces vs. 3 clean subword tokens) — a
+plausible explanation, not a proof, for why this looks like a model-specific quirk rather than a
+shared Hebrew-LLM vulnerability. This adds a third data point to §1.6's standing conclusion: no
+single mechanism recurs across cases or models.
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
@@ -316,8 +321,9 @@ track, parallel to §1.2/§1.3, before it can produce its own repair.
    case the way the case 2 *diagnosis* was.
 6. Upgrade §2.1's single mean-difference steering vector into an ACT-style adaptively-scaled,
    per-category set, once more than one error family has labeled data (§2.3).
-7. Diagnose a real cataloged entity-swap error (§2.4) via the induction-head / SAE-latent / ReDeEP
-   framings — a new causal track, not yet started.
+7. ~~Diagnose a real cataloged Hebrew-morphology-specific third error type.~~ **Done (§2.4)** —
+   root-pattern confusion, a clean negative on both open-weight models (model-specific, not a shared
+   vulnerability).
 8. Test CCL-XCoT's early-vs-mid-layer localization prediction directly against this project's own
    case 1/case 2 activation-patching sweeps (§2.3) — the two don't obviously agree and that tension is
    unexamined.
@@ -439,10 +445,10 @@ piloted (causal tracing, activation patching, content isolation, DoLa decoding).
   "Copying Heads" fail to retain the correct retrieved content; a detector decoupling these two signals
   beats prior baselines, and a gated per-token intervention (amplify Copying Heads / dampen Knowledge
   FFNs only above a threshold) measurably improves truthfulness without retraining.
-- **Relevance here:** A concrete mechanistic framing for this project's entity-swap error family in
-  particular — did the model fail to retain the correct source-document signal (Copying Heads), or did
-  it default to an internal parametric guess (Knowledge FFNs)? Its threshold-gated, per-token
-  intervention design is directly reusable.
+- **Relevance here:** Not directly applicable to this project's Hebrew-morphology focus — its target
+  phenomenon (retrieval vs. parametric-default failures on entities/facts) is the cross-lingual
+  entity-attractor category this project explicitly excluded (§2.4). Would be directly useful for a
+  separate, non-morphology factual-error investigation.
 
 ### Do I Know This Entity? Knowledge Awareness and Hallucinations in Language Models (ICLR 2025, arXiv:2411.14257)
 - **What it found:** Using sparse autoencoders on Gemma 2, finds dedicated "known-entity" and
@@ -450,10 +456,9 @@ piloted (causal tracing, activation patching, content isolation, DoLa decoding).
   toward the unknown-entity direction converts confident hallucination into correct refusal (and vice
   versa); activation-patching a known entity's middle-layer representation into an unknown-entity's
   forward pass recovers correct behavior.
-- **Relevance here:** A closer methodological match than ROME for this project's planned
-  entity-swap-error patching (two naturally-contrasting real prompts rather than noise injection), and
-  offers a second causal hypothesis for entity-swap errors — an "entity-uncertain" retrieval signal
-  misfiring — worth testing in Hebrew if comparable latents exist or can be built.
+- **Relevance here:** Same exclusion as ReDeEP above — its "known/unknown entity" framing is the
+  cross-lingual entity-attractor category this project's Hebrew-morphology focus explicitly excludes
+  (§2.4), not a tool for diagnosing gender/number/root-pattern errors.
 
 ### Interpretability of LLM Deception: Universal Motif (ICLR 2025)
 - **What it found:** Across 20 chat models, lying capability is mediated by a universal three-stage
@@ -469,10 +474,11 @@ piloted (causal tracing, activation patching, content isolation, DoLa decoding).
 - **What it found:** "Induction heads" — a two-attention-head circuit implementing
   `[A][B]...[A]→[B]` pattern completion — form at the same training step as a sharp jump in
   in-context-learning ability, with evidence they underlie most in-context learning generally.
-- **Relevance here:** A distinct, testable hypothesis for this project's entity-swap/pronoun-confusion
-  errors — a generalized induction head attending to a similar-but-wrong earlier mention and copying
-  its gender/number — separable from frequency-bias or parametric-default accounts by checking whether
-  attention points to a wrong real span in the source or nowhere useful at all.
+- **Relevance here:** Partially applicable — a generalized induction head attending to a
+  similar-but-wrong earlier mention could in principle explain the *filler* half of a construct-state
+  morphological error (see case 3, `causal_tracing_pilot/README.md`), separable from frequency-bias or
+  parametric-default accounts. Its most direct application (entity/pronoun-swap errors specifically)
+  is the cross-lingual category this project's Hebrew-morphology focus excludes (§2.4).
 
 ### Do Llamas Work in English? On the Latent Language of Multilingual Transformers (arXiv:2402.10588)
 - **What it found:** Tracking Llama-2's intermediate representations with the logit lens across
@@ -877,7 +883,7 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Research lead | Folder | What it covers |
 |---|---|---|
 | Cross-model root cause | `cross_model_root_cause/` | §1.1, §1.4 — correlational + causal tokenization analysis across 14 models |
-| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2 — case 1 & 2 full diagnosis, generalization test, DoLa repair test |
+| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.4 — case 1, 2 & 3 full diagnosis, generalization test, DoLa repair test |
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |
