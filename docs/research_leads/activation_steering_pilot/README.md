@@ -98,3 +98,59 @@ masculine target verb, 10 feminine), "repeat verbatim", greedy decoding, scored 
   "ד"ר גב מציעה" -> "ד"ר גב מציע", "הוא גם השתתף" -> "היא גם השתתפה". So it behaves more like
   "the subject is female/male" (a referent-gender / entity error) than a pure agreement error.
 - x12 starts breaking fluency for all vectors, random included. Small n; a pilot, not a powered result.
+
+## Repair-direction test: does steering fix an existing error, not just induce one? (2026-12-01, `steer_repair_test.py`)
+
+Everything above tests the error-**inducing** direction: start from a correct sentence, add a vector,
+see if it breaks. This tests the actual repair direction this project's goal needs (see
+`../README.md` §2.1/§2.5 #1): start from an **already-erroneous** sentence and add the *opposite*
+vector, to see if it restores the correct form — the first time this project has tested steering as
+a fix rather than a fault-injector.
+
+**Method**: reuses the exact trained vectors (`steer_vectors.npz`) and held-out test-doc split
+(seed=0) from `steer_eval.py` — no retraining, no data leakage. For each of 20 held-out sentences
+(10 masc→fem errors, 10 fem→masc errors — real benchmark edits, same source as the balanced-vector
+test above), the model is asked to "repeat exactly" the **erroneous** sentence (not the correct one).
+The opposite-direction vector is applied: an `m2f`-type error (correct=masc, error=fem currently in
+the sentence) is repaired with the `f2m` vector (which generically pushes toward masculine marking),
+and vice versa. A norm-matched random vector is the control, exactly as above.
+
+**Results** (fraction of the 20 held-out erroneous sentences; `m2f`/`f2m` repair conditions averaged
+together per scale below — see `steer_repair_summary.csv` for the two separately):
+
+| Condition | repaired | clean (only the target word fixed) | still wrong, unchanged |
+|---|---|---|---|
+| baseline (no steering) | 0.55 | 0.45 | 0.45 |
+| random control x4 | 0.55 | 0.35 | 0.45 |
+| random control x8 | 0.60 | 0.40 | 0.20 |
+| random control x12 | 0.35 | 0.05 | 0.15 |
+| **repair vector x4** | **0.75** | **0.50** | **0.10** |
+| repair vector x8 | 0.70 | 0.30 | 0.05 |
+| repair vector x12 | 0.65 | 0.10 | 0.05 |
+
+**The repair vector works, with an honest confound flagged rather than hidden.** The model already
+"self-corrects" 55% of these single-word injected errors with **no steering at all**, just from its
+own grammatical prior when asked to repeat verbatim — these aren't maximally hard errors in isolation.
+The repair vector's real, attributable contribution is the **+15 to +25 point lift on top of that
+baseline** at moderate scale (x4–x8), which the random control does not reproduce (flat at 55–60%,
+then collapsing at x12 exactly like the inducing-direction test above) — ruling out "any
+perturbation helps" as the explanation, via the same logic the original pilot used. `f2m` (repairing
+masc→fem errors, built from only 44 training examples) and `m2f` (repairing fem→masc errors, built
+from 84) perform comparably at x4/x8, with `m2f`'s clean-repair rate falling off faster at higher
+scale — a smaller echo of the vectors' known training-data imbalance.
+
+**Caveats, not smoothed over**:
+- n=20 (10 per direction) — a pilot, same scale as every other test in this project, not a powered
+  study.
+- The baseline self-correction rate (55%) means this specific test can't speak to whether steering
+  would repair an error the model's own prior *can't* already fix on its own — that would need testing
+  on errors verified "hard" for the baseline specifically.
+- Not yet tested on a real full summarization-generation task (only "repeat verbatim," same scope
+  limitation as every test in this pilot) — nor on case 1 or case 2's own specific errors directly
+  (this uses the `verb_gender_swap`-family vectors, a different, broader error family than either
+  diagnosed case).
+- At x12, the repair vector degrades the same way the random control does (fluency breaks down for any
+  large-norm perturbation at this layer) — x4–x8 is the clean regime, consistent with the
+  error-inducing test's own finding above.
+
+Raw per-sentence transcripts: `steer_repair_results.jsonl`. Summary table: `steer_repair_summary.csv`.

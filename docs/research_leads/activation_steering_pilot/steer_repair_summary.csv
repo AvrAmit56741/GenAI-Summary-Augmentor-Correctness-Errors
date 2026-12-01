@@ -1,0 +1,11 @@
+cond,repaired,clean_repair,unchanged_wrong
+baseline,0.55,0.45,0.45
+random x12,0.35,0.05,0.15
+random x4,0.55,0.35,0.45
+random x8,0.6,0.4,0.2
+repair(f2m) x12,0.8,0.2,0.1
+repair(f2m) x4,0.8,0.6,0.1
+repair(f2m) x8,0.7,0.4,0.1
+repair(m2f) x12,0.5,0.0,0.0
+repair(m2f) x4,0.7,0.4,0.1
+repair(m2f) x8,0.7,0.2,0.0

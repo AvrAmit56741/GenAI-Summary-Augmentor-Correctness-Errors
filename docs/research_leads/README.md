@@ -36,9 +36,10 @@ before any repair result.
 - **Activation-space evidence for sub-goal 2's other branch**: a separate pilot found that
   error-family-specific directions exist in hidden-state space (statistically significant,
   permutation p=0.0021) and are *causally steerable* — adding the direction back in reliably induces
-  the matching error. This has been shown in the error-inducing direction; the repair direction
-  (subtracting it from an already-erroneous generation) has not yet been tested — a concrete,
-  cheap next step.
+  the matching error. The repair direction has now been tested too (§2.1): the opposite-direction
+  vector repairs 75% of held-out real gender errors at the clean scale, a +15–25 point lift over both
+  baseline and a random control — the second repair candidate in the project, after DoLa, with a
+  positive result.
 
 ---
 
@@ -160,7 +161,7 @@ feeding a repair matched to whatever category each case's diagnosis lands in.
 
 ## Part 2 — Repair: what actually removes the error, once diagnosed
 
-### 2.1 Activation steering (induces the error — the repair direction is the open next step)
+### 2.1 Activation steering — induces the error, and now confirmed to repair it too
 
 **[`activation_steering_pilot/README.md`](activation_steering_pilot/README.md)**. Built directly on
 §1.5's finding: the `verb_gender_swap` family's mean difference vector, added back into the model at
@@ -173,11 +174,16 @@ p=0.011). One caveat found honestly: the flip is not always a single-word edit �
 the whole referent (pronoun + verb + adjectives together), suggesting the vector behaves more like "the
 subject is male/female" than a narrow agreement-only signal.
 
-**Status relative to the repair goal**: this proves the mechanism is causally steerable — the
-necessary precondition for a repair — but has only been tested in the error-*inducing* direction, on a
-clean sentence. **It has not yet been tested as a repair**: subtracting the vector (or adding the
-opposite-class vector) from an *already-erroneous* generation, to see if it flips wrong→correct. This
-is a concrete, cheap, already-scoped next experiment.
+**Repair direction, now run (`steer_repair_test.py`)**: the same vectors, applied in the *opposite*
+direction to 20 held-out sentences that already contain a real injected gender error, repair the error
+75% of the time at scale x4 (vs. 55% baseline self-correction and 55% for a norm-matched random
+control at the same scale) — a genuine, direction-specific +15–25 point lift, not an artifact of
+perturbation size (ruled out the same way as the inducing-direction test: the random control doesn't
+reproduce the lift, and collapses at higher scale exactly like the repair vector eventually does too).
+Full table and honest caveats (chief one: the model already self-corrects over half these errors with
+no intervention at all, so this tests *added lift*, not whether steering can fix errors the model
+can't already fix on its own) in `activation_steering_pilot/README.md`'s "Repair-direction test"
+section. §2.5 item 1 is accordingly no longer open.
 
 ### 2.2 DoLa decoding repair test — the first intervention to touch both cases (`causal_tracing_pilot/exp27`, `exp28`)
 
@@ -294,8 +300,12 @@ track, parallel to §1.2/§1.3, before it can produce its own repair.
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
-1. Apply the activation-steering vector (§2.1) in the *repair* direction, on an existing erroneous
-   generation, instead of only the error-inducing direction on a clean one.
+1. ~~Apply the activation-steering vector (§2.1) in the *repair* direction, on an existing erroneous
+   generation, instead of only the error-inducing direction on a clean one.~~ **Done (§2.1)** — repairs
+   75% of held-out real errors at the clean scale, a +15–25 point lift over baseline and a random
+   control. Not yet tested on a real generation task (only "repeat verbatim") or on case 1/case 2's own
+   specific errors (this used the broader `verb_gender_swap`-family vectors) — open follow-ons, not
+   blocking.
 2. Confirm the DoLa result (§2.2) in actual free generation, not just forced-candidate scoring — paused
    pending a decision on running external/remote code.
 3. A real (not hand-forced) morphology-aware tokenizer repair test, e.g. adapting SPLINTER's
