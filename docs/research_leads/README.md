@@ -54,8 +54,12 @@ before any repair result.
   the first case with a mechanism that plausibly generalizes — a real, confirmed frequency prior
   toward generic subjects, only barely overcome by context, with one model (Qwen3-8B) still
   favoring the wrong option at the actual token-level decision point even though its full-phrase
-  score looks fine. Coverage is still thin: 2 of 7 known Hebrew-morphology error families diagnosed
-  so far (§2.4's inventory table).
+  score looks fine.
+- **A fifth case (§2.4c, noun gender swap) is the cleanest negative in the project** — every
+  measurement, in-context, zero-context, and at the final-layer token level in both models, favors
+  the correct form with no competing signal anywhere. Coverage: 3 of 7 known Hebrew-morphology
+  error families diagnosed so far (§2.4's inventory table) — two clean negatives, one plausibly
+  generalizing mechanism.
 
 ---
 
@@ -333,7 +337,7 @@ diagnoses so far:
 | Category | Real examples available | Status |
 |---|---|---|
 | verb_gender_swap | 10 | Diagnosed once (case 2) — complete for one article, doesn't generalize |
-| noun_gender_swap | 7 | Untouched |
+| noun_gender_swap | 7 | Diagnosed once (case 5) — clean negative, strongest "no shared vulnerability" result so far |
 | homographic_gender_errors | 3 | Untouched |
 | hebrew_root_pattern_confusion | 2 | Diagnosed once (case 3) — negative, doesn't reproduce |
 | verb_template_agency_reversal | 2 | Untouched (binyan/voice-related) |
@@ -362,6 +366,22 @@ context-driven correction, and whether that correction survives all the way to t
 decision) looks like it could plausibly generalize to other construct-state subjects — not proven
 for GPT-3.5-Turbo specifically, but a real step up from "one-off, non-generalizing" (case 2) or "no
 error to explain" (case 3).
+
+### 2.4c A fifth case: the cleanest negative yet (noun gender swap)
+
+Full write-up: [`causal_tracing_pilot/README.md`, §"Case 5"](causal_tracing_pilot/README.md). A
+gpt-oss-20B error on a real Holocaust-survivor feature article: the premise says she met "her
+husband" (בעלה); the generated summary says he "became her wife" (בעלתה) — a single inserted letter
+(ת) reversing a real person's gender identity. The cleanest minimal pair in the project: one word,
+one consonant, possessive suffix held fixed on both sides.
+
+**Result: the strongest "not a shared vulnerability" finding so far.** Unlike case 4, there is no
+competing frequency bias anywhere — the correct form wins in the article's context (DictaLM +17.4,
+Qwen3-8B +12.1), with **no article content at all** (+16.1, +8.5), and — after a brief,
+fully-resolved wobble in mid-network layers — at the token-level decision point in the final layer
+of **both** models (rank 0 vs. 6, both models; unlike case 4, where Qwen3-8B's wrong option was
+still ahead even at its final layer). gpt-oss-20B's real error looks like an idiosyncratic mistake
+specific to that one model, not a risk either accessible model carries at any stage tested.
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
@@ -945,7 +965,7 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Research lead | Folder | What it covers |
 |---|---|---|
 | Cross-model root cause | `cross_model_root_cause/` | §1.1, §1.4 — correlational + causal tokenization analysis across 14 models |
-| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b — cases 1-4 diagnosis, generalization test, DoLa + prompt-side repair tests |
+| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c — cases 1-5 diagnosis, generalization test, DoLa + prompt-side repair tests |
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |

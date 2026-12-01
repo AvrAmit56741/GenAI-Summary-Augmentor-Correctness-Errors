@@ -392,6 +392,44 @@ accessible), and both accessible models' real behavior was to avoid the decision
 than resolve it either way — but this is the first case in the project with a mechanism that looks
 like it could generalize beyond one article, rather than one already shown not to.
 
+## Case 5 — noun gender swap (בעלה → בעלתה, "her husband" → "her wife", gpt-oss-20B)
+
+Closes a fourth gap from the Hebrew-morphology-category inventory in `../README.md`
+(`noun_gender_swap`, n=7 real examples in the taxonomy, never causally traced). Found directly via
+`thesisdatasets/error_finder/finder_20250920_211710_50_100_ollama_gpt-oss-20b_summaries_gemini_finder.json`
+(no new screening pass needed — already catalogued). Script: `exp32_noun_gender_swap_case5.py`.
+
+**The real error**: the premise (an Israel_Hayom feature on Holocaust survivor Iren Bracha) says
+she met "**בעלה** גיארג מתיאש לוי" — her **husband** (בעלה = masc. base noun בעל + fem.
+possessive suffix ה). gpt-oss-20B's generated summary instead says Giorgy "הפך **לבעלתה**" — became
+her **wife** (בעלתה = the noun's feminine construct form בעלת + the *same* possessive suffix ה). A
+single inserted letter (ת) reverses a real person's gender identity — the cleanest possible minimal
+pair in this project: one word, one consonant, possessive suffix held fixed on both sides.
+
+gpt-oss-20B is nominally open-weight but, at 20B parameters, exceeds this project's established
+local compute envelope — so this follows the same method as cases 3/4 (test on DictaLM-3.0,
+Qwen3-8B):
+
+1. **[REPRODUCED] H0** — DictaLM-3.0 generates the correct form ("...שם הכירה את בעלה גיארג מתיאש
+   לוי") with no error at all. Qwen3-8B omits the fact entirely — the same avoidance pattern seen
+   in cases 2 and 4.
+2. **[REPRODUCED] H1** — in the article's context, both models strongly prefer the correct form:
+   DictaLM +17.42, Qwen3-8B +12.10. Not remotely close.
+3. **[REPRODUCED] H2** — unlike case 4, the zero-context control shows **no** competing frequency
+   bias toward the error at all: the correct form wins even with no article content (DictaLM +16.11,
+   Qwen3-8B +8.53). "בעלתה" has essentially no support anywhere, in or out of context.
+4. **[REPRODUCED] H3** — a logit-lens trace at the point of divergence shows a brief wobble (the
+   wrong token out-ranks correct in several mid-network layers, for both models) that fully resolves
+   in favor of correct by the final layer in **both** models (DictaLM: rank 0 vs. 6; Qwen3-8B: rank
+   0 vs. 6) — unlike case 4's Qwen3-8B result, where the wrong option was still ahead at the final
+   layer.
+
+**Conclusion: the strongest "not a shared vulnerability" result in the project so far.** Every
+single measurement — in-context, zero-context, and the eventual token-level resolution in both
+models — favors the correct form, with no competing signal anywhere. gpt-oss-20B's specific error
+looks like an idiosyncratic mistake of that one model, not something either accessible model is at
+any real risk of. A clean negative, in the same family as case 3, but even more decisive.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
@@ -447,6 +485,11 @@ effects between sentences rather than a small set of independent causes.
   — determines whether the error happens. One model (Qwen3-8B) shows exactly this failure mode at
   the token level even while its full-phrase score looks fine. Not proof for GPT-3.5-Turbo's actual
   error, but the most complete candidate mechanism in the project so far.
+- **Case 5 (noun gender swap, בעלה/בעלתה) is the project's cleanest negative yet.** Unlike case 4,
+  there is no competing frequency bias at all — the correct form wins in-context, zero-context, and
+  at the final-layer token level in both models, with only a brief, fully-resolved mid-network
+  wobble. gpt-oss-20B's real error looks like an idiosyncratic fluke of that one model, not a risk
+  either accessible model shares.
 
 ## Reframing the goal: from "find the universal cause" to "diagnose, then repair"
 
@@ -714,6 +757,7 @@ only one is what the number above literally measures.
 | `article_9806.txt` | Full source article (Chaim Walder, Wikipedia) used in the second (negative) reproduction attempt |
 | `exp29_root_confusion_case3.py` | **Case 3**: Hebrew root-pattern confusion (לגבש → גיוס, GPT-3.5-Turbo) — reproduction attempt, minimal-pair scoring, zero-context control, and a (bug-fixed) logit-lens trace on both open-weight models; clean negative on both |
 | `exp31_construct_state_case4.py` | **Case 4**: construct-state (סמיכות) subject simplification, same article as case 3 — reproduction attempt, minimal-pair scoring, zero-context control (confirms a real frequency prior, unlike case 2's), and a logit-lens trace revealing a token-level vs. full-phrase discrepancy specific to Qwen3-8B |
+| `exp32_noun_gender_swap_case5.py` | **Case 5**: noun gender swap (בעלה → בעלתה, gpt-oss-20B) — one-word, one-consonant minimal pair; clean negative on both open-weight models at every measurement (in-context, zero-context, final-layer token level) |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 | `exp30_prompt_repair_case2.py` | **Prompt-side repair test, run**: four summarization-instruction variants on case 2's baseline, no content/model changes — generic gender hint does nothing (+0.01), naming the subject + a correct-form example gives the largest single-lever effect tested on case 2 (+1.77 shift); free generation sidesteps the risky verb rather than resolving it (see write-up above) |
