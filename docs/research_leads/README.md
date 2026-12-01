@@ -62,8 +62,13 @@ before any repair result.
   confirmed, context-free frequency bias toward the error forms exists (like case 4), but it is
   fully overridden once article context and the real single-token decision point are considered
   (like case 5) — and directly rules out a tokenizer-boundary explanation for this specific error.
-  Coverage: 4 of 7 known Hebrew-morphology error families diagnosed so far (§2.4's inventory
-  table) — three clean negatives, one plausibly generalizing mechanism.
+- **A seventh case (§2.4e, verb-template/בניין agency reversal) is a fourth clean negative**,
+  closest in shape to case 5's — no confirmed context-free bias, correct wins at the real
+  single-token decision point in both models — but with a longer, more pronounced mid-network
+  "wrong option temporarily ahead" wobble in Qwen3-8B than any earlier case showed, though it still
+  fully resolves by the final layers. Coverage: 5 of 7 known Hebrew-morphology error families
+  diagnosed so far (§2.4's inventory table) — four clean negatives, one plausibly generalizing
+  mechanism. Only `morphological_connective_confusion` (n=1) remains untouched.
 
 ---
 
@@ -344,7 +349,7 @@ diagnoses so far:
 | noun_gender_swap | 7 | Diagnosed once (case 5) — clean negative, strongest "no shared vulnerability" result so far |
 | homographic_gender_errors | 3 | Diagnosed once (case 6) — negative, but a real latent frequency bias is overridden by context |
 | hebrew_root_pattern_confusion | 2 | Diagnosed once (case 3) — negative, doesn't reproduce |
-| verb_template_agency_reversal | 2 | Untouched (binyan/voice-related) |
+| verb_template_agency_reversal | 2 | Diagnosed once (case 7) — negative, but Qwen3-8B shows a sustained mid-network wobble |
 | construct_state_confusion | 2 | Diagnosed once (case 4, below) |
 | morphological_connective_confusion | 1 | Untouched |
 
@@ -405,6 +410,25 @@ including the actual single-token decision point real decoding faces (unlike cas
 competing bias existed at all). Also a concrete negative for the repair literature: since this
 error is not tokenizer-boundary-driven, a SPLINTER-style tokenizer-side fix would not obviously
 help here even though a related mechanism worked for case 1.
+
+### 2.4e A seventh case: verb-template (בניין) agency reversal (חשף → נחשף)
+
+Full write-up: [`causal_tracing_pilot/README.md`, §"Case 7"](causal_tracing_pilot/README.md). A
+GPT-3.5-Turbo error on a celebrity-scandal roundup: the source says Schechter "חשף את ישבנו"
+(exposed his own backside, active בניין פָּעַל); the generated summary says he "נחשף בפרובוקציה"
+(was exposed, passive בניין נפעל) — same root, different verb template, reversing him from
+provocateur to victim. The project's first *binyan*-level case (distinct from case 3's
+different-root confusion).
+
+**Result: a fourth clean negative, structurally closest to case 5's.** Neither model commits to
+either voice in free generation (both sidestep the risky verb). Unlike cases 4 and 6, there is no
+confirmed context-free bias toward the error form in either model (zero-context control: both
+models slightly favor correct). The real single-token decision point (a clean verb-only minimal
+pair, not just the confounded full-phrase comparison) favors correct in both models. The one
+notable wrinkle: Qwen3-8B's logit-lens trace shows the wrong (passive) option decisively ahead for
+a sustained ~16-layer mid-network stretch before correct pulls ahead for good — a longer-lived
+version of case 5/6's brief wobble, though unlike case 4 it still fully resolves by the final
+layers.
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
@@ -988,7 +1012,7 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Research lead | Folder | What it covers |
 |---|---|---|
 | Cross-model root cause | `cross_model_root_cause/` | §1.1, §1.4 — correlational + causal tokenization analysis across 14 models |
-| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d — cases 1-6 diagnosis, generalization test, DoLa + prompt-side repair tests |
+| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d, §2.4e — cases 1-7 diagnosis, generalization test, DoLa + prompt-side repair tests |
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |

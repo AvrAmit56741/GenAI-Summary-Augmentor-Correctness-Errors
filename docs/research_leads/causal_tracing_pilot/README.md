@@ -489,6 +489,60 @@ a useful negative for the repair literature: this specific error is **not** a to
 problem, so a SPLINTER-style tokenizer-side fix would not obviously help it even though it worked for
 case 1's different (genuinely boundary-driven) mechanism.
 
+## Case 7 — verb-template agency reversal (חשף → נחשף, "he exposed" → "he was exposed")
+
+Closes the sixth of seven gaps from the Hebrew-morphology-category inventory in `../README.md`
+(`verb_template_agency_reversal`, n=2 real examples in the taxonomy, never causally traced). Found
+via `thesisdatasets/error_finder/finder_20250729_214949_10_25_gpt3.5_summaries_gemini_finder.json`
+(index 10, doc_id `celebrities-7916308`, Israel_Hayom). Script:
+`exp34_binyan_reversal_case7.py`.
+
+**The real error**: the source says "שכטר חשף את ישבנו בפני קהל של 20,000 בני נוער בהופעה" —
+Schechter **exposed** his backside (חשף, root ח-ש-ף, בניין פָּעַל/paal — active voice, Schechter
+is the agent). GPT-3.5-Turbo's generated summary instead says "עפר שכטר **נחשף** בפרובוקציה...
+ונחקר במשטרה" — Schechter **was exposed** (נחשף, the identical root, בניין נפעל/nifal —
+passive/reflexive voice, Schechter is the patient). The root is held perfectly fixed; only the
+בניין (verb template) changes, and that alone reverses who did what to whom — this is the
+project's first *binyan*-level case, distinct from case 3's root confusion (different roots, same
+template) and from the gender-suffix cases. The dataset's own error-finder LLM flagged this as
+something English marks syntactically ("he exposed" vs. "he was exposed") rather than through an
+internal change to the verb's own form — i.e. genuinely morphology-internal, with no clean
+concatenative-language analog.
+
+1. **[REPRODUCED] H0** — neither model commits to either voice. DictaLM-3.0 omits Schechter's
+   story entirely from its (shorter, selective) summary. Qwen3-8B mentions Schechter by name but
+   describes him only as "known as the bad boy," sidestepping the risky verb altogether — the same
+   avoidance pattern as cases 2, 4, 5, and 6.
+2. **[REPRODUCED] H1** — in the article's context, comparing the two real attested continuations
+   verbatim, correct wins by a huge margin in both models (DictaLM +45.04, Qwen3-8B +35.36) — though
+   this comparison is confounded by the rest of each continuation differing, not just the verb.
+3. **[REPRODUCED] H1b** — a cleaner, verb-only minimal pair at the same position (just " חשף" vs.
+   " נחשף", holding everything else fixed) still gives a clear, unconfounded preference for correct
+   in both models: DictaLM +9.24, Qwen3-8B +4.97.
+4. **[REPRODUCED] H2** — the zero-context control (no article at all) shows no real competing bias
+   toward the passive form in either model: DictaLM +1.94, Qwen3-8B +0.52 — both small but in favor
+   of the correct active form. Unlike cases 4 and 6, there isn't even a context-free frequency
+   edge for the error form here.
+5. **[REPRODUCED, with a notable mid-network wobble] H3** — a logit-lens trace at the point of
+   divergence (token 0: " חש" vs. " נ") shows, for DictaLM, correct overtaking wrong by around layer
+   19-20 and holding the lead cleanly through the final layer. For Qwen3-8B the picture is less
+   clean: the wrong (passive) token clearly out-ranks correct for an extended stretch — roughly
+   layers 6 through 21, with wrong's rank often tens of thousands of places better than correct's —
+   before the two converge around layer 22-25 and correct decisively pulls ahead for the rest of the
+   network, finishing at rank 0 vs. 6-140 in the last three layers. This is a longer, more
+   pronounced mid-network wobble than cases 5 or 6 showed, though — unlike case 4's Qwen3-8B
+   result — it does fully resolve by the end.
+
+**Conclusion: a fourth clean negative, with Qwen3-8B's mid-network trace as the one genuinely
+interesting wrinkle.** Neither model reproduces the error, and the real single-token decision
+point (H1b) and the zero-context control (H2) both favor the correct active form in both models,
+with no confirmed frequency bias toward the error anywhere — closer to case 5's pattern than case
+4's or 6's. But Qwen3-8B's logit-lens trace shows the passive candidate winning decisively for a
+sustained ~16-layer stretch in the middle of the network before the final layers correct course —
+a more dramatic version of the "temporary wrong-answer lead that resolves" pattern seen in case 5,
+worth keeping in mind if a future case ever finds a *persistent* version of it in a model this
+project can actually inspect.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
@@ -556,6 +610,13 @@ effects between sentences rather than a small set of independent causes.
   a tokenizer-boundary explanation directly: the correct name is a single dedicated vocabulary
   token in both models, not a forced split, so this specific error would not be fixed by a
   tokenizer-side repair the way case 1's error was.
+- **Case 7 (verb-template agency reversal, חשף/נחשף) is closer to case 5's pattern than case 4's
+  or 6's** — no confirmed context-free bias toward the error in either model, and the real
+  single-token decision point favors correct in both. The one new wrinkle: Qwen3-8B's logit-lens
+  trace shows the wrong (passive) option decisively ahead for a sustained ~16-layer mid-network
+  stretch before correct pulls ahead for good in the final third of the network — a longer-lived
+  version of the "temporary wrong lead" wobble than cases 5 or 6 showed, though it still fully
+  resolves, unlike case 4's unresolved Qwen3-8B result.
 
 ## Reframing the goal: from "find the universal cause" to "diagnose, then repair"
 
@@ -825,6 +886,7 @@ only one is what the number above literally measures.
 | `exp31_construct_state_case4.py` | **Case 4**: construct-state (סמיכות) subject simplification, same article as case 3 — reproduction attempt, minimal-pair scoring, zero-context control (confirms a real frequency prior, unlike case 2's), and a logit-lens trace revealing a token-level vs. full-phrase discrepancy specific to Qwen3-8B |
 | `exp32_noun_gender_swap_case5.py` | **Case 5**: noun gender swap (בעלה → בעלתה, gpt-oss-20B) — one-word, one-consonant minimal pair; clean negative on both open-weight models at every measurement (in-context, zero-context, final-layer token level) |
 | `exp33_homographic_shoham_case6.py` | **Case 6**: homographic gender error (שהם → שה / הם, GLM-4.7-Flash and Qwen3-14B both corrupting the same author name) — direct tokenizer-boundary probe (rules out a segmentation artifact), minimal-pair scoring, single-token decision probe, zero-context control (a real frequency prior exists, unlike case 5, but is overridden in-context, unlike case 4), and a logit-lens trace; clean negative on both open-weight models |
+| `exp34_binyan_reversal_case7.py` | **Case 7**: verb-template agency reversal (חשף → נחשף, GPT-3.5-Turbo flipping Schechter from active provocateur to passive victim via a בניין swap on the same root) — real-continuation and verb-only minimal-pair scoring, zero-context control (no confirmed bias, like case 5), and a logit-lens trace revealing a sustained ~16-layer mid-network wobble in Qwen3-8B that fully resolves by the final layers |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 | `exp30_prompt_repair_case2.py` | **Prompt-side repair test, run**: four summarization-instruction variants on case 2's baseline, no content/model changes — generic gender hint does nothing (+0.01), naming the subject + a correct-form example gives the largest single-lever effect tested on case 2 (+1.77 shift); free generation sidesteps the risky verb rather than resolving it (see write-up above) |
