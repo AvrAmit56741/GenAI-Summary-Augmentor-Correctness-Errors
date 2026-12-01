@@ -40,6 +40,16 @@ before any repair result.
   vector repairs 75% of held-out real gender errors at the clean scale, a +15–25 point lift over both
   baseline and a random control — the second repair candidate in the project, after DoLa, with a
   positive result.
+- **Third repair candidate, cheapest and most surprising: prompting works, but only if specific**
+  (§2.3). For case 2, a vague "pay attention to gender" instruction does nothing; naming the subject
+  and the correct word form gives the single largest effect tested on case 2 so far — a
+  non-model-touching, non-content-touching fix. In free generation it sidesteps the risky verb
+  rather than resolving it correctly — still zero errors in the output, but a different mechanism
+  than the score measures.
+- **A third diagnosed case (root-pattern confusion, §2.4) came back a clean negative on both
+  accessible models** — reinforcing, not contradicting, the "no shared mechanism" conclusion (this
+  replaced an earlier mistaken entity-swap framing, corrected explicitly after the user caught that
+  entity-swap isn't Hebrew-specific).
 
 ---
 
@@ -264,8 +274,13 @@ left sitting in the catalog:
   testable against this project's own case 1/case 2 patching sweeps (which so far found effects
   accumulating from the *mid-to-late* layers onward, a potential tension worth checking explicitly
   rather than leaving unexamined).
-- **Prompt-side** (if the cause is in how source content is presented, as in case 2): not yet tested —
-  e.g. prompting the model to state the subject's gender/number explicitly before summarizing.
+- **Prompt-side** (if the cause is in how source content is presented, as in case 2): now tested
+  (`causal_tracing_pilot/exp30_prompt_repair_case2.py`) — a vague "pay attention to gender"
+  instruction does nothing (+0.01 shift); naming the actual subject and giving the correct word form
+  gives the largest single-lever effect tested on case 2 so far (+1.77 shift, flips wrong→correct).
+  Specificity, not just mentioning gender, is what matters. In free generation the model sidesteps
+  the risky verb rather than resolving it correctly — zero errors either way, but a different
+  mechanism than the forced-choice score measures.
   **From the broader pull**: "Faithfulness-Aware Decoding Strategies" is a relevant confound to rule
   out before any of the above — it shows decoding strategy alone (beam search vs. nucleus sampling)
   measurably changes faithfulness with identical weights, so a cheap check (does switching decoding
@@ -315,8 +330,10 @@ single mechanism recurs across cases or models.
    pending a decision on running external/remote code.
 3. A real (not hand-forced) morphology-aware tokenizer repair test, e.g. adapting SPLINTER's
    linearization step to the real fused words found in §1.4.
-4. A prompt-side repair test for case 2's content-density cause specifically, after first ruling out the
-   cheaper decoding-strategy confound (§2.3, Faithfulness-Aware Decoding).
+4. ~~A prompt-side repair test for case 2's content-density cause specifically.~~ **Done (§2.3)** —
+   specific, named, example-grounded prompting gives the largest single-lever effect tested on case 2
+   so far (+1.77 shift); a vague version of the same idea does nothing. Not yet checked against the
+   cheaper decoding-strategy confound (§2.3, Faithfulness-Aware Decoding) as a baseline to beat.
 5. Any repair test's own generalization check — none of the above has been tested on a new, unseen
    case the way the case 2 *diagnosis* was.
 6. Upgrade §2.1's single mean-difference steering vector into an ACT-style adaptively-scaled,

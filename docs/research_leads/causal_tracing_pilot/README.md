@@ -514,7 +514,7 @@ efficiency on Arabic). All four gaps map directly onto this project's two open c
    error — a non-model-touching repair for the one cause category that is neither tokenizer- nor
    activation-based.
 
-Items 1, 2, and 4 have not been run yet. Item 3 has — see below.
+Items 1 and 2 have not been run yet. Items 3 and 4 have — see below.
 
 ### Decoding repair test, run: DoLa flips both cases at once (`exp27_dola_repair_test.py`, `exp28_dola_free_generation_test.py`)
 
@@ -550,6 +550,37 @@ honest caveats, not smoothed over:
 n=2 cases, no generalization test of this repair yet (unlike case 2's *diagnosis*, which was
 generalization-tested and found not to generalize) — this repair's own generalization status is
 unknown, not negative.
+
+### Prompt-side repair test, run: specificity is everything (`exp30_prompt_repair_case2.py`)
+
+**[REPRODUCED]** For case 2's diagnosed cause (content density — four specific paragraphs
+mentioning other people alongside the subject, see above), tested whether changing only the
+*summarization instruction* — no content edits, no model/decoding changes — removes the error.
+Four prompt variants, same full 16-paragraph article and teacher-forced scoring as every baseline
+above:
+
+| Prompt variant | diff (NEG fem − POS plural) | Shift vs. baseline | Result |
+|---|---|---|---|
+| baseline (original instruction) | −0.296 | — | wrong (plural) |
+| generic ("pay attention to gender, ensure agreement") | −0.282 | +0.014 | still wrong |
+| explicit ("the central figure is a woman") | +0.084 | +0.380 | correct, barely |
+| named + example ("Sarah Kafri... עלתה not עלה/עלו") | **+1.469** | **+1.765** | **correct, clearly** |
+
+**Specificity, not just "mentioning gender," is what matters.** A generic instruction to "pay
+attention to gender" does essentially nothing (+0.014) — it's not that prompting can't work, it's
+that a vague version of it doesn't. Naming the actual subject and giving the actual correct word
+form produces the largest effect of any single-lever intervention tested on case 2 so far, larger
+than removing any one of the four causal paragraphs individually (§5 above).
+
+**Free-generation check, with an honest nuance.** Baseline free generation reproduces the error
+exactly ("עלו לארץ ישראל", no "עלתה"). Under the strongest prompt, the model does **not** produce
+"עלתה" either — but it also doesn't produce "עלו." Instead it restructured the sentence to avoid
+the immigration verb construction entirely ("היא עבדה בגננות, השתתפה בפעילות ציבורית..."),
+sidestepping the risky agreement decision rather than resolving it correctly. For the practical
+goal (no error in the output) this still counts as a win, but mechanistically it is a different
+outcome than the forced-choice score measured — the prompt changed what the model chose to *say*,
+not necessarily its underlying preference between the two specific words. Both are worth knowing;
+only one is what the number above literally measures.
 
 ## Honest limitations
 
@@ -627,6 +658,7 @@ unknown, not negative.
 | `exp29_root_confusion_case3.py` | **Case 3**: Hebrew root-pattern confusion (לגבש → גיוס, GPT-3.5-Turbo) — reproduction attempt, minimal-pair scoring, zero-context control, and a (bug-fixed) logit-lens trace on both open-weight models; clean negative on both |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
+| `exp30_prompt_repair_case2.py` | **Prompt-side repair test, run**: four summarization-instruction variants on case 2's baseline, no content/model changes — generic gender hint does nothing (+0.01), naming the subject + a correct-form example gives the largest single-lever effect tested on case 2 (+1.77 shift); free generation sidesteps the risky verb rather than resolving it (see write-up above) |
 
 Models used: `dicta-il/DictaLM-3.0-1.7B-Instruct` and `Qwen/Qwen3-8B`, both local, greedy decoding.
 Corresponding dashboard write-up: ציר הניסויים (research timeline artifact), section 10.
