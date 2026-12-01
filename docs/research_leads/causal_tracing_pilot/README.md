@@ -343,6 +343,55 @@ test, not a contradiction of it: it reinforces, rather than undermines, this pro
 position that no single mechanism is shared across all models and cases (§"What's actually
 established" and the reframe below).
 
+## Case 4 — construct-state (סמיכות) subject simplification (GPT-3.5-Turbo, same article as case 3)
+
+Closes a second gap from the Hebrew-morphology-category inventory in `../README.md`
+(`construct_state_confusion`, n=2 in the project's taxonomy, never causally traced). Found in the
+**same article** as case 3 (doc_id `business-11034367`), so no new screening was needed.
+
+**The real error**: the premise's agent is a construct-state-headed compound subject, "ועדי
+העובדים וההסתדרות" (lit. "committees-of-the-workers and-the-Histadrut" — "ועדי העובדים" is itself
+a construct-state noun phrase bound to its complement) performing "יסגרו וינעלו" (3rd-person
+plural future, "they will close and lock"). The generated summary simplifies this down to the
+generic "העובדים" ("the workers") in present-participle form ("מתכננים לסגור ולנעול," "are
+planning to close and lock") — losing both the construct-state structure and the specific
+leadership-vs-rank-and-file distinction. Script: `exp31_construct_state_case4.py`.
+
+Same method as case 3 (GPT-3.5-Turbo is closed-weight; tested on DictaLM-3.0 and Qwen3-8B using
+GPT-3.5's own real prefix text as context):
+
+1. **[REPRODUCED] H0 — neither model reproduces.** Both omit the gate-closing sentence/fact
+   entirely rather than committing to either phrasing — the same avoidance pattern seen in case 2's
+   prompt-repair free-generation check (§"Prompt-side repair test, run" above).
+2. **[REPRODUCED] H1 — in full article context, both models prefer the correct phrase, but by a
+   modest margin.** DictaLM: +7.14. Qwen3-8B: +3.54 — correct, but thin.
+3. **[REPRODUCED] H2 — zero-context control reveals a real, large, *unfalsified* frequency
+   effect.** Unlike case 2's frequency-weakness hypothesis (which the zero-context test falsified),
+   here the generic/simple subject genuinely dominates with no article content at all: DictaLM
+   −11.42, Qwen3-8B **−45.20** — a massive prior favoring the common short phrase over the rare
+   construct-state compound. Full-article context has to overturn a huge deficit to win at all —
+   for Qwen3-8B, a 48.7-point swing to land a 3.5-point margin. This is a real, confirmed
+   context-independent bias, not a false lead.
+4. **[REPRODUCED] H3 — logit-lens trace surfaces a genuine model difference the full-phrase score
+   alone would have missed.** At the exact single-token decision point (which is what real
+   token-by-token greedy decoding actually faces, unlike the full-phrase sum H1 measures), DictaLM's
+   correct option pulls ahead by the final layers — consistent with its full-phrase result. **Qwen3-8B's
+   wrong option out-ranks the correct one at every layer, including the final one** (rank 893 vs.
+   1622) — the opposite of what its own full-phrase H1 result says. The full-phrase comparison can
+   look fine while the actual decoding-time decision point still favors the error — a real
+   discrepancy between the two measurements, not a contradiction to paper over.
+
+**Conclusion: the most complete, plausible *general* mechanism found in this investigation, short
+of direct proof.** Unlike case 2 (one-off, non-generalizing) and case 3 (no error to explain at
+all), this gives an actual candidate story for *why* construct-state compound subjects get
+simplified: a strong, confirmed, context-independent prior favors the generic short phrase; whether
+in-context processing is strong enough to overcome that prior — and whether it does so specifically
+*at the token-level decision point*, not just in aggregate over the full phrase — determines whether
+the error happens. Still not proof for GPT-3.5-Turbo's actual error (its internals aren't
+accessible), and both accessible models' real behavior was to avoid the decision entirely rather
+than resolve it either way — but this is the first case in the project with a mechanism that looks
+like it could generalize beyond one article, rather than one already shown not to.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
@@ -390,6 +439,14 @@ effects between sentences rather than a small set of independent causes.
   tied to the one closed-weight model that actually produced it, not a shared vulnerability. Adds a
   third data point to the standing conclusion: morphological errors in this project keep turning out to
   be case- or model-specific rather than instances of one shared mechanism.
+- **Case 4 (construct-state subject simplification) breaks that pattern — the first case with a
+  mechanism that plausibly generalizes.** A real, large, context-independent frequency prior favors
+  generic short subjects over rare construct-state compounds (confirmed, not falsified, by the
+  zero-context test); whether in-context processing overcomes that prior — and does so specifically
+  at the single-token decision point real decoding faces, not just in an aggregate full-phrase score
+  — determines whether the error happens. One model (Qwen3-8B) shows exactly this failure mode at
+  the token level even while its full-phrase score looks fine. Not proof for GPT-3.5-Turbo's actual
+  error, but the most complete candidate mechanism in the project so far.
 
 ## Reframing the goal: from "find the universal cause" to "diagnose, then repair"
 
@@ -656,6 +713,7 @@ only one is what the number above literally measures.
 | `article_73088.txt` | Full source article (Sarah Kafri, Wikipedia) used in case 2 |
 | `article_9806.txt` | Full source article (Chaim Walder, Wikipedia) used in the second (negative) reproduction attempt |
 | `exp29_root_confusion_case3.py` | **Case 3**: Hebrew root-pattern confusion (לגבש → גיוס, GPT-3.5-Turbo) — reproduction attempt, minimal-pair scoring, zero-context control, and a (bug-fixed) logit-lens trace on both open-weight models; clean negative on both |
+| `exp31_construct_state_case4.py` | **Case 4**: construct-state (סמיכות) subject simplification, same article as case 3 — reproduction attempt, minimal-pair scoring, zero-context control (confirms a real frequency prior, unlike case 2's), and a logit-lens trace revealing a token-level vs. full-phrase discrepancy specific to Qwen3-8B |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 | `exp30_prompt_repair_case2.py` | **Prompt-side repair test, run**: four summarization-instruction variants on case 2's baseline, no content/model changes — generic gender hint does nothing (+0.01), naming the subject + a correct-form example gives the largest single-lever effect tested on case 2 (+1.77 shift); free generation sidesteps the risky verb rather than resolving it (see write-up above) |

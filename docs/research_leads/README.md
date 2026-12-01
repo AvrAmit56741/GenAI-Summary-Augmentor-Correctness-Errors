@@ -50,6 +50,12 @@ before any repair result.
   accessible models** — reinforcing, not contradicting, the "no shared mechanism" conclusion (this
   replaced an earlier mistaken entity-swap framing, corrected explicitly after the user caught that
   entity-swap isn't Hebrew-specific).
+- **A fourth case breaks that negative streak**: construct-state subject simplification (§2.4b) is
+  the first case with a mechanism that plausibly generalizes — a real, confirmed frequency prior
+  toward generic subjects, only barely overcome by context, with one model (Qwen3-8B) still
+  favoring the wrong option at the actual token-level decision point even though its full-phrase
+  score looks fine. Coverage is still thin: 2 of 7 known Hebrew-morphology error families diagnosed
+  so far (§2.4's inventory table).
 
 ---
 
@@ -317,6 +323,45 @@ more severely than either open model's tokenizer (6–5 raw pieces vs. 3 clean s
 plausible explanation, not a proof, for why this looks like a model-specific quirk rather than a
 shared Hebrew-LLM vulnerability. This adds a third data point to §1.6's standing conclusion: no
 single mechanism recurs across cases or models.
+
+**Coverage inventory, since case 2/case 3 alone only touched 2 of 7 known Hebrew-morphology error
+families** (`representation_geometry_pilot/dataset.py`'s own taxonomy) — note case 1 (negation
+deletion) isn't actually morphological either (dropping a free particle is a semantic/factual
+omission, not word-internal structure), so strictly only case 2 and case 4 below are in-scope
+diagnoses so far:
+
+| Category | Real examples available | Status |
+|---|---|---|
+| verb_gender_swap | 10 | Diagnosed once (case 2) — complete for one article, doesn't generalize |
+| noun_gender_swap | 7 | Untouched |
+| homographic_gender_errors | 3 | Untouched |
+| hebrew_root_pattern_confusion | 2 | Diagnosed once (case 3) — negative, doesn't reproduce |
+| verb_template_agency_reversal | 2 | Untouched (binyan/voice-related) |
+| construct_state_confusion | 2 | Diagnosed once (case 4, below) |
+| morphological_connective_confusion | 1 | Untouched |
+
+### 2.4b A fourth case, with the most complete mechanism found so far: construct-state (סמיכות) simplification
+
+Full write-up: [`causal_tracing_pilot/README.md`, §"Case 4"](causal_tracing_pilot/README.md). Same
+article as case 3 (GPT-3.5-Turbo, doc_id `business-11034367`), so no new screening was needed. The
+premise's agent is a construct-state compound, "ועדי העובדים וההסתדרות" ("the workers' committees
+and the Histadrut"); the generated summary simplifies it to the generic "העובדים" ("the workers").
+
+**Result: unlike cases 2 and 3, this produced an actual generalizable-looking mechanism, not just
+another negative.** Neither accessible model reproduces the error (both omit the risky sentence
+rather than commit to either phrasing — the same avoidance seen in case 2's prompt-repair
+free-generation check). But the zero-context test, unlike case 2's falsified frequency hypothesis,
+**confirms** a real, large, context-independent prior favoring the generic subject (Qwen3-8B: −45.2
+points with no article at all) that full-article context only barely overcomes (+3.5 final margin
+for Qwen3-8B — a 48.7-point swing to a thin win). More strikingly, a logit-lens trace at the actual
+token-level decision point (not the aggregate full-phrase score) shows Qwen3-8B's wrong option
+outranking the correct one at **every single layer, including the final one** — the opposite of
+what its own full-phrase score says, and a genuine risk the full-phrase measurement alone would
+have missed. This is the first case in the project whose mechanism (a frequency prior vs. a
+context-driven correction, and whether that correction survives all the way to the token-level
+decision) looks like it could plausibly generalize to other construct-state subjects — not proven
+for GPT-3.5-Turbo specifically, but a real step up from "one-off, non-generalizing" (case 2) or "no
+error to explain" (case 3).
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
@@ -900,7 +945,7 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Research lead | Folder | What it covers |
 |---|---|---|
 | Cross-model root cause | `cross_model_root_cause/` | §1.1, §1.4 — correlational + causal tokenization analysis across 14 models |
-| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.4 — case 1, 2 & 3 full diagnosis, generalization test, DoLa repair test |
+| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b — cases 1-4 diagnosis, generalization test, DoLa + prompt-side repair tests |
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |
