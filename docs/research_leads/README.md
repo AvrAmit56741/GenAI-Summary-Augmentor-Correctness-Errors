@@ -91,7 +91,12 @@ before any repair result.
   confirmed byte-identical to the proxy already tested, not just same-family — rules that
   explanation out, pointing instead to the already-documented frequency bias. This is the clearest
   demonstration yet that "no universal cause" does not mean "no cause" — the same surface error, in
-  two different models, can have two genuinely different, individually identifiable causes.
+  two different models, can have two genuinely different, individually identifiable causes. **Case
+  4's frequency-bias finding was also checked this way, and the honest answer is it can't be
+  verified by this method**: its correct/error forms aren't a minimal pair (3 words vs. 1), so a
+  tokenizer-level proxy is uninformative about its distributional-frequency mechanism — and this
+  environment has no OpenAI API key configured (confirmed directly), so the real check on
+  GPT-3.5-Turbo itself isn't currently possible without the user providing API access.
 
 ---
 
@@ -476,14 +481,15 @@ final three layers. This sits with case 4 in the "real, generalizing-looking mec
 but goes one step further: it is directly confirmed on the model that erred, not inferred from a
 proxy.
 
-### 2.4g Tokenizer checks directly on the real erring models — upgrading cases 3, 5, 6, 7
+### 2.4g Tokenizer checks directly on the real erring models — upgrading cases 3, 4, 5, 6, 7
 
 Full write-up: [`causal_tracing_pilot/README.md`, §"Tokenizer-level checks directly on the real
-erring models"](causal_tracing_pilot/README.md). Cases 3, 5, 6, and 7's "clean negative" verdicts
-were all established on accessible **proxies** (DictaLM-3.0, Qwen3-8B), not the actual closed/large
-models that produced the real errors. That only rules out a *universal* defect, not the real
-model's actual mechanism. One piece of that gap closes without running the real models at all:
-their **tokenizers** are downloadable and inspectable even when the full weights aren't.
+erring models"](causal_tracing_pilot/README.md). Cases 3-7's diagnoses were all established on
+accessible **proxies** (DictaLM-3.0, Qwen3-8B), not the actual closed/large models that produced
+the real errors. For cases 3/5/6/7 that only rules out a *universal* defect, not the real model's
+actual mechanism; for case 4 it means the confirmed frequency-bias finding was never checked on
+GPT-3.5-Turbo itself. One piece of that gap closes without running the real models at all: their
+**tokenizers** are downloadable and inspectable even when the full weights aren't.
 
 - **Case 3 re-verified** (GPT-3.5-Turbo's real `cl100k_base` tokenizer, גיבוש/גיוס): the original
   6-vs-5-token numbers hold up exactly, and the re-check makes explicit something the original
@@ -508,6 +514,16 @@ their **tokenizers** are downloadable and inspectable even when the full weights
   candidate mechanism for GLM's real error — and the first case where two models' identical
   surface error plausibly has **two different root causes**: tokenizer fragmentation for GLM,
   ruled out entirely (and pointing instead to the already-confirmed frequency bias) for Qwen3-14B.
+- **Case 4 — an honest negative, worth keeping.** Attempted the same proxy-check on GPT-3.5-Turbo
+  for the construct-state subject vs. its simplification. It doesn't work as a proxy here, and why
+  is informative: unlike cases 3/6 (true minimal pairs), case 4's correct/error forms differ by
+  construction (3 words vs. 1), so some token-count gap is expected regardless of tokenizer
+  quality — and indeed GPT-3.5-Turbo's tokenizer and the open-model proxy give essentially
+  identical ratios (3.14x vs. 3.00x). Case 4's real mechanism is a distributional/embedding
+  frequency effect, not a tokenizer-fragmentation one, so checking it directly needs real
+  inference on GPT-3.5-Turbo (logprobs) — and **checked directly, not assumed**: this environment
+  has no OpenAI API key configured (a credential-free API call fails cleanly on "missing
+  credentials"), so that direct check isn't currently possible without the user supplying access.
 
 **Why this matters for the "per-category, not universal" framing just agreed on**: this is the
 clearest demonstration in the project that "no universal cause" does not mean "no cause" — two

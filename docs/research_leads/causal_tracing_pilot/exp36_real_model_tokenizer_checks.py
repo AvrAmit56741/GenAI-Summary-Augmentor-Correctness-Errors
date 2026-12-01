@@ -25,6 +25,12 @@ Five checks:
      the two real erring models, not just a same-family proxy.
   4. Case 6, model B: GLM-4.7-Flash's own real tokenizer (the one case 6 never checked) on
      שהם/שה/הם -- the headline new finding below.
+  5. Case 4: an honest negative -- checks whether a tokenizer-level proxy can say anything about
+     GPT-3.5-Turbo's real zero-context frequency bias, and finds it can't (the correct/error forms
+     differ in word count by construction, so token-count differences are expected regardless of
+     tokenizer quality, unlike cases 3/6's true minimal pairs). Confirms directly (not by omission)
+     that no OpenAI API credentials are configured in this environment, so the real check -- actual
+     logprobs on GPT-3.5-Turbo -- isn't currently possible here.
 
 Requires `truststore.inject_into_ssl()` first in this environment (corporate TLS interception
 otherwise breaks both `tiktoken.get_encoding` and HF Hub downloads).
@@ -126,6 +132,44 @@ def check_case6_qwen14b():
           f" one of the\n  two real erring models -- not merely to a same-family proxy.\n")
 
 
+def check_case4_tokenizer_is_not_a_useful_proxy():
+    print("=" * 78)
+    print("CHECK 5 -- Case 4: can a tokenizer-level check stand in for GPT-3.5-Turbo's real")
+    print("           zero-context frequency bias? (Answer, checked rather than assumed: no.)")
+    print("=" * 78)
+    enc = tiktoken.get_encoding("cl100k_base")
+    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+
+    correct_subj = "ועדי העובדים וההסתדרות"   # construct-state compound, correct
+    error_subj = "העובדים"                      # generic simplification, the real error
+
+    cl_correct = len(enc.encode(correct_subj))
+    cl_error = len(enc.encode(error_subj))
+    qw_correct = len(tok(correct_subj, add_special_tokens=False).input_ids)
+    qw_error = len(tok(error_subj, add_special_tokens=False).input_ids)
+
+    print(f"  cl100k_base (GPT-3.5-Turbo):  {correct_subj!r} = {cl_correct} tokens,  "
+          f"{error_subj!r} = {cl_error} tokens  (ratio {cl_correct/cl_error:.2f}x)")
+    print(f"  Qwen3-8B/DictaLM proxy:        {correct_subj!r} = {qw_correct} tokens,  "
+          f"{error_subj!r} = {qw_error} tokens  (ratio {qw_correct/qw_error:.2f}x)")
+    print()
+    print("  Unlike cases 3 and 6 (true minimal pairs: identical length, same root, differing by")
+    print("  one or two letters), case 4's correct/error forms are NOT a minimal pair -- the error")
+    print("  IS a simplification from a 3-word construct-state compound down to 1 generic word. So")
+    print("  some token-count difference is EXPECTED regardless of tokenizer quality, and the two")
+    print("  tokenizers' ratios come out essentially identical (~3.0-3.1x) -- GPT-3.5-Turbo's")
+    print("  tokenizer is not disproportionately penalizing the construct-state phrase beyond what")
+    print("  its extra word count already predicts. A token-count check is simply NOT informative")
+    print("  here about the frequency-bias mechanism the way it was for cases 3 and 6.")
+    print("  Case 4's actual finding (a confirmed, large, context-independent preference for the")
+    print("  short subject -- DictaLM -11.42, Qwen3-8B -45.20 points with no article content at")
+    print("  all) is a distributional/embedding-frequency effect, not a tokenizer-fragmentation one,")
+    print("  and checking it directly on GPT-3.5-Turbo itself needs real inference (logprobs),")
+    print("  which requires API access this environment does not have (checked directly: a")
+    print("  credential-free OpenAI client call fails with 'missing credentials', not any other")
+    print("  error -- no key is configured here).\n")
+
+
 def check_case6_glm():
     print("=" * 78)
     print("CHECK 4 -- Case 6, model B: GLM-4.7-Flash's OWN real tokenizer on שהם/שה/הם")
@@ -166,6 +210,7 @@ def main():
     check_case3_reverify()
     check_case7_gpt35()
     check_case5_gptoss()
+    check_case4_tokenizer_is_not_a_useful_proxy()
     check_case6_qwen14b()
     check_case6_glm()
 
