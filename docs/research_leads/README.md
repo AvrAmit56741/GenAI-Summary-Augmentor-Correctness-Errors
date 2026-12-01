@@ -57,9 +57,13 @@ before any repair result.
   score looks fine.
 - **A fifth case (§2.4c, noun gender swap) is the cleanest negative in the project** — every
   measurement, in-context, zero-context, and at the final-layer token level in both models, favors
-  the correct form with no competing signal anywhere. Coverage: 3 of 7 known Hebrew-morphology
-  error families diagnosed so far (§2.4's inventory table) — two clean negatives, one plausibly
-  generalizing mechanism.
+  the correct form with no competing signal anywhere.
+- **A sixth case (§2.4d, homographic gender error) sits between cases 4 and 5**: a real,
+  confirmed, context-free frequency bias toward the error forms exists (like case 4), but it is
+  fully overridden once article context and the real single-token decision point are considered
+  (like case 5) — and directly rules out a tokenizer-boundary explanation for this specific error.
+  Coverage: 4 of 7 known Hebrew-morphology error families diagnosed so far (§2.4's inventory
+  table) — three clean negatives, one plausibly generalizing mechanism.
 
 ---
 
@@ -338,7 +342,7 @@ diagnoses so far:
 |---|---|---|
 | verb_gender_swap | 10 | Diagnosed once (case 2) — complete for one article, doesn't generalize |
 | noun_gender_swap | 7 | Diagnosed once (case 5) — clean negative, strongest "no shared vulnerability" result so far |
-| homographic_gender_errors | 3 | Untouched |
+| homographic_gender_errors | 3 | Diagnosed once (case 6) — negative, but a real latent frequency bias is overridden by context |
 | hebrew_root_pattern_confusion | 2 | Diagnosed once (case 3) — negative, doesn't reproduce |
 | verb_template_agency_reversal | 2 | Untouched (binyan/voice-related) |
 | construct_state_confusion | 2 | Diagnosed once (case 4, below) |
@@ -382,6 +386,25 @@ fully-resolved wobble in mid-network layers — at the token-level decision poin
 of **both** models (rank 0 vs. 6, both models; unlike case 4, where Qwen3-8B's wrong option was
 still ahead even at its final layer). gpt-oss-20B's real error looks like an idiosyncratic mistake
 specific to that one model, not a risk either accessible model carries at any stage tested.
+
+### 2.4d A sixth case: homographic gender error (שהם → שה / הם), a real bias that context overrides
+
+Full write-up: [`causal_tracing_pilot/README.md`, §"Case 6"](causal_tracing_pilot/README.md). Two
+different closed-weight models (GLM-4.7-Flash and Qwen3-14B) corrupt the identical author name,
+"שהם סמיט" (Shoham Smith, a real author), on the identical article — each dropping a different
+single letter and landing on a real, unrelated, grammatically-masculine word ("שה"/"lamb" or
+"הם"/"they"). First checked directly, not assumed: this is **not** a tokenizer-boundary artifact
+like case 1 — " שהם" is a single, dedicated vocabulary token in both open models, not a forced
+split.
+
+**Result: a third negative, but with a genuine nuance distinct from cases 4 and 5.** Neither open
+model reproduces either error. A real, context-independent frequency prior toward the two error
+forms does exist in both models (confirmed by the zero-context control, like case 4) — but unlike
+case 4, it is fully overridden by real article context at every measurement that includes it,
+including the actual single-token decision point real decoding faces (unlike case 5, where no such
+competing bias existed at all). Also a concrete negative for the repair literature: since this
+error is not tokenizer-boundary-driven, a SPLINTER-style tokenizer-side fix would not obviously
+help here even though a related mechanism worked for case 1.
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
@@ -965,7 +988,7 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Research lead | Folder | What it covers |
 |---|---|---|
 | Cross-model root cause | `cross_model_root_cause/` | §1.1, §1.4 — correlational + causal tokenization analysis across 14 models |
-| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c — cases 1-5 diagnosis, generalization test, DoLa + prompt-side repair tests |
+| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d — cases 1-6 diagnosis, generalization test, DoLa + prompt-side repair tests |
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |

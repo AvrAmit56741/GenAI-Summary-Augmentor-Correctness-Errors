@@ -430,6 +430,65 @@ models — favors the correct form, with no competing signal anywhere. gpt-oss-2
 looks like an idiosyncratic mistake of that one model, not something either accessible model is at
 any real risk of. A clean negative, in the same family as case 3, but even more decisive.
 
+## Case 6 — homographic gender error (שהם → שה / הם, "Shoham Smith" losing a letter)
+
+Closes a fifth gap from the Hebrew-morphology-category inventory in `../README.md`
+(`homographic_gender_errors`, n=3 real examples in the taxonomy, never causally traced). Found via
+`thesisdatasets/error_finder/finder_20250923_221411_85_95_ollama_qwen3_14b_summaries_claude_temp0.1_finder.json`
+(index 6, doc_id `culture-14100072`, Israel_Hayom). Script: `exp33_homographic_shoham_case6.py`.
+
+**The real error**: the source names the author of "אות בבאר" as **שהם סמיט** (Shoham Smith, a
+real, female Israeli author/translator). **Two different models corrupt the identical name on the
+identical article**: Qwen3-14B dropped the final ם, writing "**שה** סמיט" (שה = "lamb", a real,
+unrelated, grammatically-masculine noun); GLM-4.7-Flash dropped the first ש, writing "**הם** סמיט"
+(הם = "they/them", a real, masculine-coded pronoun). Both substitutions delete exactly one letter
+and land on a real, much more frequent Hebrew word — the taxonomy's "homographic" label points at
+שהם's competing, far more common reading as the ordinary noun for the gem "onyx."
+
+**First question, checked directly rather than assumed**: is this a tokenizer-boundary artifact,
+the way case 1's `_delimiter` finding was? **No.** A direct vocabulary probe shows " שהם" (with a
+leading space, as it appears mid-sentence) is a single, dedicated, correctly-spelled token in this
+vocabulary (DictaLM-3.0 and Qwen3-8B share the same Qwen2-family tokenizer) — not a forced split
+into "שה"+"ם". Both real errors are the model choosing a *different, whole, competing token*, not
+a mechanical segmentation failure. This rules out a tokenizer-side repair for this specific error.
+
+1. **[REPRODUCED] H0** — DictaLM-3.0 generates the name correctly and completely ("'אות בבאר' של
+   שהם סמיט"), no error at all. Qwen3-8B omits the author's name entirely from a much shorter,
+   more abstract summary — the same avoidance pattern seen in cases 2, 4, and 5.
+2. **[REPRODUCED] H1** — in the article's context, both models prefer the correct full continuation
+   (" שהם סמיט") over both real error forms: DictaLM +10.76 vs. error-A ("שה"), +4.92 vs. error-B
+   ("הם"); Qwen3-8B +2.39 vs. error-A, +3.06 vs. error-B. Weaker margins than cases 3/5, but still
+   unambiguous in favor of correct.
+3. **[REPRODUCED] H1b** — the single-token decision real decoding actually faces (these are atomic
+   tokens, not an approximation): for DictaLM, correct " שהם" is the outright top-1 token
+   (rank 0, logprob -0.26); both error forms rank 4 and 6. For Qwen3-8B, correct is rank 1 — edged
+   out only by a legitimate paraphrase token (" הס", the start of "הסופרת", "the author" — a
+   different correct phrasing, not an error) — while both real error forms rank 10 and 17, far
+   behind.
+4. **[PARTIALLY CONFIRMED] H2** — the zero-context control (no article at all) tells a different
+   story from cases 3/5: for DictaLM, the correct form barely edges out error-A (+0.69) but actually
+   *loses* to error-B (-0.23) — "הם" ("they"), an extremely frequent word, has a real
+   context-independent edge. For Qwen3-8B the effect is much larger: correct form *loses* to **both**
+   error forms context-free (-4.57 vs. error-A, -3.98 vs. error-B). So a genuine frequency prior
+   favoring the two error forms over the rare surname does exist in both models — unlike case 5 — but
+   unlike case 4, it is fully overridden once real article context and the real decision point (H1,
+   H1b) are considered.
+5. **[REPRODUCED] H3** — a logit-lens trace at the point of divergence (token 0, since all three
+   candidates are single, distinct tokens) shows the correct token overtakes both error forms by
+   roughly the final third of the network and holds a clear rank lead (1-2) by the last layer, in
+   both models and against both error variants.
+
+**Conclusion: a third "not a shared vulnerability" result, but with a genuine nuance worth keeping
+distinct from case 5's.** Neither open-weight model reproduces either real error, and the actual
+single-token decision point favors correct in every measurement that includes article context. But
+unlike case 5 (no competing bias anywhere), this case does have a real, confirmed, context-free
+frequency prior toward the error forms — it's just one that context fully suppresses here. The two
+real-world failures (GLM-4.7-Flash, Qwen3-14B) must come from something in those specific models
+that lets this latent prior win despite context, rather than from a universally shared defect. Also
+a useful negative for the repair literature: this specific error is **not** a tokenizer-segmentation
+problem, so a SPLINTER-style tokenizer-side fix would not obviously help it even though it worked for
+case 1's different (genuinely boundary-driven) mechanism.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
@@ -490,6 +549,13 @@ effects between sentences rather than a small set of independent causes.
   at the final-layer token level in both models, with only a brief, fully-resolved mid-network
   wobble. gpt-oss-20B's real error looks like an idiosyncratic fluke of that one model, not a risk
   either accessible model shares.
+- **Case 6 (homographic gender error, שהם/שה/הם) sits between cases 4 and 5.** A real,
+  context-free frequency prior toward the error forms exists (like case 4), but it is fully
+  overridden once article context and the real single-token decision point are considered (like
+  case 5) — both open models correctly produce or avoid the name, never corrupt it. Also rules out
+  a tokenizer-boundary explanation directly: the correct name is a single dedicated vocabulary
+  token in both models, not a forced split, so this specific error would not be fixed by a
+  tokenizer-side repair the way case 1's error was.
 
 ## Reframing the goal: from "find the universal cause" to "diagnose, then repair"
 
@@ -758,6 +824,7 @@ only one is what the number above literally measures.
 | `exp29_root_confusion_case3.py` | **Case 3**: Hebrew root-pattern confusion (לגבש → גיוס, GPT-3.5-Turbo) — reproduction attempt, minimal-pair scoring, zero-context control, and a (bug-fixed) logit-lens trace on both open-weight models; clean negative on both |
 | `exp31_construct_state_case4.py` | **Case 4**: construct-state (סמיכות) subject simplification, same article as case 3 — reproduction attempt, minimal-pair scoring, zero-context control (confirms a real frequency prior, unlike case 2's), and a logit-lens trace revealing a token-level vs. full-phrase discrepancy specific to Qwen3-8B |
 | `exp32_noun_gender_swap_case5.py` | **Case 5**: noun gender swap (בעלה → בעלתה, gpt-oss-20B) — one-word, one-consonant minimal pair; clean negative on both open-weight models at every measurement (in-context, zero-context, final-layer token level) |
+| `exp33_homographic_shoham_case6.py` | **Case 6**: homographic gender error (שהם → שה / הם, GLM-4.7-Flash and Qwen3-14B both corrupting the same author name) — direct tokenizer-boundary probe (rules out a segmentation artifact), minimal-pair scoring, single-token decision probe, zero-context control (a real frequency prior exists, unlike case 5, but is overridden in-context, unlike case 4), and a logit-lens trace; clean negative on both open-weight models |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 | `exp30_prompt_repair_case2.py` | **Prompt-side repair test, run**: four summarization-instruction variants on case 2's baseline, no content/model changes — generic gender hint does nothing (+0.01), naming the subject + a correct-form example gives the largest single-lever effect tested on case 2 (+1.77 shift); free generation sidesteps the risky verb rather than resolving it (see write-up above) |
