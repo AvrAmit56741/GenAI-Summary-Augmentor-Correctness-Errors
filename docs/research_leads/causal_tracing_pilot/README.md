@@ -543,6 +543,71 @@ a more dramatic version of the "temporary wrong-answer lead that resolves" patte
 worth keeping in mind if a future case ever finds a *persistent* version of it in a model this
 project can actually inspect.
 
+## Case 8 — morphological connective confusion (שהואשמו → והואשמו, relativizer ש- → conjunction ו-)
+
+Closes the seventh and last gap from the Hebrew-morphology-category inventory in `../README.md`
+(`morphological_connective_confusion`, n=1 real example in the taxonomy). After this case, all 7
+known Hebrew-morphology error families have been causally traced at least once. Script:
+`exp35_connective_confusion_case8.py`.
+
+**This is the one case in the whole project found directly from this project's own pipeline's real
+output, not a proxy test on a closed-weight model.** Source: `paper/figures_src/
+fig6_model_error_catalog.tex`, cross-checked against the raw generation itself in
+`paper/results/eval/current_model_summaries_dictalm3.csv` (row 9, doc_id 218050, a Wikipedia
+article on "הסתה"/incitement). **DictaLM-3.0-1.7B-Instruct — one of this project's own two
+standard open-weight models — really produced this error**, so this case needed no proxy-model
+caveat: the model that made the real mistake is directly inspectable.
+
+**The real error**: the source says "...זוכו ארבעה יהודים מהימין **שהואשמו** בהסתה ועניינם היה
+תלוי ועומד..." — four right-wing Jews **who had been** accused of incitement were acquitted
+(שהואשמו = ש- relativizer, a restrictive relative clause: the accusation is backstory explaining
+who these four people are). DictaLM-3.0's real generated summary instead says "...זוכו ארבעה
+יהודים מהימין **והואשמו** בהסתה..." — were acquitted **and** [were] accused of incitement (ו-
+conjunction). The verb (הואשמו, "were accused") is identical; only the one-letter bound prefix
+changes, converting "four Jews who were already accused were acquitted" into "four Jews were
+acquitted and [separately] accused" — two sequential, unrelated-looking events that garble which
+came first. English marks this with two different words ("who" vs. "and"); Hebrew marks it with a
+single bound consonant on the same verb — the same shape as case 6's clitic-prefix ambiguity, but
+on a verb rather than a proper name.
+
+1. **[REPRODUCED] H0** — using this project's own prompt template (which differs somewhat from
+   whatever produced the original catalogued row), DictaLM-3.0 avoids the risky sentence entirely,
+   never mentioning the acquittal at all — the same avoidance pattern as every other case. Qwen3-8B
+   does the same.
+2. **[REPRODUCED] H1** — in the article's context, comparing the two real attested continuations,
+   correct wins in both models (DictaLM +4.38, Qwen3-8B +9.48) — though confounded by the rest of
+   the continuation differing, not just the connective.
+3. **[NOT CLEANLY REPRODUCED — the project's closest call] H1b** — a clean single-token probe at
+   the exact point of divergence (" שהוא" vs. " והוא", with the shared suffix "שמו" held fixed):
+   DictaLM-3.0 — **the actual erring model** — prefers correct by only **+0.29** log-prob points
+   (logprob -2.986 vs. -3.277), the thinnest margin of any minimal-pair test in this entire
+   project. Qwen3-8B prefers correct more clearly (+2.19), but still less decisively than most
+   other cases' H1b margins.
+4. **[FALSIFIED — a real, confirmed context-free bias] H2** — the zero-context control shows the
+   error form actually **winning** in both models: DictaLM -2.23 (a real, sizeable context-free
+   edge for the conjunction reading), Qwen3-8B -0.20 (a much smaller but still error-favoring
+   edge). Unlike cases 5 and 7, and much like case 4, a genuine prior toward the wrong form exists
+   here independent of any article content.
+5. **[PARTIALLY REPRODUCED, with the latest resolution in the project] H3** — DictaLM-3.0's
+   logit-lens trace shows the wrong (conjunction) option ahead through much of layers 3-16, before
+   correct pulls into a consistent lead from roughly layer 17 through the final layer 28 — though
+   even then the final margin is razor-thin (rank 0 vs. 1, logprob -2.338 vs. -2.446). Qwen3-8B's
+   trace is more dramatic: the wrong option is ahead in logprob for **almost the entire network**
+   (layers 0 through 33), with correct only overtaking in the last three layers (34-36) — the
+   latest and weakest resolution of the wrong-option wobble seen in any case in this project.
+
+**Conclusion: the single most direct, model-confirmed vulnerability finding in the project.**
+Every earlier Hebrew-morphology case (3, 5, 6, 7) tested whether an *accessible* model would make
+an error that only a *closed-weight* model had actually produced — and found clean or near-clean
+negatives. This case is different: the model under the microscope is the one that actually made
+the mistake, for real, in this project's own pipeline. And the causal trace explains why that's
+unsurprising rather than a fluke: there is a genuine, confirmed, context-independent bias toward
+the wrong (conjunction) reading in both models, article context only partially corrects it, and at
+DictaLM-3.0's real single-token decision point the two options are within three-tenths of a
+log-prob point of each other — about as close to a coin flip as any measurement in this project
+has found. This sits closest to case 4's "a real, generalizing mechanism" bucket, but with direct
+confirmation on the erring model itself rather than a plausibility argument on a proxy.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
@@ -617,6 +682,15 @@ effects between sentences rather than a small set of independent causes.
   stretch before correct pulls ahead for good in the final third of the network — a longer-lived
   version of the "temporary wrong lead" wobble than cases 5 or 6 showed, though it still fully
   resolves, unlike case 4's unresolved Qwen3-8B result.
+- **Case 8 (morphological connective confusion, שהואשמו/והואשמו) is the project's single
+  strongest vulnerability finding, because it is directly confirmed on the model that actually
+  produced the real error** — not a proxy test on a closed-weight model like cases 2-7. A real,
+  confirmed context-free bias toward the wrong (conjunction) reading exists in both models
+  (falsifying the "no bias" pattern of cases 5 and 7, closer to case 4), the real single-token
+  decision point is a near-coin-flip in the erring model itself (+0.29 log-prob points, the
+  thinnest margin in the project), and Qwen3-8B's logit-lens trace shows the wrong option ahead
+  for almost the entire network, resolving only in the final three layers — the latest and weakest
+  resolution seen in any case.
 
 ## Reframing the goal: from "find the universal cause" to "diagnose, then repair"
 
@@ -887,6 +961,7 @@ only one is what the number above literally measures.
 | `exp32_noun_gender_swap_case5.py` | **Case 5**: noun gender swap (בעלה → בעלתה, gpt-oss-20B) — one-word, one-consonant minimal pair; clean negative on both open-weight models at every measurement (in-context, zero-context, final-layer token level) |
 | `exp33_homographic_shoham_case6.py` | **Case 6**: homographic gender error (שהם → שה / הם, GLM-4.7-Flash and Qwen3-14B both corrupting the same author name) — direct tokenizer-boundary probe (rules out a segmentation artifact), minimal-pair scoring, single-token decision probe, zero-context control (a real frequency prior exists, unlike case 5, but is overridden in-context, unlike case 4), and a logit-lens trace; clean negative on both open-weight models |
 | `exp34_binyan_reversal_case7.py` | **Case 7**: verb-template agency reversal (חשף → נחשף, GPT-3.5-Turbo flipping Schechter from active provocateur to passive victim via a בניין swap on the same root) — real-continuation and verb-only minimal-pair scoring, zero-context control (no confirmed bias, like case 5), and a logit-lens trace revealing a sustained ~16-layer mid-network wobble in Qwen3-8B that fully resolves by the final layers |
+| `exp35_connective_confusion_case8.py` | **Case 8**: morphological connective confusion (שהואשמו → והואשמו, DictaLM-3.0 itself — not a proxy — really swapping the ש- relativizer for the ו- conjunction on the same verb) — real-continuation and single-token minimal-pair scoring (a near-coin-flip in the erring model), zero-context control (confirms a real bias toward the error in both models), and a logit-lens trace where Qwen3-8B's wrong option leads for almost the entire network |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 | `exp30_prompt_repair_case2.py` | **Prompt-side repair test, run**: four summarization-instruction variants on case 2's baseline, no content/model changes — generic gender hint does nothing (+0.01), naming the subject + a correct-form example gives the largest single-lever effect tested on case 2 (+1.77 shift); free generation sidesteps the risky verb rather than resolving it (see write-up above) |

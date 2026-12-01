@@ -66,9 +66,17 @@ before any repair result.
   closest in shape to case 5's — no confirmed context-free bias, correct wins at the real
   single-token decision point in both models — but with a longer, more pronounced mid-network
   "wrong option temporarily ahead" wobble in Qwen3-8B than any earlier case showed, though it still
-  fully resolves by the final layers. Coverage: 5 of 7 known Hebrew-morphology error families
-  diagnosed so far (§2.4's inventory table) — four clean negatives, one plausibly generalizing
-  mechanism. Only `morphological_connective_confusion` (n=1) remains untouched.
+  fully resolves by the final layers.
+- **An eighth and final case (§2.4f, morphological connective confusion) is the project's
+  strongest direct vulnerability finding**, because — uniquely among all 8 cases — the model
+  tested is the one that actually produced the real error, not a proxy for a closed-weight model.
+  DictaLM-3.0's real single-token decision point is a near-coin-flip (+0.29 log-prob points, the
+  thinnest margin in the project), a genuine context-free bias toward the error is confirmed in
+  both models, and Qwen3-8B's logit-lens trace shows the wrong option ahead for almost the entire
+  network. **All 7 known Hebrew-morphology error families have now been causally traced at least
+  once** (§2.4's inventory table): four clean negatives (cases 3, 5, 6, 7), and two cases with a
+  real, confirmed, generalizing-looking bias toward the error (cases 4 and 8 — case 8 confirmed
+  directly on the erring model itself).
 
 ---
 
@@ -351,7 +359,9 @@ diagnoses so far:
 | hebrew_root_pattern_confusion | 2 | Diagnosed once (case 3) — negative, doesn't reproduce |
 | verb_template_agency_reversal | 2 | Diagnosed once (case 7) — negative, but Qwen3-8B shows a sustained mid-network wobble |
 | construct_state_confusion | 2 | Diagnosed once (case 4, below) |
-| morphological_connective_confusion | 1 | Untouched |
+| morphological_connective_confusion | 1 | Diagnosed once (case 8) — confirmed on the actual erring model, a near-coin-flip |
+
+**All 7 known Hebrew-morphology error families have now been causally traced at least once.**
 
 ### 2.4b A fourth case, with the most complete mechanism found so far: construct-state (סמיכות) simplification
 
@@ -429,6 +439,27 @@ notable wrinkle: Qwen3-8B's logit-lens trace shows the wrong (passive) option de
 a sustained ~16-layer mid-network stretch before correct pulls ahead for good — a longer-lived
 version of case 5/6's brief wobble, though unlike case 4 it still fully resolves by the final
 layers.
+
+### 2.4f An eighth case, and the last: morphological connective confusion (שהואשמו → והואשמו)
+
+Full write-up: [`causal_tracing_pilot/README.md`, §"Case 8"](causal_tracing_pilot/README.md). This
+is the one case in the entire project found directly in this project's own pipeline's real
+output — **DictaLM-3.0-1.7B-Instruct**, one of the two standard open-weight models used throughout
+this investigation, actually produced the error on a real Wikipedia article about incitement law.
+The source relative clause "...ארבעה יהודים מהימין **שהואשמו** בהסתה..." (four Jews **who had
+been** accused of incitement) became "...ארבעה יהודים מהימין **והואשמו** בהסתה..." (were
+acquitted **and** [were] accused) — the ש- relativizer swapped for the ו- conjunction on the
+identical verb, reversing the sentence's causal structure.
+
+**Result: the strongest direct vulnerability evidence in the project, because there is no proxy
+model involved.** A real, confirmed, context-free bias toward the wrong (conjunction) reading
+exists in both models (zero-context control: error wins in both). At the real single-token
+decision point, DictaLM-3.0 — the model that actually made this mistake — prefers the correct form
+by only **+0.29 log-prob points**, the thinnest margin found anywhere in this project; Qwen3-8B's
+logit-lens trace shows the wrong option ahead for almost the entire network, resolving only in the
+final three layers. This sits with case 4 in the "real, generalizing-looking mechanism" bucket,
+but goes one step further: it is directly confirmed on the model that erred, not inferred from a
+proxy.
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
@@ -1012,7 +1043,7 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Research lead | Folder | What it covers |
 |---|---|---|
 | Cross-model root cause | `cross_model_root_cause/` | §1.1, §1.4 — correlational + causal tokenization analysis across 14 models |
-| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d, §2.4e — cases 1-7 diagnosis, generalization test, DoLa + prompt-side repair tests |
+| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d, §2.4e, §2.4f — cases 1-8 diagnosis, generalization test, DoLa + prompt-side repair tests |
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |
