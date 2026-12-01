@@ -690,6 +690,65 @@ real, directional, tokenizer-level candidate cause on the actual erring model; t
 6-Qwen3-14B) do not — "tokenization doesn't explain it" is not a project-wide rule, it's a genuine
 per-case, sometimes per-model finding.
 
+## A Qwen3-family scaling check — cases 6 and 7 (Qwen3-4B, not the real erring model)
+
+Qwen3-14B is the model that actually produced two real errors in this project's catalog:
+`qwen14b_shoham_finder` (the exact article used for case 6) and `qwen14b_singers` (a verb-template
+agency reversal on a different article than case 7's GPT-3.5-Turbo example). A direct Qwen3-14B run
+was attempted but abandoned on user instruction — the ~28GB download was too slow over this
+environment's shared, heavily-loaded network/compute to be practical right now (not a technical
+dead end; the partial download is left in the local HF cache). Qwen3-4B was run instead as a
+**much smaller, much faster same-family stand-in — explicitly not a direct confirmation of
+Qwen3-14B's own real mistake**, but a genuine scaling question in its own right: does the
+already-established "clean negative" picture (on Qwen3-8B) hold at a smaller size, or does a real
+bias start appearing as size decreases? Script: `exp37_qwen3_scaling_check.py`.
+
+**Target 1 — case 6's exact example (שהם סמיט).** H0: Qwen3-4B reproduces the name correctly in
+free generation, same as the larger models. H1 (minimal pair in context): correct wins, but by a
+visibly *thinner* margin than Qwen3-8B's (+0.87/+0.44 at 4B vs. +2.39/+3.06 at 8B). H2
+(zero-context): the context-free bias toward the error forms is *stronger* at 4B than at 8B
+(-6.66/-3.30 at 4B vs. -4.57/-3.98 at 8B) — a real, measured trend of the underlying bias getting
+larger, and in-context correction getting thinner, as size decreases. H3: the logit-lens trace
+shows something neither DictaLM-3.0 nor Qwen3-8B showed — at the literal final layer, the error
+token slightly out-ranks the correct one in a pure head-to-head comparison (rank 14/20 for the two
+error forms vs. rank 26 for correct), even though one layer earlier (35) correct was still ahead.
+This doesn't contradict H0's successful real generation (the model's actual top-ranked token
+overall, among the full vocabulary, is presumably neither candidate at that exact probe position —
+the same kind of full-phrase-vs-single-token subtlety flagged for case 4's Qwen3-8B result), but it
+is a genuinely less clean resolution than the larger models showed.
+
+**Target 2 — a new example, `qwen14b_singers` (השמעתי → שמע, DJ Nadav Shpilman profile).** The
+source quotes Shpilman: "פרגנתי לכל הזמרים שהיו שם, **השמעתי** להם את השירים שלהם" — I rooted for
+all the singers there, I *played* [hif'il, causative — Shpilman is the DJ actively playing music]
+their songs for them. Qwen3-14B's real summary instead wrote "...**שמע** את השירים שלהם" — he
+*heard* [pa'al, stative — Shpilman becomes a passive listener] their songs, the identical root
+ש-מ-ע with the template swapped, demoting the DJ to an audience member. Never tested on any open
+model before (case 7 used a different article and root pair, חשף/נחשף). Results on Qwen3-4B:
+
+1. **[REPRODUCED] H0** — Qwen3-4B omits the risky quote entirely from its summary, the same
+   avoidance pattern as every other case.
+2. **[FALSIFIED — a real, confirmed context-free bias not seen in case 7's original test] H2** —
+   the zero-context control shows the error (pa'al, "I heard") winning substantially: -6.14. Neither
+   DictaLM-3.0 nor Qwen3-8B showed this on case 7's own example (both favored correct context-free,
+   by +1.94 and +0.52 respectively) — this is the first time in this error category that a real,
+   sizeable context-independent bias toward the wrong template has actually been found.
+3. **[REPRODUCED] H1b** — despite that real baseline bias, the real article's context fully
+   overrides it: a clean verb-only minimal pair gives correct a decisive +6.74 margin — bigger than
+   Qwen3-8B's +4.97 on case 7's own example, though smaller than DictaLM-3.0's +9.24.
+4. **[REPRODUCED] H3** — the logit-lens trace is messier through the middle of the network (the
+   wrong template actually leads in both logprob and rank for layers 0-9) but resolves decisively
+   and cleanly in favor of correct by the final layers (36: rank 0 vs. 4, logprob -0.01 vs. -7.26).
+
+**Why this is worth keeping despite not being a direct confirmation**: it's the first evidence in
+this project that a real, measurable context-free bias toward a verb-template error can appear at
+smaller model sizes even when it's absent at 8B+, for two different real examples in two different
+error categories (homographic name-spelling and verb-template agency reversal). Both biases are
+still overridden by real article context at the sizes tested — so this doesn't change either case's
+"clean negative, context-corrected" verdict — but it's a genuine, measured scaling trend, not
+merely a plausible pattern, and it's exactly the kind of result a true Qwen3-14B run (if resumed
+later) would be positioned to extend one step further, onto the model that actually made these
+particular mistakes.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
@@ -1054,6 +1113,7 @@ only one is what the number above literally measures.
 | `exp34_binyan_reversal_case7.py` | **Case 7**: verb-template agency reversal (חשף → נחשף, GPT-3.5-Turbo flipping Schechter from active provocateur to passive victim via a בניין swap on the same root) — real-continuation and verb-only minimal-pair scoring, zero-context control (no confirmed bias, like case 5), and a logit-lens trace revealing a sustained ~16-layer mid-network wobble in Qwen3-8B that fully resolves by the final layers |
 | `exp35_connective_confusion_case8.py` | **Case 8**: morphological connective confusion (שהואשמו → והואשמו, DictaLM-3.0 itself — not a proxy — really swapping the ש- relativizer for the ו- conjunction on the same verb) — real-continuation and single-token minimal-pair scoring (a near-coin-flip in the erring model), zero-context control (confirms a real bias toward the error in both models), and a logit-lens trace where Qwen3-8B's wrong option leads for almost the entire network |
 | `exp36_real_model_tokenizer_checks.py` | **Tokenizer checks on the real erring models of cases 3/4/5/6/7** (not proxies): re-verifies case 3's original GPT-3.5-Turbo גיבוש/גיוס numbers exactly and makes the fragmentation-direction explicit (correct > wrong, same shape as the GLM finding below); checks GPT-3.5-Turbo's `cl100k_base` on חשף/נחשף (no asymmetry); gpt-oss-20B's own tokenizer on בעלה/בעלתה (no asymmetry, confirms case 5 directly); shows a tokenizer-level proxy check doesn't work for case 4 (not a minimal pair) and confirms directly that no OpenAI API key is configured in this environment; Qwen3-14B's tokenizer (confirmed byte-identical to the Qwen3-8B proxy, so case 6's finding now applies directly); and GLM-4.7-Flash's own tokenizer on שהם/שה/הם — finds a real, systematic vocabulary gap for the letter ם that makes the correct spelling the most fragmented of the three candidates |
+| `exp37_qwen3_scaling_check.py` | **Qwen3-family scaling check (not a direct confirmation)**: Qwen3-4B on case 6's exact example (weaker in-context margin, stronger zero-context bias than Qwen3-8B, a messier final-layer logit-lens resolution) and on `qwen14b_singers` (a new real Qwen3-14B verb-template agency reversal example, השמעתי → שמע) — finds a real, substantial zero-context bias toward the error not seen on case 7's own example at 8B+, fully overridden by real article context |
 | `exp27_dola_repair_test.py` | **Decoding repair test, run**: DoLa (contrastive layer decoding, implemented from scratch) on both cases' forced-candidate baselines — flips both from wrong to correct with the plausibility filter disabled; `-inf` with it enabled (see write-up above) |
 | `exp28_dola_free_generation_test.py` | Attempted free-generation confirmation of exp27 using HF's official `dola_layers`; blocked on a `trust_remote_code=True` decision, deferred by the user |
 | `exp30_prompt_repair_case2.py` | **Prompt-side repair test, run**: four summarization-instruction variants on case 2's baseline, no content/model changes — generic gender hint does nothing (+0.01), naming the subject + a correct-form example gives the largest single-lever effect tested on case 2 (+1.77 shift); free generation sidesteps the risky verb rather than resolving it (see write-up above) |

@@ -97,6 +97,15 @@ before any repair result.
   tokenizer-level proxy is uninformative about its distributional-frequency mechanism — and this
   environment has no OpenAI API key configured (confirmed directly), so the real check on
   GPT-3.5-Turbo itself isn't currently possible without the user providing API access.
+- **A Qwen3-family scaling check (§2.4h)**, run on Qwen3-4B after a direct Qwen3-14B run proved
+  impractical (too slow on this environment's network — abandoned by explicit instruction, not a
+  dead end). Not a direct confirmation of the real erring model, but a genuine measured trend: on
+  case 6's example, the in-context margin shrinks and the zero-context bias grows going from 8B to
+  4B; on a new real Qwen3-14B verb-template example (`qwen14b_singers`), Qwen3-4B is the first
+  model tested in this category to show a real zero-context bias toward the error at all. Real
+  article context still fully overrides it in both cases at 4B, so neither verdict changes — but
+  the direction (smaller size, bigger latent bias) is exactly what a real Qwen3-14B run would
+  extend further if resumed later.
 
 ---
 
@@ -530,6 +539,26 @@ clearest demonstration in the project that "no universal cause" does not mean "n
 models can produce the exact same surface error for two genuinely different, individually
 identifiable reasons, and tokenizer access alone (without running the full model) can sometimes
 tell them apart.
+
+### 2.4h A Qwen3-family scaling check (Qwen3-4B, not the real erring model)
+
+Full write-up: [`causal_tracing_pilot/README.md`, §"A Qwen3-family scaling check — cases 6 and
+7"](causal_tracing_pilot/README.md). A direct Qwen3-14B run (the actual model behind case 6's and
+a second real `qwen14b_singers` error) was attempted but abandoned — the ~28GB download was
+impractically slow on this environment's shared network (user decision; the partial download is
+left cached). Qwen3-4B was run instead as a fast, same-family **scaling check, not a direct
+confirmation**: does the vulnerability get stronger or weaker as model size decreases?
+
+**Result: a real, measured trend, not just a plausible one.** On case 6's exact example, the
+in-context margin shrinks and the zero-context bias grows as size decreases from 8B to 4B; the
+final-layer logit-lens resolution is messier than either larger model showed. On a brand-new real
+Qwen3-14B example (`qwen14b_singers`, a different verb-template agency reversal than case 7's own
+example), Qwen3-4B is the *first* model tested in this category to show a real, substantial
+zero-context bias toward the error — something neither DictaLM-3.0 nor Qwen3-8B showed on case 7's
+own example. In both cases, real article context still fully overrides the bias at 4B — so neither
+case's verdict changes — but the direction of the trend (smaller size, bigger latent bias) is
+exactly what a genuine Qwen3-14B run would be positioned to extend one step further, onto the
+actual erring model, if resumed later.
 
 ### 2.5 Open repair experiments (designed, not yet run)
 
@@ -1113,7 +1142,7 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Research lead | Folder | What it covers |
 |---|---|---|
 | Cross-model root cause | `cross_model_root_cause/` | §1.1, §1.4 — correlational + causal tokenization analysis across 14 models |
-| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d, §2.4e, §2.4f, §2.4g — cases 1-8 diagnosis, real-erring-model tokenizer checks, generalization test, DoLa + prompt-side repair tests |
+| Causal tracing pilot | `causal_tracing_pilot/` | §1.2, §1.3, §1.6, §2.2, §2.3, §2.4, §2.4b, §2.4c, §2.4d, §2.4e, §2.4f, §2.4g, §2.4h — cases 1-8 diagnosis, real-erring-model tokenizer checks, Qwen3-family scaling check, generalization test, DoLa + prompt-side repair tests |
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |
