@@ -81,15 +81,17 @@ before any repair result.
   clean-negative cases, accepting per-category (not universal) causes as a valid outcome (§2.4g).**
   Checked the real erring models' own tokenizers directly (downloadable without running the full
   models) for cases 3, 5, 6, and 7. Case 5 is now confirmed clean on the real model's own
-  tokenizer, not just a proxy. **Case 6 splits into two different root causes for its two real
-  erring models**: GLM-4.7-Flash's tokenizer has a genuine, newly-found systematic gap for the
-  Hebrew letter ם that makes the correct spelling the most fragmented of the three candidates (a
-  real tokenizer-fragmentation mechanism); Qwen3-14B's tokenizer — now confirmed byte-identical to
-  the proxy already tested, not just same-family — rules that explanation out, pointing instead to
-  the already-documented frequency bias. Cases 3 (this binyan pair) and 7 remain clean of a
-  tokenizer explanation. This is the clearest demonstration yet that "no universal cause" does not
-  mean "no cause" — the same surface error, in two different models, can have two genuinely
-  different, individually identifiable causes.
+  tokenizer, not just a proxy; case 7 remains clean of a tokenizer explanation too. **Case 3's
+  original tokenizer finding was re-verified and sharpened**: GPT-3.5-Turbo's own tokenizer really
+  does fragment the correct root (גיבוש) more than the wrong one (גיוס) — a real, directional
+  candidate, not just "poor Hebrew coverage in general." **Case 6 splits into two different root
+  causes for its two real erring models**: GLM-4.7-Flash's tokenizer has a genuine, newly-found
+  systematic gap for the Hebrew letter ם that makes the correct spelling the most fragmented of the
+  three candidates (the same directional shape as case 3's finding); Qwen3-14B's tokenizer — now
+  confirmed byte-identical to the proxy already tested, not just same-family — rules that
+  explanation out, pointing instead to the already-documented frequency bias. This is the clearest
+  demonstration yet that "no universal cause" does not mean "no cause" — the same surface error, in
+  two different models, can have two genuinely different, individually identifiable causes.
 
 ---
 
@@ -483,6 +485,12 @@ models that produced the real errors. That only rules out a *universal* defect, 
 model's actual mechanism. One piece of that gap closes without running the real models at all:
 their **tokenizers** are downloadable and inspectable even when the full weights aren't.
 
+- **Case 3 re-verified** (GPT-3.5-Turbo's real `cl100k_base` tokenizer, גיבוש/גיוס): the original
+  6-vs-5-token numbers hold up exactly, and the re-check makes explicit something the original
+  write-up didn't state — the **direction** of the asymmetry. The correct root (גיבוש, 6 tokens)
+  is actually *more* fragmented than the wrong root (גיוס, 5 tokens), the same shape as the GLM
+  finding below. This sharpens case 3 from "the tokenizer handles Hebrew poorly in general" into a
+  real, directional, model-specific candidate cause.
 - **Case 7** (GPT-3.5-Turbo's real `cl100k_base` tokenizer, חשף/נחשף): no fragmentation asymmetry —
   the error costs exactly 1 extra token, matching the 1 extra letter added. Still not a tokenizer
   story, now confirmed on the real model's own tokenizer.

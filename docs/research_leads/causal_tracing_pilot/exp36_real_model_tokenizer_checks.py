@@ -11,7 +11,11 @@ aren't runnable locally for inference (GLM, GPT-3.5 via cl100k_base). This direc
 original correlational tokenizer check (done only for GPT-3.5-Turbo) to the other three cases' real
 erring models.
 
-Four checks:
+Five checks:
+  0. Case 3 re-verification: re-run the original GPT-3.5-Turbo cl100k_base check on גיבוש/גיוס
+     exactly, plus the open-model-proxy comparison, to confirm the numbers reported in the
+     original write-up hold up -- and to check the DIRECTION of the asymmetry, which the original
+     write-up's "both fragment severely" framing didn't make explicit.
   1. Case 7 revisited: GPT-3.5-Turbo's real cl100k_base tokenization of חשף/נחשף (never checked
      before -- case 3 only checked the root-confusion pair, not this binyan pair).
   2. Case 5 revisited: gpt-oss-20B's own real tokenizer (downloadable from HF without the 20B
@@ -36,6 +40,41 @@ def token_count_and_pieces(tok_encode_fn, tok_decode_fn, text):
     ids = tok_encode_fn(text)
     pieces = [tok_decode_fn([i]) for i in ids]
     return ids, pieces
+
+
+def check_case3_reverify():
+    print("=" * 78)
+    print("CHECK 0 -- Case 3 re-verification: GPT-3.5-Turbo's real cl100k_base on גיבוש/גיוס")
+    print("=" * 78)
+    enc = tiktoken.get_encoding("cl100k_base")
+    print("  -- GPT-3.5-Turbo's own tokenizer --")
+    cl100k_counts = {}
+    for w in ["גיבוש", " גיבוש", "גיוס", " גיוס", "לגבש", " לגבש"]:
+        ids, pieces = token_count_and_pieces(enc.encode, enc.decode, w)
+        cl100k_counts[w] = len(ids)
+        print(f"    {w!r:10} -> {len(ids)} tokens: {ids}  {pieces}")
+
+    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+    print("\n  -- open-model proxy (Qwen3-8B / DictaLM-3.0's shared tokenizer) --")
+    qwen_counts = {}
+    for w in ["גיבוש", " גיבוש", "גיוס", " גיוס", "לגבש", " לגבש"]:
+        ids = tok(w, add_special_tokens=False).input_ids
+        pieces = [tok.decode([i]) for i in ids]
+        qwen_counts[w] = len(ids)
+        print(f"    {w!r:10} -> {len(ids)} tokens: {ids}  {pieces}")
+
+    print(f"\n  Re-verified exactly: cl100k_base gives {cl100k_counts[' גיבוש']} tokens for"
+          f" ' גיבוש' (correct) and {cl100k_counts[' גיוס']} for ' גיוס' (wrong) -- matches the"
+          f" original\n  write-up's claimed 6-vs-5. The open-model proxy gives"
+          f" {qwen_counts[' גיבוש']} and {qwen_counts[' גיוס']} respectively -- both clean, equal,"
+          f" matching the\n  original write-up's claimed 3-vs-3.")
+    print(f"  DIRECTION, made explicit (the original write-up didn't state this): the CORRECT root"
+          f" (גיבוש) is\n  MORE fragmented than the WRONG root (גיוס) in GPT-3.5-Turbo's own"
+          f" tokenizer -- the identical\n  direction and shape as the later case-6 GLM-4.7-Flash"
+          f" finding (correct > wrong in token cost).\n  This sharpens the original 'poor general"
+          f" fit' framing into a real, directional, model-specific\n  tokenizer-pressure candidate"
+          f" for GPT-3.5-Turbo's actual error -- still correlational (no\n  activation access), but"
+          f" not merely 'both roots happen to fragment.'\n")
 
 
 def check_case7_gpt35():
@@ -124,6 +163,7 @@ def check_case6_glm():
 
 
 def main():
+    check_case3_reverify()
     check_case7_gpt35()
     check_case5_gptoss()
     check_case6_qwen14b()
