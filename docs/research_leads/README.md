@@ -106,6 +106,17 @@ before any repair result.
   article context still fully overrides it in both cases at 4B, so neither verdict changes — but
   the direction (smaller size, bigger latent bias) is exactly what a real Qwen3-14B run would
   extend further if resumed later.
+- **First repair attempt on any of cases 3-8 (§2.2b): DoLa fails on case 8, actively making it
+  worse, not just failing to help.** Case 8 was the natural first repair target (the one case
+  confirmed directly on the real erring model), and DoLa was the natural first method to try (it
+  already flipped both cases 1 and 2). On case 8's real single-token decision point, DoLa flips
+  DictaLM-3.0's thin +0.29 correct margin to -1.12 (wrong) and makes Qwen3-8B's +2.19 correct margin
+  wrong or degenerate too — the opposite of its effect on cases 1/2. This is a direct,
+  generalization-test-shaped negative for the repair side of the project, matching case 2's own
+  diagnosis-generalization negative in shape: **a repair method validated on two cases does not
+  automatically transfer to a third, even one with a superficially similar "thin-margin,
+  late-resolving" signature** — repair, like cause, may need to be matched per-category, not applied
+  uniformly once validated anywhere.
 
 ---
 
@@ -280,6 +291,17 @@ caveats, not smoothed over:
   to defer it.
 - n=2 cases, no generalization test yet (unlike case 2's diagnosis, which *was* generalization-tested
   and found wanting) — this repair's own generalization status is unknown, not negative.
+
+**Update — generalization now tested, and found wanting (§2.2b).** Run directly on case 8 (the one
+case confirmed on the actual erring model), matched deliberately because case 8's own diagnosis has
+the same "thin margin, late-resolving across layers" shape DoLa exploited in cases 1/2. Result: a
+clean negative, and a sharper one than a simple "didn't help" — DoLa actively flips DictaLM-3.0's
+correct (if thin, +0.29) preference to wrong (-1.12) at the real single-token decision point, and
+does the same or worse to Qwen3-8B. Full detail, including why the mechanism works in the opposite
+direction here (case 8's bias is persistent and early-forming, not a shared surface heuristic DoLa
+can contrast away), in [`causal_tracing_pilot/README.md`, §"Repair attempt, case
+8"](causal_tracing_pilot/README.md). §2.5 item 5 ("any repair test's own generalization check") is
+accordingly no longer fully open — DoLa specifically has now been checked, and failed.
 
 ### 2.3 What the published literature offers for each repair category (verified against full papers, not snippets, and updated against the full 68-paper pull in Part 4 — not just the original 6)
 
@@ -576,8 +598,15 @@ actual erring model, if resumed later.
    specific, named, example-grounded prompting gives the largest single-lever effect tested on case 2
    so far (+1.77 shift); a vague version of the same idea does nothing. Not yet checked against the
    cheaper decoding-strategy confound (§2.3, Faithfulness-Aware Decoding) as a baseline to beat.
-5. Any repair test's own generalization check — none of the above has been tested on a new, unseen
-   case the way the case 2 *diagnosis* was.
+5. ~~Any repair test's own generalization check~~ **Partially done (§2.2b)** — DoLa tested on case 8,
+   a clean negative (actively worse, not just unhelpful). Steering and prompt-side repairs still
+   untested on any case beyond 1/2.
+5b. A repair for case 8 itself, matched to its actual diagnosed cause (a persistent, early-forming,
+    context-free bias only narrowly overridden by context) rather than DoLa's shared-surface-heuristic
+    assumption — activation steering (§2.1) or specific prompting (§2.3) are the better-matched next
+    candidates, since both already worked on other context/content-driven causes.
+5c. Repair work remains untested on cases 3, 4, 5, 6, and 7 entirely — case 4 (the other case with a
+    real, confirmed, generalizing-looking mechanism) is the next-highest-value target after case 8.
 6. Upgrade §2.1's single mean-difference steering vector into an ACT-style adaptively-scaled,
    per-category set, once more than one error family has labeled data (§2.3).
 7. ~~Diagnose a real cataloged Hebrew-morphology-specific third error type.~~ **Done (§2.4)** —

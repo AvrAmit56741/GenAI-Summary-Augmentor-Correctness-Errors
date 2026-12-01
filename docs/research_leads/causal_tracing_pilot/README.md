@@ -749,6 +749,59 @@ merely a plausible pattern, and it's exactly the kind of result a true Qwen3-14B
 later) would be positioned to extend one step further, onto the model that actually made these
 particular mistakes.
 
+## Repair attempt, case 8: DoLa — a clean negative, the opposite of cases 1/2
+
+The first repair attempt aimed at any of cases 3-8 (all prior repair work — DoLa in §2.2, activation
+steering, prompt-specificity — only ever touched cases 1 and 2). Case 8 is the obvious first target:
+it is the one case confirmed directly on the model that actually produced the real error, and its
+diagnosed cause has exactly the shape DoLa is built for — a genuine, confirmed, context-free bias
+toward the wrong reading (H2), overridden only by a razor-thin margin at the real single-token
+decision point (H1b: DictaLM-3.0 +0.29 log-prob points, the thinnest margin anywhere in this
+project), with a causal signal that resolves very late across layers (Qwen3-8B's H3: wrong ahead for
+layers 0-33 of 36). Script: `exp38_case8_repair_dola.py`, reusing §2.2's exact DoLa implementation
+(logit-lens premature-layer selection by max JSD, contrastive scoring, alpha=0.1 paper default and
+alpha=0.0/APC-disabled), applied with no content editing to exp35's own H1b and H1 continuation pairs.
+
+**Result: DoLa does not repair case 8 — on the primary endpoint (H1b, the real decision point), it
+makes both models actively worse, the opposite of what it did for cases 1 and 2.**
+
+| | DictaLM-3.0 (the real erring model) | Qwen3-8B |
+|---|---|---|
+| Plain, H1b (final layer only) | +0.291 (correct, near-coin-flip) | +2.188 (correct) |
+| DoLa, alpha=0.1 (paper default) | **-1.116 (WRONG)**, shift -1.407 | degenerate (-inf/-inf, APC filters out both candidates) |
+| DoLa, alpha=0 (APC disabled) | **-1.116 (WRONG)**, shift -1.407 | **-0.016 (WRONG)**, shift -2.203 |
+
+On H1 (the confounded full-phrase comparison, secondary endpoint), both models' plain scores were
+already decisively correct (+4.38 DictaLM, +9.48 Qwen3-8B — nothing to repair there), so this isn't a
+meaningful test either way; alpha=0.1 degenerates to -inf/-inf for both models (the same forced-scoring
+plausibility-filter mismatch already documented in §2.2), and alpha=0 produces enormous, almost
+certainly artifactual shifts (+68.5, +21.5) from unbounded contrastive renormalization summed over an
+18-token continuation with no plausibility mask — not evidence of a real effect, consistent with §2.2's
+own caution that the alpha=0 "mechanism" result should be read as the core contrastive signal, not the
+literal published recipe.
+
+**Why this is the opposite of cases 1/2, not just a weaker version of the same success**: cases 1 and 2
+both had a wrong-favoring final-layer signal that an early/mid layer also expressed — contrasting
+against that early layer removed a shared "generic" component and let a hidden-but-present correct
+signal win. Case 8's own diagnosis (§"Case 8" above) found something structurally different: a
+*persistent* context-free bias toward the wrong (conjunction) reading exists from early layers onward
+(confirmed by H2), and the correct reading only narrowly overrides it by the final layer — the plain
+score's thin +0.29 margin *is* that narrow override. DoLa's premature layer for this pair is
+consistently layer 10 (out of 29) for both models — contrasting against it does not reveal a
+suppressed correct signal; it subtracts away part of the hard-won late-layer correction itself,
+flipping the already-thin margin the wrong way.
+
+**Conclusion: the DoLa repair finding from §2.2 does not generalize past the two cases it was found
+on — a direct, generalization-test-shaped negative result, the same shape as case 2's own
+generalization test.** This matters for the project's standing "no universal cause, no universal fix"
+position: it's not just that different error categories need different repairs (expected), it's that
+the *same* repair method, applied to a case with a superficially similar "thin margin, late-resolving"
+signature, can make things actively worse rather than merely fail to help. Case 8 still needs a repair
+matched to its actual mechanism (a persistent, early-forming, context-free bias partially but not
+robustly overridden by context) — activation steering or specific prompting, both already shown to
+work on other context/content-driven causes in §2.1/§2.3, are the better-matched next candidates, not
+another decoding-time contrastive method.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up
