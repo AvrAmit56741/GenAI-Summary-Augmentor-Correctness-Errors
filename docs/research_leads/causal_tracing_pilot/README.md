@@ -802,6 +802,66 @@ robustly overridden by context) — activation steering or specific prompting, b
 work on other context/content-driven causes in §2.1/§2.3, are the better-matched next candidates, not
 another decoding-time contrastive method.
 
+## Repair attempt, case 8 (continued): activation steering — also a clean negative, for a different reason
+
+After DoLa's negative result above, activation steering (`../activation_steering_pilot`) was the
+next-best-matched candidate: §2.1 already confirmed error-family mean-difference vectors are
+causally steerable in both the error-inducing and repair directions, for `verb_gender_swap`. Script:
+`exp39_case8_repair_steering.py`, reusing §2.1's exact `Steerer` hook (layer 24, same convention) and
+§2.1's exact repair-test protocol (ask the model to repeat an already-erroneous sentence verbatim;
+does steering flip it back correct?), plus exp35/exp38's own forced-continuation scoring for a result
+directly comparable to the DoLa numbers. DictaLM-3.0 only (the vector is extracted from its own
+hidden states and the model that actually erred).
+
+One honest limitation up front: unlike `verb_gender_swap` (10 real examples, averaged — cancelling
+out per-sentence idiosyncrasy), `morphological_connective_confusion` has exactly **one** example in
+this project's taxonomy (`representation_geometry_pilot/dataset.py` record 5) — and it's case 8's
+own sentence pair. So this "family vector" is not an average over held-out examples; it is this one
+real sentence's own faithful-vs-erroneous hidden-state difference at layer 24 (norm 1064.5, about 2.3x
+the verb_gender_swap mean's 453.5).
+
+**Result: fails its own prerequisite causality check, then fails to repair anything.**
+
+1. **Induce-direction sanity check (does the vector do anything selective at all?) — fails, unlike
+   §2.1's gender vector.** Adding the vector to the CORRECT source sentence at scale 0.5 or 1 does
+   nothing (the model still says שהואשמו); at scale 2 it doesn't flip to the error — it breaks
+   fluency entirely (repeated "ב ב ב ב..."). A norm-matched random control shows the *same* pattern
+   at the *same* scale (coherent-but-rephrased at 0.5-1, degenerate gibberish at 2), so there is no
+   evidence this specific vector does anything the random vector doesn't. This is the opposite of
+   §2.1's own gender vector, which cleanly and selectively flipped gender on fresh, unrelated
+   sentences at moderate scale with no fluency loss.
+2. **Free-generation repair test (the real behavioral endpoint, identical protocol to §2.1's
+   held-out-error test) — a clean, complete failure.** Asked to repeat DictaLM-3.0's own real
+   erroneous sentence verbatim: baseline keeps the error (והואשמו); at every tested scale (0.5, 1, 2),
+   both the repair-direction connective vector AND the random control keep the error too — not one
+   of six (vector × scale) conditions flips it to correct. At scale 2 both degenerate into repetitive
+   gibberish instead.
+3. **Forced-continuation scoring (comparable to exp38's DoLa numbers) — a noisy, inconclusive edge,
+   not a repair.** At the primary H1b endpoint, the connective vector edges out the random control at
+   every scale (+0.083 vs -0.383 at x0.5; -0.084 vs -0.446 at x1; +0.833 vs -0.127 at x2) — but it is
+   itself *below* the unsteered baseline's +0.291 at x0.5 and actually flips wrong at x1, only
+   recovering (to a stronger-than-baseline +0.833) at x2, where both correct and wrong logprobs have
+   collapsed by an order of magnitude (correct: -2.99 → -10.05), indicating general destabilization
+   rather than a targeted fix. Nothing here resembles §2.1's clean, scale-consistent +15-25 point
+   lift.
+
+**Conclusion: a second repair method, matched on paper to case 8's diagnosed cause, also fails — but
+for a genuinely different, more informative reason than DoLa's.** DoLa failed because it actively
+contrasted away part of a real correction signal. Activation steering fails here because the
+instrument itself isn't validated: a vector built from a single real example, rather than averaged
+over several, doesn't pass its own prerequisite causality check (§2.1's induce-direction test) — it
+cannot be distinguished from a random vector of the same size. This connects directly to this
+project's own representation-geometry finding (§1.5): the within/family direction-similarity result
+that motivated steering in the first place is a *statistical* regularity that emerges from averaging
+multiple examples, not a property guaranteed to hold for any single raw difference vector on its own.
+Case 8 is, for now, the taxonomy's only `morphological_connective_confusion` example — so a real
+family vector for this category cannot be built from this project's own data until more real examples
+are found and catalogued. Both of case 8's first two repair attempts (DoLa, steering) are now clean
+negatives, each for a different, explainable reason — case 4 (construct-state) remains the
+higher-value next repair target, since its diagnosed cause (a context-independent frequency prior,
+§2.4b) is closer in shape to what DoLa's own literature precedent and prompt-specificity (§2.3) are
+each built to address.
+
 ## What's actually established (the cross-case synthesis)
 
 **[DATASET]** Eleven specific hypotheses were explicitly tested across the two cases and the follow-up

@@ -117,6 +117,18 @@ before any repair result.
   automatically transfer to a third, even one with a superficially similar "thin-margin,
   late-resolving" signature** — repair, like cause, may need to be matched per-category, not applied
   uniformly once validated anywhere.
+- **Second repair attempt on case 8 (§2.2c): activation steering also fails, for a different,
+  more diagnostic reason than DoLa.** Steering's own prerequisite causality check (does the vector
+  selectively induce the target error on a fresh sentence, the way §2.1's gender vector did?) fails
+  outright — at usable scale the vector does nothing, at higher scale it just breaks fluency, and a
+  norm-matched random vector behaves identically. In the real behavioral test (repeat an
+  already-erroneous sentence, see if steering flips it back), neither the targeted vector nor the
+  random control ever repairs the error, at any scale. Root cause: unlike `verb_gender_swap`'s
+  vector (averaged over 10 real examples), `morphological_connective_confusion` has only **one**
+  cataloged real example — case 8 itself — so there is no averaging to cancel per-sentence
+  idiosyncrasy out of the vector; it isn't validated as causal at all, let alone as a repair. **Case
+  8 has now had two repair attempts, both clean negatives, each failing for a different, identified
+  reason** — not yet a working repair for the project's strongest-confirmed diagnosis.
 
 ---
 
@@ -302,6 +314,25 @@ direction here (case 8's bias is persistent and early-forming, not a shared surf
 can contrast away), in [`causal_tracing_pilot/README.md`, §"Repair attempt, case
 8"](causal_tracing_pilot/README.md). §2.5 item 5 ("any repair test's own generalization check") is
 accordingly no longer fully open — DoLa specifically has now been checked, and failed.
+
+### 2.2c Activation steering, also tried on case 8 — a second clean negative, for a different reason
+
+The next-best-matched candidate after DoLa (§2.1's steering vectors are already confirmed causal and
+repair-capable for `verb_gender_swap`) — but it fails too, and the *why* is itself informative. Full
+detail in [`causal_tracing_pilot/README.md`, §"Repair attempt, case 8 (continued): activation
+steering"](causal_tracing_pilot/README.md). `morphological_connective_confusion` has only one real
+example in this project's taxonomy (case 8 itself), so the "family vector" here degenerates to one
+real sentence's own hidden-state difference — and it fails its own prerequisite causality check
+(§2.1's induce-direction sanity test): it does nothing at usable scale and breaks fluency at higher
+scale, indistinguishable from a norm-matched random vector. In the real repair-direction behavioral
+test (repeat an already-erroneous sentence; does steering flip it back correct?), neither the
+targeted vector nor the random control repairs the error at any scale tested. **Case 8 — the
+project's strongest-confirmed diagnosis — has now had two repair attempts, both clean negatives, each
+failing for a different, explained reason**: DoLa because it contrasts away part of a real late-layer
+correction; steering because the instrument itself was never validated as causal, since it can't be
+averaged from more than one real example. This is a direct, concrete illustration of this project's
+own §1.5 finding: the error-family direction result is a *statistical* regularity over several
+examples, not a guarantee for any single raw difference vector on its own.
 
 ### 2.3 What the published literature offers for each repair category (verified against full papers, not snippets, and updated against the full 68-paper pull in Part 4 — not just the original 6)
 
