@@ -153,8 +153,19 @@ before any repair result.
   erroneous fused form (in-context) — a genuine, directly-confirmed cause, only the 4th case (after
   1, 2, 8) with this kind of direct positive confirmation on the model that actually made the
   mistake. The effect doesn't transfer to Qwen3-8B, which prefers the correct form throughout —
-  another instance of this project's recurring "not a shared mechanism" finding. **9 Hebrew-specific
-  categories now diagnosed, 8 of 17 remain untraced.**
+  another instance of this project's recurring "not a shared mechanism" finding.
+- **A third previously-untraced category closed (case 11, full writeup in
+  `causal_tracing_pilot/README.md`): directional_preposition_swap, the cleanest negative traced
+  so far.** Real error: Qwen3.8-Flash reversed a single bound preposition letter (מ-/ל-) in a
+  Jerusalem-neighborhood article, turning "destined to be subtracted **from** the city" into
+  "destined to be subtracted **to** the city" — the same single-bound-letter shape as cases 6 and
+  8. Unlike every other case this session, there's no thin margin and no context-driven flip here:
+  both proxies (DictaLM-3.0, Qwen3-8B) prefer the correct direction strongly and monotonically,
+  context-free *and* in-context, at every layer traced. Whatever caused Qwen3.8-Flash's real error
+  isn't a shared מ-/ל- confusability these models carry at all — it's either specific to that
+  model, or entangled with the larger rewrite its summary made to the surrounding clause (not an
+  isolated one-letter slip). **10 Hebrew-specific categories now diagnosed, 7 of 17 remain
+  untraced.**
 
 ---
 

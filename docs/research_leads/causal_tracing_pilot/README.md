@@ -878,6 +878,56 @@ context at all. The effect is thin in magnitude (matching case 8's own real-mode
 project's recurring finding that these biases are not shared, universal mechanisms but have to be
 established, and fixed, per model and per category.
 
+## Case 11 — directional preposition swap (מהעיר → לעיר, Qwen3.8-Flash) — the cleanest negative yet
+
+The fourth previously-untraced Hebrew-specific error category to get a causal trace this session
+(after cases 9 and 10). `directional_preposition_swap` is defined in `summary_augmentation/
+correctness_errors_examples.py` as swapping a directional preposition (מ-/ל-, "from"/"to") so that
+who-acts-on-whom, or which way something moves, gets reversed.
+
+**The real error**: `paper/results/eval/all_models_all_findings_master.json` (finding_id 488), a
+real spontaneous error from Qwen3.8-Flash (OpenRouter-hosted, not one of this project's proxies —
+same situation as cases 3/4/5/6-GLM/7/9), doc_id `magazine-7774873` (Israel Hayom article on Kfar
+Aqab, a Jerusalem-area neighborhood). The source says: "על פי 'תוכנית המאה' היא עתידה, אי מתי,
+**להיגרע מהעיר** לטובת הישות הפלשתינית העתידית." — destined, someday, to be **subtracted FROM the
+city** (מ-). Qwen3.8-Flash's real summary instead says: "...הוא צפוי **להיגרע בעתיד לעיר** ולעבור
+לשליטה פלשתינית." — subtracted **TO the city** (ל-) — a single bound consonant reversing the
+direction of an actual territorial-transfer claim. Same shape as cases 6 and 8 (one bound prefix
+letter carrying the whole distinction), here on a directional preposition.
+
+Same method as cases 3/4/5/6-GLM/7/9 (Qwen3.8-Flash isn't locally inspectable; tested on
+DictaLM-3.0 and Qwen3-8B using the real article's own context):
+
+1. **[REPRODUCED] H0** — neither proxy reverses the direction; both spontaneously generate the
+   correct "מהעיר" when summarizing the article fresh. No sign of the error at generation time.
+
+2. **[REPRODUCED] H1 (confounded full-phrase)** — correct wins by a wide margin in both models
+   (DictaLM +20.91, Qwen3-8B +29.54) — as usual, secondary to H1b given the length/structure mismatch.
+
+3. **[REPRODUCED] H1b (primary) — single-word fork holding the verb "להיגרע" fixed**: ' מהעיר'
+   (correct) vs. ' לעיר' (the real error). **Correct wins decisively in both models** (DictaLM
+   +7.53, Qwen3-8B +14.69) — not a thin margin anywhere near case 8's or case 10's razor edges.
+
+4. **[REPRODUCED] H2 — zero-context control**: correct *also* wins with no article content at all
+   (DictaLM +3.22, Qwen3-8B +1.50). Unlike case 10 (where context flips a context-free preference)
+   or case 8 (thin, context-sensitive margins), here **context only strengthens an already-strong
+   baseline preference for the correct form** — it never even gets close to favoring the error.
+
+5. **[REPRODUCED] H3** — logit-lens traces in both models show the correct form pulling away
+   decisively through the later layers (DictaLM final layer: rank 6 vs. 49; Qwen3-8B final layer:
+   rank 0 vs. 1875) — no point in either network where the error is ever ahead.
+
+**Conclusion: the cleanest negative of any case traced so far.** Not a thin, context-sensitive
+margin (case 8), not a context-driven reversal (case 10) — both open-weight proxies show a large,
+robust, monotonic preference for the correct direction at every stage tested, baseline through
+final layer. Whatever produced Qwen3.8-Flash's real error isn't a shared מ-/ל- confusability these
+two models carry at all; it's either specific to Qwen3.8-Flash's own training or decoding, or an
+artifact of this specific sentence's length/complexity in a way a single minimal pair can't probe
+(the real sentence is long and clause-heavy, and Qwen3.8-Flash's own summary also drops the
+"הישות הפלשתינית העתידית" wording entirely in favor of "שליטה פלשתינית" — a bigger rewrite than a
+simple one-letter slip, suggesting whatever went wrong may be entangled with a larger
+paraphrase/compression decision rather than isolated at this one token).
+
 ## Repair attempt, case 8: DoLa — a clean negative, the opposite of cases 1/2
 
 The first repair attempt aimed at any of cases 3-8 (all prior repair work — DoLa in §2.2, activation
