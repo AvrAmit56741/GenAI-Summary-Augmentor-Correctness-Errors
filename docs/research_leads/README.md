@@ -129,6 +129,21 @@ before any repair result.
   idiosyncrasy out of the vector; it isn't validated as causal at all, let alone as a repair. **Case
   8 has now had two repair attempts, both clean negatives, each failing for a different, identified
   reason** — not yet a working repair for the project's strongest-confirmed diagnosis.
+- **First causal trace of a previously-untraced error category (case 9, full writeup in
+  `causal_tracing_pilot/README.md`): evidentiality source-attribution collapse, a clean negative
+  that's unusually decisive.** Of the 17
+  Hebrew-specific `CorrectnessErrorTypes`, only 7 had ever been causally traced before this; this
+  closes an 8th. Real error: Ministral-3-14B turned a reported, uncharged allegation ("דווח כי
+  איים", it was reported that he threatened) into a flat, escalated false claim ("הורשע באיומים",
+  he was convicted of threats). On the single-token decision point, both open-weight proxies
+  (DictaLM-3.0, Qwen3-8B) prefer the correct, hedged form once real article context is present —
+  and a genuine context-free bias toward the wrong form (confirmed via zero-context control) gets
+  *actively corrected* by that context, not just failed-to-be-caused by it. Whatever produced
+  Ministral's real error isn't a shared lexical bias these proxies also carry; the likelier
+  candidate is a document-compression/attention failure (a hedge several sentences upstream
+  getting dropped while aggressively shortening a long multi-story article) that a single-sentence
+  probe can't directly test — a distinct lead from anything tried on cases 1-8. 9 of 17 remain
+  untraced.
 
 ---
 

@@ -749,6 +749,73 @@ merely a plausible pattern, and it's exactly the kind of result a true Qwen3-14B
 later) would be positioned to extend one step further, onto the model that actually made these
 particular mistakes.
 
+## Case 9 — evidentiality source-attribution collapse (דווח כי → הורשע, Ministral-3-14B)
+
+The first causal trace of any of the 10 previously-untraced Hebrew-specific error categories (of
+17 total in `summary_augmentation/utils.py`'s `CorrectnessErrorTypes`; 7 traced before this case —
+see `../README.md`). `evidentiality_source_attribution_collapse` is defined in this project's own
+augmentation taxonomy (`summary_augmentation/correctness_errors_examples.py`) as dropping a hedge
+or reportive marker (דווח כי, נטען כי, לכאורה, כביכול) and asserting the allegation as flat fact.
+
+**The real error**: found in `paper/results/eval/all_recorded_hebrew_findings_2026-11-16.json`
+(consolidated_id 28), a real spontaneous error from Ministral-3-14B-Instruct (Bedrock-hosted,
+closed-weight — same situation as cases 3/4/5/6-GLM/7), doc_id `celebrities-7916308` (Israel Hayom
+article compiling child-star scandals), thin prompt. The source says: "ב-2016 שמו של עוז עלה
+לכותרות, לאחר **שדווח** כי איים באקדח על נערים שהרעישו מחוץ לביתו. חקירת המשטרה העלתה כי **לא נשא
+נשק** ובסופו של דבר הוא אף הגיש תביעה נגדית נגד הנערים." — it was *reported* that he threatened;
+investigation found he wasn't even armed; he was never charged, let alone convicted — he
+countersued. Ministral-3-14B's real generated summary instead says: "עוז **הורשע** באיומים באקדח
+נגד נערים שהרעישו מחוץ לביתו, אך לאחר חקירה התברר שלא נשא נשק." — a flat, and in fact escalated
+(allegation → conviction), false claim, while nonsensically keeping the very next clause that
+contradicts it. A textbook instance of the category's own definition, not a borderline call.
+
+Same method as cases 3/4/5/7 (Ministral-3-14B is closed-weight; tested on DictaLM-3.0 and Qwen3-8B
+using Ministral's own real article context):
+
+1. **[REPRODUCED] H0** — neither proxy spontaneously collapses the evidentiality marker on this
+   article. Qwen3-8B actually preserves "שדווח כי איים" verbatim in its own summary. DictaLM-3.0
+   drops the threat/gun detail from its summary entirely (the familiar avoidance pattern seen in
+   nearly every other case) but never asserts "הורשע" either — it just omits the risky specific
+   claim rather than inventing a wrong one.
+
+2. **[REPRODUCED] H1 (confounded full-phrase)** — the real source continuation beats the real
+   error by a wide margin in both models (DictaLM +17.09, Qwen3-8B +31.33) — but this comparison is
+   between two continuations of very different length and structure, so (as in every other case)
+   it's not informative on its own; see H1b.
+
+3. **[REPRODUCED] H1b (primary) — a minimal single-verb fork holding the shared complement fixed**
+   ("...באיומים באקדח..."): ' נחשד' (was suspected — accurate, still-hedged) vs. ' הורשע' (was
+   convicted — the real error). **The correct, hedged form wins in both models** (DictaLM +1.33,
+   Qwen3-8B +2.56) — the real article context, at the single-token decision point that actually
+   matters, pushes *away* from the error, not toward it.
+
+4. **[REPRODUCED] H2 — zero-context control reveals a real baseline bias, but one the article
+   context successfully overrides**: with no article content at all, 'הורשע' has a genuine
+   context-free prior advantage over 'נחשד' in both models (DictaLM -2.27, Qwen3-8B -2.49 in favor
+   of the error) — probably because "הורשע" is simply a more common verb in Hebrew news text than
+   the rarer "נחשד" construction used here. But unlike cases 4 and 8 (where this kind of baseline
+   bias survives into context and helps cause the error), here the real article context **flips the
+   sign**: H1b shows the correct form winning once the actual context is present. The baseline bias
+   exists, but it's fully corrected by context in both proxies.
+
+5. **[REPRODUCED] H3** — logit-lens traces in both models end where H1b says they should: for
+   DictaLM, the correct and wrong ranks fluctuate through the middle layers but the correct form
+   pulls clearly ahead by layer 27 (rank 2654 vs. 6642) before narrowing again at the final layer
+   (20170 vs. 20276, still favoring correct). For Qwen3-8B, correct is ahead for nearly the whole
+   second half of the network and decisively so near the end (layer 35: rank 242 vs. 685).
+
+**Conclusion: a clean negative, and a more decisive one than most other cases — not just "proxies
+don't show the error," but "the mechanism actively points the other way."** At the real single-token
+decision point, context in both proxy models does more than fail to cause the error — it actively
+corrects a genuine context-free bias toward the wrong answer. Whatever actually produced Ministral-
+3-14B's error is therefore not a shared lexical-frequency bias that these open-weight models also
+carry; it's either specific to Ministral's own training, or (a more interesting candidate, given
+this is a long multi-story article condensed under a "thin" prompt) a compression/attention-
+allocation failure where a hedge several sentences upstream gets dropped as the model aggressively
+shortens a long document — a pragmatic, discourse-level failure mode that a single-sentence
+minimal-pair probe like this one cannot directly test. That's a natural next lead for this specific
+category, distinct from anything tried on cases 1-8.
+
 ## Repair attempt, case 8: DoLa — a clean negative, the opposite of cases 1/2
 
 The first repair attempt aimed at any of cases 3-8 (all prior repair work — DoLa in §2.2, activation
