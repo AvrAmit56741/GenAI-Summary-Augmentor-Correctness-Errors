@@ -142,8 +142,19 @@ before any repair result.
   Ministral's real error isn't a shared lexical bias these proxies also carry; the likelier
   candidate is a document-compression/attention failure (a hedge several sentences upstream
   getting dropped while aggressively shortening a long multi-story article) that a single-sentence
-  probe can't directly test — a distinct lead from anything tried on cases 1-8. 9 of 17 remain
-  untraced.
+  probe can't directly test — a distinct lead from anything tried on cases 1-8.
+- **A second previously-untraced category closed (case 10, full writeup in
+  `causal_tracing_pilot/README.md`): specificity_shift_errors, and this one is a genuine positive
+  causal confirmation, directly on the real erring model.** Real error: `dicta-il/dictalm2.0-
+  instruct` (open-weight, tested directly — no proxy caveat needed) turned Eyal Golan's hoped-for
+  general "the character" (את האופי) into a specific, possessive-fused "his character" (אופיו),
+  asserting Gefen presently has a trait he doesn't. On the real erring model, article context
+  measurably *flips* the model's preference from the correct general form (context-free) to the
+  erroneous fused form (in-context) — a genuine, directly-confirmed cause, only the 4th case (after
+  1, 2, 8) with this kind of direct positive confirmation on the model that actually made the
+  mistake. The effect doesn't transfer to Qwen3-8B, which prefers the correct form throughout —
+  another instance of this project's recurring "not a shared mechanism" finding. **9 Hebrew-specific
+  categories now diagnosed, 8 of 17 remain untraced.**
 
 ---
 

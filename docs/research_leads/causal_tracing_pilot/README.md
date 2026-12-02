@@ -816,6 +816,68 @@ shortens a long document — a pragmatic, discourse-level failure mode that a si
 minimal-pair probe like this one cannot directly test. That's a natural next lead for this specific
 category, distinct from anything tried on cases 1-8.
 
+## Case 10 — specificity shift (האופי → אופיו, DictaLM 2.0) — a direct, positive confirmation
+
+The third previously-untraced Hebrew-specific error category to get a causal trace this session
+(after case 9). `specificity_shift_errors` is defined in `summary_augmentation/
+correctness_errors_examples.py` as changing an entity/noun's specificity level (general ↔
+specific — e.g. adding/removing a definite article or a bound possessive suffix) such that the
+referent or scope of the claim changes.
+
+Unlike cases 3/4/5/6-GLM/7/9, this case's real erring model, **`dicta-il/dictalm2.0-instruct`, is
+open-weight and locally runnable** — so, like cases 1/2/8, this skips the proxy caveat entirely
+and tests directly on the model that actually made the mistake.
+
+**The real error**: `paper/results/eval/all_models_all_findings_master.json` (finding_id 182),
+cross-checked against the raw generation in `thesisdatasets/error_finder/
+finder_20250730_193933_65_90_dicta2.0_summaries_gemini_finder.csv` (doc_id celebrities-13238232,
+an Eyal Golan/Aviv Gefen Instagram-feud article). Golan's quoted post says: "...ואני מקווה מאוד
+שלא **יקחו ממך** לא **את האופי** ולא את היופי שאין בך." — I hope they don't take FROM YOU the
+character [general noun, bare definite article, possession carried by the separate preposition
+"ממך"] nor the beauty you don't have. DictaLM 2.0's real generated summary instead says: "...גולן
+גם הביע תקווה שילדיו של גפן לא ייקחו **את אופיו** או את חוסר היופי שלו." — hope they won't take
+**his character** [אופיו = אופי + the bound possessive suffix ‑ו, a single fused word]. This
+silently upgrades a hoped-for absence into a flat assertion that Gefen presently has a specific
+character trait that is now "his" to lose — the taxonomy's own definition, almost exactly, and a
+subtler cousin of case 8's single-bound-morpheme story, but on a noun's possessive suffix rather
+than a verb's clitic prefix.
+
+1. **[REPRODUCED] H0** — DictaLM2.0-instruct, given this project's own prompt template, omits the
+   risky sentence entirely from its summary (the familiar avoidance pattern). Qwen3-8B, tested as
+   the comparison model, actually generates the **correct** general form "את האופי" in its own
+   fresh summary.
+
+2. **[REPRODUCED] H1 (confounded full-phrase)** — error wins on DictaLM2.0 (correct−error =
+   −2.91); correct wins on Qwen3-8B (+0.90). As usual this comparison mixes length/structure, so
+   it's secondary — see H1b.
+
+3. **[REPRODUCED, POSITIVE] H1b (primary) — a minimal single-word fork holding the shared stem
+   "אופי" fixed**: ' האופי' (general, correct) vs. ' אופיו' (possessive-fused, the real error).
+   **On DictaLM2.0-instruct — the real erring model itself — the error wins**, by a thin margin
+   (correct−error = −0.542, the same "thin margin" signature as case 8's own real-model result).
+   On Qwen3-8B the correct form wins clearly (+4.41) — no sign of the bias at all.
+
+4. **[REPRODUCED, POSITIVE] H2 — zero-context control reveals the actual causal mechanism**:
+   with no article content at all, DictaLM2.0 prefers the **correct** general form (+1.595,
+   correct wins context-free). The real article context then **flips this to favor the error**
+   (H1b: −0.542) — a genuine, context-driven reversal of 2.14 points, the same shape as case 4's
+   dramatic context-caused swing (there on a proxy; here directly on the real erring model). Qwen3-
+   8B shows no such reversal (context-free +2.733, in-context +4.409 — same direction throughout).
+
+5. **[REPRODUCED] H3** — logit-lens trace on DictaLM2.0 ends exactly where H1b says it should: the
+   wrong form is ahead at the final layer (rank 69 vs. 72 for correct — essentially tied, consistent
+   with the thin H1b margin) after both forms fluctuate through the middle layers. On Qwen3-8B the
+   correct form is unambiguously ahead at the final layer (rank 0 vs. 136).
+
+**Conclusion: a genuine positive causal confirmation, directly on the real erring model — the
+strongest kind of result this project can produce, and only the fourth case (after 1, 2, 8) to get
+one.** The real article context measurably *causes* DictaLM 2.0 to prefer the possessive-fused,
+over-specific form over the general one, reversing what the model would otherwise prefer with no
+context at all. The effect is thin in magnitude (matching case 8's own real-model margin, not case
+4's dramatic proxy-only swing), and it does not transfer to Qwen3-8B — consistent with this
+project's recurring finding that these biases are not shared, universal mechanisms but have to be
+established, and fixed, per model and per category.
+
 ## Repair attempt, case 8: DoLa — a clean negative, the opposite of cases 1/2
 
 The first repair attempt aimed at any of cases 3-8 (all prior repair work — DoLa in §2.2, activation
