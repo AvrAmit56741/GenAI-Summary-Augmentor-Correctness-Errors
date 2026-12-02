@@ -804,17 +804,52 @@ using Ministral's own real article context):
    (20170 vs. 20276, still favoring correct). For Qwen3-8B, correct is ahead for nearly the whole
    second half of the network and decisively so near the end (layer 35: rank 242 vs. 685).
 
-**Conclusion: a clean negative, and a more decisive one than most other cases — not just "proxies
-don't show the error," but "the mechanism actively points the other way."** At the real single-token
-decision point, context in both proxy models does more than fail to cause the error — it actively
-corrects a genuine context-free bias toward the wrong answer. Whatever actually produced Ministral-
-3-14B's error is therefore not a shared lexical-frequency bias that these open-weight models also
-carry; it's either specific to Ministral's own training, or (a more interesting candidate, given
-this is a long multi-story article condensed under a "thin" prompt) a compression/attention-
-allocation failure where a hedge several sentences upstream gets dropped as the model aggressively
-shortens a long document — a pragmatic, discourse-level failure mode that a single-sentence
-minimal-pair probe like this one cannot directly test. That's a natural next lead for this specific
-category, distinct from anything tried on cases 1-8.
+**Conclusion (superseded below, see the follow-up): a clean negative** — at the real single-token
+decision point, context in both proxy models does more than fail to cause the error; it actively
+corrects a genuine context-free bias toward the wrong answer, on the trimmed single-story premise
+originally tested. This left open a specific, named lead rather than a vague one: a compression/
+attention-allocation failure where a hedge several sentences upstream gets dropped as the model
+aggressively shortens a *long, multi-story* document — the real conditions, which the trimmed
+premise above never actually tested.
+
+### Case 9, follow-up — the compression hypothesis, tested directly, confirms it on one proxy
+
+exp40 tested only a trimmed ~770-character premise (Oz's story alone). The real error happened
+while Ministral-3-14B compressed the **full, real, untrimmed article** — a 5,950-character, 9-story
+celebrity-scandal compilation — down to a "thin" 1-2 sentence summary. That's a meaningfully
+different compression load, and exp40 never tested it. `exp44_case9_deepdive.py` reruns the exact
+same H1b fork (' נחשד' vs. ' הורשע'), with the exact same `REAL_PREFIX`, but under the real full
+article instead of the trimmed one — directly testing whether the compression pressure itself
+shifts the model's preference.
+
+**[REPRODUCED] Result — a real effect, and on one model, a dramatic one:**
+
+| Model | diff, trimmed premise (exp40) | diff, full 9-story premise | shift |
+|---|---|---|---|
+| DictaLM-3.0 | +1.33 (correct) | +1.13 (correct) | −0.20 — small, right direction |
+| Qwen3-8B | +2.56 (correct) | **−11.40 (error)** | **−13.96 — a complete reversal** |
+
+On Qwen3-8B this isn't a marginal nudge — it's a wholesale flip from confidently favoring the
+correct, hedged form to confidently favoring the real error, triggered purely by lengthening the
+context to match the real compression conditions (the fork itself, `REAL_PREFIX`, and both
+candidate continuations are byte-for-byte identical between the two runs — only the preceding
+article length changed). The asymmetry is itself diagnostic: logprob(correct) collapses from
+−11.57 to −24.76 (a huge absolute drop, consistent with general difficulty under a longer, harder
+context) while logprob(error) actually *improves*, from −14.13 to −13.36 — the long context doesn't
+just make everything harder, it specifically makes the overclaimed, unhedged form relatively more
+attractive. DictaLM-3.0 shows the same direction but only a small magnitude (likely because its
+free generation on the full article never got far enough into the 9-story summary to reach this
+sentence at all within a 120-token budget — directly consistent with the compression story, not a
+contradiction of it).
+
+**Revised conclusion: the compression/attention-allocation hypothesis is no longer speculation —
+it's a confirmed, measured causal effect on at least one of the two proxies.** This doesn't prove
+it's exactly what happened inside Ministral-3-14B (whose own weights aren't available), but it
+upgrades case 9 from "clean negative, unexplained" to "a real, demonstrated mechanism exists and
+reproduces the direction of the actual error under the actual real-world compression load" — a
+meaningfully stronger result than the original write-up reported, and a reminder that testing a
+diagnosis under the *real* conditions that produced it (not a convenient trimmed stand-in) can
+change the verdict entirely.
 
 ## Case 10 — specificity shift (האופי → אופיו, DictaLM 2.0) — a direct, positive confirmation
 

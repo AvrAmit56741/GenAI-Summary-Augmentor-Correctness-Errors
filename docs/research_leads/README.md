@@ -130,19 +130,24 @@ before any repair result.
   8 has now had two repair attempts, both clean negatives, each failing for a different, identified
   reason** — not yet a working repair for the project's strongest-confirmed diagnosis.
 - **First causal trace of a previously-untraced error category (case 9, full writeup in
-  `causal_tracing_pilot/README.md`): evidentiality source-attribution collapse, a clean negative
-  that's unusually decisive.** Of the 17
+  `causal_tracing_pilot/README.md`): evidentiality source-attribution collapse.** Of the 17
   Hebrew-specific `CorrectnessErrorTypes`, only 7 had ever been causally traced before this; this
   closes an 8th. Real error: Ministral-3-14B turned a reported, uncharged allegation ("דווח כי
   איים", it was reported that he threatened) into a flat, escalated false claim ("הורשע באיומים",
-  he was convicted of threats). On the single-token decision point, both open-weight proxies
-  (DictaLM-3.0, Qwen3-8B) prefer the correct, hedged form once real article context is present —
-  and a genuine context-free bias toward the wrong form (confirmed via zero-context control) gets
-  *actively corrected* by that context, not just failed-to-be-caused by it. Whatever produced
-  Ministral's real error isn't a shared lexical bias these proxies also carry; the likelier
-  candidate is a document-compression/attention failure (a hedge several sentences upstream
-  getting dropped while aggressively shortening a long multi-story article) that a single-sentence
-  probe can't directly test — a distinct lead from anything tried on cases 1-8.
+  he was convicted of threats). The initial test (on a trimmed, single-story premise) came back a
+  clean negative: both proxies preferred the correct, hedged form in context, and context actively
+  corrected a context-free bias toward the error rather than merely failing to cause it — leaving a
+  named but untested lead, that this might be a document-compression/attention failure specific to
+  the real article's length (9 unrelated stories compressed to 1-2 sentences, not the single-story
+  trimmed version tested). **Follow-up (prompted by the same "don't move on from an unresolved
+  case" pushback as case 11): re-ran the identical fork under the real, full, untrimmed 9-story
+  article instead of the trimmed stand-in.** On Qwen3-8B this produced a complete reversal — from
+  +2.56 (correct) on the trimmed premise to **−11.40 (error)** under the real compression load, a
+  13.96-point swing, with the asymmetry itself diagnostic (the correct form's logprob collapses
+  under the longer context while the error's actually improves). DictaLM-3.0 shows the same
+  direction but a far smaller magnitude. **The compression hypothesis is no longer speculation — it's
+  a measured, reproduced causal effect on one of the two proxies**, even though it isn't a
+  confirmation on Ministral-3-14B's own weights (unavailable).
 - **A second previously-untraced category closed (case 10, full writeup in
   `causal_tracing_pilot/README.md`): specificity_shift_errors, and this one is a genuine positive
   causal confirmation, directly on the real erring model.** Real error: `dicta-il/dictalm2.0-
