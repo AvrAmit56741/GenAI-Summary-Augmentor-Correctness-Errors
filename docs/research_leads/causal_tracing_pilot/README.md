@@ -921,12 +921,44 @@ DictaLM-3.0 and Qwen3-8B using the real article's own context):
 margin (case 8), not a context-driven reversal (case 10) — both open-weight proxies show a large,
 robust, monotonic preference for the correct direction at every stage tested, baseline through
 final layer. Whatever produced Qwen3.8-Flash's real error isn't a shared מ-/ל- confusability these
-two models carry at all; it's either specific to Qwen3.8-Flash's own training or decoding, or an
-artifact of this specific sentence's length/complexity in a way a single minimal pair can't probe
-(the real sentence is long and clause-heavy, and Qwen3.8-Flash's own summary also drops the
-"הישות הפלשתינית העתידית" wording entirely in favor of "שליטה פלשתינית" — a bigger rewrite than a
-simple one-letter slip, suggesting whatever went wrong may be entangled with a larger
-paraphrase/compression decision rather than isolated at this one token).
+two models carry at all.
+
+### Case 11, follow-up — testing the two leads instead of leaving them as speculation
+
+The negative above raised two untested leads. Rather than leave them as speculation, both were
+tested directly in `exp43_case11_deepdive.py`:
+
+**(A) Tokenizer re-check, corrected.** `cross_model_root_cause/README.md` (§2a-verify-causal) had
+already logged this exact word pair as `ל/עיר — ✅ isolated` (direct counter-evidence to a
+tokenizer-fragmentation story) — but that check tested the bare word with no leading space. Real
+running text always has a space before it (it follows the verb "להיגרע "). Re-tokenizing with the
+correct leading space, on both proxies (same tokenizer family as the original check, confirmed via
+case 6): `' לעיר'` → `[' לע', 'יר']` — **the ל clitic is fused into a two-character token with the
+next letter, not isolated.** The original "isolated, counter-evidence" verdict was an artifact of
+testing the word wrong, not a real finding — `cross_model_root_cause/README.md` has been corrected
+accordingly, and now flags that the other two Qwen3.8-Flash rows in that table likely have the same
+problem (spot-checked, not fully re-verified). **This actually makes tokenizer fragmentation a live
+candidate again** for this specific error, where before it looked ruled out.
+
+**(B) Does Qwen3.8-Flash's real "בעתיד" insertion entangle with the fork?** The real erroneous
+sentence didn't just flip מ/ל in place — it also inserted "בעתיד" ("in the future") between the verb
+and the preposition ("...להיגרע **בעתיד** לעיר..."), which exp42 never conditioned on. Testing both
+proxies with that exact insertion present:
+
+| Model | diff, no insertion (exp42) | diff, with "בעתיד" inserted | shift |
+|---|---|---|---|
+| DictaLM-3.0 | +1.90 (correct) | +1.91 (correct) | +0.01 — no effect |
+| Qwen3-8B | +2.55 (correct) | +1.49 (correct) | **−1.07 — moves toward the error** |
+
+A real, measurable effect on Qwen3-8B in the predicted direction — but not nearly large enough to
+flip the outcome (correct still wins by +1.49). No effect at all on DictaLM-3.0.
+
+**Revised conclusion**: this is no longer a clean negative with two unexamined loose ends. The
+fragmentation lead is back in play (the original counter-evidence doesn't hold up), and the
+rewrite-entanglement lead gets partial, real support on one of the two proxies, though not enough
+to fully explain Qwen3.8-Flash's error on its own. Neither constitutes a confirmed cause — getting
+one would need Qwen3.8-Flash's own weights or tokenizer, which aren't available — but the honest
+state has moved from "nothing explains it" to "two partial, real leads, neither sufficient alone."
 
 ## Repair attempt, case 8: DoLa — a clean negative, the opposite of cases 1/2
 

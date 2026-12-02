@@ -155,17 +155,23 @@ before any repair result.
   mistake. The effect doesn't transfer to Qwen3-8B, which prefers the correct form throughout —
   another instance of this project's recurring "not a shared mechanism" finding.
 - **A third previously-untraced category closed (case 11, full writeup in
-  `causal_tracing_pilot/README.md`): directional_preposition_swap, the cleanest negative traced
-  so far.** Real error: Qwen3.8-Flash reversed a single bound preposition letter (מ-/ל-) in a
-  Jerusalem-neighborhood article, turning "destined to be subtracted **from** the city" into
-  "destined to be subtracted **to** the city" — the same single-bound-letter shape as cases 6 and
-  8. Unlike every other case this session, there's no thin margin and no context-driven flip here:
-  both proxies (DictaLM-3.0, Qwen3-8B) prefer the correct direction strongly and monotonically,
-  context-free *and* in-context, at every layer traced. Whatever caused Qwen3.8-Flash's real error
-  isn't a shared מ-/ל- confusability these models carry at all — it's either specific to that
-  model, or entangled with the larger rewrite its summary made to the surrounding clause (not an
-  isolated one-letter slip). **10 Hebrew-specific categories now diagnosed, 7 of 17 remain
-  untraced.**
+  `causal_tracing_pilot/README.md`): directional_preposition_swap.** Real error: Qwen3.8-Flash
+  reversed a single bound preposition letter (מ-/ל-) in a Jerusalem-neighborhood article, turning
+  "destined to be subtracted **from** the city" into "destined to be subtracted **to** the city" —
+  the same single-bound-letter shape as cases 6 and 8. First pass looked like the cleanest negative
+  of the session: both proxies prefer the correct direction strongly and monotonically, context-free
+  and in-context. **A follow-up deep-dive changed that** (user pushback on moving to a new category
+  before the current one was actually resolved — fair, since a clean negative on two substitute
+  models isn't the same as explaining the real model's mistake): (1) re-tokenizing with the leading
+  space the word actually has in real text (the original bare-word check lacked one) shows the ל
+  clitic is **fused**, not isolated as previously logged in `cross_model_root_cause/README.md` — a
+  real correction to that document's tokenizer-fragmentation table, reopening fragmentation as a live
+  candidate; (2) conditioning on the real model's own extra inserted word ("בעתיד") measurably shifts
+  Qwen3-8B's preference toward the error (−1.07), though not far enough to flip it, and has no effect
+  on DictaLM-3.0. Neither lead is a confirmed cause on its own — that would need Qwen3.8-Flash's own
+  weights — but "two partial, real leads" is a materially different, and more honest, place to leave
+  this than the original clean-negative verdict. **10 Hebrew-specific categories now diagnosed, 7 of
+  17 remain untraced.**
 
 ---
 

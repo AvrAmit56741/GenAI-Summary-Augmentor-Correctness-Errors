@@ -338,9 +338,9 @@ of this project's own findings, because most of them aren't word-level errors in
 | Ministral-3-14B | שינתה → שיננה (root confusion, not clitic) | נ | ש/ינ/נה | ❌ fused |
 | DeepSeek V4 Pro 0813 | לדודי → לדודה | ה | לד/ודה | ❌ fused |
 | Qwen3-32B-v1.0 | אותי → אותה | ה | אות/ה | ✅ isolated |
-| Qwen3.8-Flash¹ | מהעיר → לעיר | ל | ל/עיר | ✅ isolated |
+| Qwen3.8-Flash¹ | מהעיר → לעיר | ל | ' לע'/'יר' (in context)² | ❌ fused |
 | Qwen3.8-Flash¹ | חברה → חברו | ו | חבר/ו | ✅ isolated |
-| Qwen3.8-Flash¹ | השלושה → השלושים | ים | ה/שלוש/ים | ✅ isolated |
+| Qwen3.8-Flash¹ | השלושה → השלושים | ים | ה/שלוש/ים | ✅ isolated (bare word only — see ²) |
 | GPT-5.6-Luna | לי → לה | ה | לה (1 token) | ❌ fused |
 | DictaLM 3.0 | שהואשמו → והואשמו | ו | וה/וא/שמו | ❌ fused |
 
@@ -348,18 +348,34 @@ of this project's own findings, because most of them aren't word-level errors in
 document); Qwen3-14B's tokenizer is used as the closest available proxy, since both are documented as
 the same architecture family.
 
-**Total: 6 isolated / 8 fused (57% fused).** Leans toward supporting the hypothesis, but is not
-decisive, and the detail matters more than the ratio:
+² **Correction (added during `causal_tracing_pilot/` case 11's deep-dive, `exp43_case11_deepdive.py`):**
+the original check above tested each word **in isolation, with no leading space** — but in real running
+text these words are always preceded by a space (here, the end of the verb "להיגרע "). Re-tokenizing
+`מהעיר → לעיר` with the correct leading space, on both `Qwen/Qwen3-8B` and `dicta-il/DictaLM-3.0-1.7B-
+Instruct` (same tokenizer family as Qwen3-14B, per the case 6 finding elsewhere in this project), gives
+a **different answer**: `' לעיר'` splits as `[' לע', 'יר']` — the ל clitic is fused into a two-character
+token with the next letter, not isolated. The bare-word check without a leading space was simply wrong
+for this entry; it's reclassified above as fused. **This casts doubt on the other two Qwen3.8-Flash
+rows too**, which used the same bare-word methodology: a spot-check of `השלושה/השלושים` with a leading
+space shows the plural error form's suffix tokenizes completely differently in context (`' השלושים' ->
+[' השל', 'ושים']`, the critical `ים` now fused) than the bare-word check suggested — though this wasn't
+re-verified against that finding's exact real sentence, so it's flagged as an open methodological
+concern rather than fully reclassified. **Takeaway: any future tokenizer-isolation check in this
+project should test words in their real sentence context, with the actual preceding token, not as a
+bare standalone word** — isolation can flip entirely depending on what comes before.
+
+**Total (corrected): 5 isolated / 9 fused (64% fused).** Leans toward supporting the hypothesis, but is
+not decisive, and the detail matters more than the ratio:
 
 - **The cleanest textbook case in the set supports it.** DictaLM 3.0's `שהואשמו → והואשמו` — the
   single bound consonant that flips a relative clause into a coordinated one — is fused: the ו that
   changes meaning is absorbed into a two-character chunk ("וה") that also contains the next, unrelated
   letter. The model never saw that consonant as its own unit.
-- **Three isolated cases are direct counter-evidence to a strong causal reading.** `אותי→אותה`
-  (two different models, same clean isolation, same error), `מהעיר→לעיר`, `חברה→חברו`, and
-  `השלושה→השלושים` all had the changed morpheme sitting on a clean token boundary — and the model
-  still produced the error anyway. If an intact token boundary were sufficient to prevent the error,
-  these cases shouldn't exist.
+- **Two isolated cases remain as counter-evidence to a strong causal reading** (down from three after
+  the correction above). `אותי→אותה` (two different models, same clean isolation, same error) and
+  `חברה→חברו` both had the changed morpheme sitting on a clean token boundary — and the model still
+  produced the error anyway. If an intact token boundary were sufficient to prevent the error, these
+  cases shouldn't exist.
 - **[INFERENCE]**: the honest reading is that tokenizer fragmentation is a real, contributing
   ingredient (it's present in several of the clearest cases, including the single best-matched
   textbook example) but is **not sufficient on its own** to explain the error. Something else —
