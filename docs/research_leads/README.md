@@ -177,6 +177,33 @@ before any repair result.
   weights — but "two partial, real leads" is a materially different, and more honest, place to leave
   this than the original clean-negative verdict. **10 Hebrew-specific categories now diagnosed, 7 of
   17 remain untraced.**
+- **A dedicated research pass on root-cause methodology itself** (full report:
+  `../../reports/LLM root cause diagnosis protocols.md`) surveyed the published state of the art for
+  tracing an LLM error to training data, tokenizer, training process, or architecture, split by
+  what access level each technique needs (black-box API vs. gray-box logprobs vs. full white-box
+  weights/hooks). Headline finding: the field's own go-to localization methods (causal tracing,
+  influence functions, MoE expert-routing analysis) are now shown by the literature itself to be
+  unstable or uncorrelated with true cause, so single-method "clean negatives" should not be read
+  as confirmed innocence. No published work root-causes a Hebrew morphological/agreement error at
+  all. The report proposes a 7-tier decision tree (decoding-noise control → tokenizer gold-alignment
+  → black-box minimal pairs → capability-vs-elicitation → cross-tier confidence signature →
+  fine-tuning glass-ceiling probe → open-proxy circuit tracing), requiring convergence across ≥2
+  tiers before calling anything confirmed, plus four concrete original-contribution proposals this
+  project is positioned to make (a Hebrew ARETA-style error classifier; the first causal circuit
+  study of Hebrew/Semitic agreement; the first morphosyntax application of capability-vs-elicitation
+  testing; a formalized multi-tier triangulation protocol).
+- **Applying the new protocol's cheapest tiers directly to cases 3, 5, 7, 11** (full writeup in
+  `causal_tracing_pilot/README.md`'s new section): live-queried the real/closest-available models
+  via OpenRouter for the first time in this project (an API key previously wasn't configured).
+  Tier 0 (decoding-noise control) and Tier 3 (capability-vs-elicitation) both came back negative for
+  all four — **none of the four errors reproduced today**, under the original prompt or a generic
+  precision instruction, including on gpt-oss-20B and Qwen3.8-Flash themselves (the real erring
+  models for cases 5 and 11, queried directly rather than via proxy). A redone, properly-calibrated
+  tokenizer check for case 11 (the first attempt's wrapper overhead had swamped the signal) finds the
+  real Qwen3.8-Flash endpoint fragments the critical Hebrew phrase *more* than the Qwen3-8B proxy
+  already showed it to — an indirect but genuine corroboration, not a resolution, of the open
+  proxy-tokenizer question flagged in `cross_model_root_cause/README.md`. Read together: these four
+  errors look like low-probability, non-sticky failures rather than stable per-model defects.
 
 ---
 

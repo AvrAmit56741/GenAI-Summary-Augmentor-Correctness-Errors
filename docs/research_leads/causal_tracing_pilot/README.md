@@ -995,6 +995,69 @@ to fully explain Qwen3.8-Flash's error on its own. Neither constitutes a confirm
 one would need Qwen3.8-Flash's own weights or tokenizer, which aren't available — but the honest
 state has moved from "nothing explains it" to "two partial, real leads, neither sufficient alone."
 
+### Cases 3, 5, 7, 11 — live re-tests on the real models, following the new root-cause protocol
+
+A separate research pass (`../../../reports/LLM root cause diagnosis protocols.md`) surveyed the
+published state of the art for root-causing a specific LLM error and produced a tiered,
+reusable decision tree. Two of its cheapest tiers — **Tier 0** (decoding-noise control: does the
+error still reproduce today, across repeated trials?) and **Tier 3** (capability-vs-elicitation:
+does a generic, answer-non-leaking precision instruction change the error rate?) — can run as
+plain black-box API calls, so they were applied directly to the actual closed models for the
+first time in this project, via `exp45_live_realmodel_probes.py` (OPENROUTER_API_KEY, previously
+unavailable — exp36's check 5 had confirmed no OpenAI credentials existed in this environment at
+the time).
+
+GPT-3.5-Turbo (the real model for cases 3 and 7) is no longer served under that model slug on
+OpenRouter (confirmed 404) and was deliberately not substituted with a dated snapshot per
+direction received mid-session ("no more gpt3.5 turbo, it's an old model, use another one") — so
+cases 3 and 7 below ran instead on `openai/gpt-4o-mini`, a comparable fast/cheap-tier current
+model. This weakens the claim from "does the real erring model still make this mistake" to "does
+a model of a similar tier make this mistake" — reported as such, not as a GPT-3.5-Turbo result.
+Case 5 (gpt-oss-20B) and case 11 (Qwen3.8-Flash) *are* the actual real erring models, queried
+directly:
+
+| Case | Model queried | Tier 0: error rate, original prompt | Tier 3: error rate, + precision instruction |
+|---|---|---|---|
+| 3 (root confusion) | gpt-4o-mini (GPT-3.5 unavailable) | 0/3 | 0/3 |
+| 5 (gender swap) | **gpt-oss-20B (real model)** | 0/3 | 0/3 |
+| 7 (binyan reversal) | gpt-4o-mini (GPT-3.5 unavailable) | 0/3 | 0/3 |
+| 11 (preposition swap) | **Qwen3.8-Flash (real model)** | 0/3 (2 correct, 1 avoided) | 0/3 (3 avoided) |
+
+**None of the four reproduced today, under either condition.** For case 11 specifically, the
+precision instruction didn't fix anything because there was nothing to fix in this run — the
+model avoided the risky sentence entirely in all three trials rather than committing to either
+the correct or the error form. Combined with the original diagnosis (clean negative on both
+open-weight proxies for 3/5/7, a mix of partial leads for 11), the honest reading is that these
+four errors look like low-probability, non-sticky failures rather than a reliably reproducible
+defect in the specific model that happened to produce them once — consistent with, not a
+contradiction of, the project's standing position that single-run findings from an error-finder
+pass need independent reproduction before being treated as a stable vulnerability.
+
+**Case 11 tokenizer check, redone properly** (`exp46_case11_tokenizer_fix.py`): exp45's first
+attempt at checking whether the real Qwen3.8-Flash endpoint's tokenizer matches the Qwen3-8B proxy
+wrapped each probe in an instruction ("ענה במילה אחת בלבד...") whose own, variable token cost
+swamped the signal — a real methodological mistake, caught before being reported as a finding, not
+after. Fixed by sending each probe as the bare content of the message (temperature 0,
+`max_tokens=1`) and subtracting a measured one-character baseline to isolate the chat template's
+fixed overhead:
+
+| Probe | real endpoint (token diff) | Qwen3-8B proxy (token diff) |
+|---|---|---|
+| ' מהעיר' | 2 | 1 |
+| ' לעיר' | 2 | 1 |
+| ' בעתיד' | 2 | 1 |
+| ' להיגרע' | 3 | 2 |
+| full phrase (' מהעיר לטובת הישות הפלשתינית העתידית') | 17 | 13 |
+
+The real endpoint tokenizes every probe into *more* pieces than the proxy, and the gap widens with
+length (a flat +1 for single words, +4 for the full phrase) rather than staying a constant offset
+— the signature of genuinely different, more-fragmenting tokenization, not a fixed measurement
+bias. This is indirect (API usage-count triangulation, not a direct vocabulary dump) but it
+independently corroborates, rather than resolves, the `cross_model_root_cause/README.md` footnote
+flagging the Qwen3.8-Flash proxy-tokenizer assumption as unverified: the real model's tokenizer
+looks *more* prone to fragmenting this exact Hebrew phrase than the proxy already showed it to be,
+reinforcing fragmentation as a live candidate rather than ruling it out.
+
 ## Repair attempt, case 8: DoLa — a clean negative, the opposite of cases 1/2
 
 The first repair attempt aimed at any of cases 3-8 (all prior repair work — DoLa in §2.2, activation
