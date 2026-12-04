@@ -356,44 +356,51 @@ the prompt, so the model also learns to reproduce the article context, not just 
 
 ## 5b. Why the encoders train all their weights instead of only the head
 
-The repository says that every weight is trained (`docs/classifier_models_docs.md`: "Whole model fine-tuned …
-No layer freezing") but not why. The reasons below are the standard ones, plus one measured in this project.
+**Short answer: the reason isn't recorded.** `docs/classifier_models_docs.md` says every weight is trained
+("Whole model fine-tuned … No layer freezing") but not why.
 
-1. **The head reads only the `[CLS]` vector, and the pretrained `[CLS]` doesn't hold the answer.**
-   - NeoDictaBERT was pretrained only on masked-word prediction, so nothing taught its `[CLS]` to summarize
-     how two texts relate.
-   - **Measured here (`docs/experiments.md` Exp. 20):** a linear probe on the `[CLS]` vector separates
-     faithful from corrupted summaries at **0.60–0.73** (any layer) for the **base** model, and at **0.96**
-     (layers 16–20) for the **fine-tuned** model.
-   - A head-only classifier is exactly such a probe on the frozen base model's output, so it would likely
-     land near 0.6–0.7, not 0.99.
-2. **The comparison happens inside the encoder.** Spotting that "אמר" in the summary contradicts "אמרה" in the
-   article requires attention between the two texts in the middle layers. The pretrained base model already
-   notices the *word* changed (Exp. 21: about 0.95 from layer 8 on the summary tokens). Fine-tuning teaches
-   it to turn that into a decision and route it to `[CLS]` (Exp. 21, activation patching: this happens in
-   the last layers).
-3. **The model is small enough.** 363M parameters fit on one RTX 6000 Ada (48 GB) at 4,096 tokens with
-   batch 2. LoRA's main benefit, saving memory, isn't needed. It *is* needed for Gemma-2 9B, which is why
-   that setup uses 4-bit QLoRA.
-4. **There's enough data.** The training sets have thousands to tens of thousands of pairs, and the
-   conservative settings (learning rate 2e-5, warmup, 1–2 epochs, weight decay, best checkpoint for the
-   binary verifier) limit overfitting.
-5. **It is the standard recipe** for the fact checkers this work compares against (FactCC, mFACT,
-   AlignScore, MiniCheck, FactCG all fine-tune the whole encoder), which keeps the comparison fair.
+**Most likely reason: it was the default.** All four scripts are adapted from Hugging Face's
+`run_xnli.py`/`run_glue.py`, which train every weight unless code is added to freeze layers. None of these
+scripts adds any. So full fine-tuning was probably inherited, not chosen against alternatives.
+
+**Is it the right choice? Probably, but untested.**
+
+Arguments for it:
+1. **It's the standard recipe** for the fact checkers this work compares against (FactCC, mFACT, AlignScore,
+   MiniCheck, FactCG all fine-tune the whole encoder), which keeps the comparison fair.
+2. **The model is small enough.** 363M parameters fit on one 48 GB GPU at 4,096 tokens with batch 2, so
+   LoRA's main benefit, saving memory, isn't needed. It *is* needed for Gemma-2 9B, which is why that setup
+   uses 4-bit QLoRA.
+3. **There's enough data**, and the conservative settings (learning rate 2e-5, warmup, 1–2 epochs, weight
+   decay) limit overfitting.
+4. **The pretrained `[CLS]` vector doesn't hold the answer.** The head reads only `[CLS]`, and in Exp. 20 a
+   linear probe on the **base** model's `[CLS]` separates faithful from corrupted at only **0.60–0.73** (any
+   layer), against **0.96** for the fine-tuned model (layers 16–20). So a head-only classifier on `[CLS]` is
+   likely to do poorly.
+
+What weakens argument 4:
+- **The pretrained model does see the change.** In the same experiment, a probe on the base model's
+  *averaged summary tokens* reaches about **0.95** from layer 8 (Exp. 21 shows the same). A frozen encoder
+  with a head that averages tokens instead of reading `[CLS]` might therefore do well.
+- **Exp. 20 ran on a smaller task.** It used 740 sentence-level units with their article, not the full
+  article-plus-summary task.
+- So the evidence shows that a head on `[CLS]` alone is probably not enough. It does not show that full
+  fine-tuning is required.
 
 **Costs:**
 - Each setup saves a full 363M checkpoint.
 - The model can forget some general language ability. That doesn't matter here: it is only used as a
   classifier.
 
-**Gap worth closing:** the paper has no ablation for this choice (guideline #P024). A cheap ablation would
-train three variants on the binary task and report AUC for each:
-- head only (encoder frozen);
-- LoRA on the encoder;
-- full fine-tuning.
+**How to settle it (missing ablation, guideline #P024).** Train the binary verifier on the same data four
+ways and compare AUC:
+1. frozen encoder, head on `[CLS]`;
+2. frozen encoder, head on mean-pooled tokens;
+3. LoRA on the encoder;
+4. full fine-tuning.
 
-Exp. 20's probes predict head-only at about 0.6–0.7, which would show the full fine-tune is needed rather
-than assume it.
+**Suggested thesis wording until then:** "We follow the standard full fine-tuning recipe used by the compared
+fact checkers; a head-only or LoRA ablation is left to future work."
 
 ---
 
@@ -433,12 +440,12 @@ Most important first.
 4. **Imbalance is corrected twice** (`pos_weight` plus `WeightedRandomSampler`). This over-predicts families,
    which matches recall 0.945 vs. precision 0.674. Use one of the two, or tune per-family thresholds on
    validation instead of 0.5.
-5. **Empty `ground_truth_error_types`.**
-   - **Cause:** `test_texts` is collected after the `encode_error_types` map, which has already removed the
-     `error_types` column.
-   - **Fix:** collect it before that map, or write the ground truth from the `labels` returned by
-     `trainer.predict()`.
-   - Per-family F1 then needs one predict-only run, not retraining.
+5. **Empty `ground_truth_error_types` — fixed 2026-12-04 in the Setup 2 and Setup 3 scripts.**
+   - **Cause:** `test_texts` was collected after the `encode_error_types` map, which had already removed
+     the `error_types` column.
+   - **Fix:** `test_texts` is now captured before that map. `ground_truth_error_types` is written from the
+     `labels` returned by `trainer.predict()`, and a warning is printed if the raw string disagrees.
+   - Per-family F1 needs one predict-only run per setup, not retraining.
 6. **Model versions differ.** The binary argument file writes `...-binary-171225`; the inference scripts
    load `...-binary-011225`. Confirm which one produced the paper's numbers.
 7. **Setup 2 mixes dataset builds** (train `04122025`, val/test `01122025`). Check that no article
