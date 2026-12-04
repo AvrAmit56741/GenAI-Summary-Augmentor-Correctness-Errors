@@ -1,0 +1,12 @@
+raw: ECE 0.104  Brier 0.094  AUC 0.9634
+isotonic (all labels, 5-fold OOF): ECE 0.008  Brier 0.075  AUC 0.9617  distinct values 129
+sigmoid (all labels, 5-fold OOF): ECE 0.010  Brier 0.074  AUC 0.9633  distinct values 478
+
+label budget: ECE on held-out fold, mean over 5 folds x 20 draws (calibrator fit on N random labeled pairs)
+N=   50: isotonic 0.063  sigmoid 0.050
+N=  100: isotonic 0.049  sigmoid 0.038
+N=  200: isotonic 0.039  sigmoid 0.031
+N=  300: isotonic 0.034  sigmoid 0.029
+N=  500: isotonic 0.029  sigmoid 0.026
+N= 1000: isotonic 0.026  sigmoid 0.026
+N= 2000: isotonic 0.024  sigmoid 0.025

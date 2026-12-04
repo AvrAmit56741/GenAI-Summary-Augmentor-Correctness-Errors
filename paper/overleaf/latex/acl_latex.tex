@@ -120,6 +120,7 @@ We present \textbf{MorphEvalHeb}, a Hebrew-native automatic metric for scoring t
 On a 4,024-pair Hebrew benchmark, MorphEvalHeb reaches an AUC of 0.992, while peer-reviewed baselines stay at or below 0.68 and an unpublished commercial judge reaches 0.963. We release the benchmark, code, and models.
 \end{abstract}
 \section{Introduction}
+\label{sec:intro}
 
 Automatic text summarization is a central task in natural language processing, yet it remains among the most difficult to evaluate automatically. 
 Unlike classification or translation, where reference outputs are relatively well-defined, a good summary must simultaneously satisfy multiple criteria: faithfulness to the source document, coverage of salient content, conciseness, and fluency. 
@@ -204,23 +205,25 @@ HeSum \citep{paz-argaman-etal-2024-hesum} showed that Hebrew summaries are subst
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_error_taxonomy_examples.pdf}
-\caption{Eight of the 26 error families in the taxonomy. Each card gives the transformation rule, a faithful source claim (blue) and the corrupted claim (orange), with an English gloss of the change.}
+\caption{Eight of the 26 error families in the taxonomy. Each card gives the transformation rule, a faithful source claim (blue) and the corrupted claim (orange), with an English gloss of the change. Three of the eight (impersonal $\rightarrow$ personal verb, double-verb dependency, and verb-template agency reversal) are defined in the taxonomy but are not among the 20 families used for generation.}
 \label{fig:taxonomy}
 \end{figure*}
 
-To ground the taxonomy in real model behavior, we generated about 300 summaries of MAFAT articles \citep{mafat_dataset} with DictaLM~2.0-Instruct, GPT-3.5-Turbo, and Gemini~1.5, used Claude~4 Sonnet and Gemini~2.5~Pro to flag factual inconsistencies, and had a native Hebrew speaker verify a subset of the flagged errors (examples in Figure~\ref{fig:llm_error_analysis}). We derived the taxonomy from these verified errors. Classification followed a cross-linguistic transfer principle: an error was considered Hebrew-specific only if its underlying mechanism is intrinsically tied to the language's morpho-syntactic structure and occurs substantially more frequently in Hebrew than in morphologically simpler languages such as English.
+We first worked with a Hebrew linguist to define which factual errors in a summary are specific to Hebrew, and how they differ from errors in morphologically simpler languages. Classification followed a cross-linguistic transfer principle: an error was considered Hebrew-specific only if its underlying mechanism is intrinsically tied to the language's morpho-syntactic structure and occurs substantially more frequently in Hebrew than in morphologically simpler languages such as English.
 
 Three criteria guided the taxonomy construction process: (1) \textbf{Morphological Dependency}, where the error arises from Hebrew's inflectional system (e.g., gender, number, binyan patterns, prefixes, and suffixes); (2) \textbf{Syntactic Uniqueness}, where the error involves Hebrew-specific constructions such as the construct state (\textit{smichut}); and (3) \textbf{Morphological Ambiguity}, where factual errors emerge from unclear word boundaries caused by affixation and morphological attachment.
 
 Each candidate error type was independently evaluated by a Hebrew linguist against these criteria, with disagreements resolved through discussion. The resulting taxonomy (Figure~\ref{fig:taxonomy}) comprises 26 error families in three groups: (i) 17 Hebrew-specific morpho-syntactic families (e.g., \textit{verb\_gender\_swap}, \textit{construct\_state\_confusion}, \textit{hebrew\_root\_pattern\_confusion}, \textit{morphological\_connective\_confusion}); (ii) 3 cross-linguistic logical families (\textit{sentence\_negation}, \textit{number\_swap}, \textit{measure\_unit\_swap}); and (iii) 6 entity substitutions (person, location, organization, title, event, and date). Twenty families are operationalized in our augmentation pipeline (Section~\ref{sec:augmentation}); the remaining six morpho-syntactic families are defined but not yet used for generation. Each operationalized family is a blueprint for one controlled transformation of an otherwise faithful claim. As preliminary evidence that these families reflect distinguishable internal model structure rather than only a human-imposed labeling scheme, Appendix~\ref{app:repr_geometry} probes a Hebrew-native model's hidden states on confirmed errors from several of these families. Appendix~\ref{app:current_model_check} further confirms the taxonomy's continued relevance: a manual re-check on two models released after our original error collection still finds the target error class.
+
+We then checked that these errors occur in real model output. We generated about 300 summaries of MAFAT articles \citep{mafat_dataset} with DictaLM~2.0-Instruct, GPT-3.5-Turbo, and Gemini~1.5, used Claude~4 Sonnet and Gemini~2.5~Pro to flag factual inconsistencies, and had a native Hebrew speaker verify a subset of the flagged errors (examples in Figure~\ref{fig:llm_error_analysis}). We later extended this check to models of different types, sizes, and architectures, and confirmed errors of these kinds in summaries from all 14 models listed in Section~\ref{sec:intro}: GPT-3.5-Turbo, GPT-5.6-Luna, DictaLM~2.0, DictaLM~3.0 1.7B-Instruct, Gemma-3-12B, gpt-oss-20B, Qwen3-14B, Qwen3-32B-v1.0, Qwen3.8-Flash, Ministral-3-14B-Instruct, GLM-4.7-Flash, DeepSeek V4 Pro 0813, Kimi K2.6, and Claude Haiku 4.5 (503 confirmed findings in total; Appendix~\ref{app:current_model_check}).
 
 \section{Data Augmentation Pipeline}
 Figure~\ref{fig:pipeline} gives an overview of the augmentation pipeline.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{dataset_creation.png}
-\caption{Overview of the data augmentation pipeline: (1) summary claim decomposition; (2) claim--error-type mapping with LLMs and DictaBERT NER; (3) claim correctness error transformations; (4) generating error combinations, recomposing negative summaries, and filtering by transformation-restriction rules and similarity; (5) positive augmentations via back-translation and paraphrasing.}
+\includegraphics[width=\textwidth]{fig3_augmentation_pipeline.pdf}
+\caption{Overview of the data augmentation pipeline: (1) summary claim decomposition; (2) claim--error-type mapping with LLMs and DictaBERT NER; (3) claim correctness error transformations; (4) combining errors and recomposing negative summaries; (5) filtering by transformation-restriction rules and near-duplicate similarity; (6) positive augmentations via back-translation and paraphrasing.}
 \label{fig:pipeline}
 \end{figure*}
 \subsection{Source Documents}
@@ -230,9 +233,7 @@ We build on the MAFAT Hebrew summarization dataset \citep{mafat_dataset}, which 
 \label{sec:augmentation}
 
 \paragraph{Negative summaries.}
-Unlike prior injection pipelines, whose operators edit entities, numbers or negation, most of our operators act on Hebrew morphology, producing negatives that remain grammatical but contradict the source. Each reference summary is split into sentence-level claims $c_1,\dots,c_n$, and candidate edits are proposed by one of three mechanisms, depending on the family. (i) For the 11 Hebrew-specific families and four general families (negation, measure units, events, and dates), an LLM first marks the claims and spans to which each family applies and then rewrites each span with family-specific few-shot prompts. (ii) For person, location, organization, and title swaps, DictaBERT-NER \citep{shmidman2023dictabert} detects entities in the summary, and each is replaced by a different entity of the same type taken from the source article, so the substitution is plausible yet contradicts the source; candidates with normalized Levenshtein similarity of $0.57$ or more to the original are avoided. (iii) Numbers are changed by a deterministic rule (doubling). Edits that leave a claim unchanged are discarded. Span selection and rewriting use OpenAI GPT and Google Gemini models; in the final configuration, Gemini rewrites the root-pattern, idiom, connective, directional-preposition, and construct-state families and GPT the others.
-% CHECK (audit B): git history shows gpt-4o + gemini-2.0-flash until 2025-11-16 and gpt-4.1 + gemini-2.5-pro after;
-% all-OpenAI 2025-10-08..11-21, per-family Gemini mapping from 11-21. Name exact versions once confirmed.
+Unlike prior injection pipelines, whose operators edit entities, numbers or negation, most of our operators act on Hebrew morphology, producing negatives that remain grammatical but contradict the source. Each reference summary is split into sentence-level claims $c_1,\dots,c_n$, and candidate edits are proposed by one of three mechanisms, depending on the family. (i) For the 11 Hebrew-specific families and four general families (negation, measure units, events, and dates), an LLM first marks the claims and spans to which each family applies and then rewrites each span with family-specific few-shot prompts. (ii) For person, location, organization, and title swaps, DictaBERT-NER \citep{shmidman2023dictabert} detects entities in the summary, and each is replaced by a different entity of the same type taken from the source article, so the substitution is plausible yet contradicts the source; candidates with normalized Levenshtein similarity of $0.57$ or more to the original are avoided. (iii) Numbers are changed by a deterministic rule (doubling). Edits that leave a claim unchanged are discarded. Span selection and rewriting use OpenAI GPT and Google Gemini models (GPT-4o in early runs; GPT-4.1 and Gemini~2.5~Pro in the final configuration, from November 2025); in the final configuration, Gemini rewrites the root-pattern, idiom, connective, directional-preposition, and construct-state families and GPT the others.
 
 Let $T$ be the total number of candidate edits for a summary. A negative summary combines
 \begin{equation}
@@ -293,14 +294,12 @@ The verifier is NeoDictaBERT fine-tuned as a sequence-pair classifier: the artic
 \label{sec:multilabel}
 The detector predicts which error families a summary contains. It uses the same encoder with one independent sigmoid output per family, and predicts every family whose probability is at least 0.5. Error families are highly imbalanced, so we train with binary cross-entropy in which each family's positive examples are weighted by that family's ratio of negative to positive training instances, and we oversample instances that contain rare families.
 
-% CHECK (audit D): docs + HF card say Setup 2 premise = ORIGINAL claim (not the article); the released Setup 3
-% was trained on (original claim, corrupted claim) with no evidence. Confirm, then fix this sentence and Figure 5.
-We compare three input granularities (Figure~\ref{fig:setups}): the full article and summary (Setup~1, up to 4,096 tokens); the article and a single claim (Setup~2, up to 3,072 tokens); and a single claim with the top-$k$ evidence sentences retrieved from the article (Setup~3, up to 512 tokens).
+We train the detector at two input granularities: the full article and summary (up to 4,096 tokens), and a claim-to-claim variant whose input is an original reference claim paired with its corrupted version (up to 512 tokens), which isolates error typing because the faithful claim is given. Together with the binary verifier, this gives three classifiers on the same encoder (Figure~\ref{fig:setups}): NLI-based faithfulness detection, error-type detection, and claim-to-claim error typing.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig4_model_setups.pdf}
-\caption{The MorphEvalHeb classifiers. All four fine-tune NeoDictaBERT on sequence pairs. The binary verifier outputs the probability that a summary is faithful, which serves as the MorphEvalHeb score; the multi-label detector predicts which of the 20 operationalized error families are present, at three input granularities.}
+\caption{The three MorphEvalHeb classifiers, each fine-tuning NeoDictaBERT on sequence pairs. NLI-based detection (the binary verifier) outputs the probability that a summary is faithful, which serves as the MorphEvalHeb score; error-type detection predicts which of the 20 operationalized error families a summary contains; claim-to-claim error typing predicts which family turned an original claim into its corrupted version.}
 \label{fig:setups}
 \end{figure*}
 
@@ -359,7 +358,7 @@ Following \citet{deutsch-etal-2021-statistical}, we report 95\% confidence inter
 % Implemented in paper/results/eval/analyze.py (scores: run_eval.py -> scores.csv).
 
 \subsection{Implementation Details}
-All classifiers fine-tune \texttt{dicta-il/neodictabert} \citep{BenDavid2025neodictabert} (363M parameters) with a learning rate of $2\times10^{-5}$ and AdamW. The binary verifier is trained for one epoch with an effective batch size of 16, keeping the checkpoint with the best validation F1. The multi-label detectors use an effective batch size of 32, a cosine schedule, and two epochs (Setups~1 and~2) or one epoch (Setup~3). Training used a single NVIDIA RTX~6000 Ada GPU; the binary verifier trained in about three hours.
+All classifiers fine-tune \texttt{dicta-il/neodictabert} \citep{BenDavid2025neodictabert} (363M parameters) with a learning rate of $2\times10^{-5}$ and AdamW. The binary verifier is trained for one epoch with an effective batch size of 16, keeping the checkpoint with the best validation F1. The multi-label detectors use an effective batch size of 32, a cosine schedule, and two epochs (summary level) or one epoch (claim-to-claim). Training used a single NVIDIA RTX~6000 Ada GPU; the binary verifier trained in about three hours.
 
 \section{Results}
 
@@ -428,9 +427,9 @@ On its own held-out test split (2,918 pairs), the verifier reaches 96.6\% accura
 
 \subsection{Multi-label Error Detection}
 \label{sec:res_multilabel}
-The released Setup~3 checkpoint, trained and tested on pairs of a summary claim and its original claim, reaches a micro-averaged F1 of 0.787 (precision 0.674, recall 0.945) on 41,650 test pairs; since it sees the uncorrupted claim, this measures error typing rather than reference-free detection.
-% TODO (required): Setup 1 and Setup 2 test results (not in the released model repos), and
-%   per-family F1 for Setup 3 -- the released predictions.csv has an empty ground-truth column,
+The claim-to-claim detector, trained and tested on pairs of an original claim and its corrupted version, reaches a micro-averaged F1 of 0.787 (precision 0.674, recall 0.945) on 41,650 test pairs; since it sees the uncorrupted claim, this measures error typing rather than reference-free detection.
+% TODO (required): summary-level error-type detector test results (not in the released model repos), and
+%   per-family F1 for the claim-to-claim detector -- the released predictions.csv has an empty ground-truth column,
 %   so per-family scores need the server's test.csv.
 
 \subsection{Analysis}
@@ -465,9 +464,9 @@ The released Setup~3 checkpoint, trained and tested on pairs of a summary claim 
 We presented MorphEvalHeb, a Hebrew-native factual-consistency framework built on a taxonomy of 26 error families derived from real LLM summaries and a morphology-aware augmentation pipeline. MorphEvalHeb separates faithful from unfaithful Hebrew summaries with an AUC of 0.992, while surface and embedding metrics stay near chance. Future work will add human judgments of native LLM summaries, the remaining six error families, and other generation tasks, including the intermediate summarization steps inside Hebrew-speaking LLM agent pipelines, where an unfaithful summary can propagate into downstream actions.
 
 \section*{Limitations}
-\textbf{No human faithfulness labels.} Neither part of the benchmark is labeled by human annotators: Injected labels follow from construction, so references are assumed faithful even though 132 of its 209 references are LLM drafts (43 left unedited) that may contain errors, and its injected errors need not match those of real summarizers \citep{goyal-durrett-2021-annotating}; Natural contains naturally occurring errors, but its labels come from English metrics and its texts are machine-translated. Human faithfulness judgments of native Hebrew summaries produced by current LLMs are needed to confirm our findings.
+\textbf{No human faithfulness labels.} Neither part of the benchmark is labeled by human annotators: Injected labels follow from construction, so references are assumed faithful even though 132 of its 209 references are LLM drafts (43 left unedited) that may contain errors, and its injected errors need not match those of real summarizers \citep{goyal-durrett-2021-annotating}: on 265 real errors in LLM-generated Hebrew summaries, identified by Gemini, MorphEvalHeb flags only 9.1\% as unfaithful; Natural contains naturally occurring errors, but its labels come from English metrics and its texts are machine-translated. Human faithfulness judgments of native Hebrew summaries produced by current LLMs are needed to confirm our findings.
 
-\textbf{Error coverage and difficulty.} Only 20 of the 26 taxonomy families are used for generation, and a negative summary combines a median of seven families; detection stays high for single-error negatives (Section~\ref{sec:analysis}), but only 45 such negatives exist, so single subtle errors remain under-tested.
+\textbf{Error coverage and difficulty.} Only 20 of the 26 taxonomy families are used for generation, and a negative summary combines a median of seven families. Detection depends on this: when a faithful summary differs by exactly one minimally edited word (140 articles), MorphEvalHeb flags only 12\% [8, 19] at a 5\% false-alarm rate, against 100\% for a multi-error version of the same summary, and no metric we tested does better (FactCG 6\%, SummaC-ZS 6\%, Jev 15\%). The 93\% detection of single-family negatives (Section~\ref{sec:analysis}) is therefore not single-error sensitivity, since those negatives still contain several edited sentences; single subtle errors remain an open problem.
 
 \textbf{Dependence on proprietary LLMs.} Span selection, error rewriting, and positive rewriting rely on Gemini and GPT models whose behavior can change across versions, and the pipeline does not automatically verify that edited claims remain grammatical.
 

@@ -171,6 +171,12 @@ def main():
         example["labels"] = multi_hot
         return example
 
+    # Store test texts and error types BEFORE encode_error_types below removes the
+    # error_types column (capturing them after that map left ground_truth_error_types empty).
+    test_texts = None
+    if training_args.do_predict and "test" in raw_datasets:
+        test_texts = [{"premise": ex["premise"], "hypothesis": ex["hypothesis"], "error_types": ex.get("error_types") or ""} for ex in raw_datasets["test"]]
+
     # UPDATED: Remove all columns except premise, hypothesis, and labels
     for split in ("train", "validation", "test"):
         if split in raw_datasets:
@@ -282,8 +288,8 @@ def main():
     if training_args.do_predict and predict_dataset is not None:
         if data_args.max_predict_samples:
             predict_dataset = predict_dataset.select(range(min(len(predict_dataset), data_args.max_predict_samples)))
-        # Store original text and error types before tokenization
-        test_texts = [{"premise": ex["premise"], "hypothesis": ex["hypothesis"], "error_types": ex.get("error_types", "")} for ex in predict_dataset]
+            # Keep test_texts aligned with the selected subset
+            test_texts = test_texts[:len(predict_dataset)]
         exceeded_samples["count"] = 0
         predict_dataset = predict_dataset.map(
             preprocess_function,
@@ -413,15 +419,26 @@ def main():
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
                 writer.writeheader()
                 probs = torch.sigmoid(torch.tensor(preds)).numpy()
+                # Ground truth from the multi-hot labels the metrics were computed on
+                # (row-aligned with preds); cross-check against the raw CSV string.
+                label_ids = np.asarray(labels)
+                n_mismatch = 0
                 for i, row in enumerate(probs):
+                    gt_from_labels = ",".join(label_list[j] for j in np.where(label_ids[i] >= 0.5)[0])
+                    raw_tags = sorted(t.strip() for t in test_texts[i]["error_types"].split(",") if t.strip())
+                    if ",".join(raw_tags) != gt_from_labels:
+                        n_mismatch += 1
                     row_data = {
                         "premise": test_texts[i]["premise"],
                         "hypothesis": test_texts[i]["hypothesis"],
-                        "ground_truth_error_types": test_texts[i]["error_types"]
+                        "ground_truth_error_types": gt_from_labels
                     }
                     for j, label in enumerate(label_list):
                         row_data[label] = f"{row[j]:.4f}"
                     writer.writerow(row_data)
+            if n_mismatch:
+                print(f"⚠️  {n_mismatch} test rows: raw error_types string differs from encoded labels "
+                      f"(duplicate tags, extra spaces, or different order)")
 
 if __name__ == "__main__":
     main()

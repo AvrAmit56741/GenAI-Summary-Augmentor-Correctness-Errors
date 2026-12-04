@@ -25,7 +25,7 @@ c=[BLUE if k=="MorphEvalHeb" else ORANGE if k=="Jev" else GRAY for k in ks]
 ax.barh(range(len(ks)),[a[k] for k in ks],color=c,height=.62)
 for i,k in enumerate(ks): ax.text(a[k]+.008,i,f"{a[k]:.3f}",va="center",fontsize=9,color=INK)
 ax.set_yticks(range(len(ks)),[names[k] for k in ks]); ax.axvline(.5,color=INK2,ls=":",lw=.9); ax.text(.505,-.9,"chance",fontsize=8,color=INK2)
-ax.set(xlim=(.3,1.05),xlabel="ROC AUC, 4,024 Hebrew article–summary pairs"); ax.grid(axis="y",visible=False)
+ax.set(xlim=(.3,1.05),xlabel="ROC AUC, 4,024 Hebrew article/summary pairs"); ax.grid(axis="y",visible=False)
 save(f,"fig_auc")
 
 # reliability

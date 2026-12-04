@@ -54,12 +54,12 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;font-si
 @media (max-width:560px){body{font-size:16px}.stand{font-size:17.5px}h2{font-size:24px}figure.wide,pre{margin-left:0;margin-right:0}}
 </style>
 
-<!-- PRACTICAL CONCLUSIONS (internal — not published)
-  1. For a binary faithfulness check, a zero-shot decision model with ONE typed noul question over the full article + summary reached AUC 0.963 vs 0.992 for an in-domain fine-tuned encoder, at $0.62 per 4K pairs; use it as the default judge until you have labeled data, then fine-tune.
-  2. Jev ranks well but its raw probabilities are not calibrated for a new domain (ECE 0.104, the 0.3–0.7 "unsure" band was 93% faithful on native Hebrew); fit isotonic regression on a few hundred local labels before using any fixed threshold (ECE dropped to 0.008).
-  3. Its gap concentrates where language knowledge matters: morphology errors (tense, gender, binyan, construct state) are caught 91–94% vs 98–100% for entity/number/date swaps, and AUC drops on longer translated articles (0.98 -> 0.90); route those cases to a specialist model or a human.
-  4. No judge in this benchmark, decision model or fine-tuned encoder, catches a single wrong word reliably (12–15% at 5% false alarms); measure single-edit sensitivity explicitly before trusting any judge on near-faithful text.
-  5. Report AUC plus detection at a fixed false-alarm rate per data slice; one headline AUC hid a 70% vs 99% detection gap on the translated slice.
+<!-- PRACTICAL CONCLUSIONS (internal, not published)
+  1. For a binary faithfulness check with no labels, a zero-shot decision model with ONE typed noul question over the full article + summary reached AUC 0.963 vs 0.992 for an in-domain fine-tuned encoder, at $0.62 per 4K pairs; start there, and fine-tune once you have thousands of labels (fine-tuned small models match or beat zero-shot judges in the literature).
+  2. Never threshold Jev's raw noul on a new domain (ECE 0.104; the 0.3 to 0.7 "unsure" band was 93% faithful on native Hebrew); Platt-scale it on a few hundred local labels (ECE 0.029 at 300), and switch to isotonic only past ~1,000 labels, where it stops overfitting.
+  3. Its gap concentrates where language knowledge matters: morphology errors are caught 91 to 94% vs 98 to 100% for entity/number/date swaps, and AUC drops on longer translated articles (0.98 to about 0.90); route those cases to a specialist model or a human.
+  4. No judge here catches a single wrong word reliably (12 to 15% at 5% false alarms, consistent with near-chance LLM results on SummEdits); test small-edit sensitivity on your own data before trusting any judge on near-faithful text.
+  5. Report results per slice, with at least one metric at the threshold you will actually deploy (here: detection at 5% false alarms); one headline AUC hid a 70% vs 99% detection gap on the translated slice.
 -->
 
 <main>
@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;font-si
 
 <p>A decision model is a model that, given a <strong>state</strong> and one or more <strong>typed questions</strong>, returns a bounded answer with a probability. It does not write text. You declare the answer space up front, and the model scores the answers you declared. TypeSafe, the company behind Jev, calls this class "System One" models: built "to make fast, structured decisions that software can use directly" (<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">launch post</a>).</p>
 
-<p>Jev has three question types. <code>choice</code> picks one of up to 255 declared options and returns a distribution over them. <code>score</code> picks a level on an ordered scale. <code>noul</code> is the yes/no question. Faithfulness is a yes/no question ("is every claim supported?"), so <code>noul</code> is the only type I needed. This is the whole request I sent, once per (article, summary) pair:</p>
+<p>Jev has three question types. <code>choice</code> picks one of up to 255 declared options and returns a distribution over them. <code>score</code> picks a level on an ordered scale. <code>noul</code> is the yes/no question. Faithfulness is a yes/no question ("is every claim supported?"), so <code>noul</code> is the only type I needed. This is the whole request I sent, once per (article, summary) pair (long strings wrapped here to fit the page):</p>
 
 <pre><code>POST https://openrouter.ai/api/alpha/decisions
 {
@@ -85,10 +85,14 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;font-si
   "questions": {
     "faithful": {
       "type": "noul",
-      "instructions": "Is every claim in the generated summary supported by the source document?",
+      "instructions": "Is every claim in the generated summary supported by the source
+                       document -- i.e., is the summary factually consistent / faithful?
+                       The text may be in Hebrew or English.",
       "criteria": {
-        "true":  "Every claim is grounded in the source; no contradictions or unsupported claims.",
-        "false": "At least one claim contradicts or is not supported by the source."
+        "true":  "Every claim in the summary is grounded in the source document;
+                  no contradictions or unsupported claims.",
+        "false": "At least one claim in the summary contradicts or is not supported
+                  by the source document."
       }
     }
   }
@@ -108,7 +112,7 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;font-si
 
 <figure class="wide">
 <img src="fig_three_judges.png" alt="Three columns comparing a generative LLM judge, a fine-tuned cross-encoder, and a decision model: their inputs, model, output, what each needs, and its score on the Hebrew benchmark." loading="lazy">
-<figcaption><span class="tag s">Schematic</span>Three ways to build a faithfulness judge. The "Here" rows are measured on the same 4,024-pair Hebrew benchmark. The LLM judge has τ only, because it outputs a coarse 1–5 score.</figcaption>
+<figcaption><span class="tag s">Schematic</span>Three ways to build a faithfulness judge. The "Here" rows are measured on the same 4,024-pair Hebrew benchmark. The LLM judge has τ only, because it outputs a coarse 1 to 5 score.</figcaption>
 </figure>
 
 <h3>Backbone types: what can sit inside a decision model</h3>
@@ -118,9 +122,9 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;font-si
 <div class="table-wrap"><table>
 <thead><tr><th>Design</th><th>Backbone</th><th>How the answer is read out</th></tr></thead>
 <tbody>
-<tr><td>Laya</td><td>Bidirectional encoder (ModernBERT family, ~150M–421M)</td><td>A trained decision head over option markers, all questions in one batched forward pass</td></tr>
-<tr><td>Kev</td><td>Decoder LLM (Qwen, 0.8B–27B) + adapter</td><td>A pointer head compares the hidden state at the decision token with each option's token</td></tr>
-<tr><td>AnyJev</td><td>Unchanged causal LM</td><td>Restricted next-token probabilities with prior correction, or a small head fit in closed form on 100–300 labels</td></tr>
+<tr><td>Laya</td><td>Bidirectional encoder (ModernBERT family, ~150M to 421M)</td><td>A trained decision head over option markers, all questions in one batched forward pass</td></tr>
+<tr><td>Kev</td><td>Decoder LLM (Qwen, 0.8B to 27B) + adapter</td><td>A pointer head compares the hidden state at the decision token with each option's token</td></tr>
+<tr><td>AnyJev</td><td>Unchanged causal LM</td><td>Restricted next-token probabilities with prior correction, or a small head fit in closed form on 100 to 300 labels</td></tr>
 <tr><td>DiffusionGemma reads</td><td>Diffusion LM (25.2B total, 3.85B active)</td><td>One denoising step over fixed answer slots returns their log-probabilities</td></tr>
 <tr><td>Jev</td><td>Undisclosed</td><td>Typed answers with probabilities, all outputs "in a single query"</td></tr>
 </tbody></table></div>
@@ -142,7 +146,7 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;font-si
 <figcaption><span class="tag s">Schematic</span>The RLCD loop as Fastino describes it. The worked numbers are theirs. Jev's exact optimizer, data and backbone are not public.</figcaption>
 </figure>
 
-<p>"Proper" has a precise meaning: your expected score is best only when you report your true belief. Under Brier, saying 0.8 and being wrong costs 0.64, while saying 0.8 and being right costs 0.04, which is 16 times less. The model gains nothing by bluffing in either direction. So the whole pitch is: the probability should mean "about 80% of cases like this are true". Keep that claim in mind. It is the one I could test, and it did not fully transfer to my domain.</p>
+<p>"Proper" has a precise meaning: your expected score is best only when you report your true belief. Under Brier, saying 0.8 and being wrong costs 0.64, while saying 0.8 and being right costs 0.04, which is 16 times less. The model gains nothing by bluffing in either direction. The whole pitch is: the probability should mean "about 80% of cases like this are true". Keep that claim in mind. It is the one I could test, and it did not fully transfer to my domain.</p>
 
 <h2>The use case: Jev as a judge for Hebrew summaries</h2>
 
@@ -177,7 +181,7 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;font-si
 <figcaption><span class="tag m">Measured</span>Share of corrupted native-Hebrew summaries caught when each judge is allowed 5% false alarms on faithful summaries. A summary can contain several error types, so rows overlap. Only types with at least 100 summaries are shown.</figcaption>
 </figure>
 
-<p>On entity, number and date swaps, Jev catches 98–100%, slightly <em>more</em> than the fine-tuned encoder. Those errors are lexical: the summary names a person, place or number that the article doesn't contain, and any good reader finds the mismatch. On morphology errors it drops to 91–94%. These are a verb in the wrong tense, a feminine verb for a masculine subject, the wrong binyan (which can turn "was hired" into "hired"), a broken construct state. The encoder stays at 96–100% on those. In Hebrew these errors are one or two letters inside an otherwise identical word. You catch them only if your reader really learned Hebrew grammar, and the fine-tuned model saw thousands of them in training.</p>
+<p>On entity, number and date swaps, Jev catches 98 to 100%, slightly <em>more</em> than the fine-tuned encoder. Those errors are lexical: the summary names a person, place or number that the article doesn't contain, and any good reader finds the mismatch. On morphology errors it drops to 91 to 94%. These are a verb in the wrong tense, a feminine verb for a masculine subject, the wrong binyan (which can turn "was hired" into "hired"), a broken construct state. The encoder stays at 96 to 100% on those. In Hebrew these errors are one or two letters inside an otherwise identical word. You catch them only if your reader really learned Hebrew grammar, and the fine-tuned model saw thousands of them in training.</p>
 
 <p>One detail I liked: Jev's own <a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13">jaggedness notes</a> say "Jev reads dates as text, not as ordered quantities". Yet it is perfect on date swaps here. That fits: spotting a swapped date needs no date arithmetic, only noticing that the date isn't in the article.</p>
 
@@ -188,22 +192,33 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;font-si
 <figcaption><span class="tag m">Measured</span>(a) Errors caught at a fixed 5% false-alarm rate. (b) AUC by article-length quartile on the translated part.</figcaption>
 </figure>
 
-<p>The headline AUC hides the biggest gap. At a fixed 5% false-alarm rate, Jev catches 95% of corrupted native-Hebrew summaries but only <strong>70%</strong> of corrupted translated-news summaries, where the encoder catches 99%. Most of that drop comes with length. On the shortest quarter of translated articles Jev's AUC is 0.98. On the longer ones it is 0.90–0.93. The vendor warns about this: "Jev suffers from context rot, so unrelated material in the state costs you accuracy." The natural errors in this part are also subtler than a swapped name, often a plausible extra detail that the article simply doesn't support.</p>
+<p>The headline AUC hides the biggest gap. At a fixed 5% false-alarm rate, Jev catches 95% of corrupted native-Hebrew summaries but only <strong>70%</strong> of corrupted translated-news summaries, where the encoder catches 99%. Most of that drop comes with length. On the shortest quarter of translated articles Jev's AUC is 0.98. On the longer ones it is 0.90 to 0.93. The vendor warns about this: "Jev suffers from context rot, so unrelated material in the state costs you accuracy." The natural errors in this part are also subtler than a swapped name, often a plausible extra detail that the article simply doesn't support.</p>
 
 <h3>3. It ranks well, but its probabilities need local recalibration</h3>
 
 <figure>
-<img src="fig_calibration.png" alt="Reliability diagram. Jev's raw probabilities lie above the diagonal: at a predicted 35 percent, 59 percent of summaries are actually faithful. After isotonic recalibration the curve sits on the diagonal." loading="lazy">
+<img src="fig_calibration.png" alt="Reliability diagram. Jev's raw probabilities lie above the diagonal: at a predicted 35 percent, 59 percent of summaries are actually faithful. After recalibration the curve sits on the diagonal." loading="lazy">
 <figcaption><span class="tag m">Measured</span>Reliability diagram: bins of Jev's predicted probability (x) against the share of summaries in each bin that are really faithful (y). n is the number of pairs per raw bin. The recalibrated curve is 5-fold cross-validated, grouped by article.</figcaption>
 </figure>
 
 <p>This is the part that tests the RLCD promise. Jev ranks summaries very well, which is what AUC measures. But on this domain its probabilities are <strong>too pessimistic</strong>. When it says 35%, 59% of those summaries are actually faithful. TypeSafe's docs suggest 0.7 and 0.3 as starting thresholds for <code>noul</code>, with the band between them treated as "unsure". On native Hebrew, 93% of the pairs in that unsure band were faithful. Taken at face value, those thresholds would send almost half of the good native-Hebrew summaries to review, and reject another 14% outright.</p>
 
-<p>The fix is cheap and standard. Fit isotonic regression (a monotone mapping from raw score to observed frequency) on held-out labels. The expected calibration error dropped from 0.104 to 0.008, and the ranking didn't change at all. Fastino's own guide says this in step 8: "fit a local calibrator and choose thresholds using held-out local data". A calibrated model is calibrated on <em>its</em> training distribution. Hebrew news with injected morphology errors is not that distribution.</p>
+<p>The fix is cheap and standard: learn a monotone mapping from Jev's raw score to the frequency you actually observe, on labels from your own domain. Fastino's guide says this in step 8: "fit a local calibrator and choose thresholds using held-out local data". Calibration that holds on the training distribution does not carry over to shifted data; <a href="https://arxiv.org/abs/1906.02530">Ovadia et al.</a> found that "calibration on the i.i.d. validation dataset does not guarantee calibration under distributional shift". Hebrew news with injected morphology errors is about as shifted as it gets.</p>
 
-<pre><code>from sklearn.isotonic import IsotonicRegression
-cal = IsotonicRegression(out_of_bounds="clip").fit(jev_noul[train], y[train])
-p_faithful = cal.predict(jev_noul[test])   # jev_noul = raw P(yes); y = 1 if faithful</code></pre>
+<p>Which mapping? There are two standard ones. <strong>Platt scaling</strong> fits a logistic curve to the logit of the raw score: two parameters, so it needs few labels and never reorders the scores. <strong>Isotonic regression</strong> fits any non-decreasing step function: more flexible, but it overfits small label sets, and its flat steps create ties that can nudge AUC. scikit-learn's guide puts the line at about 1,000 samples (<a href="https://scikit-learn.org/stable/modules/calibration.html">calibration docs</a>). I checked both on my data, fitting on N random labeled pairs and scoring held-out articles:</p>
+
+<figure>
+<img src="fig_budget.png" alt="Line chart: expected calibration error on held-out articles versus the number of labeled pairs used to fit the calibrator. Raw Jev is 0.104. Platt scaling reaches 0.038 at 100 labels and 0.029 at 300. Isotonic is worse below 500 labels and equal from 1,000." loading="lazy">
+<figcaption><span class="tag m">Measured</span>Expected calibration error (ECE, 10 bins) on held-out articles after fitting each calibrator on N random labeled pairs. Mean of 5 article-grouped folds by 20 draws.</figcaption>
+</figure>
+
+<p>With 100 labels, Platt scaling already cuts the error from 0.104 to 0.038, and with 300 to 0.029. Isotonic is worse below 500 labels and ties from 1,000 on. With all labels (5-fold, grouped by article) both land near zero: ECE 0.010 for Platt and 0.008 for isotonic. Platt kept AUC at 0.963; isotonic moved it from 0.9634 to 0.9617 through ties. My rule now: Platt with a few hundred labels, isotonic once you have well over a thousand.</p>
+
+<pre><code>import numpy as np
+from sklearn.linear_model import LogisticRegression
+z = np.log(p / (1 - p))[:, None]    # p = raw Jev noul, clipped to (0, 1)
+cal = LogisticRegression().fit(z[train], y[train])   # Platt scaling
+p_faithful = cal.predict_proba(z[test])[:, 1]       # y = 1 if faithful</code></pre>
 
 <h2>Where nothing works: one wrong word</h2>
 
@@ -214,18 +229,18 @@ p_faithful = cal.predict(jev_noul[test])   # jev_noul = raw P(yes); y = 1 if fai
 <figcaption><span class="tag m">Measured</span>The same 140 articles under three versions: faithful, one wrong word, and many injected errors. Threshold set at 5% false alarms on the faithful versions. Bars show 95% Wilson intervals.</figcaption>
 </figure>
 
-<p>Jev flags 15% and the fine-tuned encoder 12%, a statistical tie, and both are far from useful. With many errors in the summary, the encoder catches all of them and Jev 84%. So none of these judges, decision model or fine-tuned, is a single-error detector. If your summaries are mostly faithful, with the occasional single slip, measure this case directly before you trust any judge.</p>
+<p>Jev flags 15% and the fine-tuned encoder 12%, a statistical tie, and both are far from useful. With many errors in the summary, the encoder catches all of them and Jev 84%. None of these judges, decision model or fine-tuned, is a single-error detector. That matches <a href="https://arxiv.org/abs/2305.14540">SummEdits</a>, a benchmark of small, localized edits, where "most LLMs struggle ... with performance close to random chance". If your summaries are mostly faithful, with the occasional single slip, measure this case directly before you trust any judge.</p>
 
 <h2>So why does it work this well?</h2>
 
-<p>My reading, labeled as interpretation, not measurement. A faithfulness check is an unusually good fit for a decision model. The question is binary and self-contained. All the evidence sits inside the state. Most errors are mismatches between two texts, and a strong multilingual reader finds those without task-specific training. RLCD-style training on many such questions teaches the readout to answer "is X supported by Y" in general. My fine-tuned encoder keeps its edge where specialist knowledge matters, in Hebrew morphology and long natural text. That is the part of the problem its training data was built for.</p>
+<p>My reading, labeled as interpretation, not measurement. A faithfulness check is an unusually good fit for a decision model. The question is binary and self-contained. All the evidence sits inside the state. Most errors are mismatches between two texts, and a strong multilingual reader finds those without task-specific training. RLCD-style training on many such questions teaches the readout to answer "is X supported by Y" in general. My fine-tuned encoder keeps its edge where specialist knowledge matters, in Hebrew morphology and long natural text, the part of the problem its training data was built for.</p>
 
-<p>This also matches the one independent study I found. In <a href="https://arxiv.org/html/2609.26550v1">JEV-as-a-Judge</a>, Carnegie Mellon researchers report Jev "within three percentage points of a state-of-the-art LLM judge" at 0.36% of its fee. On their hardest benchmark, JudgeBench, they report 78.6% vs 93.1%. Easy-to-moderate judging transfers. The hardest cases don't.</p>
+<p>Independent studies point the same way. In <a href="https://arxiv.org/abs/2609.26550">JEV-as-a-Judge</a>, Carnegie Mellon researchers put Jev "within three points of GPT-6 wherever a verdict can be read off the text", at 0.36% of its fee. On JudgeBench, their hardest benchmark, it drops to 78.6% against 93.1%. The closest study to mine is <a href="https://arxiv.org/abs/2611.14861">Is Jev a Good Multilingual Judge?</a> It finds Jev "competitive on most multilingual judging tasks", but "more likely to accept incorrect answers in low-resource languages than in English", the same direction as my result: Jev is too lenient on the Hebrew errors that need grammar to see. And <a href="https://arxiv.org/abs/2609.29769">Rao and Callison-Burch</a> found that when Jev is confidently wrong, LLM judges usually are too: "96.0% repeat its answer, where independence predicts 50.3%". A decision model mostly fails on cases that are hard for any judge, which fits the one-wrong-word result above.</p>
 
 <h2>When should you reach for a decision model as a judge?</h2>
 
 <figure>
-<img src="fig_flow.png" alt="Flowchart: if you have thousands of labeled pairs and a GPU, fine-tune an encoder. Otherwise start with a decision model zero-shot. If your errors are single-word or morphological, add a human or specialist check. If you will act on the probability itself, recalibrate on a few hundred local labels first. Then use it as the judge and collect labels as you go." loading="lazy">
+<img src="fig_flow.png" alt="Flowchart: if you have thousands of labeled pairs and a GPU, fine-tune an encoder. Otherwise start with a decision model zero-shot. If your errors are single-word or morphological, add a human or specialist check. If you will act on the probability itself, Platt-scale it on a few hundred local labels first. Then use it as the judge and collect labels as you go." loading="lazy">
 <figcaption><span class="tag s">Schematic</span>My decision rule after this experiment.</figcaption>
 </figure>
 
@@ -236,12 +251,12 @@ p_faithful = cal.predict(jev_noul[test])   # jev_noul = raw P(yes); y = 1 if fai
 <li>The errors you care about are visible as a mismatch between two texts, not only as subtle grammar inside one word.</li>
 <li>You care mostly about <em>ranking</em> and filtering, or you can afford a few hundred labels to recalibrate the probability.</li>
 </ol>
-<p>If (1) fails, use a generative judge. If (2) fails, or you already have thousands of labels, fine-tune.</p>
+<p>If (1) fails, use a generative judge. If (2) fails, or you already have thousands of labels, fine-tune. The literature agrees: on text classification, <a href="https://arxiv.org/abs/2406.08660">Bucher and Martini</a> found that fine-tuned smaller models "consistently and significantly outperform larger, zero-shot prompted models", and <a href="https://arxiv.org/abs/2404.10774">MiniCheck</a> showed a 770M fact checker reaching GPT-4 accuracy at about 400 times lower cost.</p>
 </div>
 
 <h2>Bottom line</h2>
 
-<p>On Hebrew document-level NLI, a zero-shot decision model, one <code>noul</code> question with no examples and $0.62 for 4,024 pairs, reached AUC 0.963. A NeoDictaBERT fine-tuned on 18,238 in-domain pairs reached 0.992. On native-Hebrew text the gap was within noise. The remaining gap lives in Hebrew morphology, long translated articles and single-word errors. Its probabilities need one isotonic fit before you threshold them. I came in expecting a well-marketed zero-shot classifier. I'm leaving with a strong default judge, the first thing I'd try before building a training set.</p>
+<p>On Hebrew document-level NLI, a zero-shot decision model, one <code>noul</code> question with no examples and $0.62 for 4,024 pairs, reached AUC 0.963. A NeoDictaBERT fine-tuned on 18,238 in-domain pairs reached 0.992. On native-Hebrew text the gap was within noise. The remaining gap lives in Hebrew morphology, long translated articles and single-word errors. Its probabilities need one recalibration step, Platt scaling on a few hundred local labels, before you threshold them. I came in expecting a well-marketed zero-shot classifier. I'm leaving with a strong default judge, the first thing I'd try before building a training set.</p>
 
 <footer>
 <p>These are measurements from one benchmark, one language and one model snapshot (<code>typesafe/jev-1.14-20261014</code>, November 2026). Jev is a closed commercial model behind an alpha API, so its training data could overlap with the public corpora used here.</p>
@@ -250,9 +265,14 @@ p_faithful = cal.predict(jev_noul[test])   # jev_noul = raw P(yes); y = 1 if fai
 <li>L. Gonzalez, <a href="https://trilogyai.substack.com/p/jev-open-decision-models">Jev's open rivals test the decision model idea</a>, Trilogy AI, 2026.</li>
 <li>M. Newhauser, <a href="https://fastino.ai/blog/rlcd-decision-model-training-method-explained">What is RLCD? The training method behind decision models</a>, Fastino, 2026.</li>
 <li>TypeSafe, <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Introducing System One models and Jev</a>; docs on the <a href="https://docs.typesafe.ai/primitives/noul.md">Noul question type</a>, <a href="https://docs.typesafe.ai/confidence">confidence</a> and <a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13">model jaggedness</a>.</li>
-<li>Y. Li, Y. Miao, R. Krishnan, R. Padman, <a href="https://arxiv.org/html/2609.26550v1">JEV-as-a-Judge: Accept when confident, escalate when unsure</a>, arXiv 2609.26550, 2026.</li>
+<li>Y. Li, Y. Miao, R. Krishnan, R. Padman, <a href="https://arxiv.org/abs/2609.26550">JEV-as-a-Judge: Accept when confident, escalate when unsure</a>, arXiv 2609.26550, 2026.</li>
+<li>Liu, Fan, Fu, <a href="https://arxiv.org/abs/2611.14861">Is Jev a Good Multilingual Judge?</a>, arXiv 2611.14861, 2026.</li>
+<li>D. Rao, C. Callison-Burch, <a href="https://arxiv.org/abs/2609.29769">Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places</a>, arXiv 2609.29769, 2026.</li>
 <li>C. Guo et al., <a href="https://proceedings.mlr.press/v70/guo17a.html">On calibration of modern neural networks</a>, ICML 2017.</li>
-<li>B. Zadrozny, C. Elkan, Transforming classifier scores into accurate multiclass probability estimates (isotonic calibration), KDD 2002.</li>
+<li>A. Niculescu-Mizil, R. Caruana, <a href="https://www.cs.cornell.edu/~alexn/papers/calibration.icml05.crc.rev3.pdf">Predicting good probabilities with supervised learning</a>, ICML 2005; scikit-learn, <a href="https://scikit-learn.org/stable/modules/calibration.html">Probability calibration</a>.</li>
+<li>Y. Ovadia et al., <a href="https://arxiv.org/abs/1906.02530">Can you trust your model's uncertainty?</a>, NeurIPS 2019.</li>
+<li>P. Laban et al., <a href="https://arxiv.org/abs/2305.14540">LLMs as factual reasoners (SummEdits)</a>, EMNLP 2023.</li>
+<li>M. Bucher, M. Martini, <a href="https://arxiv.org/abs/2406.08660">Fine-tuned small LLMs (still) significantly outperform zero-shot generative AI models in text classification</a>, 2024; L. Tang, P. Laban, G. Durrett, <a href="https://arxiv.org/abs/2404.10774">MiniCheck</a>, EMNLP 2024.</li>
 <li>Previous post: <a href="https://aamlc.blogspot.com/2026/05/meta-evaluation-of-diverse-metrics.html">Meta-Evaluation of NLP Metrics with Kendall Tau</a>.</li>
 </ol>
 </footer>

@@ -86,12 +86,12 @@ ul,ol{padding-left:22px;margin:0 0 16px} li{margin-bottom:5px}
 <div class="table-wrap"><table>
 <thead><tr><th>Model</th><th>Backbone</th><th>Readout</th><th>Passes per request</th><th>Size / context</th><th>Training</th></tr></thead>
 <tbody>
-<tr><td><a href="https://github.com/NandhaKishorM/laya/blob/main/README.md">Laya</a> (classic)</td><td>Bidirectional encoder, ModernBERT family</td><td>Trained decision head over option markers ("packed decision-head projections")</td><td>One batched forward pass for all questions</td><td>~150M–421M; 512–8,192 tokens</td><td>"reinforcement learning against strictly proper scoring rules (RLCD)"</td></tr>
-<tr><td>Laya (vega engine)</td><td>Frozen 0.8B–27B decoder reader</td><td>"small physics engine on top": each answer is a valley the input settles into</td><td>One pass</td><td>73,728-token context</td><td>Head only; reader frozen</td></tr>
-<tr><td><a href="https://github.com/jaredpalmer/kev/blob/main/README.md">Kev</a></td><td>Qwen decoder + trained adapter</td><td>Pointer head: hidden state at the closing decision token vs each option's token</td><td>One row per question; state KV-cache reused</td><td>0.8B–27B</td><td>Adapter + head</td></tr>
+<tr><td><a href="https://github.com/NandhaKishorM/laya/blob/main/README.md">Laya</a> (classic)</td><td>Bidirectional encoder, ModernBERT family</td><td>Trained decision head over option markers ("packed decision-head projections")</td><td>One batched forward pass for all questions</td><td>~150M to 421M; 512 to 8,192 tokens</td><td>"reinforcement learning against strictly proper scoring rules (RLCD)"</td></tr>
+<tr><td>Laya (vega engine)</td><td>Frozen 0.8B to 27B decoder reader</td><td>"small physics engine on top": each answer is a valley the input settles into</td><td>One pass</td><td>73,728-token context</td><td>Head only; reader frozen</td></tr>
+<tr><td><a href="https://github.com/jaredpalmer/kev/blob/main/README.md">Kev</a></td><td>Qwen decoder + trained adapter</td><td>Pointer head: hidden state at the closing decision token vs each option's token</td><td>One row per question; state KV-cache reused</td><td>0.8B to 27B</td><td>Adapter + head</td></tr>
 <tr><td><a href="https://github.com/nokia-applied-research/AnyJev/blob/main/README.md">AnyJev</a></td><td>Unchanged causal LM (e.g. Qwen3-8B)</td><td>L0: restricted next-token probabilities with option-order and label-prior correction. L1: temperature fit. L2: question-specific head on a hidden state ~2/3 of the way through the network</td><td>L0 needs K prefills for K options</td><td>Any</td><td>L2 head "solved in closed form from 100-300 labeled examples per question, without gradient updates"</td></tr>
 <tr><td>DiffusionGemma structured reads</td><td>Diffusion LM, 25.2B total / 3.85B active</td><td>Seeded canvas with fixed answer slots; one read-only denoising step returns log-probabilities</td><td>One step</td><td>see <a href="https://arxiv.org/abs/2608.00146">tech report</a></td><td>Base model unchanged</td></tr>
-<tr><td><strong>Jev</strong></td><td>Undisclosed</td><td>Typed answers (choice / score / noul) with probabilities</td><td>"single query" <span class="tag vc">Vendor claim</span></td><td>Context 32K–262K, sources conflict; I verified ≥17K characters</td><td>RLCD <span class="tag vc">Vendor claim</span></td></tr>
+<tr><td><strong>Jev</strong></td><td>Undisclosed</td><td>Typed answers (choice / score / noul) with probabilities</td><td>"single query" <span class="tag vc">Vendor claim</span></td><td>Context 32K to 262K, sources conflict; I verified ≥17K characters</td><td>RLCD <span class="tag vc">Vendor claim</span></td></tr>
 </tbody></table></div>
 <div class="box">
 <p><strong>The general recipe</strong> <span class="tag i">Interpretation</span>. Every design reduces to <code>h = Reader(state ⊕ question ⊕ options)</code> followed by <code>p(option) = softmax(score(h, option))</code>, where only the declared options get a score. The design choices are:</p>
@@ -101,6 +101,7 @@ ul,ol{padding-left:22px;margin:0 0 16px} li{margin-bottom:5px}
 <p>My fine-tuned NeoDictaBERT is the degenerate case of the encoder design: a single fixed question and a single fixed option set, with the head trained with cross-entropy on one task.</p>
 </div>
 
+<figure><img src="fig_readout.png" alt="Decision-model structure: input sequence to backbone to hidden states to a readout that scores only the declared answers, softmax, P(yes); training loop with a proper score as reward."><figcaption><span class="tag s">Schematic</span>The shared structure of the open decision models, with the RLCD training loop underneath. Which parts are trained varies: Laya's classic models train with RLCD, Kev trains a LoRA adapter plus pointer head with cross-entropy, AnyJev trains nothing or a closed-form head. Jev's internals are not disclosed, so its box is a placeholder.</figcaption></figure>
 <h2 id="rlcd">3. RLCD and proper scoring rules</h2>
 <h3>The loop</h3>
 <p>Fastino's eight steps, condensed <span class="tag v">Verified</span> as what the post says:</p>
@@ -137,6 +138,15 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 <li><strong>Brier decomposes.</strong> Murphy's decomposition: Brier = reliability − resolution + uncertainty. Reliability is the calibration error. Resolution is how far the per-bin outcome rates sit from the base rate, which is close to "ranking". Isotonic recalibration fixes reliability without touching resolution. That is why my AUC stayed fixed while the ECE dropped 13×.</li>
 </ul>
 
+<h3>Worked example: why a proper score punishes bluffing</h3>
+<p>Take a question whose true "yes" rate is 0.7, and ask what each reported probability q costs on average under Brier: <code>E[BS] = 0.7·(1 − q)² + 0.3·q²</code>.</p>
+<ul>
+<li>q = 0.7 (honest): 0.7·0.09 + 0.3·0.49 = 0.063 + 0.147 = <strong>0.210</strong></li>
+<li>q = 0.9 (overconfident): 0.7·0.01 + 0.3·0.81 = 0.007 + 0.243 = 0.250</li>
+<li>q = 0.5 (hedging): 0.7·0.25 + 0.3·0.25 = 0.250</li>
+</ul>
+<p>Both bluffs cost 0.040 more than the truth, and log loss has the same unique minimum at 0.7. Setting the derivative to zero gives it directly: <code>d/dq E[BS] = −1.4(1 − q) + 0.6q = 0</code>, so <code>q = 0.7</code>.</p>
+<figure><img src="fig_proper.png" alt="Expected Brier score and expected log loss as a function of the reported probability, both minimized at the true rate 0.7."><figcaption><span class="tag s">Illustrative</span>Expected score against the reported probability q when the true rate is 0.7. Both rules are minimized only at q = 0.7, which is what "strictly proper" means (Gneiting &amp; Raftery, 2007).</figcaption></figure>
 <h2 id="vs">4. RLCD vs SFT, RLHF, DPO, GRPO</h2>
 <p>Fastino's post doesn't compare these. This table is my synthesis from the primary papers <span class="tag i">Interpretation</span>.</p>
 <div class="table-wrap"><table>
@@ -172,15 +182,16 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Type</th><th>Returns</th><th>Confidence (docs)</th><th>Suggested thresholding (docs)</th></tr></thead>
 <tbody>
-<tr><td><code>noul</code></td><td>Scalar p ∈ [0,1]</td><td>No field returned; docs suggest <code>|2p − 1|</code></td><td>Yes above 0.7, no below 0.3, keep 0.3–0.7 as its own "unsure" outcome</td></tr>
+<tr><td><code>noul</code></td><td>Scalar p ∈ [0,1]</td><td>No field returned; docs suggest <code>|2p − 1|</code></td><td>Yes above 0.7, no below 0.3, keep 0.3 to 0.7 as its own "unsure" outcome</td></tr>
 <tr><td><code>choice</code></td><td>Distribution over ≤255 options</td><td><code>(p_max − 1/n) / (1 − 1/n)</code></td><td>Threshold the chosen option's probability, e.g. 0.67, or 0.93 for destructive actions</td></tr>
 <tr><td><code>score</code></td><td>Distribution over ordered levels</td><td>1 − (probability-weighted distance from the mode) / (same for a uniform distribution), floored at 0</td><td>Route to a human when confidence &lt; 0.5</td></tr>
 </tbody></table></div>
 <blockquote>"It is 1 when all the probability is on one outcome and 0 when the probability is spread evenly." Confidence is not the probability that the answer is correct.<cite><a href="https://docs.typesafe.ai/confidence">docs.typesafe.ai/confidence</a></cite></blockquote>
 <p>Worked example from the docs: a score distribution of (0, 0.52, 0.48) gives confidence ≈ 0.28. The probability mass is split between two adjacent levels, which is only mildly penalized because they are neighbors.</p>
-<p><strong>Cost and latency</strong> <span class="tag vc">Vendor claim</span>, except my cost: TypeSafe quotes 70–500 ms end to end, input $0.042 per million tokens, and output "FREE (too cheap to meter)". My measured cost was $0.62 for 4,024 Hebrew pairs (about $0.15 per 1,000), plus $0.10 for 420 calls in the single-error test. JEV-as-a-Judge measured a median of 0.152 s and $0.044 per 1,000 judgments, against 1.885 s and $12.18 for GPT-6.</p>
+<p><strong>Cost and latency</strong> <span class="tag vc">Vendor claim</span>, except my cost: TypeSafe quotes 70 to 500 ms end to end, input $0.042 per million tokens, and output "FREE (too cheap to meter)". My measured cost was $0.62 for 4,024 Hebrew pairs (about $0.15 per 1,000), plus $0.10 for 420 calls in the single-error test. JEV-as-a-Judge measured a median of 0.152 s and $0.044 per 1,000 judgments, against 1.885 s and $12.18 for GPT-6.</p>
 
 <h2 id="setup">6. Experiment setup and protocol</h2>
+<figure><img src="fig_pipeline.png" alt="Evaluation pipeline from the benchmark CSV through state building, the decisions API with retries, raw scores, a consistency check, and five analyses."><figcaption><span class="tag s">Schematic</span>The pipeline as implemented in <code>pilot.py</code>, <code>analyze_jev.py</code>, <code>jev_single_edit.py</code> and <code>calib_check.py</code>. Retries back off (1.5 s steps, 20 s steps after a 402) and a failed pair is never marked done, so a re-run picks it up.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Part</th><th class="n">Pairs</th><th class="n">Faithful</th><th>Source</th><th>Errors</th><th>Article length</th></tr></thead>
 <tbody>
@@ -189,7 +200,7 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 </tbody></table></div>
 <ul>
 <li><strong>Fine-tuned model.</strong> NeoDictaBERT (NeoBERT architecture, 28 layers, hidden size 768, context window up to 3,072 tokens in this setup) as a cross-encoder with a binary head, fine-tuned on 18,238 pairs. <strong>Open check:</strong> the paper source still carries a note to confirm the benchmark is disjoint from those training pairs. Until that is confirmed, the encoder's 0.992 may be slightly optimistic, which would make Jev's result look even better relatively.</li>
-<li><strong>Jev.</strong> One <code>noul</code> question, full untruncated article, no examples, no prompt tuning. The noul probability is used directly as the score.</li>
+<li><strong>Jev.</strong> One <code>noul</code> question, full untruncated article, no examples, no prompt tuning. The noul probability is used directly as the score. Exact text from <code>pilot.py</code>: instructions "Is every claim in the generated summary supported by the source document -- i.e., is the summary factually consistent / faithful? The text may be in Hebrew or English."; criteria true "Every claim in the summary is grounded in the source document; no contradictions or unsupported claims."; criteria false "At least one claim in the summary contradicts or is not supported by the source document."</li>
 <li><strong>Metrics.</strong> ROC AUC. Kendall τ<sub>b</sub>. Balanced accuracy at a threshold tuned on held-out folds (5-fold, grouped by article). 95% CIs from bootstrap resampling of articles. Paired bootstrap on the AUC difference, one-sided and Holm-corrected in the paper. "Detection at 5% false alarms" sets the threshold at the 5th percentile of the judge's scores on faithful summaries and reports the share of corrupted summaries below it.</li>
 <li><strong>Robustness.</strong> Truncation canary: a 17,327-character (13,629-token) document with an invented fact in the last sentence. The matching summary scored 0.92 and the contradicting one 0.02. A 35-pair batch covering every genre, biased to the longest documents, gave AUC 0.964.</li>
 </ul>
@@ -217,11 +228,16 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 <tr><td>Natural (translated)</td><td class="n">+0.053</td><td class="n">[0.044, 0.062]</td><td class="n">&lt; 0.001</td></tr>
 </tbody></table></div>
 <p>Grouping: articles for the Injected part. The Natural part has no article id, and all 2,135 premises are unique, so each pair is its own group. Grouping by an md5 hash of the premise gave identical intervals.</p>
+<p>How the grouped bootstrap works: draw articles (not pairs) with replacement until you have as many as the part has, take every pair of every drawn article, compute both AUCs on that resample, record the difference, and repeat 1,000 times. The 2.5th and 97.5th percentiles are the CI; the share of resamples at or below zero is the one-sided p. Resampling articles keeps the several summaries of one article together, so the interval isn't falsely narrow.</p>
+<figure><img src="fig_bootstrap.png" alt="Histograms of 1,000 bootstrap AUC differences for the native and translated parts, with 95% interval lines; the native part touches zero, the translated part is far from it."><figcaption><span class="tag m">Measured</span>The bootstrap distributions behind the table (seeded separately from <code>analyze_jev.py</code>, same intervals to three decimals). The native-Hebrew interval touches zero; the translated one is far from it.</figcaption></figure>
 
 <h3>By error type (Injected, detection at 5% false alarms)</h3>
 <figure><img src="fig_error_types.png" alt="Per error type detection."><figcaption><span class="tag m">Measured</span>Types with n ≥ 100. Rows overlap because a summary can contain several types. Directional-preposition swap (n = 45): Jev 0.91 vs 0.96. Homographic gender (n = 28): both 1.00.</figcaption></figure>
-<p>Group averages: <strong>morphology and wording</strong> (tense, pronoun, binyan, specificity, verb/noun gender, construct state, connective, idiom): Jev 0.91–0.94, encoder 0.96–1.00. <strong>Entity, number and fact swaps</strong> (date, number, location, organization, title, measure unit, negation, event, person): Jev 0.98–1.00, encoder 0.94–1.00. Jev beats the encoder on dates (+0.05) and events (+0.04). Why it does <span class="tag i">Interpretation</span>: these are cross-text mismatches. The injected wrong entity simply isn't in the article, which any good reader detects. Morphology errors keep the lemma and change one or two letters, so detecting them needs grammatical agreement knowledge that the fine-tuned model learned directly from thousands of injected examples.</p>
+<p>Group averages: <strong>morphology and wording</strong> (tense, pronoun, binyan, specificity, verb/noun gender, construct state, connective, idiom): Jev 0.91 to 0.94, encoder 0.96 to 1.00. <strong>Entity, number and fact swaps</strong> (date, number, location, organization, title, measure unit, negation, event, person): Jev 0.98 to 1.00, encoder 0.94 to 1.00. Jev beats the encoder on dates (+0.05) and events (+0.04). Why it does <span class="tag i">Interpretation</span>: these are cross-text mismatches. The injected wrong entity simply isn't in the article, which any good reader detects. Morphology errors keep the lemma and change one or two letters, so detecting them needs grammatical agreement knowledge that the fine-tuned model learned directly from thousands of injected examples.</p>
 
+<h3>How "detection at 5% false alarms" is computed</h3>
+<p>Take only the faithful summaries, find the 5th percentile of the judge's scores on them, and use that as the cut-off: by construction 5% of faithful summaries fall below it. Then report the share of corrupted summaries that fall below it too. This fixes the false-alarm cost for every judge, so the comparison is about how many errors each one catches at the same price.</p>
+<figure><img src="fig_threshold.png" alt="Histogram of Jev scores on translated news for faithful and corrupted summaries with the threshold at 0.19; 70.1 percent of corrupted summaries fall below it."><figcaption><span class="tag m">Measured</span>Translated news. Threshold 0.19 is the 5th percentile of Jev's scores on faithful summaries. 70.1% of corrupted summaries fall below it; the rest overlap with the faithful mass between 0.2 and 0.6.</figcaption></figure>
 <h3>By part and length</h3>
 <figure><img src="fig_part_length.png" alt="Detection by part and AUC by article length."><figcaption><span class="tag m">Measured</span>Detection at 5% false alarms: Injected 97% (encoder) vs 95% (Jev), Natural 99% vs 70%.</figcaption></figure>
 <div class="table-wrap"><table>
@@ -236,23 +252,40 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 
 <h2 id="calib">8. Calibration in depth</h2>
 <figure><img src="fig_calibration.png" alt="Reliability diagram."><figcaption><span class="tag m">Measured</span>Raw Jev probabilities vs observed frequency, and after 5-fold isotonic recalibration grouped by article.</figcaption></figure>
-<figure><img src="fig_hist.png" alt="Histograms of Jev probability for faithful vs erroneous summaries per part."><figcaption><span class="tag m">Measured</span>Score distributions. Dotted lines are TypeSafe's suggested 0.3 / 0.7 noul thresholds. Faithful native-Hebrew summaries pile up in the 0.3–0.7 band.</figcaption></figure>
+<figure><img src="fig_hist.png" alt="Histograms of Jev probability for faithful vs erroneous summaries per part."><figcaption><span class="tag m">Measured</span>Score distributions. Dotted lines are TypeSafe's suggested 0.3 / 0.7 noul thresholds. Faithful native-Hebrew summaries pile up in the 0.3 to 0.7 band.</figcaption></figure>
 <div class="table-wrap"><table>
-<thead><tr><th>Measure</th><th class="n">Jev raw</th><th class="n">Jev + isotonic</th><th class="n">Fine-tuned encoder</th></tr></thead>
+<thead><tr><th>Measure</th><th class="n">Jev raw</th><th class="n">Jev + Platt</th><th class="n">Jev + isotonic</th><th class="n">Fine-tuned encoder</th></tr></thead>
 <tbody>
-<tr><td>ECE (10 equal-width bins)</td><td class="n">0.104</td><td class="n">0.008</td><td class="n">0.026</td></tr>
-<tr><td>Brier score (base rate 0.426)</td><td class="n">0.094</td><td class="n">0.075</td><td class="n">0.028</td></tr>
-<tr><td>Accuracy at p &gt; 0.5, Injected / Natural</td><td class="n">0.873 / 0.861</td><td class="n">n/a</td><td class="n">n/a</td></tr>
+<tr><td>ECE (10 equal-width bins)</td><td class="n">0.104</td><td class="n">0.010</td><td class="n">0.008</td><td class="n">0.026</td></tr>
+<tr><td>Brier score (base rate 0.426)</td><td class="n">0.094</td><td class="n">0.074</td><td class="n">0.075</td><td class="n">0.028</td></tr>
+<tr><td>ROC AUC</td><td class="n">0.9634</td><td class="n">0.9633</td><td class="n">0.9617</td><td class="n">0.992</td></tr>
+<tr><td>Accuracy at p &gt; 0.5, Injected / Natural</td><td class="n">0.873 / 0.861</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td></tr>
 </tbody></table></div>
 <div class="table-wrap"><table>
 <thead><tr><th>TypeSafe band</th><th class="n">Injected: n</th><th class="n">share faithful</th><th class="n">Natural: n</th><th class="n">share faithful</th></tr></thead>
 <tbody>
 <tr><td>"no" (p &lt; 0.3)</td><td class="n">1,318</td><td class="n">6.9%</td><td class="n">986</td><td class="n">11.6%</td></tr>
-<tr><td>"unsure" (0.3–0.7)</td><td class="n">311</td><td class="n">93.2%</td><td class="n">481</td><td class="n">65.9%</td></tr>
+<tr><td>"unsure" (0.3 to 0.7)</td><td class="n">311</td><td class="n">93.2%</td><td class="n">481</td><td class="n">65.9%</td></tr>
 <tr><td>"yes" (p &gt; 0.7)</td><td class="n">260</td><td class="n">99.2%</td><td class="n">668</td><td class="n">96.7%</td></tr>
 </tbody></table></div>
-<p>Reading <span class="tag i">Interpretation</span>. Jev is <strong>under-confident about faithfulness</strong> on Hebrew. Its "yes" is very reliable (99%), but it withholds "yes" from many faithful summaries. On native Hebrew, 290 of 639 faithful summaries (45%) land in "unsure" and 91 (14%) in "no". A likely cause is that the summaries are abstractive paraphrases of long Hebrew articles, so the model can't confirm every claim. A mismatch between its training prior and this domain's base rate (43% faithful) also shifts the calibration curve. Isotonic regression (<a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn calibration guide</a>; Zadrozny &amp; Elkan, 2002) fixes it because the ranking is good. That is the Brier decomposition in action: reliability fixed, resolution untouched.</p>
+<p>Reading <span class="tag i">Interpretation</span>. Jev is <strong>under-confident about faithfulness</strong> on Hebrew. Its "yes" is very reliable (99%), but it withholds "yes" from many faithful summaries. On native Hebrew, 290 of 639 faithful summaries (45%) land in "unsure" and 91 (14%) in "no". A likely cause is that the summaries are abstractive paraphrases of long Hebrew articles, so the model can't confirm every claim. A mismatch between its training prior and this domain's base rate (43% faithful) also shifts the calibration curve. Recalibration fixes it because the ranking is good. That is the Brier decomposition in action: reliability fixed, resolution untouched. Calibrators are 5-fold out-of-fold, grouped by article (<code>calib_check.py</code>).</p>
 <blockquote>"Recalibration can correct the probability scale, but it cannot repair poor ranking or a badly defined target."<cite>Fastino, step 8</cite></blockquote>
+<h3>Which calibrator, and how many labels <span class="tag v">Verified</span></h3>
+<p><strong>Platt scaling</strong> fits <code>p_cal = σ(a·logit(p) + b)</code>, two parameters. On all 4,024 pairs: <code>a = 1.570</code>, <code>b = 1.296</code>. Worked example for a raw score of 0.35: <code>logit(0.35) = ln(0.35/0.65) = −0.619</code>; <code>1.570 × −0.619 + 1.296 = 0.324</code>; <code>σ(0.324) = 0.580</code>. So Jev's "35%" becomes 58%, close to the 59% observed in that reliability bin. Raw 0.11 becomes 0.12, 0.5 becomes 0.79, and 0.7 becomes 0.93. Since <code>a &gt; 0</code>, the map is strictly increasing and AUC cannot change.</p>
+<p><strong>Isotonic regression</strong> fits the best non-decreasing step function by pool-adjacent-violators (PAV). Worked example on 8 toy points, sorted by score, labels <code>0 1 0 1 1 0 1 1</code>:</p>
+<ol>
+<li>Labels 1 then 0 at scores 0.2 and 0.3 violate monotonicity, so pool them: both become 0.5.</li>
+<li>The 0 at score 0.6 follows two 1s; pooling it with the 1 at 0.5 gives 0.5, which is still below the 1 at 0.35, so pool all three: (1 + 1 + 0) / 3 = 0.667.</li>
+<li>0.667 is above the 0.5 block before it, so stop. Result: <code>0, 0.5, 0.5, 0.667, 0.667, 0.667, 1, 1</code>.</li>
+</ol>
+<figure><img src="fig_pav.png" alt="Isotonic step function fitted to eight toy points, with values 0, 0.5, 0.67 and 1."><figcaption><span class="tag s">Illustrative</span>The PAV result for the toy example. The flat steps are why isotonic creates ties, which is how it moved AUC from 0.9634 to 0.9617 here.</figcaption></figure>
+<figure><img src="fig_budget.png" alt="ECE on held-out articles versus number of labels for Platt and isotonic calibration."><figcaption><span class="tag m">Measured</span>Held-out ECE after fitting on N random labeled pairs (5 grouped folds by 20 draws). Platt: 0.050 at 50, 0.038 at 100, 0.029 at 300, 0.026 at 1,000. Isotonic: 0.063, 0.049, 0.034, 0.026. ECE on one held-out fold of about 800 pairs is noisier than ECE pooled over all 4,024 out-of-fold predictions, so these values sit above the all-label 0.008 to 0.010.</figcaption></figure>
+<p>The literature says the same thing:</p>
+<blockquote>"'isotonic' will perform as well as or better than 'sigmoid' when there is enough data (greater than ~ 1000 samples) to avoid overfitting" … "use method="sigmoid" which is a strictly monotonic transformation and thus keeps the ranking."<cite><a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn, Probability calibration</a></cite></blockquote>
+<blockquote>"When the calibration set is small (less than about 200-1000 cases), Platt Scaling outperforms Isotonic Regression with all nine learning methods."<cite><a href="https://www.cs.cornell.edu/~alexn/papers/calibration.icml05.crc.rev3.pdf">Niculescu-Mizil &amp; Caruana, ICML 2005</a></cite></blockquote>
+<blockquote>"Platt scaling on 100 calibration items brings every scorer's mean selection calibration error below 0.05."<cite><a href="https://arxiv.org/abs/2612.01182">Gondara et al., arXiv 2612.01182</a>, on Jev-style decision models</cite></blockquote>
+<blockquote>"calibration on the i.i.d. validation dataset does not guarantee calibration under distributional shift."<cite><a href="https://arxiv.org/abs/1906.02530">Ovadia et al., NeurIPS 2019</a></cite></blockquote>
+<p>TypeSafe's own docs agree that thresholds are local: "The correct threshold values depend on your domain and the performance of the model for your use case" (<a href="https://docs.typesafe.ai/confidence">confidence</a>), and "Avoid fitting thresholds closely to a handful of test cases" (<a href="https://docs.typesafe.ai/primitives/noul.md">Noul</a>).</p>
 
 <h2 id="single">9. The one-wrong-word test</h2>
 <figure><img src="fig_single_error.png" alt="Single error flagged rates."><figcaption><span class="tag m">Measured</span>140 articles; faithful vs one minimal word edit vs many injected errors. Threshold = 5th percentile of each metric's scores on the faithful versions.</figcaption></figure>
@@ -264,22 +297,27 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 <tr><td>FactCG</td><td class="n">6.4%</td><td class="n">12.1%</td><td class="n">0.503</td><td class="n">n/a (83% ties)</td></tr>
 <tr><td>SummaC-ZS</td><td class="n">5.7%</td><td class="n">17.1%</td><td class="n">0.501</td><td class="n">45%</td></tr>
 </tbody></table></div>
-<p>Both strong judges <em>notice</em> the edit: the score drops in 68–84% of cases. But the drop is too small to cross a threshold that keeps false alarms at 5%. The single-word signal is diluted when the whole summary is pooled into one score. Mid-layer probes of the fine-tuned encoder separate the pair better, but a max-over-tokens probe reached only AUC 0.63, not significantly above the model's own score.</p>
+<p>Both strong judges <em>notice</em> the edit: the score drops in 68 to 84% of cases. But the drop is too small to cross a threshold that keeps false alarms at 5%. The single-word signal is diluted when the whole summary is pooled into one score. Mid-layer probes of the fine-tuned encoder separate the pair better, but a max-over-tokens probe reached only AUC 0.63, not significantly above the model's own score.</p>
+<p>This matches the literature on small edits. SummEdits builds its benchmark from edits that are "atomic and localized", and reports: "Most LLMs struggle on SummEdits, with performance close to random chance" (<a href="https://arxiv.org/abs/2305.14540">Laban et al., 2023</a>). FRANK and FactCC don't make this claim directly, so I don't cite them for it.</p>
 
 <h2 id="lit">10. What other studies found</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Study</th><th>Setting</th><th>Key numbers</th></tr></thead>
 <tbody>
-<tr><td><a href="https://arxiv.org/html/2609.26550v1">JEV-as-a-Judge</a> (Li, Miao, Krishnan, Padman, CMU, 2026)</td><td>Pairwise preference, factuality and answer adjudication vs GPT-6 Astra; Jev 1.13, choice questions, both orders averaged</td><td>RewardBench 92.2 vs 93.5; JudgeBench 78.6 vs 93.1; HaluEval 87.5 vs 86.7; RM-Bench hard 74.8 vs 94.6. "Within three percentage points" overall at 0.36% of the fee. A cascade escalating p &lt; 0.9 kept 92.5% vs 93.1% accuracy at 56.8% of the cost.</td></tr>
-<tr><td>Jev vs LLMs as Rubric Judges (<a href="https://arxiv.org/html/2609.29769v1">arXiv 2609.29769</a>)</td><td>5,003 pairs, 9 panels, 7 public benchmarks</td><td>On 84 high-confidence Jev errors, LLM judges agreed with the wrong answer in 242 of 252 verdicts (96%). No cascade beat the best single judge by &gt; 1.5 points on average. (Second-hand via Gonzalez; I didn't read the paper.)</td></tr>
-<tr><td>Kev README (via Gonzalez)</td><td>New-source eval, coverage at 5% accepted-case error</td><td>Kev 45–57% vs Jev 70%</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2609.26550">JEV-as-a-Judge</a> (Li, Miao, Krishnan, Padman, CMU, 2026)</td><td>Pairwise preference, factuality and answer adjudication vs GPT-6 Astra; Jev 1.13, choice questions, both orders averaged</td><td>RewardBench 92.2 vs 93.5; JudgeBench 78.6 vs 93.1; HaluEval 87.5 vs 86.7; RM-Bench hard 74.8 vs 94.6. "within three points of GPT-6 wherever a verdict can be read off the text", at 0.36% of the fee ($0.044 vs $12.182 per 1k judgments, 0.15 s median latency). A cascade escalating p &lt; 0.9 kept 92.5% vs 93.1% accuracy at 56.8% of the cost.</td></tr>
+<tr><td>Decision Models vs. LLMs as Rubric Judges (Rao &amp; Callison-Burch, UPenn, <a href="https://arxiv.org/abs/2609.29769">arXiv 2609.29769</a>)</td><td>Jev and Perplexity's Decider vs 3 flash-tier LLM judges; 9 panels from 7 benchmarks</td><td>"Of the LLM verdicts on Jev's most confident errors, 96.0% repeat its answer, where independence predicts 50.3%" (242 of 252 verdicts on 84 pairs). LLM judges cost "16 to 357 times as much". Jev-first cascades gain "a mere 2.7 points at best" with oracle thresholds, 1.5 to 2.5 cross-fitted.</td></tr>
+<tr><td>Is Jev a Good Multilingual Judge? (Liu, Fan, Fu, <a href="https://arxiv.org/abs/2611.14861">arXiv 2611.14861</a>)</td><td>47 language varieties, several judging tasks, vs Qwen and GPT-6.1</td><td>"more likely to accept incorrect answers in low-resource languages than in English". Global-MMLU-Lite balanced accuracy: English 93.6, Yoruba 74.9, Swahili 83.1. <strong>Hebrew</strong> appears only in MENLO (Table 12): Jev 75.4 accuracy vs Qwen 80.3 and GPT-6.1 74.2. Calibration by language not reported.</td></tr>
+<tr><td>Cheap, Consistent, Calibrated, but Biased? (Lukassen, Weisser, Silbersdorff, <a href="https://arxiv.org/abs/2610.18122">arXiv 2610.18122</a>)</td><td>9 CALM bias tests on typed decision models</td><td>"Every TDM is biased, in three to eight of twelve tests". Jev's position bias (8) exceeds every 2026 LLM judge (at most 6); "Swapping two answers flips 3.7 to 11.1% of Jev's verdicts."</td></tr>
+<tr><td>To Jev or Not to Jev (Subramanian, <a href="https://arxiv.org/abs/2611.00505">arXiv 2611.00505</a>)</td><td>14 decision models incl. Jev 1.14</td><td>"Five of the 14 are statistically indistinguishable from GPT-5.6 without reasoning"; with a reference answer "eleven models reach 90.3-93.4% on JudgeBench".</td></tr>
+<tr><td>Jev-style models for data selection (Gondara et al., <a href="https://arxiv.org/abs/2612.01182">arXiv 2612.01182</a>)</td><td>Decision models vs LLM judges as data-quality scorers</td><td>"Every scorer overstates the quality of its top-quarter selection"; Platt scaling on 100 items brings calibration error below 0.05.</td></tr>
+<tr><td>Kev README (via Gonzalez)</td><td>New-source eval, coverage at 5% accepted-case error</td><td>Kev 45 to 57% vs Jev 70%</td></tr>
 <tr><td>Laya README</td><td>Self-reported, banking77</td><td>Laya 87.5% vs Jev 79.4%</td></tr>
 <tr><td><strong>This work</strong></td><td>Hebrew document-level NLI, zero-shot noul</td><td>AUC 0.963 vs 0.992 fine-tuned; morphology is the gap</td></tr>
 </tbody></table></div>
-<p>The consistent picture: Jev is near frontier-LLM judges on easy and moderate judging, and falls behind on the hardest items (JudgeBench, RM-Bench hard; here, morphology and single edits). Its high-confidence errors are often errors that LLM judges share. So "escalate when unsure" helps less than you'd hope.</p>
+<p>The consistent picture: Jev is near frontier-LLM judges on easy and moderate judging, and falls behind on the hardest items (JudgeBench, RM-Bench hard; here, morphology and single edits). Its high-confidence errors are often errors that LLM judges share. So "escalate when unsure" helps less than you'd hope. The multilingual study adds the piece closest to this post: Jev accepts more wrong answers in low-resource languages, which is the same direction as its lower recall on Hebrew morphology errors here. My data adds the other side: on Hebrew it is also under-confident on faithful summaries. Both are calibration problems that a few hundred local labels fix (§8), and neither changes the ranking.</p>
 
 <h2 id="limits">11. Known weaknesses and caveats</h2>
-<p>TypeSafe's own <a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13">jaggedness list for Jev 1.13</a> <span class="tag v">Verified</span>, as stated in the docs:</p>
+<p>TypeSafe's own <a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13">jaggedness list for Jev 1.13</a> <span class="tag v">Verified</span>, as stated in the docs. There is no 1.14-specific page (it returns 404); the unversioned <a href="https://docs.typesafe.ai/model-jaggedness">model-jaggedness</a> page carries the same two quotes used in the post. The <a href="https://docs.typesafe.ai/changelog">changelog</a> lists one release, Jev 1.14 (Oct 14 2026, ID <code>jev-1.14.0</code>), with "Better multilingual support", a new Box question type, image inputs, and a 262k-token context for requests with the long-context header. No newer version was found as of December 2026.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Failure mode</th><th>Vendor wording</th><th>Seen in my data?</th></tr></thead>
 <tbody>
@@ -297,6 +335,7 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 <li><strong>Single benchmark, single language.</strong> One run per pair. I didn't test whether repeated calls return the same score, or whether the score stays stable over time.</li>
 </ul>
 
+<figure><img src="fig_flow.png" alt="Decision flowchart for choosing a faithfulness judge."><figcaption><span class="tag s">Schematic</span>The decision rule from the post. Each branch is backed by a row in the table below: fine-tuning by Bucher &amp; Martini and MiniCheck, the morphology branch by §7 and §9, the Platt branch by §8.</figcaption></figure>
 <h2 id="defend">12. Defending each blog claim</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Blog claim</th><th>Evidence</th><th>Status</th></tr></thead>
@@ -305,9 +344,17 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 <tr><td>Native-Hebrew gap at the edge of significance</td><td>Δ +0.007, CI [0.000, 0.015]</td><td><span class="tag v">Verified</span></td></tr>
 <tr><td>$0.62 for 4,024 pairs</td><td>Sum of <code>usage.cost</code> in the raw responses</td><td><span class="tag v">Verified</span></td></tr>
 <tr><td>Reads the full article</td><td>17,327-char canary, 0.92 vs 0.02</td><td><span class="tag v">Verified</span> for one probe</td></tr>
-<tr><td>Morphology 91–94% vs entities 98–100%</td><td><code>jev_by_error_type.csv</code></td><td><span class="tag v">Verified</span>; types overlap per summary</td></tr>
+<tr><td>Morphology 91 to 94% vs entities 98 to 100%</td><td><code>jev_by_error_type.csv</code></td><td><span class="tag v">Verified</span>; types overlap per summary</td></tr>
 <tr><td>70% vs 99% detection on translated news</td><td><code>jev_analysis.txt</code></td><td><span class="tag v">Verified</span></td></tr>
-<tr><td>"too pessimistic"; ECE 0.104 → 0.008</td><td>Reliability bins, 5-fold grouped isotonic</td><td><span class="tag v">Verified</span></td></tr>
+<tr><td>"too pessimistic"; ECE 0.104 → 0.010 (Platt) / 0.008 (isotonic)</td><td><code>calib_check.py</code>, 5-fold grouped</td><td><span class="tag v">Verified</span></td></tr>
+<tr><td>"Platt with a few hundred labels, isotonic past about 1,000"</td><td>Own label-budget curve; scikit-learn guide; Niculescu-Mizil &amp; Caruana 2005; Gondara et al. 2026</td><td><span class="tag v">Verified</span></td></tr>
+<tr><td>Isotonic moved AUC 0.9634 → 0.9617; Platt kept it</td><td><code>calib_check.txt</code>; scikit-learn on ties</td><td><span class="tag v">Verified</span></td></tr>
+<tr><td>Calibration doesn't transfer under shift</td><td>Ovadia et al. 2019; Fastino step 8</td><td><span class="tag v">Verified</span></td></tr>
+<tr><td>Jev "within three points of GPT-6 wherever a verdict can be read off the text"</td><td>arXiv 2609.26550 abstract (earlier drafts misquoted this as "percentage points")</td><td><span class="tag v">Verified</span></td></tr>
+<tr><td>Jev accepts more wrong answers in low-resource languages</td><td>arXiv 2611.14861 abstract and Table 10</td><td><span class="tag v">Verified</span>; not tested on Hebrew errors there</td></tr>
+<tr><td>96.0% of LLM verdicts repeat Jev's confident errors</td><td>arXiv 2609.29769, Sec 1 and 5.2</td><td><span class="tag v">Verified</span></td></tr>
+<tr><td>Small edits near chance for most LLMs</td><td>SummEdits, arXiv 2305.14540</td><td><span class="tag v">Verified</span>; "atomic and localized", not strictly one word</td></tr>
+<tr><td>Fine-tuned small models match or beat zero-shot judges</td><td>Bucher &amp; Martini 2024 (text classification); MiniCheck 2024 (matches GPT-4)</td><td><span class="tag v">Verified</span>, qualified: "match or beat", not factual-consistency-specific for the first</td></tr>
 <tr><td>One wrong word: 15% vs 12%</td><td><code>jev_single_edit_summary.csv</code>, n = 140</td><td><span class="tag v">Verified</span>; CIs overlap</td></tr>
 <tr><td>RLCD uses proper scoring rules</td><td>Fastino and Laya README</td><td><span class="tag vc">Vendor claim</span>; Jev's exact recipe unknown</td></tr>
 <tr><td>Why it works (cross-text mismatch)</td><td>Pattern across error types</td><td><span class="tag i">Interpretation</span></td></tr>
@@ -320,6 +367,8 @@ BS(p, y) = Σ_k (p_k − 1[y = k])²</code></pre>
 <li><code>analyze_jev.py</code> → <code>jev_analysis.txt</code>, <code>jev_by_error_type.csv</code>: every slice, bootstrap and detection number above.</li>
 <li><code>jev_single_edit.py</code> → <code>jev_single_edit.jsonl</code>, <code>jev_single_edit_summary.csv</code>: the one-wrong-word test.</li>
 <li><code>paper/results/eval/scores.csv</code>: all metrics side by side. <code>analyze.py</code>: the paper protocol.</li>
+<li><code>blog/calib_check.py</code> → <code>calib_check.txt</code>, <code>fig_budget.png</code>: Platt vs isotonic and the label-budget curve.</li>
+<li><code>blog/measured.py</code> and <code>blog/companion_figs.py</code>: every measured and illustrative chart; <code>fig_*.html</code>: diagram sources.</li>
 </ul>
 <p>Snippet to reproduce the calibration numbers:</p>
 <pre><code>import numpy as np, pandas as pd
@@ -338,7 +387,8 @@ print(ece(s.Jev.values, s.y.values), ece(pr, s.y.values))   # 0.104 -> 0.008</co
 <h2 id="more">14. Further resources, by role</h2>
 <h3>AI / applied research</h3>
 <ul>
-<li><a href="https://arxiv.org/html/2609.26550v1">JEV-as-a-Judge</a> and <a href="https://arxiv.org/html/2609.29769v1">Jev vs LLMs as Rubric Judges</a>: the only independent Jev evaluations I found.</li>
+<li><a href="https://arxiv.org/abs/2609.26550">JEV-as-a-Judge</a> and <a href="https://arxiv.org/abs/2609.29769">Decision Models vs. LLMs as Rubric Judges</a>: the first independent Jev evaluations.</li>
+<li>Newer studies (Oct to Dec 2026): <a href="https://arxiv.org/abs/2611.14861">multilingual judging</a>, <a href="https://arxiv.org/abs/2610.18122">bias tests</a>, <a href="https://arxiv.org/abs/2611.00505">14 decision models vs LLM judges</a>, <a href="https://arxiv.org/abs/2612.01182">data selection and Platt calibration</a>, <a href="https://arxiv.org/abs/2611.06384">presentation sensitivity</a>.</li>
 <li><a href="https://trilogyai.substack.com/p/jev-open-decision-models">Gonzalez, Jev's open rivals</a>: the best map of decision-model architectures.</li>
 <li><a href="https://arxiv.org/abs/1909.00161">Yin et al., 2019</a>: zero-shot classification as entailment, the conceptual ancestor.</li>
 </ul>
