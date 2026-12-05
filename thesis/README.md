@@ -23,6 +23,7 @@ the paper allows) and will get its own Overleaf project once drafting starts.
 | `overleaf/` | The thesis's Overleaf project. `overleaf/latex/how_to_work_with_template.tex` documents the template this thesis is built on (see below); the actual `main.tex` and the rest of the template have not been pulled in from Overleaf yet. |
 | `Example_thesis.pdf` | Compiled example output of the template (cover pages, front matter, chapter list, bibliography, Hebrew TOC), for reference while filling in `thesis_metadata.tex` / `thesis_chapters.tex` / `content/`. |
 | `figures_src/` | Thesis-only figure sources (background/related-work diagrams, etc. that don't belong in the paper). |
+| `guidelines/thesis_writing_guidelines.md` | How to write the thesis: structure and chapter map, rules #T001–#T030, terminology, pre-submission checklist. |
 | `research/` | Thesis-specific research notes (e.g. related-work survey, chapter outlines) that go beyond what the paper's `research/` covers. |
 
 ## The thesis template

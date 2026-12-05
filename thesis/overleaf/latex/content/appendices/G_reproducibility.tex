@@ -1,0 +1,110 @@
+% ============================================================
+% Appendix G: Reproducibility Details
+% Sources: repository layout (git ls-files); paper/results/analyze_hf_results.py (HF repos);
+%          models_finetune/**/training_args.txt; docs/experiments.md (script per experiment);
+%          docs/research_leads/**/README.md (file manifests).
+% ============================================================
+\begingroup\emergencystretch=3em % local: avoid overfull lines from long paths and names
+
+This appendix lists where the code, data and outputs behind each chapter are stored, so that every number in the thesis can be traced to a script and a raw output file. Paths are relative to the root of the project repository. Training hyperparameters are given in Appendix~\ref{appendix:hyperparams}.
+
+\section{Repository layout}
+\label{sec:appG-layout}
+Table~\ref{tab:appG-layout} summarizes it.
+
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Top-level layout of the project repository.}
+\label{tab:appG-layout}
+\begin{tabularx}{\textwidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\normalfont Folder & Contents \\
+\midrule
+summary\_augmentation/ & Error taxonomy (\texttt{utils.py}, \texttt{correctness\_\allowbreak{}errors\_\allowbreak{}examples.py}), augmentation prompts and pipeline (\texttt{correctness\_\allowbreak{}errors\_\allowbreak{}augmentation\_\allowbreak{}v2.py}, \texttt{correctness\_\allowbreak{}errors\_\allowbreak{}prompts.py}), the LLM error finder (\texttt{correctness\_\allowbreak{}errors\_\allowbreak{}finder.py}) and summary generators for open and closed models (Chapters~\ref{chapter:taxonomy}--\ref{chapter:augmentation}). \\
+models\_finetune/ & Training, inference and attention-diagnosis scripts for the encoder classifiers: \texttt{bertencoderclassifiers/\allowbreak{}binaryclassifiers/\allowbreak{}} (Setup~1, binary verifier) and \texttt{bertencoderclassifiers/\allowbreak{}multillabelclassifier/\allowbreak{}} (Setups~2--3, multi-label), each with its \texttt{training\_\allowbreak{}args.txt}; \texttt{llmclassifiers/\allowbreak{}} holds an LLM-classifier experiment (Chapter~\ref{chapter:metaeval}). \\
+thesisdatasets/ & Training data (\texttt{train\_\allowbreak{}datasets/\allowbreak{}}), including the translated mFACT data and the augmentation outputs; raw error-finder runs (\texttt{error\_\allowbreak{}finder/\allowbreak{}}, 30 files). \\
+paper/ & The ACL-format paper, its figure sources (\texttt{figures\_\allowbreak{}src/\allowbreak{}}) and all evaluation scripts and outputs (\texttt{results/\allowbreak{}eval/\allowbreak{}}). \\
+docs/ & The experiment log (\texttt{experiments.md}), protocols (e.g.\ \texttt{error\_\allowbreak{}finder\_\allowbreak{}instructions\_\allowbreak{}for\_\allowbreak{}hebrew\_\allowbreak{}llm.md}) and the research-lead pilots (\texttt{research\_\allowbreak{}leads/\allowbreak{}}) used in Chapters~\ref{chapter:internals}--\ref{chapter:diagnosis}. \\
+inference\_api\_server/ & A REST server for the trained classifiers (Hugging Face and vLLM back ends). \\
+UI/, app\_pages/ & A Streamlit interface for browsing summaries, errors and model outputs. \\
+thesis/ & This thesis: LaTeX sources (\texttt{overleaf/\allowbreak{}latex/\allowbreak{}}), thesis-only figure scripts (\texttt{figures\_\allowbreak{}src/\allowbreak{}}), writing guidelines and research notes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Released models and predictions}
+\label{sec:appG-models}
+% src: paper/results/analyze_hf_results.py docstring; paper/results/hf/
+
+The trained classifiers and their test-split predictions are published on Hugging Face under the account \texttt{Amit5674}:
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{NLI-hebrew-binary-correctness-metric}: the binary verifier, MorphEvalHeb (Setup~1);
+\item \texttt{hebrew-multilabel-correctness-error-detection}: the multi-label error-family classifier (Setup~2);
+\item \texttt{hebrew-multilabel-correctness-error-detection-evidence-to-claim}: the claim-to-claim multi-label classifier (Setup~3).
+\end{itemize}
+
+\noindent \texttt{paper/\allowbreak{}results/\allowbreak{}analyze\_\allowbreak{}hf\_\allowbreak{}results.py} downloads the \texttt{predictions.csv} files to \texttt{paper/\allowbreak{}results/\allowbreak{}hf/\allowbreak{}} and recomputes the headline numbers of Chapter~\ref{chapter:metaeval} (with 1,000 bootstrap resamples, seed 42). All classifiers start from \texttt{dicta-il/\allowbreak{}neodictabert}~\citep{BenDavid2025neodictabert}. They were trained on a remote GPU server; the dataset paths in the \texttt{training\_\allowbreak{}args.txt} files point to that server and must be changed to local copies of the CSV splits.
+
+\section{Scripts per chapter}
+\label{sec:appG-scripts}
+
+All evaluation scripts are in \texttt{paper/\allowbreak{}results/\allowbreak{}eval/\allowbreak{}} unless another path is given. Table~\ref{tab:appG-scripts} maps the results of Chapters~\ref{chapter:internals} and~\ref{chapter:diagnosis} to their scripts; the experiment numbers refer to \texttt{docs/\allowbreak{}experiments.md}, which gives the script, inputs, raw outputs and date for every experiment in the other chapters as well.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\caption{Scripts and raw outputs for Chapters~\ref{chapter:internals}--\ref{chapter:diagnosis}. Abbreviations: \texttt{ctp/\allowbreak{}} = \texttt{docs/\allowbreak{}research\_\allowbreak{}leads/\allowbreak{}causal\_\allowbreak{}tracing\_\allowbreak{}pilot/\allowbreak{}}; \texttt{rl/\allowbreak{}} = \texttt{docs/\allowbreak{}research\_\allowbreak{}leads/\allowbreak{}}.}
+\label{tab:appG-scripts}\\
+\toprule
+Result & Script(s) & Raw output \\
+\midrule
+\endfirsthead
+\toprule
+Result & Script(s) & Raw output \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Layer probing, erasure (Sec.~\ref{sec:ch8-probing}--\ref{sec:ch8-erasure}; Exp.~20) & \texttt{exp\_\allowbreak{}layers.py}, \texttt{exp\_\allowbreak{}layers\_\allowbreak{}erase\_\allowbreak{}fig.py} & \texttt{layers\_\allowbreak{}probe.csv}, \texttt{layers\_\allowbreak{}erase\_\allowbreak{}summary*.csv}, \texttt{cache/\allowbreak{}layers\_\allowbreak{}emb\_\allowbreak{}\{ft,base\}.npz} \\
+Morphology labels (Exp.~21) & \texttt{exp\_\allowbreak{}morph\_\allowbreak{}labels.py} & \texttt{cache/\allowbreak{}morph\_\allowbreak{}parse.jsonl}, \texttt{layers\_\allowbreak{}morph\_\allowbreak{}validation.csv} \\
+Word-level probing (Sec.~\ref{sec:ch8-words}) & \texttt{exp\_\allowbreak{}layers\_\allowbreak{}words.py} & \texttt{layers\_\allowbreak{}words\_\allowbreak{}probe.csv}, \texttt{layers\_\allowbreak{}words\_\allowbreak{}recall.csv} \\
+Morphology attacker & \texttt{exp\_\allowbreak{}morph\_\allowbreak{}attack.py} & \texttt{morph\_\allowbreak{}attack\_\allowbreak{}summary.csv}, \texttt{morph\_\allowbreak{}attack\_\allowbreak{}scored.csv} \\
+Activation patching & \texttt{exp\_\allowbreak{}patching.py} & \texttt{patching\_\allowbreak{}summary.csv}, \texttt{cache/\allowbreak{}patching.jsonl} \\
+Single-error sensitivity, baselines & \texttt{exp\_\allowbreak{}single\_\allowbreak{}edit\_\allowbreak{}summary.py}, \texttt{exp\_\allowbreak{}single\_\allowbreak{}edit\_\allowbreak{}baselines.py} & \texttt{single\_\allowbreak{}edit\_\allowbreak{}summary.csv}, \texttt{single\_\allowbreak{}edit\_\allowbreak{}baselines\_\allowbreak{}summary.csv} \\
+Token-max probe & \texttt{exp\_\allowbreak{}token\_\allowbreak{}max.py} & \texttt{token\_\allowbreak{}max\_\allowbreak{}summary.csv}, \texttt{cache/\allowbreak{}token\_\allowbreak{}max.jsonl} \\
+Gradient attribution (Sec.~\ref{sec:ch8-attribution}; Exp.~12) & \texttt{exp\_\allowbreak{}attribution.py}, \texttt{exp\_\allowbreak{}attribution\_\allowbreak{}example.py} & \texttt{attribution.csv} \\
+Error-family geometry (Sec.~\ref{sec:ch8-geometry}) & \texttt{rl/\allowbreak{}representation\_\allowbreak{}geometry\_\allowbreak{}pilot/\allowbreak{}} (\texttt{extract.py}, \texttt{analyze.py}, \texttt{confound\_\allowbreak{}check.py}) & \texttt{hidden\_\allowbreak{}states.npz}, \texttt{analysis\_\allowbreak{}results.npz} \\
+Steering (Sec.~\ref{sec:ch9-steering}) & \texttt{rl/\allowbreak{}activation\_\allowbreak{}steering\_\allowbreak{}pilot/\allowbreak{}} (\texttt{steer\_\allowbreak{}eval.py}, \texttt{steer\_\allowbreak{}repair\_\allowbreak{}test.py}) & \texttt{steer\_\allowbreak{}eval\_\allowbreak{}summary.csv}, \texttt{steer\_\allowbreak{}repair\_\allowbreak{}summary.csv}, \texttt{steering\_\allowbreak{}results.json} \\
+Fresh DictaLM-3.0 summaries (Sec.~\ref{sec:ch9-method}) & \texttt{ctp/\allowbreak{}exp2\_\allowbreak{}generate\_\allowbreak{}summaries.py} & \texttt{ctp/\allowbreak{}exp2\_\allowbreak{}fresh\_\allowbreak{}summaries.jsonl} \\
+Case 1 & \texttt{ctp/\allowbreak{}exp3}--\texttt{exp8}, \texttt{exp22}, \texttt{exp23} & printed results, recorded in \texttt{ctp/\allowbreak{}README.md} \\
+Case 2 & \texttt{ctp/\allowbreak{}exp9}--\texttt{exp21} & as above; articles \texttt{article\_\allowbreak{}73088.txt}, \texttt{generalization\_\allowbreak{}articles.json} \\
+Tokenization splicing (Sec.~\ref{sec:ch9-crossmodel}) & \texttt{ctp/\allowbreak{}exp24}--\texttt{exp26d} & \texttt{rl/\allowbreak{}cross\_\allowbreak{}model\_\allowbreak{}root\_\allowbreak{}cause/\allowbreak{}README.md} \\
+DoLa and prompt repair, cases 1--2 & \texttt{ctp/\allowbreak{}exp27}, \texttt{exp28}, \texttt{exp30} & \texttt{ctp/\allowbreak{}README.md} \\
+Cases 3--8 & \texttt{ctp/\allowbreak{}exp29}, \texttt{exp31}--\texttt{exp35} & \texttt{ctp/\allowbreak{}README.md} \\
+Real-model tokenizer checks, Qwen3-4B & \texttt{ctp/\allowbreak{}exp36}, \texttt{exp37} & \texttt{ctp/\allowbreak{}README.md} \\
+Case 8 repairs & \texttt{ctp/\allowbreak{}exp38}, \texttt{exp39} & \texttt{ctp/\allowbreak{}README.md} \\
+Cases 9--11 and follow-ups & \texttt{ctp/\allowbreak{}exp40}--\texttt{exp44}, \texttt{exp46} & \texttt{ctp/\allowbreak{}README.md} \\
+Live re-tests (Sec.~\ref{sec:ch9-live}) & \texttt{ctp/\allowbreak{}exp45\_\allowbreak{}live\_\allowbreak{}realmodel\_\allowbreak{}probes.py} & \texttt{ctp/\allowbreak{}README.md} \\
+Error catalogue (App.~\ref{appendix:catalogue}) & consolidation of the error-finder rounds & \texttt{all\_\allowbreak{}models\_\allowbreak{}all\_\allowbreak{}findings\_\allowbreak{}master.json} \\
+Figure~\ref{fig:ch9-margins} & \texttt{thesis/\allowbreak{}figures\_\allowbreak{}src/\allowbreak{}ch09\_\allowbreak{}case\_\allowbreak{}margins.py} & numbers copied from \texttt{ctp/\allowbreak{}README.md} \\
+\end{longtable}
+}
+
+\section{Environment and compute}
+\label{sec:appG-env}
+
+The local experiments of Chapters~\ref{chapter:internals} and~\ref{chapter:diagnosis} ran on an Apple-silicon (arm64) laptop, in a Python~3.12 environment with PyTorch~2.15, Transformers~4.53, scikit-learn~1.9, NumPy~2.5 and Matplotlib~3.11. Models were loaded directly with Hugging Face Transformers (no local model server). The largest locally run models are Qwen3-8B and DictaLM-3.0-1.7B; generating the 80 fresh DictaLM-3.0 summaries took 8.6 minutes with greedy decoding. Closed models were queried through their providers' APIs (Amazon Bedrock, OpenRouter); API model names and access dates are recorded in the generation scripts (\texttt{exp\_\allowbreak{}current\_\allowbreak{}model\_\allowbreak{}summaries*.py}) and their outputs. The per-package list for the augmentation pipeline is in \texttt{summary\_\allowbreak{}augmentation/\allowbreak{}requirements.txt}.
+
+\section{Known gaps}
+\label{sec:appG-gaps}
+
+\begin{itemize}[leftmargin=*]
+\item Most causal-tracing scripts print their results instead of saving them; their numbers are recorded in \texttt{ctp/\allowbreak{}README.md} and must be re-run to regenerate.
+\item The benchmark file \texttt{thesisdatasets/\allowbreak{}train\_\allowbreak{}datasets/\allowbreak{}Correctness/\allowbreak{}data/\allowbreak{}benchmark/\allowbreak{}combined.csv} (about 31\,MB) is stored in the repository and is read by several scripts; its size makes it slow to clone, so a separate release copy is advisable.
+\item Experiments that use LLM APIs (augmentation, error finding, LLM judges, live re-tests) are not exactly reproducible: providers update and retire models (GPT-3.5-Turbo is no longer served, see Section~\ref{sec:ch9-live}).
+\item All classifiers were trained once, with a single seed.
+\end{itemize}
+
+\endgroup

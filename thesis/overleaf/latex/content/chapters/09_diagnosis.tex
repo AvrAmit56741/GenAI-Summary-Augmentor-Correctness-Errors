@@ -1,0 +1,299 @@
+% ============================================================
+% Chapter 9: Why Generators Err: Diagnosis and Repair (RQ6)
+% Sources (source of truth): docs/research_leads/README.md;
+%   docs/research_leads/causal_tracing_pilot/README.md (cases 1-11, repairs, exp2-exp46);
+%   docs/research_leads/cross_model_root_cause/README.md (tokenizer analysis, splicing test);
+%   docs/research_leads/activation_steering_pilot/README.md (steering, steer_repair_test.py);
+%   reports/LLM root cause diagnosis protocols.md (tiered protocol, Tier 0/3 live re-tests).
+% ============================================================
+\begingroup\emergencystretch=3em % local: avoid overfull lines from long paths and names
+
+The previous chapters treated factual errors as something to \emph{detect}. This chapter asks RQ6: \emph{why do generator LLMs make Hebrew morphological errors, and can the cause be repaired?} Detection tells a user that a summary is wrong; diagnosis tells a model developer what to change. We take eleven real errors made by real models, most of them from the error catalogue of Chapter~\ref{chapter:taxonomy} and Appendix~\ref{appendix:catalogue}, and trace each one with the same toolkit: causal tests on the context, controls without context, layer-by-layer readouts, activation patching and tokenizer tests. We then try three kinds of repair (activation steering, contrastive decoding and prompting) and report what worked and what did not.
+
+The answer has three parts. First, \textbf{there is no universal cause}. The same surface error (for example, a wrong gender suffix) can come from a tokenization boundary in one model, a context-free frequency prior in another, and a specific stretch of the source article in a third. Second, \textbf{causes fall into a small number of testable categories}, and a fixed sequence of tests can route a new error to one of them. Third, \textbf{repairs work only when matched to the diagnosed cause}: a decoding repair that fixes two cases makes a third worse, and a steering vector that repairs gender errors does nothing for a connective error.
+
+\paragraph{Scope and honesty conventions.} Two conventions run through the chapter. (1) For every case we say whether the model we tested is the \emph{real erring model} (the model that actually produced the error) or a \emph{proxy model} (an open-weight model run on the same input because the erring model is closed or too large to run locally). A proxy result says what a comparable model does; it is not evidence about the erring model's internals. (2) Each case was diagnosed by the author with LLM coding assistance; error selection relies on the LLM-judged findings of Appendix~\ref{appendix:catalogue}, and no case was confirmed by a second human annotator (Chapter~\ref{chapter:conclusion}). All errors are treated as equally important; we make no ranking by severity.
+
+% ------------------------------------------------------------
+\section{Method}
+\label{sec:ch9-method}
+
+\subsection{Why tracing real errors is new}
+% src: causal_tracing_pilot/README.md "Why this is a genuinely novel angle"
+
+Mechanistic interpretability tools such as causal tracing and activation patching~\citep{meng2022rome}, the logit lens and its tuned variant~\citep{belrose2023tunedlens}, and studies of non-factual hallucination~\citep{yu2024mechanistic,ferrando2025entity} have mostly been applied to constructed probes (``The Eiffel Tower is in~\_\_\_'') or to real errors in English question answering. Subject--verb agreement circuits have been compared across languages~\citep{ferrando2024circuits}, but not for Hebrew. To our knowledge, this is the first attempt to trace \emph{real} errors from \emph{real} summarization runs, in a morphologically rich language, back to a cause inside the model or the input.
+
+\subsection{Models}
+% src: causal_tracing_pilot/README.md Step 0; cross_model_root_cause/README.md
+
+Tracing needs full access to a model's weights. Most errors in the catalogue come from closed API models. We therefore use two local open-weight models:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{DictaLM-3.0-1.7B-Instruct}~\citep{shmidman2026dictalm3} (\texttt{dicta-il/\allowbreak{}DictaLM-3.0-1.7B-Instruct}, 29 layer readouts), a Hebrew-specialized model built on the Qwen3 architecture;
+\item \textbf{Qwen3-8B} (\texttt{Qwen/\allowbreak{}Qwen3-8B}, 36 layers), a multilingual model without Hebrew-specific tuning.
+\end{itemize}
+
+\noindent For three cases (1, 8 and 10), one of these, or DictaLM~2.0~\citep{shmidman-etal-2024-dictalm} (\texttt{dicta-il/\allowbreak{}dictalm2.0-instruct}), is itself the real erring model. To obtain such cases, we also generated 80 fresh summaries with DictaLM-3.0 (greedy decoding) and screened all 80 by hand for errors; we found 12, none of them gender or number agreement errors (mostly entity swaps, fabricated entities and fact inversions, plus one or two negation deletions). Case~1 comes from this run.
+
+\subsection{The diagnostic sequence}
+\label{sec:ch9-sequence}
+% src: causal_tracing_pilot/README.md (H0-H3 convention, cases 3-11); reports/LLM root cause diagnosis protocols.md
+
+Each case follows the same sequence of hypotheses. All scores are teacher-forced log-probabilities under the model; a \emph{margin} is $\log p(\text{correct}) - \log p(\text{error})$, so a positive margin means the model prefers the correct form.
+
+\begin{description}[leftmargin=1.2cm,style=nextline]
+\item[H0] \textbf{Reproduction.} Given the same article and prompt, does the model produce the error in free generation?
+\item[H1] \textbf{Full-phrase preference.} Given the article and the real summary prefix, which full continuation (the source's wording or the erroneous wording) does the model prefer? Because the two continuations usually differ in length and structure, this score is confounded and secondary.
+\item[H1b] \textbf{Single-token fork (primary).} A minimal pair that holds everything fixed except the one word where correct and error diverge. This is the decision that greedy decoding actually faces.
+\item[H2] \textbf{Zero-context control.} The same fork with no article. A negative margin here reveals a context-free prior toward the error, for example from word frequency.
+\item[H3] \textbf{Layer readout.} A logit-lens trace~\citep{belrose2023tunedlens} of the rank of the correct and erroneous token at every layer, to see when the decision forms.
+\end{description}
+
+\noindent Three further tools are used where the first four point to them:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Content isolation.} Remove one source sentence or paragraph at a time, then combinations, and re-measure the margin; this finds which parts of the input cause the error.
+\item \textbf{Activation patching and severing.} Copy the hidden state from a run that produces the correct form into the erroneous run, one layer at a time~\citep{meng2022rome}; then patch only the attention or MLP output of a layer to test whether that layer computes the decision or only passes it on.
+\item \textbf{Token-ID splicing.} BPE models read token IDs, not characters. Splicing builds a different but valid sequence of vocabulary IDs that decodes to \emph{exactly the same string}, so the text is held fixed and only the internal word boundary moves. This turns the correlation between fragmentation and errors into a causal test.
+\end{itemize}
+
+\noindent Late in the project, a survey of published root-cause methods produced a seven-tier decision tree. Its two cheapest tiers can run against closed models through an API: \emph{Tier~0} (does the error still reproduce over repeated trials?) and \emph{Tier~3} (does a generic precision instruction, which does not leak the answer, change the error rate?). We applied both to four of the cases (Section~\ref{sec:ch9-live}).
+
+% ------------------------------------------------------------
+\section{The correlational starting point: every model, the same errors}
+\label{sec:ch9-crossmodel}
+% src: cross_model_root_cause/README.md §1; docs/research_leads/README.md §1.1, §1.4
+
+The catalogue of real errors (Appendix~\ref{appendix:catalogue}) covers 14 models released between 2023 and 2026, from every major lab. Matching each finding to seven mechanism keyword sets, gender/number agreement and possessive-clitic errors are the first or second most frequent category for every model with enough findings to rank (11 of 11), regardless of lab, size or Hebrew specialization. This counting uses the 501 findings available at the time and the LLM-written finding descriptions, so it is correlational and coarse.
+
+No model in the catalogue uses a morphology-aware Hebrew tokenizer. Even DictaLM~2.0's extended Hebrew vocabulary only reduces the number of tokens per Hebrew word from 5.78 to 2.76. Tokenization was therefore the first suspect: a feminine suffix such as \heb{ת}~\textit{-et} that is fused into one token with the stem may be harder to agree on than one that is a separate token~\citep{klein2020life}. A cross-model analysis of catalogue errors found that 8 of 14 cases had a merged token boundary at the error, but 3 of 6 cases with a clean boundary still erred.
+
+\paragraph{A causal test of tokenization.} We applied token-ID splicing to four real fused feminine nouns and one neutral control on Qwen3-8B. Table~\ref{tab:ch9-splice} shows the change in the agreement margin when only the segmentation changes.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Token-ID splicing: change in the agreement-preference margin when the same string is re-segmented (text held fixed). The neutral control measures the generic cost of any forced segmentation ($\approx$2.9). Two of four real fused words exceed it. Source: \texttt{cross\_\allowbreak{}model\_\allowbreak{}root\_\allowbreak{}cause/\allowbreak{}README.md}, \S2a-verify-causal-2.}
+\label{tab:ch9-splice}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Word & Test & Natural & Forced & Effect \\
+\midrule
+\heb{ציירת} \textit{tzayeret} ``painter.F'' & fused $\to$ split & $-6.02$ & $-0.03$ & large ($\approx$6.0) \\
+\heb{עובדת} \textit{ovedet} ``worker.F'' & split $\to$ fused & $+10.52$ & $-0.24$ & large ($\approx$10.8) \\
+\heb{זמרת} \textit{zameret} ``singer.F'' & fused $\to$ split & $+4.25$ & $+2.08$ & small, wrong direction \\
+\heb{מנהלת} \textit{menahelet} ``manager.F'' & fused $\to$ split & $+13.82$ & $+12.77$ & negligible \\
+\heb{טלפון} \textit{telefon} ``telephone'' & control & $-17.54$ & $-20.43$ & $\approx$2.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent For two of the four words, moving the boundary alone changes the margin by 6--11 points, well above the 2.9-point control. This is causal evidence that tokenization \emph{can} tip an agreement decision. For the other two it does not. Tokenization is therefore a real contributing factor, but not a sufficient explanation, which is why the rest of the chapter traces individual errors.
+
+% ------------------------------------------------------------
+\section{Eleven case studies}
+\label{sec:ch9-cases}
+
+Table~\ref{tab:ch9-cases} summarizes all eleven cases. Ten of the 17 Hebrew-specific error families in the augmentation taxonomy (Chapter~\ref{chapter:augmentation}) now have at least one traced case. Figure~\ref{fig:ch9-margins} compares the single-token margins with and without the article for the cases where both were measured on a clean fork.
+
+\begin{table}[p]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{The eleven traced cases. \emph{Tested on}: R = real erring model, P = proxy model (DictaLM-3.0-1.7B and Qwen3-8B unless stated), T = the real model's own tokenizer only. Verdict: \emph{positive} = a cause was identified and causally confirmed; \emph{candidate} = a mechanism was confirmed on a proxy only; \emph{negative} = no tested model shares the error. Source: \texttt{causal\_\allowbreak{}tracing\_\allowbreak{}pilot/\allowbreak{}README.md}.}
+\label{tab:ch9-cases}
+\begin{tabular}{@{}r >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+\# & Error (family) & Erring model & Tested on & Verdict & Mechanism / main evidence \\
+\midrule
+1 & negation deletion & DictaLM-3.0-1.7B & R & positive, partial & No layer ever prefers the negation; decision builds over layers 18--28. One source sentence that repeats the model's own earlier output is the largest contributor ($-0.38 \to +0.49$); effects of sentences interact. \\
+2 & fem.\ sing.\ $\to$ plural verb (\textit{verb\_\allowbreak gender\_\allowbreak swap}) & Qwen3-8B (own error on the article of a Qwen3-32B finding) & R & positive, article-specific & Four multi-person paragraphs cause it; one dominant (58\%), all four removed $+4.87$. Does not generalize: 0 of 4 new articles. \\
+3 & \textit{hebrew\_\allowbreak root\_\allowbreak pattern\_\allowbreak confusion} & GPT-3.5-Turbo & P, T & negative (proxies) & Correct root wins in context, without context and at every layer; the real tokenizer splits the correct root more finely (6 vs.\ 5 tokens). \\
+4 & \textit{construct\_\allowbreak state\_\allowbreak confusion} & GPT-3.5-Turbo & P & candidate & Large context-free prior for the short generic subject (Qwen3-8B $-45.2$); in context the full phrase is correct ($+3.5$) but the token-level fork favours the error at every layer. \\
+5 & \textit{noun\_\allowbreak gender\_\allowbreak swap} & gpt-oss-20B & P, T & negative & Correct form wins everywhere (in context $+17.4$/$+12.1$, no context $+16.1$/$+8.5$); real tokenizer splits both forms into 2 tokens. \\
+6 & \textit{homographic\_\allowbreak gender\_\allowbreak errors} & GLM-4.7-Flash; Qwen3-14B & P, T & negative / two causes & Context-free prior toward the error overridden by context. GLM's tokenizer has a gap for final \heb{ם}; Qwen3-14B's tokenizer is identical to the proxy, pointing to the frequency prior instead. \\
+7 & \textit{verb\_\allowbreak template\_\allowbreak agency\_\allowbreak reversal} & GPT-3.5-Turbo & P & negative & No context-free bias; fork correct. Qwen3-8B prefers the passive for $\sim$16 middle layers before resolving. \\
+8 & \textit{morphological\_\allowbreak connective\_\allowbreak confusion} & DictaLM-3.0-1.7B & R & positive & Context-free bias toward the error ($-2.23$), overridden by a margin of only $+0.29$; Qwen3-8B resolves only in the last 3 layers. \\
+9 & \textit{evidentiality\_\allowbreak source\_\allowbreak attribution\_\allowbreak collapse} & Ministral-3-14B & P & candidate (1 proxy) & Correct on a trimmed article; under the full 9-story article Qwen3-8B flips $+2.56 \to -11.40$: compression drops the hedge. \\
+10 & \textit{specificity\_\allowbreak shift\_\allowbreak errors} & DictaLM~2.0 & R & positive & No-context margin $+1.60$ for the correct form; the article flips it to $-0.54$. Not shared by Qwen3-8B. \\
+11 & \textit{directional\_\allowbreak preposition\_\allowbreak swap} & Qwen3.8-Flash & P & negative, 2 partial leads & Correct form wins by a wide margin everywhere; the proxy fuses \heb{ל} with the next letter, and the real model inserts a word that moves Qwen3-8B $-1.07$ toward the error. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{ch09_case_margins.pdf}
+  \caption{Single-token fork margins, $\log p(\text{correct}) - \log p(\text{error})$, without the article (open circles) and with it (filled), for five cases and two models each. Red marks the real erring model; grey marks proxies. The arrow from open to filled shows what the article does: it strengthens a correct preference (cases 5, 11), overrides a context-free bias toward the error (cases 8, 9), or creates a bias toward the error (case 10, real model). The black diamond is case 9 under the full, untrimmed article. Case 4 is not shown because its scores are full-phrase, not a single-token fork. One measurement per point; no intervals. Source: \texttt{causal\_\allowbreak{}tracing\_\allowbreak{}pilot/\allowbreak{}README.md}; script \texttt{thesis/\allowbreak{}figures\_\allowbreak{}src/\allowbreak{}ch09\_\allowbreak{}case\_\allowbreak{}margins.py}.}
+  \label{fig:ch9-margins}
+\end{figure}
+
+The following subsections describe the cases with a positive or candidate finding in detail, and the negatives briefly.
+
+\subsection{Case 1: negation deletion (real erring model)}
+\label{sec:ch9-case1}
+% src: causal_tracing_pilot/README.md Case 1; exp3-exp8, exp22, exp23
+
+DictaLM-3.0 summarized a snooker report in which the source says one player \emph{had not} beaten the other in 10 matches over 14 years (\heb{לא ניצח}~\textit{lo nitzeakh} ``did not win''). The summary drops the negation (\heb{שניצח}~\textit{she-nitzeakh} ``who beat''). The same summary also reverses the winner of the current match, which suggested a cascade.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Not a cascade.} Correcting the earlier error in the prefix barely changes the preference for the wrong continuation (46\% $\to$ 37\% relative preference).
+\item \textbf{Not retrieved-then-lost.} In a logit-lens trace, the correct negated token never outranks the error at any of the 29 layers. In the terms of \citet{yu2024mechanistic}, this is an enrichment-type failure, not an extraction-type one. As a side finding, layers 11--22 decode to English discourse markers (``previously'', ``however'') at a fully Hebrew decision point, as \citet{wendler2024llamas} report for Llama. A control sentence where the model keeps the negation shows the same English middle layers, so this is not the cause.
+\item \textbf{No single layer decides.} Patching from a counterfactual that repeats the negation shows almost no effect at layers 0--17, a small growing effect at 18--27, and a large flip at layer 28 ($-0.417 \to +1.058$). But patching only layer 28's attention, only its MLP, or both, leaves the result at baseline ($-0.408$ to $-0.419$). Layer 28 is where an accumulated state crosses the threshold, not where the decision is computed.
+\item \textbf{A partial content account.} Removing one source sentence at a time, the largest fix comes from removing a sentence that repeats, almost word for word, text the model had already generated ($-0.38 \to +0.49$). Other removals make the result worse, including removing an irrelevant boilerplate disclaimer, and combinations do not add up. The target sentence alone, without any other context, gives $+1.45$.
+\end{itemize}
+
+\subsection{Case 2: an agreement error explained by four paragraphs}
+\label{sec:ch9-case2}
+% src: causal_tracing_pilot/README.md Case 2 and continuation; exp9-exp21
+
+Catalogue finding \#503 is a Qwen3-32B summary of a Hebrew Wikipedia biography of Sarah Kafri that switches the subject's gender mid-sentence. DictaLM-3.0 did not reproduce it, but Qwen3-8B, given the same article, made a closely related error at the same sentence, which makes Qwen3-8B the real erring model for this case:
+
+\begin{center}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{12.4cm}@{}}
+\textit{Correct:} & \heb{בשנת 1920 עלתה לארץ ישראל} \\
+ & \textit{bi-shnat 1920 \underline{alta} le-eretz yisra'el} \\
+ & in-year 1920 immigrate.PST.3FS to-land.CS Israel \\
+ & ``In 1920 \underline{she} immigrated to the Land of Israel'' \\[3pt]
+\textit{Generated:} & \heb{בשנת 1920 עלו לארץ ישראל} \\
+ & \textit{bi-shnat 1920 \underline{alu} le-eretz yisra'el} \\
+ & in-year 1920 immigrate.PST.3PL to-land.CS Israel \\
+ & ``In 1920 \underline{they} immigrated to the Land of Israel'' \quad $\leftarrow$ \textit{verb\_\allowbreak gender\_\allowbreak swap} (number) \\
+\end{tabular}
+\end{center}
+
+\noindent The diagnosis falsified several plausible hypotheses before finding the cause:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Not word frequency.} With no subject at all (``In 1920, \_\_\_''), the feminine singular beats the plural in all 4 comparisons (2 verbs $\times$ 2 models).
+\item \textbf{Not the surname.} ``Kafri'' is also a masculine adjective (``rural''). Replacing it with an unambiguous female name leaves the margin unchanged ($-3.01$ vs.\ $-3.03$).
+\item \textbf{Not article length.} Feeding the article paragraph by paragraph, the model is correct with 2--3 paragraphs and flips exactly when the fourth is added, a passage about immigrating ``together with'' an uncle, ``the group'', a brother and a roommate.
+\item \textbf{The cause: four paragraphs that mention other people.} Removing that paragraph alone cuts the bias by 58\% ($-3.16 \to -1.32$). Removing it together with any one of the first three paragraphs flips the result to correct ($+0.67$ to $+1.39$); removing the first three while keeping it does not ($-1.87$); removing all four gives $+4.87$. All four paragraphs, and as far as tested only these, mention another person or group next to the subject.
+\end{itemize}
+
+\noindent \textbf{The account does not generalize.} We tested the same thematically matched fork on four new Hebrew Wikipedia biographies of women with dense multi-person openings, two of them structurally close to Kafri's. The Kafri control reproduces its margin exactly ($-3.01$), while all four new articles are correct: Olivia Wilde $+0.45$, Aida Touma-Sliman $+8.04$, Linor Abargil $+14.48$, Yael Sharir $+6.01$. Case 2 is a complete causal account of \emph{one error}, not a theory of how the model handles agreement. On the layer side, patching shows a steady effect from layer 22 to the final layer 36 ($+0.70$ to $+2.31$) with no dominant layer, and the logit lens shows Chinese and then English fragments in the middle layers, consistent with a model-specific pivot language~\citep{wendler2024llamas}.
+
+\subsection{Case 4: a construct-state frequency prior (proxy)}
+\label{sec:ch9-case4}
+% src: causal_tracing_pilot/README.md Case 4; exp31
+
+GPT-3.5-Turbo simplified the construct-state (\emph{smichut}) subject \heb{ועדי העובדים וההסתדרות} \textit{va'adey ha-ovdim ve-ha-histadrut} ``the workers' committees and the Histadrut'' to the generic \heb{העובדים} \textit{ha-ovdim} ``the workers'', erasing the distinction between union leadership and rank-and-file. On the proxies, both models avoid the sentence in free generation. In context, both prefer the correct full phrase (DictaLM $+7.14$, Qwen3-8B $+3.54$), but without context the generic subject dominates strongly (DictaLM $-11.42$, Qwen3-8B $-45.20$): a real, context-free frequency prior. At the single-token decision point, Qwen3-8B's error token out-ranks the correct one at every layer including the last (rank 893 vs.\ 1622), even though its full-phrase score looks correct. This is the most plausible general mechanism among the proxy cases: a strong prior for short, frequent subjects that context must overcome at the token level. It remains a candidate, because GPT-3.5-Turbo's internals are not accessible, and its tokenizer does not penalize the construct phrase more than the proxies do (length ratio 3.14$\times$ vs.\ 3.00$\times$), so the prior is distributional, not a tokenizer effect.
+
+\subsection{Case 8: a connective prefix on a razor's edge (real erring model)}
+\label{sec:ch9-case8}
+% src: causal_tracing_pilot/README.md Case 8; exp35
+
+DictaLM-3.0 changed a relativizer prefix to a conjunction, reversing the order of acquittal and accusation:
+
+\begin{center}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{12.4cm}@{}}
+\textit{Source:} & \heb{זוכו ארבעה יהודים מהימין שהואשמו בהסתה} \\
+ & \textit{zuku arba'a yehudim me-ha-yamin \underline{she}-hu'ashmu be-hasata} \\
+ & acquit.PASS.3PL four Jews from-the-right \underline{REL}-accuse.PASS.3PL in-incitement \\
+ & ``four right-wing Jews \underline{who had been} accused of incitement were acquitted'' \\[3pt]
+\textit{Summary:} & \heb{זוכו ארבעה יהודים מהימין והואשמו בהסתה} \\
+ & \textit{zuku arba'a yehudim me-ha-yamin \underline{ve}-hu'ashmu be-hasata} \\
+ & acquit.PASS.3PL four Jews from-the-right \underline{and}-accuse.PASS.3PL in-incitement \\
+ & ``four right-wing Jews were acquitted \underline{and} accused of incitement'' \quad $\leftarrow$ \textit{morphological\_\allowbreak connective\_\allowbreak confusion} \\
+\end{tabular}
+\end{center}
+
+\noindent English marks this difference with two separate words (``who'' vs.\ ``and''); Hebrew marks it with one bound letter. On the real erring model, the single-token fork favours the correct form by only $+0.29$, the thinnest margin in the project. Without the article, both models prefer the error (DictaLM $-2.23$, Qwen3-8B $-0.20$). In Qwen3-8B's logit-lens trace, the error is ahead for almost the entire network and the correct form wins only in the last three layers. A real context-free bias toward the conjunction reading is overridden by context, but narrowly enough that sampling noise can tip it.
+
+\subsection{Case 9: evidentiality lost under compression (proxy)}
+\label{sec:ch9-case9}
+% src: causal_tracing_pilot/README.md Case 9 and follow-up; exp40, exp44
+
+Ministral-3-14B summarized a celebrity-scandal compilation. The source says it \emph{was reported} that a man threatened teenagers with a gun (\heb{שדווח כי איים}~\textit{she-duvakh ki iyem}), and that the police found he was not even armed. The summary says he \emph{was convicted} (\heb{הורשע}~\textit{hursha}) of armed threats, while keeping the contradicting clause. On a trimmed article containing only this story, both proxies prefer the hedged \heb{נחשד}~\textit{nekhshad} ``was suspected'' over \heb{הורשע} (DictaLM $+1.33$, Qwen3-8B $+2.56$), even though without context both prefer \heb{הורשע} ($-2.27$, $-2.49$), probably because it is the more frequent verb in news text. The trimmed test was a clean negative.
+
+The real error, however, happened while compressing the full 5,950-character article, with nine stories, into one or two sentences. Rerunning the identical fork under the full article flips Qwen3-8B from $+2.56$ to $-11.40$, a swing of 13.96 points; the log-probability of the correct form collapses ($-11.57 \to -24.76$) while that of the error slightly \emph{improves} ($-14.13 \to -13.36$). DictaLM-3.0 moves in the same direction but only slightly ($+1.33 \to +1.13$). On one proxy, compression pressure demonstrably makes the unhedged, overclaimed form more attractive. The methodological lesson is that a diagnosis must be tested under the real conditions that produced the error, not a convenient trimmed version.
+
+\subsection{Case 10: context creates the error (real erring model)}
+\label{sec:ch9-case10}
+% src: causal_tracing_pilot/README.md Case 10; exp41
+
+DictaLM~2.0 summarized a quoted social-media post that hopes ``they will not take from you the character'' (\heb{את האופי}~\textit{et ha-ofi}, general noun with the definite article) as ``will not take \emph{his} character'' (\heb{את אופיו}~\textit{et ofyo}, possessive suffix \textit{-o}), turning a hoped-for absence into an assertion about a specific trait. Tested directly on DictaLM~2.0, the error wins the single-word fork by a thin margin ($-0.54$). Without the article, the same model prefers the correct general form ($+1.60$). The article context therefore \emph{causes} the shift, a reversal of 2.14 points on the real erring model; the logit lens agrees (final-layer ranks 69 for the error vs.\ 72 for the correct form). Qwen3-8B shows no such effect ($+2.73$ without context, $+4.41$ with it).
+
+\subsection{Negative cases: 3, 5, 6, 7 and 11}
+\label{sec:ch9-negatives}
+% src: causal_tracing_pilot/README.md Cases 3, 5, 6, 7, 11 and follow-ups; exp29, exp32-34, exp36, exp37, exp42, exp43, exp46
+
+Five cases came out negative on the proxies, and the negatives are informative in different ways.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Case 3} (GPT-3.5-Turbo, root confusion \heb{לגבש}~\textit{legabesh} ``to consolidate'' $\to$ \heb{גיוס}~\textit{giyus} ``recruitment''): the correct root wins in context ($+7$ to $+10$), without context ($+8.6$ to $+13.5$) and at every layer. GPT-3.5-Turbo's real tokenizer (\texttt{cl100k\_\allowbreak{}base}) does split the correct root more finely than the erroneous one (\heb{גיבוש} 6 tokens vs.\ \heb{גיוס} 5), a directional tokenizer candidate on the real model.
+\item \textbf{Case 5} (gpt-oss-20B, \heb{בעלה}~\textit{ba'ala} ``her husband'' $\to$ \heb{בעלתה}~\textit{ba'alata}, a form read as ``her wife''): one inserted letter, the cleanest minimal pair in the project. The correct form wins everywhere (in context $+17.4$/$+12.1$, without context $+16.1$/$+8.5$), and gpt-oss-20B's own tokenizer splits both forms into two tokens. No shared vulnerability.
+\item \textbf{Case 6} (GLM-4.7-Flash and Qwen3-14B, the author name \heb{שהם}~\textit{Shoham} read as \heb{הם}~\textit{hem} ``they'' or \heb{שה}~\textit{se} ``lamb''): a context-free prior toward both error forms exists, but context overrides it at the decision point. The name is a single vocabulary token in both proxies, so this is not a boundary artifact there. On the real tokenizers, the two erring models diverge: GLM-4.7-Flash's tokenizer has no clean token for the final letter \heb{ם}, which it always splits into two raw byte pieces, so the correct name phrase becomes the most fragmented of the three candidates (9 tokens, against 8 for GLM's error and 7 for Qwen3-14B's): a tokenizer candidate, while Qwen3-14B's tokenizer is identical to Qwen3-8B's, which leaves the frequency prior. \emph{The same surface error, two different causes.}
+\item \textbf{Case 7} (GPT-3.5-Turbo, \emph{binyan} reversal \heb{חשף}~\textit{khasaf} ``he exposed'' $\to$ \heb{נחשף}~\textit{nekhsaf} ``he was exposed''): no context-free bias, correct fork; Qwen3-8B prefers the passive for about 16 middle layers before the correct form wins. The real tokenizer needs one more token for the passive.
+\item \textbf{Case 11} (Qwen3.8-Flash, \heb{מהעיר}~\textit{me-ha-ir} ``from the city'' $\to$ \heb{לעיר}~\textit{la-ir} ``to the city''): the cleanest negative: correct in context ($+7.53$, $+14.69$), without context ($+3.22$, $+1.50$) and at every layer. Two follow-ups left partial leads. With the leading space of running text, the proxy tokenizer fuses \heb{ל} with the next letter (\heb{לע}~+~\heb{יר}, with the space attached to the first piece), and API token counts suggest the real endpoint fragments the phrase even more (17 vs.\ 13 tokens for the full phrase). The real summary also inserted \heb{בעתיד} ``in the future'' before the preposition; conditioning on it moves Qwen3-8B by $-1.07$ toward the error, not enough to flip it.
+\end{itemize}
+
+\noindent A scaling check on Qwen3-4B for cases 6 and 7 found a larger context-free bias in the smaller model, but context still overrides it.
+
+\subsection{Live re-tests on the real closed models}
+\label{sec:ch9-live}
+% src: causal_tracing_pilot/README.md "Cases 3, 5, 7, 11 — live re-tests"; exp45, exp46
+
+For four negative cases we ran Tier~0 and Tier~3 of the protocol through an API (three trials each, original prompt vs.\ the prompt plus a generic precision instruction). GPT-3.5-Turbo is no longer served, so cases 3 and 7 were run on \texttt{openai/\allowbreak{}gpt-4o-mini}, a comparable fast model; this tests ``a model of a similar tier'', not the erring model. Cases 5 and 11 ran on the real erring models. None of the four errors reproduced: 0/3 under both conditions for each case (in case 11 the model avoided the sentence in four of six trials). Together with the proxy negatives, the best reading is that these four errors are low-probability, non-sticky failures, not stable defects. Single-run findings from an error-finding pass need independent reproduction before they are treated as a vulnerability of a model.
+
+% ------------------------------------------------------------
+\section{Repair}
+\label{sec:ch9-repair}
+
+Diagnosis is useful only if it leads to a repair. We tested three training-free interventions, each matched to a diagnosed cause, and report positive and negative results together.
+
+\subsection{Activation steering}
+\label{sec:ch9-steering}
+% src: activation_steering_pilot/README.md (steer_eval.py, steer_repair_test.py); causal_tracing_pilot/README.md "Repair attempt, case 8 (continued)"; exp39
+
+Section~\ref{sec:ch8-geometry} found that \textit{verb\_\allowbreak gender\_\allowbreak swap} has a late-layer direction in DictaLM-3.0. Following inference-time intervention~\citep{li2023iti,wang2025act}, we built gender vectors at layer 24 from real benchmark edits (84 masculine-to-feminine and 44 feminine-to-masculine verb edits, held-out articles excluded). The two directions are nearly opposite (cosine $-0.89$): one shared gender axis. On 20 held-out sentences in a ``repeat verbatim'' task, adding the feminine-to-masculine vector at scale 8 flips 6 of 10 feminine verbs to masculine and 0 of 10 masculine ones; the masculine-to-feminine vector flips 4 of 10 masculine verbs and 0 of 10 feminine ones; a random vector of the same norm never flips gender (feminine-to-masculine vs.\ random, $p = 0.011$). The vectors often re-gender the whole referent (pronoun, verb and adjectives), so they behave more like ``the subject is male/female'' than like a narrow agreement signal.
+
+\paragraph{Repair.} Applied in the opposite direction to 20 held-out sentences that already contain an injected gender error, the vector repairs 75\% of them at scale 4, against 55\% for the unsteered baseline and 55\% for the random control. The lift is direction-specific, but the baseline already self-corrects more than half of these errors when asked to repeat the sentence, and $n=20$ is a pilot.
+
+\paragraph{A negative: case 8.} The connective family has only one example in the project, case 8's own sentence, so its ``family vector'' is a single sentence difference. It fails its own prerequisite check: adding it to the correct sentence does not induce the error, and at scale 2 both it and a random vector break fluency. In free generation, none of six vector-and-scale conditions repairs the real error. Steering works when the vector is averaged over many examples of a family; it does not work from one example.
+
+\subsection{Contrastive decoding (DoLa)}
+\label{sec:ch9-dola}
+% src: docs/research_leads/README.md §2.2; causal_tracing_pilot/README.md "Repair attempt, case 8"; exp27, exp28, exp38
+
+Cases 1 and 2 share one property: the correct signal builds gradually over the later layers, while an earlier layer expresses a generic preference. DoLa~\citep{chuang2024dola} contrasts the final layer's next-token distribution with that of an earlier layer, which should remove such a shared generic component. On the same forced comparisons, DoLa with its plausibility filter switched off flips both cases to correct: case 1 from $-0.53$ to $+1.27$, case 2 from $-0.30$ to $+3.83$. Two caveats apply. The published plausibility filter gives $-\infty$ for the correct continuation in both cases, because it is designed for free generation and our method scores fixed continuations; and the free-generation confirmation was deferred because it requires executing remote model code.
+
+\paragraph{A negative: case 8.} Applied to case 8, which has a similar ``thin margin, late resolution'' signature, DoLa makes things worse: the real erring model's correct $+0.29$ becomes $-1.12$, and Qwen3-8B's $+2.19$ becomes $-0.02$ (or $-\infty$ for both candidates with the filter on). The premature layer chosen by DoLa is layer 10 for both models. Case 8's bias toward the error forms early and is corrected late; contrasting against layer 10 subtracts part of that late correction instead of exposing a hidden correct signal. The same repair method, applied to a case that looks similar on the surface, can reverse a correct decision.
+
+\subsection{Prompting}
+\label{sec:ch9-prompt}
+% src: causal_tracing_pilot/README.md "Prompt-side repair test"; exp30
+
+For case 2, whose cause is the content of the article, we changed only the summarization instruction (baseline margin $-0.30$). A generic instruction to pay attention to gender agreement changes the margin by only $+0.01$. Stating that the central figure is a woman gives $+0.38$ (just correct). Naming the subject and giving the correct verb form as an example gives $+1.77$. The last variant leaks the answer, so it shows how much the decision can move, not a deployable fix. In free generation under that prompt, the model does not produce the error, but it also does not produce the correct verb: it rewrites the sentence to avoid the immigration verb, the same avoidance seen in most proxy runs above. Specificity, not a mention of gender, is what moves the decision.
+
+\subsection{What the literature offers for each cause}
+\label{sec:ch9-literature}
+% src: docs/research_leads/README.md §2.3 and Part 4
+
+Mapping the diagnosed causes to published repairs gives a short list. \textbf{Tokenization} causes (case 1's splicing evidence, case 6 on GLM, the lead in case 11) point to morphology-aware tokenizers such as SPLINTER~\citep{gazit2025splinter} and MorphBPE~\citep{asgari2025morphbpe}, and to morphology-aware pretraining~\citep{gueta-etal-2023-explicit}; all require retraining the model. \textbf{Context-free priors} (cases 4, 8 and 9) are what steering methods~\citep{li2023iti,wang2025act} and contrastive decoding are built for, but our case~8 result shows that the direction of the contrast must match the cause. \textbf{Content-driven} errors (cases 1, 2 and 10) call for input-side repairs: specific prompting, or removing duplicated content before summarizing. Decoding strategies designed for summarization faithfulness~\citep{wan2023faithfulness} were not tested. The Tuned Lens~\citep{belrose2023tunedlens} would give more reliable layer readouts than the plain logit lens used here.
+
+% ------------------------------------------------------------
+\section{Synthesis}
+\label{sec:ch9-synthesis}
+
+\paragraph{What is established.} Across eleven cases and more than forty scripted experiments:
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Inside the model, decisions build gradually.} In the cases traced at layer level, no single layer or component carries the error; the signal accumulates across the middle and late layers, and the last layer is where an accumulated state crosses a threshold (case 1's severing test). This agrees with \citet{hase2023localization}, who found that where causal tracing localizes a fact does not predict where it can be edited.
+\item \textbf{The input matters as much as the model.} Two complete content-level accounts (cases 2 and 10) and one partial account (case 1) show that specific stretches of the source article can create an error. Case 9 shows that compressing a long article can do the same.
+\item \textbf{Context-free priors are common but usually overridden.} Cases 4, 6, 8 and 9 have a prior toward the error with no article; context overrides it in most cases, sometimes by a margin as thin as $+0.29$ (case 8).
+\item \textbf{Tokenization is a contributing cause, not the cause.} Splicing changes agreement decisions for two of four fused words; the real tokenizers give a directional candidate for case 3 and for GLM-4.7-Flash in case 6, and a possible one for case 11, and rule it out for cases 5 and 7 and for Qwen3-14B in case 6.
+\item \textbf{Many catalogue errors are not stable.} Five cases were negative on the proxies, and four of them did not reproduce on today's API models.
+\end{enumerate}
+
+\paragraph{From ``the cause'' to ``diagnose, then repair''.} Several hypotheses were tested and falsified along the way: a cascade from an earlier error, retrieved-then-lost knowledge, the English or Chinese middle-layer pivot as a cause, a single decisive layer, a context-free frequency weakness of the feminine form, the surname as an attractor, a pure length effect and, most important, the generality of case 2's mechanism. A single mechanism that explains every Hebrew morphological error does not appear to exist, and looking for one risks overclaiming. What does generalize is the \emph{procedure}: the fixed sequence of Section~\ref{sec:ch9-sequence} (reproduce, fork, zero-context control, layer readout, then content isolation or splicing) routes each new error to a cause category (content-driven, context-free prior, tokenization, compression, or not reproducible), and each category has a matching family of repairs (Section~\ref{sec:ch9-literature}).
+
+\paragraph{Limitations.} Eight of eleven cases were traced on proxies, so for them we know what comparable open models do, not what the erring model did. Every case is a single error; only case 2 was tested for generalization, and it failed. Margins are single teacher-forced measurements without confidence intervals. The live re-tests used three trials per condition, and two cases used a substitute model. The steering and prompting repairs are pilots ($n=20$ and one case). Finally, the cases were selected from LLM-judged findings and diagnosed with LLM assistance, without a second human annotator.
+
+% ------------------------------------------------------------
+\section{Summary: answering RQ6}
+\label{sec:ch9-summary}
+
+\emph{Why do generator LLMs make Hebrew morphological errors, and can the cause be repaired?} There is no single reason. In eleven traced cases we found errors created by specific source content (cases 1, 2, 10), by compression of a long article (case 9), by context-free priors that context fails to override at the token level (cases 4, 8), and, as a causally demonstrated contributing factor, by tokenization boundaries inside Hebrew words (2 of 4 spliced words, case 6 on GLM-4.7-Flash). The same surface error can have different causes in different models (case 6), and a full causal account of one error need not transfer to similar articles (case 2, 0 of 4). About half of the catalogue errors we traced look like rare, non-reproducible failures. Repair is possible when matched to the cause: a gender steering vector repairs 75\% of held-out gender errors (vs.\ 55\% baseline, $n=20$), DoLa fixes the two content-driven cases, and specific prompting moves the decision toward the correct form. The same tools fail or backfire when the cause differs (DoLa and steering on case 8). The contribution of this chapter is therefore a diagnostic procedure and a map from cause to repair, applied to real Hebrew errors, rather than a universal theory of why they occur.
+
+\endgroup

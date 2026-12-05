@@ -1,0 +1,208 @@
+% ============================================================
+% Chapter 8: What the Metric Uses (RQ5)
+% Sources: docs/experiments.md Exp. 12, 20, 21;
+%          thesis/research/representation_geometry_pilot.md;
+%          docs/research_leads/representation_geometry_pilot/;
+%          docs/research_leads/activation_steering_pilot/README.md
+% ============================================================
+\begingroup\emergencystretch=3em % local: avoid overfull lines from long paths and names
+
+Chapters~\ref{chapter:metaeval} and~\ref{chapter:stress} measured \emph{how well} \meh{} separates faithful from unfaithful Hebrew summaries, and where it fails. This chapter asks a different question, RQ5: \emph{what does the classifier use internally to reach its decision?} We open the fine-tuned encoder and look at its 28 layers with four tools: linear probes (what information is present at each layer), concept erasure (which directions the decision depends on causally), activation patching (where the error signal travels), and gradient attribution (whether the decision can point at the wrong words). A fifth section turns from the metric to a generator model and asks whether real Hebrew error families form separate directions inside an LLM, which prepares the diagnosis work of Chapter~\ref{chapter:diagnosis}.
+
+The answer, stated up front, is: \meh{} \emph{knows more than it uses}. Hebrew morphological changes are clearly encoded in the encoder's middle layers, already in the pretrained model. The decision, however, is built late (layers $\sim$10--16 for the evidence, the last $\sim$6 layers for the move to the decision token), along one shared ``unfaithful'' direction, and it only crosses the threshold when many errors accumulate. This explains the single-error blind spot of Chapter~\ref{chapter:stress}.
+
+Throughout, \emph{MorphEvalHeb} refers to the fine-tuned binary verifier (Setup~1 in Chapter~\ref{chapter:metaeval}), built on NeoDictaBERT~\citep{BenDavid2025neodictabert}; \emph{base} refers to the pretrained encoder \texttt{dicta-il/\allowbreak{}neodictabert} before fine-tuning. Layer numbers run from 1 to 28. All experiments in Sections~\ref{sec:ch8-probing}--\ref{sec:ch8-attribution} use only the Injected part, because they need each corrupted summary to be paired with its faithful reference summary.
+
+% ------------------------------------------------------------
+\section{Layer-wise probing: where the decision forms}
+\label{sec:ch8-probing}
+% src: docs/experiments.md §20; paper/results/eval/exp_layers.py; layers_probe.csv
+
+\paragraph{Data.} We built 740 sentence-level pairs (faithful sentence, corrupted sentence) from the Injected part, stratified by error type ($\leq$40 per type, $\leq$2 per article per type). The error type of each pair is assigned by a rule-based edit detector: negation (95), number (141), agreement suffix (57), definiteness (16), other (410) and mixed (21). These four named types are a coarse, lexical view of the taxonomy of Chapter~\ref{chapter:taxonomy}; an LLM labelling of the pairs into all 20 families is implemented but was not run (Section~\ref{sec:ch8-limits}).
+
+\paragraph{Method.} Each sentence is scored together with its full article (up to 3,072 tokens), exactly as the metric is used. We save the hidden states at all 28 layers of both MorphEvalHeb and the base model, at two positions: the [CLS] token, which carries the classification decision, and the mean over the tokens of the summary sentence. At every layer we train a logistic-regression probe~\citep{hewitt2019control} with 5-fold cross-validation grouped by article, so that no article appears in both training and test folds. The probe target is \emph{paired accuracy}: for a (faithful, corrupted) pair, the probe is correct if it gives the corrupted sentence the higher ``unfaithful'' score; chance is 0.5. On these same 740 pairs, MorphEvalHeb's own output reaches a paired accuracy of 0.936, flags 49\% of corrupted sentences and 3.6\% of faithful ones.
+
+\paragraph{Results.} Figure~\ref{fig:ch8-probe-patching}(a) shows the probe curves. Three findings stand out.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{The decision forms in layers $\sim$10--16.} From the [CLS] token, the probe on MorphEvalHeb rises from 0.59 at layers 1--4 to 0.85 at layer 12 and 0.96 at layers 16--20. The same probe on the base model stays between 0.60 and 0.73 at every layer. Fine-tuning therefore builds a faithfulness judgment in the middle of the network and writes it to [CLS]; the pretrained model never does.
+\item \textbf{The surface difference is visible from early on, in both models.} From the mean of the summary-sentence tokens, base and fine-tuned models both reach $\sim$0.95 from layer~8. This probe detects that the words changed, not that the meaning became unfaithful: it is a surface signal, and it is there before any fine-tuning.
+\item \textbf{The error type is encoded, but only fine-tuning puts it on [CLS].} A probe that predicts the error type (4 named types; majority-class baseline 0.46) from the difference between corrupted and faithful vectors reaches 0.75--0.86 from the sentence tokens in both models. From [CLS], only MorphEvalHeb encodes the type (0.78 at late layers, against 0.45--0.6 for the base model).
+\end{enumerate}
+
+Clustering tells the same story from another angle. The cosine silhouette of the four types is $\sim$0.2 at layers 1--8, where negation forms its own cluster, and falls to 0.02 at layer 28. The late layers collapse the different types into one ``unfaithful'' signal. Per type (MorphEvalHeb, [CLS]), negation and agreement are already informative at layer 4 (0.72 and 0.63); definiteness and number become informative later; all types peak around layer 20.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_probe_patching.pdf}
+  \caption{Inside MorphEvalHeb. (a) Paired accuracy of a linear probe for faithful vs.\ corrupted sentences at each of the 28 layers ($n=740$ Injected sentence pairs, 5-fold cross-validation grouped by article; chance 0.5). Blue: MorphEvalHeb, [CLS] token; orange: base NeoDictaBERT, [CLS]; dashed: mean of the summary-sentence tokens, either model. (b) Activation patching on $n=80$ one-word minimal pairs: share of the faithful score restored when the faithful hidden state is copied into the corrupted run at one position and layer. Shaded bands are 95\% bootstrap intervals. Source: Exp.~20--21 (\texttt{exp\_\allowbreak{}layers.py}, \texttt{exp\_\allowbreak{}patching.py}).}
+  \label{fig:ch8-probe-patching}
+\end{figure}
+
+% ------------------------------------------------------------
+Figure~\ref{fig:ch8-tsne} shows the same development directly. For each sentence pair we take the
+difference between the corrupted and the faithful sentence's mean hidden state and project it to two
+dimensions. In the first layers the error types form separate clusters, with negation clearly apart
+(cosine silhouette about 0.2 in layers 1--8). By the last layer the clusters have largely merged
+(silhouette about 0.02): the model has turned the different error types into one signal.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{layers_tsne_ft.png}
+  \caption{t-SNE of the difference between corrupted and faithful sentence representations (mean over
+  summary tokens) in the fine-tuned \meh{} verifier, at layers 1, 8, 16 and 28. Colors are four
+  rule-defined error types ($n = 309$ Injected sentence pairs: negation 95, number 141, agreement suffix 57,
+  definiteness 16). The types separate in early layers and merge in late ones. t-SNE distances are only
+  qualitative; the silhouette scores in the text quantify the separation.}
+  \label{fig:ch8-tsne}
+\end{figure}
+% src: docs/experiments.md Exp. 20; paper/results/eval/figures/layers_tsne_ft.png (exp_layers.py)
+
+\section{Concept erasure: one shared ``unfaithful'' direction}
+\label{sec:ch8-erasure}
+% src: docs/experiments.md §20; layers_erase_summary.csv, layers_erase_summary_orth.csv
+
+Probes show that information is \emph{present}; they do not show that the classifier \emph{uses} it~\citep{hewitt2019control}. To test use, we remove a direction from the hidden states and check whether the decision changes.
+
+\paragraph{Method.} For each error type we compute the mean (corrupted $-$ faithful) [CLS] direction on half of the articles. We then project that direction out of the hidden states at all 28 layers while the other half of the articles is scored again, and measure the change. This is rank-1, mean-difference erasure, a simpler relative of LEACE~\citep{belrose2023leace}. The test set has 148 pairs, at most 40 per type. As a control, we erase a random direction of the same norm.
+
+\paragraph{Results.} Figure~\ref{fig:ch8-erasure} summarizes the outcome.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{The shared direction carries the decision.} Erasing the mean direction over all types drops paired accuracy from 0.85--0.98 to 0.36--0.55, i.e.\ to chance, and lowers the share of flagged corrupted sentences by 0.28 to 0.85 depending on type. The random control changes nothing ($\pm$0.03).
+\item \textbf{Full type directions are not selective.} Each type's own direction overlaps the shared one (cosine 0.36--0.71). Erasing it shifts every score globally: removing the negation direction makes the model flag everything (100\% false alarms), and removing the number or agreement direction makes it flag nothing.
+\item \textbf{Type-specific components matter for negation and number only.} After removing the shared component from each type direction, erasing the negation-specific part cuts the flagged share of negation sentences from 0.85 to 0.32 ($-0.52$), against $-0.22$, $-0.14$ and $+0.02$ on the other types. The number-specific part cuts flagged number sentences from 0.70 to 0.35 ($-0.35$), against $-0.07$ to $-0.18$ elsewhere. The agreement-specific part has no effect ($+0.05$). Definiteness has only $n=6$ test pairs and is not interpretable.
+\end{itemize}
+
+Erasure lowers the classifier's confidence but rarely reverses the paired ranking. The picture is one large, shared ``this summary is unfaithful'' axis, plus small, causally active refinements for negation and numbers. Gender and number agreement suffixes, the most frequent real Hebrew error (Chapter~\ref{chapter:taxonomy}), have no causally useful direction of their own.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_erasure.pdf}
+  \caption{Concept erasure in MorphEvalHeb ($n=148$ held-out Injected sentence pairs). (a) Paired accuracy after projecting one direction out of all 28 layers; the dotted line is chance. Erasing the shared direction (orange) removes the decision; a random direction of the same norm has no effect. (b) Change in the share of corrupted sentences flagged when only the type-specific part of a direction (shared component removed) is erased; rows give the part erased, columns the type of the test sentences, with $n$ per column. Source: Exp.~20.}
+  \label{fig:ch8-erasure}
+\end{figure}
+
+% ------------------------------------------------------------
+\section{Word-level probing and activation patching: encoded but not used}
+\label{sec:ch8-words}
+% src: docs/experiments.md §21; exp_layers_words.py, exp_morph_attack.py, exp_patching.py, exp_single_edit_summary.py
+
+% src: docs/experiments.md §21 (single-edit, token-max and baseline numbers); exp_token_max.py
+Section~\ref{sec:ch8-probing} used four lexical types. To study Hebrew morphology directly, we labelled each changed word with Dicta's morphological analyzer \texttt{dicta-il/\allowbreak{}dictabert-joint}~\citep{shmidman2023dictabert}, which gives lemma, part of speech, gender, number, tense, person, prefixes and construct state (\emph{smichut}). The labels are rule-based, not human: summaries that list a given injected family carry the matching morphology label 1.2--2.2 times more often than chance, and a spot-check of 12 word pairs (after two rule fixes) found about 10 of 12 correct.
+
+\paragraph{Test 1: word-level probing.} We probed 1,170 changed words in 1,004 sentences ($\leq$120 per type) for 11 morphology types (chance 0.09). The probe sees the (corrupted $-$ faithful) vector of the changed word. Balanced accuracy peaks at 0.50--0.58 at layers 8--12, in \emph{both} the base and the fine-tuned models; fine-tuning adds at most 0.07. At layer 28, the fine-tuned model loses the type structure (silhouette $-0.07$, against 0.02 for the base model). Recall at layer 8 (fine-tuned) is high for negation (0.93), number (0.77), pronoun suffix (0.75), gender (0.69), definiteness (0.68) and tense (0.67), and low for entity (0.38), one-letter swaps (0.26), root pattern (0.24) and construct state (0.23, $n=22$). Hebrew morphological changes are thus encoded, mostly already by pretraining; root-pattern, construct-state and one-letter changes are encoded only weakly.
+
+\paragraph{Test 2: a morphology attacker.} We took 200 faithful reference sentences and applied 1,723 single-word edits whose new form occurs elsewhere in the benchmark corpus ($\leq$3 per type per sentence). MorphEvalHeb flags none of the unedited originals (0\%). It misses (scores $p(\text{faithful}) \geq 0.5$) 99\% [98, 100] of definiteness edits ($n=538$), 98\% [97, 99] of prefix edits ($n=487$), 94\% [92, 96] of gender edits ($n=442$) and 93\% [87, 97] of pronoun-suffix edits ($n=105$), against 14\% [9, 20] for the negation control ($n=151$); brackets are 95\% confidence intervals. Many of these edits are grammatical rather than factual errors. A reading of 24 missed edits (by an LLM assistant, not a human; see Chapter~\ref{chapter:conclusion} on disclosure) found that 0 of 8 gender edits changed the meaning (the subject is named explicitly, so the verb's gender is redundant), against about 1--2 of 8 prefix edits and 2--3 of 8 pronoun edits. Figure~\ref{fig:ch8-attack} shows the miss rates.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\textwidth]{morph_attack.png}
+  \caption{Morphology attacker: share of single-word edits to faithful reference sentences that MorphEvalHeb misses ($p(\text{faithful}) \geq 0.5$), by morphological type, with $n$ per type and 95\% confidence intervals. 200 source sentences, 1,723 edits; the unedited sentences are never flagged. Negation is a non-morphological control. Source: Exp.~21 (\texttt{exp\_\allowbreak{}morph\_\allowbreak{}attack.py}).}
+  \label{fig:ch8-attack}
+\end{figure}
+
+\paragraph{Test 3: activation patching.} To see where the error evidence travels, we built 80 minimal pairs that MorphEvalHeb detects: a faithful sentence and the same sentence with exactly one typed word changed to its injected form (entity 20, one-letter swap 20, root pattern 16, gender 12, number 10). For each layer and token position, we copy the hidden state from the faithful run into the corrupted run and measure the share of the faithful score that is restored~\citep{meng2022rome}. Figure~\ref{fig:ch8-probe-patching}(b) shows the result:
+
+\begin{itemize}[leftmargin=*]
+\item Patching the \emph{edited word} restores the full score at layer 1 (1.00), and still restores 0.83 at layer 13 and 0.57 at layer 22, then falls to 0.
+\item Patching \emph{[CLS]} restores almost nothing until layer 19, 0.40 at layer 25 and 1.00 at the last layer.
+\item Patching the \emph{article} tokens restores nothing at any layer; the other summary words restore at most 0.18, more for gender and number errors in the middle layers, where agreement spreads to neighbouring words.
+\end{itemize}
+
+\noindent The error evidence therefore stays on the edited word until about layer 22 and is moved to the decision token only in the last $\sim$6 layers. The article's own representation never carries the decision.
+
+\paragraph{Consequence: single-error sensitivity.} Chapter~\ref{chapter:stress} reported that MorphEvalHeb flags only $\sim$4\% of full summaries that contain one wrong word, and that no baseline does much better. The internals explain why. On the full set of one-word minimal pairs (not only the 80 detected pairs used for patching), scored as isolated sentences, the share flagged is 0/15 for construct state, 0/23 for prefix, 0/83 for pronoun, 1/52 for tense, 1/58 for definiteness, and 12\%, 14\%, 20\%, 20\% and 28\% for gender, number, entity, root pattern and one-letter swaps. Some of the missed edits are clear factual errors, for example a kingdom name swapped inside a construct phrase, scored $p(\text{faithful}) = 1.00$:
+
+\begin{center}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{12.4cm}@{}}
+\textit{Faithful:} & \heb{ממלכת ישראל} \\
+ & \textit{mamlekhet yisra'el} \\
+ & kingdom.CS Israel \\
+ & ``the Kingdom of Israel'' \\[3pt]
+\textit{Corrupted:} & \heb{ממלכת ארם} \\
+ & \textit{mamlekhet aram} \\
+ & kingdom.CS Aram \\
+ & ``the Kingdom of \underline{Aram}'' \quad $\leftarrow$ entity swap, missed \\
+\end{tabular}
+\end{center}
+
+\noindent The single-error test is where the gap between ``encoded'' and ``used'' becomes visible. The changed word is represented, and the evidence survives on it into the late layers, but the decision direction of Section~\ref{sec:ch8-erasure} was learned from Injected negatives that carry on average about eight edited sentences and six error types. One wrong word adds too little along that direction to cross the threshold.
+
+\paragraph{A negative fix attempt.} If the evidence sits on the edited word in the middle layers, a probe applied to every summary token and pooled by maximum might find it. We trained a word-level probe (633 word pairs, test articles excluded), applied it to every token at layers 8--24, and scored each summary by the maximum. On the 140 single-error summaries of Chapter~\ref{chapter:stress}, the best probe (layer 16) reached an AUC of 0.63 for faithful vs.\ one-wrong-word, against 0.589 for MorphEvalHeb, and flagged 22\% at a 5\% false-alarm rate, against 12\%. A paired bootstrap by article gives an AUC difference of $+0.04$ [$-0.00$, $+0.08$] and a flagging difference of $+0.10$ [$-0.03$, $+0.19$]: not significant, and layer 16 was chosen post hoc from five layers. Maximum pooling beats mean pooling at every layer, which is consistent with dilution, but the mid-layer signal for one wrong word in a full summary is too weak to fix the problem without retraining.
+
+% ------------------------------------------------------------
+\section{Unsupervised error localization}
+\label{sec:ch8-attribution}
+% src: docs/experiments.md §12; paper/results/eval/exp_attribution.py; attribution.csv
+
+Span-level faithfulness methods such as FAVA~\citep{mishra2024fava} and RAGTruth~\citep{niu-etal-2024-ragtruth} learn to localize errors from span annotations. MorphEvalHeb was trained only with summary-level binary labels. Can its gradients still point at the wrong words?
+
+\paragraph{Method.} For each corrupted summary in the Injected part, a word-level diff against its faithful reference summary (same article) gives the indices of the edited words. We compute gradient$\times$input~\citep{shrikumar2017learning} with respect to the verifier's contradiction-minus-entailment logit margin, sum it to word level through the tokenizer's offsets, and rank the words. We use both the signed attribution and its absolute value. We ran 171 summaries; the run was stopped early (target 500) after a split-half check showed a stable estimate (signed AUC 0.520 on the first half vs.\ 0.528 on the second).
+
+\paragraph{Results.} Ranked by absolute gradient$\times$input, the top-ranked word is an injected edit in 73.1\% of summaries (95\% CI [66.1, 79.5]), against 11.5\% expected by chance (6.3$\times$). The AUC for separating edited from unedited words is 0.724 [0.710, 0.738]. The signed attribution is much weaker: 55.0\% top-1 and an AUC of 0.523. The verifier's gradients therefore carry a real, unsupervised localization signal, but in magnitude rather than sign. Figure~\ref{fig:ch8-attribution} shows one example.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_attribution_example.pdf}
+  \caption{Unsupervised error localization on one Injected example (shown under the dataset's earlier working name, MAFAT-Aug). The two words with the highest $|\text{gradient}\times\text{input}|$ (boxed) are both injected edits. Over $n=171$ Injected summaries, the top-ranked word is an injected edit 73.1\% of the time (chance 11.5\%); AUC 0.724. Source: Exp.~12 (\texttt{exp\_\allowbreak{}attribution.py}).}
+  \label{fig:ch8-attribution}
+\end{figure}
+
+This result is scoped to the Injected part: the Natural part has no paired faithful summary to diff against. It also does not contradict Section~\ref{sec:ch8-words}. Attribution was computed on multi-error summaries that the model already flags; it shows \emph{which} words drive a decision that has been made, not that a single wrong word would be enough to make it.
+
+% ------------------------------------------------------------
+\section{Error-family geometry inside a generator}
+\label{sec:ch8-geometry}
+% src: thesis/research/representation_geometry_pilot.md; docs/research_leads/representation_geometry_pilot/
+%      (dataset.py, confound_check.py); docs/research_leads/activation_steering_pilot/README.md
+
+The previous sections studied the \emph{reader}: a classifier that judges summaries. Chapter~\ref{chapter:diagnosis} studies the \emph{writers}: the generator LLMs that make the errors. As a bridge, we asked whether real Hebrew error families form separate directions inside a generator, as truthfulness does in English LLMs~\citep{marks2024geometry,azaria2023internal,orgad2025llmsknow}.
+
+\paragraph{Data and method.} This is a pilot on 27 (faithful, erroneous) sentence pairs taken from confirmed real errors of the project (Chapter~\ref{chapter:taxonomy}, Appendix~\ref{appendix:catalogue}): \textit{verb\_\allowbreak gender\_\allowbreak swap} (10), \textit{noun\_\allowbreak gender\_\allowbreak swap} (7), \textit{homographic\_\allowbreak gender\_\allowbreak errors} (3), \textit{hebrew\_\allowbreak root\_\allowbreak pattern\_\allowbreak confusion} (2), \textit{verb\_\allowbreak template\_\allowbreak agency\_\allowbreak reversal} (2), \textit{construct\_\allowbreak state\_\allowbreak confusion} (2) and \textit{morphological\_\allowbreak connective\_\allowbreak confusion} (1). Ten pairs come from the model error catalogue, three from a new error-finding round, ten from the error-finder output, and four were reconstructed from the finder notes. We fed each sentence to DictaLM-3.0-1.7B-Instruct~\citep{shmidman2026dictalm3} and took the last-token hidden state at all 29 layers (embeddings plus 28 blocks). Note that the model \emph{reads} sentences here; it is not generating them, so these are not the model's own errors.
+
+\paragraph{Results.} Figure~\ref{fig:ch8-geometry} shows three views.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{A binary faithful-vs-erroneous probe barely works.} Leave-one-pair-out accuracy is at most 64.8\% (layer 3) and mostly between 50\% and 62\%. With $n=27$, a single sentence state does not tell faithful from erroneous.
+\item \textbf{The error \emph{shift} has family structure.} We compare the directions $d = h(\text{erroneous}) - h(\text{faithful})$. At layer 24, pairs from the same family have a mean cosine similarity 0.096 higher than pairs from different families; a permutation test that shuffles family labels 10,000 times gives $p = 0.0021$. Restricted to the two largest families, the gap is $+0.136$ ($p = 0.0089$). The gap appears around layer 11 and peaks at layer 24, late in the network.
+\item \textbf{It is not a topic artifact.} Three of the ten \textit{verb\_\allowbreak gender\_\allowbreak swap} pairs come from the same dog-shelter article. Same-topic pairs have a cosine of $+0.165$, lower than pairs from unrelated topics ($+0.212$). Removing those three pairs ($n=24$) still gives a gap of $+0.083$ ($p = 0.012$); see Figure~\ref{fig:ch8-confound}.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_repr_geometry_pilot.png}
+  \caption{Error-family geometry in DictaLM-3.0-1.7B-Instruct ($n=27$ confirmed real error pairs, 7 families; the model reads the sentences). (a) Leave-one-pair-out accuracy of a binary faithful-vs-erroneous probe per layer (dashed: chance). (b) Mean cosine similarity of (erroneous $-$ faithful) direction vectors within and between families, for all 7 families and for the 2 largest only; permutation $p$ at layer 24 (dotted). (c) PCA of the direction vectors at layer 24, coloured by family. Source: \texttt{thesis/\allowbreak{}research/\allowbreak{}representation\_\allowbreak{}geometry\_\allowbreak{}pilot.md}.}
+  \label{fig:ch8-geometry}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_confound_robustness.png}
+  \caption{Topic-confound check for Figure~\ref{fig:ch8-geometry}. (a) The test compares error-shift directions, not raw sentences. (b) Within \textit{verb\_\allowbreak gender\_\allowbreak swap} at layer 24, direction vectors from the same article topic ($n=3$ pairs of pairs) are \emph{less} similar than vectors from unrelated topics ($n=21$); bars are means with standard errors, dots are individual pairs. Source: \texttt{confound\_\allowbreak{}check.py}.}
+  \label{fig:ch8-confound}
+\end{figure}
+
+\paragraph{From geometry to causality.} A family direction that is merely present could be decorative. A steering follow-up tested whether it is causal~\citep{li2023iti,wang2025act}. Adding the \textit{verb\_\allowbreak gender\_\allowbreak swap} mean direction at layer 24 while DictaLM-3.0 repeats a sentence verbatim flips masculine verbs to the feminine form (e.g.\ \heb{בדק}~\textit{badak} ``he checked'' $\to$ \heb{בדקה}~\textit{badka} ``she checked'') and leaves the rest of the sentence intact; a random vector of the same norm has no effect. A quantitative version with vectors built from benchmark edits and tested on 20 held-out sentences is reported in Section~\ref{sec:ch9-repair}, where the same direction is used in reverse as a repair.
+
+The geometry result is a pilot: $n=27$, one 1.7B model, a reading rather than a generating setting, and family directions that are weak in absolute terms (cosine $\approx$0.1). It still gives two inputs for the next chapter. First, Hebrew error families are not one undifferentiated ``hallucination'' signal inside a generator; at least the gender families have their own late-layer direction. Second, that direction is concentrated in the last third of the network, which matches where the causal traces of Chapter~\ref{chapter:diagnosis} find generator errors being decided.
+
+% ------------------------------------------------------------
+\section{Limitations}
+\label{sec:ch8-limits}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Coarse types.} The erasure and [CLS]-probe experiments use four rule-defined lexical types, not the 20 families of Chapter~\ref{chapter:taxonomy}. Because the types are lexical by construction, part of the early-layer separation is expected. An LLM labelling into all 20 families is implemented (\texttt{exp\_\allowbreak{}layers.py label}) but was not run because API credentials expired.
+\item \textbf{Small samples.} Per-type test sets have 16--40 pairs; definiteness has 6. The geometry pilot has 27 pairs.
+\item \textbf{Simple interventions.} Erasure is rank-1 mean-difference projection, not LEACE~\citep{belrose2023leace}; patching copies whole hidden states at one position.
+\item \textbf{One model of each kind.} All metric experiments use one MorphEvalHeb checkpoint from one training seed; the geometry pilot uses one 1.7B generator.
+\item \textbf{Constructed labels.} Morphology labels come from a rule layer on top of an automatic analyzer, validated only by a 12-pair spot-check.
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{Summary: answering RQ5}
+\label{sec:ch8-summary}
+
+\emph{What does the classifier use internally to decide?} MorphEvalHeb uses one shared ``unfaithful'' direction that it builds in layers $\sim$10--16 and writes to the decision token in the last $\sim$6 layers. Erasing that single direction reduces detection to chance (paired accuracy 0.36--0.55, $n=148$). On top of it, small type-specific components matter causally for negation ($-0.52$ flagged) and numbers ($-0.35$), but not for gender and number agreement. Hebrew morphological changes are encoded in the middle layers, largely by pretraining (word-level probe 0.50--0.58, chance 0.09), and the evidence stays on the edited word until about layer 22; but the decision uses it only when many errors accumulate. This is the mechanism behind the single-error blind spot (flagged $\sim$4\% of one-wrong-word summaries). The same gradients that drive the decision localize injected edits without span supervision (73.1\% top-1, $n=171$). Finally, inside a generator LLM, real Hebrew error families leave weak but significant, late-layer, family-specific directions ($p = 0.0021$, $n=27$), and the gender direction is causally steerable. Chapter~\ref{chapter:diagnosis} uses these generator-side tools to ask why the errors happen in the first place.
+
+\endgroup

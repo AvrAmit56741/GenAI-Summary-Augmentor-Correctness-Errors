@@ -1,0 +1,85 @@
+% ============================================================
+% Appendix F: The Jev decision-model judge
+% Sources: docs/research_leads/jev_judge_pilot/README.md (pilot.py,
+%          analyze_jev.py, jev_single_edit.py and their outputs),
+%          paper/results/eval/meta_eval.json, scores.csv,
+%          paper/overleaf/latex/acl_latex.tex (Jev appendix).
+% ============================================================
+
+Jev is the only baseline that comes close to \meh{} on the benchmark (Table~\ref{tab:ch6-main}). It is a commercial model without a paper, so this appendix documents how it was queried and tests whether its strong result is robust. All scripts and raw outputs are in \texttt{docs/}\allowbreak\texttt{research\_leads/}\allowbreak\texttt{jev\_judge\_pilot/}.
+
+\section{What Jev Is and How It Was Queried}
+\label{sec:appF-method}
+
+Jev (\texttt{typesafe/jev-1.14}, snapshot \texttt{typesafe/}\allowbreak\texttt{jev-1.14-20261014}) is a \emph{decision model} from the provider TypeSafe, served through OpenRouter's alpha Decisions API. Unlike a chat model it does not generate text: it receives a context and a set of typed questions and returns a calibrated probability for each. The chat endpoint rejects it.
+
+Each of the 4,024 benchmark pairs was sent as one request. The context was the full, untruncated article followed by the summary, and the single yes/no question was:
+\begin{quote}\small
+\emph{Is every claim in the generated summary supported by the source document -- i.e., is the summary factually consistent / faithful? The text may be in Hebrew or English.}
+\end{quote}
+with the criteria ``every claim in the summary is grounded in the source document; no contradictions or unsupported claims'' for \emph{true} and ``at least one claim in the summary contradicts or is not supported by the source document'' for \emph{false}. The returned probability of \emph{true} is the Jev score. All 4,024 calls together cost \$0.62. The scores were added to \texttt{scores.csv} and evaluated by the same \texttt{analyze.py} protocol as every other metric.
+
+Figure~\ref{fig:appF-judges} contrasts how the three kinds of judge compared in this thesis receive their
+input and produce a score.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{appF_three_judges.png}
+  \caption{Three kinds of factuality judge. A generative LLM judge writes an explanation and a score that
+  must be parsed; the \meh{} cross-encoder reads article and summary in one sequence and outputs a
+  probability in one forward pass; the Jev decision model receives the article and summary with a typed
+  question and returns a typed answer. The bottom row gives each judge's result on the 4,024-pair
+  benchmark (Chapter~\ref{chapter:metaeval}).}
+  \label{fig:appF-judges}
+\end{figure}
+% src: docs/research_leads/jev_judge_pilot/blog/fig_three_judges.png
+
+\section{Two Concerns, Checked}
+\label{sec:appF-concerns}
+
+\paragraph{Context length.} The documented context of the model is 32K--262K tokens, depending on the source. The longest benchmark articles have 2,935 characters (Natural) and 13,240 characters (Injected), far inside any of these limits, so no input was truncated.
+
+\paragraph{Hebrew support.} Jev's documentation neither confirms nor denies support for Hebrew. We therefore checked it empirically: Jev's AUC is at least 0.95 on every Injected source and 0.94 on Natural (Table~\ref{tab:appC-source}), including the longest documents. Its strong result does not come from one easy genre or from short inputs.
+
+\section{Results}
+\label{sec:appF-results}
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \textbf{All} & \textbf{Injected} & \textbf{Natural} \\
+\midrule
+Jev AUC [95\% CI] & 0.963 [0.96, 0.97] & 0.988 [0.98, 0.99] & 0.942 [0.93, 0.95] \\
+\meh{} AUC [95\% CI] & 0.992 [0.99, 1.00] & 0.995 [0.99, 1.00] & 0.995 [0.99, 1.00] \\
+Paired AUC difference (\meh{} $-$ Jev) & +0.029 [0.021, 0.036] & +0.007 [0.000, 0.015] & +0.053 \\
+\midrule
+Detected at 5\% false alarms, Jev & -- & 95\% & 70\% \\
+Detected at 5\% false alarms, \meh{} & -- & 97\% & 99\% \\
+Faithful summaries Jev scores below 0.5 & -- & 35\% & 21\% \\
+\bottomrule
+\end{tabular}}
+\caption{Jev against \meh{}. The difference on Injected is borderline ($p=0.017$, Holm-corrected). Source: \texttt{meta\_eval.json} and \texttt{jev\_analysis.txt}.}
+\label{tab:appF-results}
+\end{table}
+
+Table~\ref{tab:appF-results} shows where the two metrics differ. On Injected they are close: Jev's AUC is 0.988 against 0.995, and its rank correlation is even slightly higher (Table~\ref{tab:appC-parts}). On Natural, Jev falls further behind: at a 5\% false-alarm rate it detects 70\% of unfaithful summaries, against 99\% for \meh{}.
+
+Three patterns describe Jev's weaknesses.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Error type.} Within Injected, Jev detects 98--100\% of summaries containing entity, number or date errors, but only 91--94\% of those containing morphological errors such as tense, gender, root-pattern, construct-state or pronoun changes. \meh{} detects 96--100\% of both. Morphological errors are the class this thesis targets.
+\item \textbf{Article length.} On Natural, Jev's AUC is 0.98 on the shortest quarter of articles and 0.90--0.93 on the other three quarters; \meh{} stays at about 0.99.
+\item \textbf{Strictness.} Jev scores 35\% of faithful Injected summaries and 21\% of faithful Natural summaries below 0.5. It ranks well but its probability is not calibrated to the 0.5 threshold, so it needs a tuned threshold.
+\end{itemize}
+
+\section{One Wrong Word}
+\label{sec:appF-single}
+
+Jev was also scored on the 140 single-error summaries of Section~\ref{sec:ch7-single}, with the same protocol (threshold at the 5th percentile of the faithful summaries' scores) at a cost of \$0.10. It flags 15.0\% [10.0, 21.8] of the single-error summaries and 83.6\% of the multi-error ones; its AUC for separating a faithful summary from its single-error version is 0.595, against 0.589 for \meh{}. Jev scores the single-error version below the faithful one in 68\% of cases and gives it exactly the same score in 6\%. The strongest judge we tested thus shares the single-error limitation of every other metric.
+
+\section{Status}
+\label{sec:appF-status}
+
+Jev is unpublished, its training data and architecture are not documented, and its snapshot may change. We therefore report it as an exploratory comparison and do not use it to support the main claims. Its results show that a well-built general-purpose judge can be strong on Hebrew faithfulness when summaries carry several errors, and that it remains weaker than a Hebrew-specific metric on morphological errors and on short, translated summaries.

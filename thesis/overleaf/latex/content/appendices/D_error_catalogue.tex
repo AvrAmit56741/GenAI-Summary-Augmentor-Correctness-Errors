@@ -1,0 +1,137 @@
+% ============================================================
+% Appendix D: Error Catalogue
+% Sources: paper/results/eval/all_models_all_findings_master.json (503 findings, meta block);
+%          paper/overleaf/latex/acl_latex.tex, app:current_model_check (example table);
+%          paper/figures_src/fig6_model_error_catalog.tex (legacy examples);
+%          docs/research_leads/cross_model_root_cause/README.md §1 (mechanism counts).
+% ============================================================
+\begingroup\emergencystretch=3em % local: avoid overfull lines from long paths and names
+
+This appendix documents the catalogue of real Hebrew factual errors made by generator LLMs that underlies the taxonomy (Chapter~\ref{chapter:taxonomy}) and the diagnosis cases (Chapter~\ref{chapter:diagnosis}). The catalogue is stored as one file, \texttt{paper/\allowbreak{}results/\allowbreak{}eval/\allowbreak{}all\_\allowbreak{}models\_\allowbreak{}all\_\allowbreak{}findings\_\allowbreak{}master.json}. Every entry records the generating model, the article, the error type, the exact source claim, the exact false claim from the summary, an explanation of the Hebrew morphology involved, and how the finding was verified. As everywhere in this thesis, all errors are treated as equally important; the catalogue is not ranked.
+
+\section{Who judged the errors}
+\label{sec:appD-judging}
+
+As far as the catalogue records show, its findings were confirmed by LLM-based procedures, not by human annotators; the only human verification in the project is the native speaker's check of a subset of the errors flagged in the original study (Section~\ref{sec:ch4-persistence} and Chapter~\ref{chapter:taxonomy}). Two LLM-based procedures produced them, and they are not equally strict:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Historical pool (450 findings).} Found by the project's original automated error-finder pipeline, with Gemini as the finder for 408 findings and Claude (temperature 0.1 or 1.0) for 42. This pipeline ran \emph{before} the strict protocol below existed, and its findings were not re-checked against it. Some of them are therefore general factual errors that an English summarizer could also make, not errors specific to Hebrew morphology.
+\item \textbf{Later rounds (53 findings).} Judged one by one by an LLM assistant (Claude) following the written protocol in \texttt{docs/\allowbreak{}error\_\allowbreak{}finder\_\allowbreak{}instructions\_\allowbreak{}for\_\allowbreak{}hebrew\_\allowbreak{}llm.md}: an error is accepted only if it passes a mandatory gate and an \emph{English-contrast test} (the error must depend on Hebrew morphology, i.e.\ an English summary would mark the distinction with a separate word or could not make the same mistake). These rounds are comparable with each other.
+\end{itemize}
+
+\noindent One further borderline case is documented in the file but not counted. These counts should be read as LLM-judged reference labels, not human annotations.
+
+\section{Counts by model and round}
+\label{sec:appD-counts}
+
+Table~\ref{tab:appD-counts} lists the 503 findings by model and round. The findings cover 207 distinct articles, almost all from Israel Hayom (465), with a few from Hebrew Wikipedia (5) and other sources. Counts are \emph{not} error rates: the rounds used different article pools, prompt styles and numbers of summaries, and the historical pool targeted articles known to be hard. In particular, the six-model wave on a fresh, disjoint article pool (25 summaries per model, 150 in total) confirmed only 2 errors (1.3\%): one by Ministral-3-14B-Instruct and one by Qwen3-32B-v1.0; GLM-4.7-Flash, Qwen3.8-Flash, DeepSeek V4 Pro 0813 and Kimi K2.6 had none.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Confirmed findings by model and round ($n=503$). Historical: original automated pipeline on a targeted pool. Random: DictaLM-3.0 on a random sample of 69 articles. New run: first wave on a 198-article targeted pool. Current: current-model check on the targeted pool plus 293 never-summarized articles. Wave: six-model run on a disjoint pool, 25 summaries per model. Source: \texttt{all\_\allowbreak{}models\_\allowbreak{}all\_\allowbreak{}findings\_\allowbreak{}master.json}.}
+\label{tab:appD-counts}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & Historical & Random & New run & Current & Wave & Total \\
+\midrule
+DictaLM 2.0 & 157 & & & & & 157 \\
+Qwen3-14B & 83 & & & & & 83 \\
+gpt-oss-20B & 76 & & & & & 76 \\
+GPT-3.5-Turbo & 67 & & & & & 67 \\
+Gemma-3-12B & 67 & & & & & 67 \\
+GLM-4.7-Flash & & & 16 & & 0 & 16 \\
+Ministral-3-14B-Instruct & & & 10 & & 1 & 11 \\
+Qwen3-32B-v1.0 & & & 6 & & 1 & 7 \\
+Qwen3.8-Flash & & & & 6 & 0 & 6 \\
+DeepSeek V4 Pro 0813 & & & & 4 & 0 & 4 \\
+Kimi K2.6 & & & & 4 & 0 & 4 \\
+GPT-5.6-Luna & & & 3 & & & 3 \\
+DictaLM 3.0 1.7B-Instruct & & 1 & & & & 1 \\
+Claude Haiku 4.5 & & & 1 & & & 1 \\
+\midrule
+Total & 450 & 1 & 36 & 14 & 2 & 503 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Error mechanisms by model}
+\label{sec:appD-mechanisms}
+% src: docs/research_leads/cross_model_root_cause/README.md §1 (501 findings at the time of analysis)
+
+Table~\ref{tab:appD-mechanisms} groups the findings by Hebrew mechanism, using keyword matching on each finding's error type, morphology explanation and description. This analysis was run when the catalogue had 501 findings; a finding can match several mechanisms, so rows do not sum to the model total. Gender agreement and possessive clitics are the first or second most frequent mechanism for every model with enough findings to rank (Section~\ref{sec:ch9-crossmodel}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Findings per model matching each mechanism keyword set (501 findings; a finding may match several sets; ``--'' = none). Source: \texttt{cross\_\allowbreak{}model\_\allowbreak{}root\_\allowbreak{}cause/\allowbreak{}README.md}, \S1.}
+\label{tab:appD-mechanisms}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model ($n$) & \makecell{Gender\\agreement} & \makecell{Possessive\\clitic} & \makecell{Binyan /\\voice} & \makecell{Smichut /\\definiteness} & \makecell{Number\\agreement} \\
+\midrule
+DictaLM 2.0 (157) & 41 & 64 & 54 & 38 & 31 \\
+Qwen3-14B (83) & 36 & 23 & 22 & 11 & 18 \\
+gpt-oss-20B (76) & 27 & 28 & 30 & 14 & 11 \\
+GPT-3.5-Turbo (67) & 14 & 25 & 23 & 17 & 11 \\
+Gemma-3-12B (67) & 20 & 22 & 32 & 10 & 9 \\
+GLM-4.7-Flash (16) & 7 & 8 & 1 & 3 & 2 \\
+Ministral-3-14B (10) & 5 & 3 & 2 & -- & 2 \\
+Qwen3-32B-v1.0 (6) & 4 & 2 & -- & -- & 1 \\
+Qwen3.8-Flash (6) & 4 & 3 & 1 & -- & 2 \\
+DeepSeek V4 Pro 0813 (4) & 3 & 1 & -- & -- & 1 \\
+Kimi K2.6 (4) & 2 & 3 & 1 & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{One example per model}
+\label{sec:appD-examples}
+
+Table~\ref{tab:appD-examples} gives one confirmed example for each of the 13 models with a finding in the catalogue's strict-protocol or historical rounds, plus three further examples from the historical pool that illustrate other families. Each row gives the source wording, the model's wording and English translations, with the changed span underlined in the translation. Chapter~\ref{chapter:taxonomy} gives full four-line glossed versions of the family examples; transliterations and glosses are omitted here to keep the table readable.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\caption{Real Hebrew factual errors, one per generator model (first 13 rows) plus three further historical examples. Hebrew is shown as written; the changed span is underlined in the English translation. Sources: \texttt{all\_\allowbreak{}models\_\allowbreak{}all\_\allowbreak{}findings\_\allowbreak{}master.json}; paper appendix ``current model check''; \texttt{fig6\_\allowbreak{}model\_\allowbreak{}error\_\allowbreak{}catalog.tex}.}
+\label{tab:appD-examples}\\
+\toprule
+Model & Family & Source (Hebrew, translation) & Model's summary (Hebrew, translation) \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table~\ref{tab:appD-examples} continued}} \\
+\toprule
+Model & Family & Source (Hebrew, translation) & Model's summary (Hebrew, translation) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r@{}}{\textit{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+DictaLM 2.0 & \textit{construct\_\allowbreak state\_\allowbreak confusion} & \heb{פסטיבל בכרמיאל}\newline ``a festival \underline{in} Karmiel'' & \heb{פסטיבל כרמיאל}\newline ``the \underline{Karmiel Festival}'' (the location becomes part of a new entity name) \\
+Gemma-3-12B & \textit{pronoun\_\allowbreak reference\_\allowbreak errors} & \heb{ווטס נשבר והודה בפשע הנתעב}\newline ``Watts broke down and confessed to the heinous crime'' & \heb{העובדה שנכשלה בבדיקת פוליגרף}\newline ``the fact that \underline{she} failed the polygraph'' (confession reattributed to a different, female person) \\
+gpt-oss-20B & \textit{verb\_\allowbreak template\_\allowbreak agency\_\allowbreak reversal} & \heb{שם התקבל בכבוד מלכים}\newline ``there he \underline{was received} with royal honors'' & \heb{כאשר הוא קיבל את מלך סלמאן}\newline ``when he \underline{received} King Salman'' (agency reversed) \\
+Ministral-3-14B-Instruct & \textit{directional\_\allowbreak preposition\_\allowbreak swap} & \heb{הזזת כוחות החיל מחזית הדרום לחזית הצפון}\newline ``moving the corps' forces \underline{from the southern to the northern} front'' & \heb{הצורך להעביר כוחות מצפון לדרום}\newline ``the need to move forces \underline{from north to south}'' \\
+Qwen3-32B-v1.0 & \textit{verb\_\allowbreak gender\_\allowbreak swap} & \heb{עלתה לארץ ישראל והתיישבה בתל אביב הקטנה}\newline ``\underline{she} immigrated to the Land of Israel and settled in `little Tel Aviv''' & \heb{עלה לארץ ישראל והתגוררה בתל אביב הקטנה}\newline ``\underline{he} immigrated \ldots\ and \underline{she} lived \ldots'' (inconsistent within one sentence) \\
+Qwen3.8-Flash & \textit{directional\_\allowbreak preposition\_\allowbreak swap} & \heb{להיגרע מהעיר לטובת הישות הפלשתינית העתידית}\newline ``to be detached \underline{from} the city in favour of the future Palestinian entity'' & \heb{להיגרע בעתיד לעיר ולעבור לשליטה פלשתינית}\newline ``to be detached in the future \underline{to} the city and pass to Palestinian control'' \\
+DeepSeek V4 Pro 0813 & \textit{hebrew\_\allowbreak root\_\allowbreak pattern\_\allowbreak confusion} & \heb{מכתב אהבה שהייתי לדודי}\newline ``a love letter that was to \underline{my beloved}'' (masc.\ term of endearment) & \heb{מכתב אהבה שהייתה לדודה}\newline ``a love letter that was to \underline{her aunt}'' (an unrelated kinship noun) \\
+GLM-4.7-Flash & \textit{construct\_\allowbreak state\_\allowbreak confusion} & \heb{עורך דינו של נביל}\newline ``Nabil's \underline{lawyer}'' & \heb{עורכו של נביל}\newline ``Nabil's \underline{editor}'' (the compound ``attorney'', literally ``arranger of law'', collapses when ``law'' drops out) \\
+Kimi K2.6 & \textit{noun\_\allowbreak gender\_\allowbreak swap} & \heb{ולא צוינו התאבדותו ומניעיה}\newline ``and \underline{his} suicide and its motives were not mentioned'' & \heb{ללא ציון התאבדותה ומניעיה}\newline ``without mentioning \underline{her} suicide and its motives'' (possessive suffix gender flipped) \\
+Qwen3-14B & \textit{number\_\allowbreak swap} & \heb{מיושנת 10-3 חודשים}\newline ``aged \underline{10--3} months'' & \heb{מיושנת 3-10 חודשים}\newline ``aged \underline{3--10} months'' (numeric range reversed) \\
+Claude Haiku 4.5 & \textit{pronoun\_\allowbreak reference\_\allowbreak errors} & \heb{ידיד משפחה שהקצה לי חדר}\newline ``a family friend who gave \underline{me} a room'' & \heb{ידיד משפחה שהקצה לה חדר}\newline ``a family friend who gave \underline{her} a room'' (first person reattributed to a third person) \\
+GPT-5.6-Luna & \textit{pronoun\_\allowbreak reference\_\allowbreak errors} & \heb{מספיק חלב בשביל יהודית ובשביל ילד חולה}\newline ``enough milk for Yehudit and for a sick child'' & \heb{חלב שחלקה אמו של התינוק עם ילדה}\newline ``milk that \underline{the baby's mother} shared with a girl'' (giver and receiver swapped) \\
+DictaLM 3.0 1.7B & \textit{morphological\_\allowbreak connective\_\allowbreak confusion} & \heb{זוכו ארבעה יהודים מהימין שהואשמו בהסתה}\newline ``four right-wing Jews \underline{who had been} accused of incitement were acquitted'' & \heb{זוכו ארבעה יהודים מהימין והואשמו בהסתה}\newline ``four right-wing Jews were acquitted \underline{and} accused of incitement'' (case 8 in Chapter~\ref{chapter:diagnosis}) \\
+\midrule
+DictaLM 2.0 & \textit{noun\_\allowbreak gender\_\allowbreak swap} & \heb{בן 6 ומאולף. בחג הזה הוא רוצה לזכות באימוץ מרגש}\newline ``\underline{he} is 6 [masc.] and trained; this holiday \underline{he} wants a moving adoption'' (a male dog) & \heb{עוזי, כלבה יפהפייה, מחפשת בית שיעניק לה אהבה}\newline ``Uzi, a beautiful \underline{female dog}, is looking for a home that will give \underline{her} love'' \\
+GPT-3.5-Turbo & \textit{hebrew\_\allowbreak root\_\allowbreak pattern\_\allowbreak confusion} & \heb{ישראל התחילה בהרעשה רגע אחרי הפסקת האש}\newline ``Israel began \underline{shelling} (root \heb{ר-ע-ש}) right after the ceasefire'' & \heb{ישראל מתרגשת להביע את נצחונה}\newline ``Israel is \underline{excited} (root \heb{ר-ג-ש}) to express its victory'' \\
+Qwen3-14B & \textit{verb\_\allowbreak template\_\allowbreak agency\_\allowbreak reversal} & \heb{פרגנתי לכל הזמרים שהיו שם, השמעתי להם את השירים שלהם}\newline ``I supported all the singers there; I \underline{played} them their songs'' (\emph{hif'il}, causative) & \heb{שפילמן פרגן עם הזמרים, שמע את השירים שלהם}\newline ``Shpilman supported the singers, \underline{heard} their songs'' (\emph{pa'al}; who acted on whom is reversed) \\
+\end{longtable}
+}
+
+\section{Status and pending work}
+\label{sec:appD-status}
+
+The catalogue is a living file. A 50-article round of Kimi K3 summaries on the error-prone pool has been generated and passed automatic quality checks, but has not yet been judged, so it is not included in the counts above. Re-judging the historical pool under the strict protocol, and having a human annotator verify a sample of all rounds, are the two most important pending steps (Chapter~\ref{chapter:conclusion}).
+
+\endgroup

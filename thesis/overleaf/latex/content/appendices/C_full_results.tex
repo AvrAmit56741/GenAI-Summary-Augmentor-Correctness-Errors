@@ -1,0 +1,165 @@
+% ============================================================
+% Appendix C: Full meta-evaluation results
+% Sources: paper/results/eval/meta_eval.json (all recomputed rows),
+%          paper/results/hf_results.json, docs/experiments.md (Exps. 7, 13),
+%          thesis/figures_src/ch06_ch07_figures.py (per-source AUC).
+% ============================================================
+
+This appendix gives the complete numbers behind Chapters~\ref{chapter:metaeval} and~\ref{chapter:stress}. All recomputed rows come from \texttt{paper/results/eval/meta\_eval.json}, produced by \texttt{analyze.py} with the protocol of Section~\ref{sec:ch6-protocol}: AUC and $\tau_b$ with 95\% percentile-bootstrap CIs over articles ($B{=}1{,}000$), and balanced accuracy with thresholds tuned on held-out article folds.
+
+\section{Results per Benchmark Part}
+\label{sec:appC-parts}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Injected} ($n{=}1{,}889$)} & \multicolumn{3}{c}{\textbf{Natural} ($n{=}2{,}135$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Metric} & AUC [95\% CI] & BAcc & $\tau_b$ & AUC [95\% CI] & BAcc & $\tau_b$ \\
+\midrule
+ROUGE-1 & 0.508 [0.48, 0.54] & 0.505 & 0.010 & 0.527 [0.50, 0.55] & 0.562 & 0.039 \\
+ROUGE-2 & 0.514 [0.48, 0.55] & 0.532 & 0.018 & 0.696 [0.67, 0.72] & 0.713 & 0.318 \\
+ROUGE-L & 0.505 [0.47, 0.54] & 0.530 & 0.007 & 0.504 [0.48, 0.53] & 0.547 & 0.006 \\
+BLEU & 0.495 [0.46, 0.53] & 0.499 & $-$0.008 & 0.501 [0.50, 0.50] & 0.497 & 0.015 \\
+chrF & 0.515 [0.48, 0.55] & 0.500 & 0.020 & 0.301 [0.28, 0.32] & 0.504 & $-$0.282 \\
+Token F1 & 0.502 [0.47, 0.54] & 0.514 & 0.003 & 0.571 [0.55, 0.59] & 0.585 & 0.101 \\
+BERTScore (heBERT) & 0.517 [0.48, 0.55] & 0.513 & 0.023 & 0.598 [0.57, 0.62] & 0.599 & 0.138 \\
+BERTScore (AlephBERT) & 0.547 [0.51, 0.58] & 0.541 & 0.063 & 0.678 [0.65, 0.70] & 0.631 & 0.252 \\
+ENFS & 0.652 [0.61, 0.69] & 0.605 & 0.208 & 0.739 [0.72, 0.76] & 0.745 & 0.400 \\
+SummaC-ZS & 0.645 [0.61, 0.68] & 0.593 & 0.194 & 0.710 [0.69, 0.73] & 0.642 & 0.296 \\
+FactCG & 0.534 [0.50, 0.57] & 0.505 & 0.045 & 0.893 [0.88, 0.91] & 0.825 & 0.555 \\
+FineSurE & 0.970 [0.96, 0.98] & 0.943 & 0.673 & 0.536 [0.53, 0.54] & 0.536 & 0.193 \\
+Jev & 0.988 [0.98, 0.99] & 0.946 & \textbf{0.688} & 0.942 [0.93, 0.95] & 0.868 & 0.630 \\
+\midrule
+\meh{} & \textbf{0.995 [0.99, 1.00]} & \textbf{0.980} & 0.663 & \textbf{0.995 [0.99, 1.00]} & \textbf{0.968} & \textbf{0.700} \\
+\bottomrule
+\end{tabular}
+\caption{Meta-evaluation per benchmark part. On Injected, \meh{} has the highest AUC and balanced accuracy but Jev has a slightly higher $\tau_b$ (0.688 vs.\ 0.663); the paired AUC test against Jev on Injected gives $p=0.017$ (Holm). Against every other baseline, on both parts, $p<0.001$.}
+\label{tab:appC-parts}
+\end{table}
+
+\section{Rank Correlation with Confidence Intervals}
+\label{sec:appC-tau}
+Table~\ref{tab:appC-tau} gives the results.
+
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lc@{\hspace{2em}}lc@{}}
+\toprule
+\textbf{Metric} & $\tau_b$ [95\% CI] & \textbf{Metric} & $\tau_b$ [95\% CI] \\
+\midrule
+\meh{} & \textbf{0.689 [0.68, 0.70]} & AlephBERT & $-$0.013 [$-$0.04, 0.02] \\
+Jev & 0.660 [0.65, 0.67] & BERTScore (heBERT) & $-$0.061 [$-$0.09, $-$0.03] \\
+ENFS & 0.265 [0.23, 0.30] & Token F1 & $-$0.071 [$-$0.10, $-$0.04] \\
+FineSurE & 0.212 [0.17, 0.25] & ROUGE-1 & $-$0.093 [$-$0.12, $-$0.06] \\
+SummaC-ZS & 0.125 [0.10, 0.16] & ROUGE-L & $-$0.094 [$-$0.12, $-$0.06] \\
+FactCG & 0.087 [0.05, 0.13] & BLEU & $-$0.105 [$-$0.14, $-$0.07] \\
+ROUGE-2 & 0.009 [$-$0.02, 0.05] & chrF & $-$0.209 [$-$0.23, $-$0.18] \\
+\bottomrule
+\end{tabular}
+\caption{Kendall's $\tau_b$ on the full benchmark ($n{=}4{,}024$). Negative values for overlap metrics are a pooling effect (Section~\ref{sec:ch7-simpson}).}
+\label{tab:appC-tau}
+\end{table}
+
+\paragraph{Earlier-run correlations.} Before the recomputation, an earlier evaluation run reported Kendall's $\tau$ without CIs: \meh{} 0.700, zero-shot GPT-4o-mini judge 0.599, mFACT-He 0.529, G-EVAL 0.242, ROUGE-1 0.139, BERTScore (heBERT) 0.016, SummaC 0.006. % src: acl_latex.tex Table 2 (original-run column)
+The judge, mFACT-He and G-EVAL rows have not been recomputed with the current protocol. The differences for ROUGE-1 and BERTScore are explained in Section~\ref{sec:ch7-simpson}. % TODO: recompute zero-shot judge, G-EVAL and mFACT-He with analyze.py
+
+\section{Results per Source}
+\label{sec:appC-source}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+\textbf{Source (Injected)} & \textbf{Pairs} & \textbf{Faithful} & \textbf{\meh{} AUC} & \textbf{Jev AUC} \\
+\midrule
+Israel Hayom (news) & 864 & 298 & 0.994 & 0.990 \\
+Wikipedia & 655 & 232 & 0.997 & 0.998 \\
+Weizmann Institute (science) & 199 & 51 & 0.984 & 0.952 \\
+Knesset (parliament) & 141 & 49 & 1.000 & 1.000 \\
+High Court of Justice & 30 & 9 & 0.989 & 1.000 \\
+\bottomrule
+\end{tabular}
+\caption{AUC per source within the Injected part, computed from \texttt{scores.csv}. The High Court subset is small (30 pairs), so its AUC is imprecise.}
+\label{tab:appC-source}
+\end{table}
+
+\section{Held-Out Test Split of the Binary Verifier}
+\label{sec:appC-heldout}
+Table~\ref{tab:appC-heldout} gives the results.
+
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Statistic} ($n{=}2{,}918$; 1,218 faithful, 1,700 unfaithful) & \textbf{Value [95\% CI]} \\
+\midrule
+Accuracy & 96.6\% \\
+Balanced accuracy & 96.7\% [96.1, 97.3] \\
+ROC AUC & 0.990 [0.987, 0.993] \\
+Kendall's $\tau_b$ & 0.684 [0.677, 0.689] \\
+\bottomrule
+\end{tabular}
+\caption{The binary verifier on its own article-grouped test split. Source: \texttt{paper/results/hf\_results.json}. Only 8 of these pairs also occur in the benchmark.}
+\label{tab:appC-heldout}
+\end{table}
+
+\section{Selective Prediction}
+\label{sec:appC-selective}
+Table~\ref{tab:appC-selective} gives the full numbers.
+
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Abstention band} & \textbf{Coverage} & \textbf{Accuracy (covered)} & \textbf{Abstained} & \textbf{Accuracy (abstained)} \\
+\midrule
+none & 100.00\% & 96.89\% & 0 & -- \\
+$\pm0.10$ & 99.75\% & 97.06\% & 10 & 30.0\% \\
+$\pm0.20$ & 99.43\% & 97.15\% & 23 & 52.2\% \\
+$\pm0.30$ & 98.91\% & 97.29\% & 44 & 61.4\% \\
+\bottomrule
+\end{tabular}
+\caption{Selective prediction on the full benchmark ($n{=}4{,}024$): the verifier abstains when its probability lies within the band around 0.5. Recomputed from \texttt{scores.csv} by \texttt{thesis/figures\_src/ch06\_ch07\_figures.py}; matches Experiment~7 in \texttt{docs/experiments.md}.}
+\label{tab:appC-selective}
+\end{table}
+
+\section{Detection by Edit Size}
+\label{sec:appC-editsize}
+Table~\ref{tab:appC-editsize} gives the full numbers.
+
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrcccccc@{}}
+\toprule
+\textbf{Similarity} & $n$ & \textbf{Words} & \textbf{\meh{}} & \textbf{FactCG} & \textbf{SummaC} & \textbf{ENFS} & \textbf{BERTSc.} & \textbf{ROUGE-2} \\
+\midrule
+0.80--0.90 & 74 & 36.5 & 1.00 & 0.50 & 0.84 & 0.92 & 0.55 & 1.00 \\
+0.90--0.95 & 445 & 24 & 1.00 & 0.53 & 0.76 & 0.92 & 0.73 & 0.97 \\
+0.95--0.98 & 514 & 15 & 1.00 & 0.56 & 0.85 & 0.79 & 0.61 & 0.94 \\
+$\geq$0.98 & 217 & 7 & 0.995 & 0.63 & 0.89 & 0.58 & 0.44 & 0.91 \\
+\bottomrule
+\end{tabular}}
+\caption{Paired detection (corrupted summary scored below its reference) by character similarity of the two summaries. ``Words'': median number of changed words. BERTScore uses heBERT. Source: \texttt{edit\_size\_bins.csv}; read with the faithful-rewrite control of Table~\ref{tab:ch7-control}.}
+\label{tab:appC-editsize}
+\end{table}
+
+\section{Multi-Label Detectors}
+\label{sec:appC-multilabel}
+
+The claim-to-claim detector (Setup~3) reaches micro-F1 0.787 (precision 0.674, recall 0.945) on 41,650 test claim pairs. % src: acl_latex.tex Sec. 7.3
+The released evaluation file also reports a false-alarm rate on unchanged claims, but it was computed from the empty ground-truth column and is not reported here.
+Per-family F1 for Setups~2 and~3 and test results for Setup~1 are not yet available (Section~\ref{sec:ch6-ml-results}). % TODO: add per-family table after the predict-only rerun of the Setup 2/3 checkpoints.

@@ -1,0 +1,301 @@
+% ============================================================
+% Chapter 6: MorphEvalHeb and Meta-Evaluation (RQ3)
+% Sources: paper/overleaf/latex/acl_latex.tex (Sec. 5-7, App. A),
+%          docs/finetune_setups_explained.md, docs/experiments.md,
+%          paper/results/hf_results.json, paper/results/eval/meta_eval.json,
+%          paper/results/eval/scores.csv,
+%          thesis/figures_src/ch06_ch07_figures.py (derived numbers).
+% ============================================================
+
+This chapter answers the third research question: \emph{how well does a Hebrew-native classifier detect unfaithful summaries, compared with existing metrics and LLM judges?} Chapter~\ref{chapter:augmentation} produced labeled contrastive data; here we train classifiers on it, describe the benchmark and the baselines, and compare all metrics under one statistical protocol. The answer is clear on this benchmark: \meh{} separates faithful from unfaithful Hebrew summaries with an AUC of 0.992, every peer-reviewed baseline stays at or below 0.68, and its probability is well calibrated. Chapter~\ref{chapter:stress} then asks where this result stops holding.
+
+\section{The MorphEvalHeb Classifiers}
+\label{sec:ch6-classifiers}
+
+\meh{} consists of three classifiers built on one encoder (Figure~\ref{fig:ch6-setups}). The \emph{binary verifier} decides whether a summary is faithful to its article, and its probability is the \meh{} score. Two \emph{multi-label detectors} name the error families present, either in a whole summary or in a single claim. Table~\ref{tab:ch6-setups} summarizes the four trained models (the claim-level detector exists in two variants); the full training arguments are in Appendix~\ref{appendix:hyperparams}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_model_setups.pdf}
+\caption{The three \meh{} classifiers. All fine-tune NeoDictaBERT on a sequence pair. The binary verifier (NLI-style detection) outputs the probability that a summary is faithful, which is the \meh{} score. The error-type detector predicts which of the 20 implemented error families a summary contains. Claim-to-claim error typing predicts which family turned an original claim into its corrupted version.}
+\label{fig:ch6-setups}
+\end{figure}
+
+\subsection{Shared encoder and input}
+\label{sec:ch6-encoder}
+
+All classifiers fine-tune \texttt{dicta-il/neodictabert}~\citep{BenDavid2025neodictabert}, a Hebrew encoder with 28 layers, hidden size 768, a 128k-token vocabulary and a context of 4,096 tokens (about 363M parameters). % src: HF config.json; acl_latex.tex Sec. 6.4
+The input is a sequence pair, \texttt{[CLS] premise [SEP] hypothesis [SEP]}, so every summary token can attend to every article token; this cross-encoder design is the standard one for trained fact checkers~\citep{kryscinskiFactCC2019,zha-etal-2023-alignscore,tang-etal-2024-minicheck}. When a pair exceeds the token budget, the longer text, almost always the article, is truncated first. The classification head reads the vector of the \texttt{[CLS]} token and passes it through a dense layer with a $\tanh$ activation and dropout to a linear output layer. The head is newly initialized, because the released checkpoint was trained only for masked-word prediction.
+
+All weights are fine-tuned; no layer is frozen. This follows the training scripts, which are adapted from the Hugging Face example scripts and fine-tune the whole model by default. The choice was not compared against training only the head or adding low-rank adapters, so it is a default rather than a tested design decision (Section~\ref{sec:ch6-ablations}).
+
+\subsection{Binary faithfulness verifier}
+\label{sec:ch6-binary}
+
+The verifier is framed as two-class natural language inference: the premise is the article, the hypothesis is the summary, and the labels are \emph{entailment} (faithful) and \emph{contradiction} (unfaithful). It is trained with cross-entropy on 18,238 pairs, validated on 2,239 and tested on 2,918, with a maximum length of 4,096 tokens, an effective batch size of 16 and a learning rate of $2\times10^{-5}$. % src: acl_latex.tex Sec. 6.1, 6.4; binaryclassifiers/traning_args.txt
+The checkpoint with the best validation F1 is kept. The \meh{} score of a summary is the softmax probability of the entailment class:
+\begin{equation}
+\mathrm{MEH}(A,S) = P(\text{faithful}\mid A,S) = \mathrm{softmax}\big(f_\theta(A,S)\big)_{\text{entailment}} .
+\end{equation}
+
+\subsection{Multi-label error detectors}
+\label{sec:ch6-multilabel}
+
+The detectors predict which error families a summary or claim contains. Each family has an independent sigmoid output, and a family is predicted when its probability is at least 0.5. The families are strongly imbalanced, so the scripts correct for imbalance in two ways at once: the binary cross-entropy weights each family's positive examples by the family's ratio of negative to positive training instances, and a weighted sampler draws examples with rare families more often. Using both corrections is likely to push the detectors toward predicting too many families; we return to this when reading the results (Section~\ref{sec:ch6-ml-results}).
+
+The detector was trained at three input granularities.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Setup 1, summary level}: the full article and the full summary (up to 4,096 tokens).
+\item \textbf{Setup 2, claim level}: the full article and one summary sentence (up to 3,072 tokens).
+\item \textbf{Setup 3, claim to claim}: an original reference claim paired with its corrupted version (up to 512 tokens). Each faithful example pairs a claim with itself.
+\end{itemize}
+Setup~3 needs a precise description. Its folder name in the code suggests retrieved article evidence, but its training data pairs the original claim with the corrupted claim and contains no article text. The model therefore sees the uncorrupted claim, so Setup~3 measures \emph{error typing}, naming the difference between two near-identical sentences, rather than reference-free detection.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Model} & \textbf{Premise} & \textbf{Hypothesis} & \textbf{Output} & \textbf{Loss} \\
+\midrule
+Binary verifier & article & summary & 2-class softmax & cross-entropy \\
+Setup 1 & article & summary & 20 sigmoids & weighted BCE + oversampling \\
+Setup 2 & article & one claim & 20 sigmoids & weighted BCE + oversampling \\
+Setup 3 & original claim & corrupted claim & 20 sigmoids & weighted BCE + oversampling \\
+\bottomrule
+\end{tabular}
+\caption{The four trained models. All fine-tune every weight of NeoDictaBERT with learning rate $2\times10^{-5}$. Token budgets are 4,096 (binary, Setup~1), 3,072 (Setup~2) and 512 (Setup~3). Full arguments are in Appendix~\ref{appendix:hyperparams}.}
+\label{tab:ch6-setups}
+\end{table}
+
+\section{The Benchmark}
+\label{sec:ch6-benchmark}
+
+The benchmark has 4,024 article--summary pairs in two parts that differ in where their errors come from and in text style (Table~\ref{tab:ch6-benchmark}). % src: acl_latex.tex Sec. 6.1
+
+\textbf{Injected} contains 1,889 pairs built from 303 long native-Hebrew MAFAT articles~\citep{mafat_dataset} (median 1,034 words) from five sources: Israel Hayom news, Wikipedia, Weizmann Institute science explainers, Knesset transcripts and High Court of Justice rulings. Its 639 faithful summaries are 209 reference summaries (77 written by annotators, 89 LLM drafts edited by an annotator, 43 LLM drafts left unchanged) and 430 faithful rewrites of them; its 1,250 unfaithful summaries carry injected errors from the pipeline of Chapter~\ref{chapter:augmentation}.
+
+\textbf{Natural} contains 2,135 pairs (1,077 faithful, 1,058 unfaithful) whose errors occur naturally. It follows the mFACT recipe~\citep{qiu2023detecting}: journalist-written XSum summaries are labeled faithful or hallucinated by an ensemble of four English faithfulness metrics, and the test split was translated into Hebrew with GPT-4o-mini. These summaries are short (median 16 words), and their labels are automatic rather than human.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Part} & \textbf{Pairs} & \textbf{Faithful} & \textbf{Unfaithful} & \textbf{Summary length} & \textbf{Label source} \\
+\midrule
+Injected & 1,889 & 639 & 1,250 & median 142 words & construction \\
+Natural & 2,135 & 1,077 & 1,058 & median 16 words & English metric ensemble \\
+\midrule
+All & 4,024 & 1,716 & 2,308 & & \\
+\bottomrule
+\end{tabular}
+\caption{Benchmark composition. Injected articles are native Hebrew; Natural articles and summaries were machine-translated from English. Neither part has human faithfulness labels.}
+\label{tab:ch6-benchmark}
+\end{table}
+
+\paragraph{Splits.} Articles are assigned to training, validation and test splits before augmentation, so all variants of one article fall into the same split. This matters because the variants of an article share most of their text: a split by summary would let the model see near-copies of its test items. % src: acl_latex.tex Sec. 6.1
+The verifier is trained on the training splits of both parts. Two caveats remain open. First, it has not yet been verified that every one of the 4,024 benchmark pairs is disjoint from the verifier's 18,238 training pairs. Second, the benchmark and the verifier's own held-out test split overlap in only 8 pairs, so they are two different evaluations. % src: hf_results.json (test_rows_matched_in_combined_csv = 8); acl_latex.tex % CHECK
+We therefore report both: the benchmark, on which every baseline was scored, and the held-out test split, whose disjointness from training is guaranteed by the article-grouped split.
+
+\paragraph{Labels.} All labels in this chapter are \emph{reference labels}: they follow from how the data was built (Injected) or from English metrics (Natural), not from human judgment. Chapter~\ref{chapter:stress} tests the metric on errors that real LLMs made.
+
+\section{Baselines}
+\label{sec:ch6-baselines}
+
+We compare \meh{} with baselines from seven families (Table~\ref{tab:ch6-baselines}). Where a method was built for English, we used the closest Hebrew-capable configuration. % src: acl_latex.tex Sec. 6.2
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Family} & \textbf{Metrics and configuration} \\
+\midrule
+Surface overlap & ROUGE-1/2/L~\citep{lin2004rouge}, BLEU~\citep{papineni2002bleu}, chrF~\citep{popovic2015chrf}, Token F1~\citep{honovich2022true}; summary against article \\
+Embedding similarity & BERTScore~\citep{zhang2020bertscore} with heBERT and AlephBERT~\citep{seker-etal-2022-alephbert} \\
+NLI & SummaC-ZS~\citep{DBLP:journals/corr/abs-2111-09525} with the multilingual mDeBERTa-v3 NLI model~\citep{laurer-etal-2022-deberta} \\
+Entity hallucination & ENFS~\citep{cao-etal-2022-hallucinated}: share of summary entities (DictaBERT-NER) absent from the article, negated \\
+Trained checkers & FactCG~\citep{lei-etal-2025-factcg}, the released English DeBERTa-v3-large checker applied to Hebrew; mFACT-He~\citep{qiu2023detecting}, NeoDictaBERT fine-tuned only on translated mFACT data \\
+LLM judges (GPT-4o-mini) & G-EVAL~\citep{liu-etal-2023-g}; a vanilla zero-shot judge; FineSurE~\citep{song-etal-2024-finesure}, fact-checking task only \\
+Decision model & Jev (\texttt{typesafe/jev-1.14}), an unpublished commercial model returning one calibrated probability (Appendix~\ref{appendix:jev}) \\
+\bottomrule
+\end{tabularx}
+\caption{Baselines, grouped by family. mFACT-He uses the same encoder as \meh{}, so it isolates the effect of the training data.}
+\label{tab:ch6-baselines}
+\end{table}
+
+Two baselines described in the paper draft have no results yet and are left out of the results tables rather than shown as empty rows: QAFactEval~\citep{fabbri-etal-2022-qafacteval}, whose Hebrew configuration was implemented but not run on the benchmark, and BARTScore~\citep{yuan2021bartscore}, which would use an English model and could serve only as a reference point. For three baselines, G-EVAL, the zero-shot judge and mFACT-He, only Kendall's $\tau$ from an earlier run is available; their AUC and balanced accuracy have not been recomputed with the protocol below. % src: acl_latex.tex Table 1, Table 4 (pending marks)
+
+FactCG deserves one mechanical note. Its SentencePiece tokenizer has no Hebrew vocabulary but falls back to small Unicode pieces instead of failing, so it runs on Hebrew with almost no unknown tokens (0.001\%, 5 of 758,941) while splitting Hebrew into 4.30 subword tokens per word, against 1.00--1.24 for NeoDictaBERT. % src: experiments.md Exp. 9
+The comparison is therefore valid in the sense that FactCG reads the whole input, and unfair only in the sense intended: it was never trained on Hebrew.
+
+\section{Evaluation Protocol}
+\label{sec:ch6-protocol}
+
+Each metric produces one score per pair, oriented so that higher means more faithful. We compare these scores with the binary reference labels using three statistics. % src: acl_latex.tex Sec. 6.3
+\begin{itemize}[leftmargin=*]
+\item \textbf{ROC AUC}: the probability that a random faithful summary scores above a random unfaithful one. It needs no threshold and is unaffected by the label imbalance, as recommended by \citet{honovich2022true}.
+\item \textbf{Balanced accuracy}: the mean of the true-positive and true-negative rates. Each metric's threshold is chosen to maximize balanced accuracy on four of five article-grouped folds and applied to the fifth, so no threshold is tuned on the data it is scored on. Plain accuracy would mislead: always answering ``unfaithful'' already reaches 57.4\% overall and 66.2\% on Injected.
+\item \textbf{Kendall's $\tau_b$}: rank correlation between score and label. Most pairs are tied in the binary label, so we use the tie-adjusted variant~\citep{deutsch-etal-2023-ties}.
+\end{itemize}
+
+Following \citet{deutsch-etal-2021-statistical}, 95\% confidence intervals come from a percentile bootstrap that resamples \emph{articles}, keeping all summaries of an article together ($B=1{,}000$). To test whether \meh{} outperforms a baseline we use a paired bootstrap on AUC, where both metrics are evaluated on the same resampled articles and the one-sided $p$-value is the share of resamples in which \meh{} is not higher. $p$-values are corrected for multiple comparisons with the Holm--Bonferroni procedure (Chapter~\ref{chapter:preliminaries}). The implementation is \texttt{paper/results/eval/analyze.py}.
+
+\section{Main Results}
+\label{sec:ch6-results}
+
+Table~\ref{tab:ch6-main} gives the main results and Figure~\ref{fig:ch6-auc} shows the AUCs with their confidence intervals. % src: meta_eval.json; acl_latex.tex Table 4
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{All} ($n{=}4{,}024$)} & \textbf{Injected} & \textbf{Natural} \\
+\cmidrule(lr){2-4}
+\textbf{Metric} & AUC [95\% CI] & BAcc & $\tau_b$ & AUC & AUC \\
+\midrule
+Majority class & 0.500 & 0.500 & -- & 0.500 & 0.500 \\
+\midrule
+ROUGE-1 & 0.434 [0.41, 0.46] & 0.522 & $-$0.093 & 0.508 & 0.527 \\
+ROUGE-2 & 0.506 [0.48, 0.53] & 0.579 & 0.009 & 0.514 & 0.696 \\
+ROUGE-L & 0.433 [0.41, 0.46] & 0.517 & $-$0.094 & 0.505 & 0.504 \\
+BLEU & 0.447 [0.43, 0.47] & 0.499 & $-$0.105 & 0.495 & 0.501 \\
+chrF & 0.350 [0.33, 0.37] & 0.497 & $-$0.209 & 0.515 & 0.301 \\
+Token F1 & 0.449 [0.43, 0.47] & 0.525 & $-$0.071 & 0.502 & 0.571 \\
+BERTScore (heBERT) & 0.456 [0.44, 0.48] & 0.533 & $-$0.061 & 0.517 & 0.598 \\
+BERTScore (AlephBERT) & 0.491 [0.47, 0.52] & 0.551 & $-$0.013 & 0.547 & 0.678 \\
+ENFS & 0.677 [0.65, 0.70] & 0.639 & 0.265 & 0.652 & 0.739 \\
+SummaC-ZS & 0.589 [0.57, 0.61] & 0.573 & 0.125 & 0.645 & 0.710 \\
+FactCG & 0.562 [0.54, 0.59] & 0.638 & 0.087 & 0.534 & 0.893 \\
+FineSurE & 0.614 [0.59, 0.63] & 0.683 & 0.212 & 0.970 & 0.536 \\
+Jev & 0.963 [0.96, 0.97] & 0.893 & 0.660 & 0.988 & 0.942 \\
+\midrule
+\textbf{\meh{}} & \textbf{0.992 [0.99, 1.00]} & \textbf{0.969} & \textbf{0.689} & \textbf{0.995} & \textbf{0.995} \\
+\bottomrule
+\end{tabular}
+\caption{Meta-evaluation on the benchmark. AUC and $\tau_b$ are threshold-free; balanced accuracy (BAcc) uses a threshold tuned on held-out article folds. Brackets give 95\% bootstrap CIs over articles. \meh{} outperforms every baseline ($p<0.001$, paired bootstrap on AUC, Holm-corrected; against Jev on the Injected part alone, $p=0.017$). Bold marks the best value in each column. Earlier-run $\tau$ for baselines not yet recomputed: zero-shot judge 0.599, mFACT-He 0.529, G-EVAL 0.242. Balanced accuracy per part is in Appendix~\ref{appendix:fullresults}.}
+\label{tab:ch6-main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_baseline_comparison.pdf}
+\caption{ROC AUC on the full benchmark ($n{=}4{,}024$), sorted, with 95\% bootstrap CIs over articles. \meh{} (highlighted) leads every baseline. The only one close to it is Jev (0.963), an unpublished commercial decision model; every peer-reviewed baseline is at or below 0.68.}
+\label{fig:ch6-auc}
+\end{figure}
+
+\paragraph{\meh{} is strong and equally strong on both parts.} It reaches an AUC of 0.992 (95\% CI 0.987--0.996), balanced accuracy 0.969 and $\tau_b$ 0.689, with an AUC of 0.995 on each part. Within Injected it is consistent across all five sources: AUC 0.994 on Israel Hayom ($n{=}864$), 0.997 on Wikipedia ($n{=}655$), 0.984 on Weizmann ($n{=}199$), 1.000 on Knesset ($n{=}141$) and 0.989 on the High Court rulings ($n{=}30$). % src: ch06_ch07_figures.py (per-source AUC from scores.csv)
+
+\paragraph{Surface and embedding metrics are at chance on Injected.} Their AUC there is 0.50--0.55. An injected morphological error changes one or two words and leaves almost every token in place, so overlap with the article barely moves. Several of these metrics fall \emph{below} 0.5 on the full benchmark, because a faithful rewrite changes more tokens than a corruption does; Chapter~\ref{chapter:stress} confirms this directly with a paired test. The overlap metrics do better on Natural (ROUGE-2 0.696), whose hallucinations add new content.
+
+\paragraph{The strongest established baseline is weak.} Among the peer-reviewed metrics, ENFS is the strongest overall (AUC 0.677), mostly on Natural, whose naturally occurring errors often introduce new entities. Among the LLM judges scored so far, the zero-shot GPT-4o-mini judge has the highest correlation ($\tau=0.599$, earlier run). A 363M-parameter encoder thus outperforms LLM judges many times its size.
+
+\paragraph{Two baselines fail on opposite halves.} FactCG reaches 0.893 on Natural but 0.534 on Injected; FineSurE reaches 0.970 on Injected but 0.536 on Natural (Figure~\ref{fig:ch6-parts}). The same benchmark thus breaks two different methods in opposite places, which is why per-part reporting is necessary. Section~\ref{sec:ch7-asymmetry} analyzes both failures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{ch06_part_auc.pdf}
+\caption{ROC AUC per benchmark part for selected metrics (Injected: solid; Natural: hatched). FactCG and FineSurE fail on opposite parts; \meh{} reaches 0.995 on both. Dashed line: chance. Data: \texttt{meta\_eval.json}.}
+\label{fig:ch6-parts}
+\end{figure}
+
+\paragraph{Jev is the closest competitor.} The commercial decision model Jev reaches 0.963 overall, 0.988 on Injected and 0.942 on Natural. \meh{} still outperforms it: the paired AUC difference is +0.029 overall (95\% CI 0.021--0.036), +0.007 on Injected (CI 0.000--0.015, $p=0.017$) and +0.053 on Natural. % src: docs/research_leads/jev_judge_pilot/README.md (re-analysis)
+Jev is not a peer-reviewed metric, so we treat it as an exploratory comparison point; Appendix~\ref{appendix:jev} gives its method and robustness checks.
+
+\paragraph{Held-out test split.} On its own article-grouped test split (2,918 pairs: 1,218 faithful, 1,700 unfaithful), the verifier reaches 96.6\% accuracy, balanced accuracy 96.7\% (95\% CI 96.1--97.3), AUC 0.990 (0.987--0.993) and $\tau_b$ 0.684 (0.677--0.689). % src: hf_results.json
+These values agree with the benchmark results, which reduces the concern that the benchmark numbers come from training overlap.
+
+\section{Multi-Label Error Detection}
+\label{sec:ch6-ml-results}
+
+The claim-to-claim detector (Setup~3) reaches a micro-averaged F1 of 0.787 on 41,650 test claim pairs, with precision 0.674 and recall 0.945. % src: acl_latex.tex Sec. 7.3
+Because it sees the uncorrupted claim, this is a measure of error typing, not of detection. The large gap between recall and precision fits the double imbalance correction described in Section~\ref{sec:ch6-multilabel}: weighting rare families in the loss and also oversampling them makes the model name extra families.
+
+Three results needed for a full picture are missing. Test results for the summary-level and claim-level detectors (Setups~1 and~2) are not in the released model repositories. Per-family F1 for Setup~3 could not be computed, because the released predictions file has an empty ground-truth column; the cause was a bug in the training script, which saved the test texts after the column holding the error families had been removed. The bug was fixed on 4 December 2026 for Setups~2 and~3, and per-family scores now need only a prediction-only rerun of the saved checkpoints. % src: docs/finetune_setups_explained.md Sec. 7 issue 5
+% TODO: rerun Setup 2/3 predictions and add per-family F1 (Appendix C).
+
+One indirect number is available. On the Injected part, scoring a summary by one minus the multi-label detector's largest family probability separates faithful from unfaithful summaries with an AUC of 0.844, well below the binary verifier's 0.995 on the same pairs. % src: experiments.md Exp. 3
+The binary verifier is therefore the right component to use as the metric, and the detectors are best read as diagnostic tools.
+
+\section{Calibration and Selective Prediction}
+\label{sec:ch6-calibration}
+
+AUC and balanced accuracy measure ranking and classification. A practitioner who wants to use the score as a risk estimate also needs the probability itself to be trustworthy. % src: experiments.md Exps. 4, 7; reproduced by ch06_ch07_figures.py
+
+\paragraph{Calibration.} Figure~\ref{fig:ch6-calib-both} summarizes both analyses of this section. On all 4,024 pairs, the Brier score is 0.0281 (an uninformative constant prediction of 0.5 scores 0.25) and the expected calibration error over 10 equal-width bins is 0.0256. The score is also very confident: 93.2\% of predictions fall outside $[0.01, 0.99]$. Figure~\ref{fig:ch6-calib} shows the reliability diagram; the middle bins hold only 3--16 pairs each, so their points are noisy, but the two end bins, which hold 98\% of the pairs, sit close to the diagonal.
+
+\paragraph{Selective prediction.} If the metric may abstain on pairs whose score is close to the 0.5 threshold and send them to a human, how much better is the rest? Abstaining within $\pm0.1$ of the threshold flags only 10 pairs (0.25\%), and their accuracy is 30\%, against 96.9\% overall; accuracy on the remaining pairs rises from 96.89\% to 97.06\%. Widening the band to $\pm0.3$ flags 44 pairs (1.1\%) with 61\% accuracy and raises accuracy on the rest to 97.29\% (Figure~\ref{fig:ch6-selective}). The pairs the model is unsure about are exactly where its errors concentrate, but they are few: most of its 3.1\% errors are confident.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{ch06_calibration.pdf}
+\caption{Reliability diagram (10 bins). Numbers give pairs per bin.}
+\label{fig:ch6-calib}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{ch06_selective.pdf}
+\caption{Accuracy on covered pairs as the abstention band around 0.5 widens.}
+\label{fig:ch6-selective}
+\end{subfigure}
+\caption{Calibration and selective prediction of the \meh{} score on the full benchmark ($n{=}4{,}024$). The probability is well calibrated (Brier 0.0281, ECE 0.0256), and abstaining on the few uncertain pairs removes a disproportionate share of errors.}
+\label{fig:ch6-calib-both}
+\end{figure}
+
+\section{Ablations and Rejected Alternatives}
+\label{sec:ch6-ablations}
+
+Several obvious variants were tried and did not help. We report them so that a reader does not need to try them again. % src: experiments.md Exps. 1, 2, 3, 11
+
+\paragraph{Fusion with an entity score (Exp.~1).} \meh{} and ENFS might catch different errors, morphological and entity-level. Combining their rank-normalized scores hurts instead (Table~\ref{tab:ch6-fusion}). Only 14 of the 1,250 Injected negatives contain entity errors alone, and \meh{} already catches 12 of them, so there is little for ENFS to add.
+
+\paragraph{Ensembling the two \meh{} models (Exp.~3).} Fusing the binary verifier with the multi-label detector's score lowers AUC on Injected from 0.995 to 0.976 (average of ranks) or 0.949 (minimum of ranks). We therefore report the two models separately.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Score} & \textbf{All} & \textbf{Injected} & \textbf{Natural} \\
+\midrule
+\meh{} alone & \textbf{0.992} & \textbf{0.995} & \textbf{0.995} \\
+ENFS alone & 0.677 & 0.652 & 0.739 \\
+Fusion, average of ranks & 0.920 & 0.970 & 0.904 \\
+Fusion, minimum of ranks & 0.875 & 0.938 & 0.858 \\
+\midrule
+Binary + multi-label, average of ranks & -- & 0.976 & -- \\
+Binary + multi-label, minimum of ranks & -- & 0.949 & -- \\
+Multi-label alone ($1-\max_k p_k$) & -- & 0.844 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Rejected score fusions (AUC). Any uniform combination with a much weaker signal lowers \meh{}'s AUC. The multi-label scores exist only for the Injected part.}
+\label{tab:ch6-fusion}
+\end{table}
+
+\paragraph{Contrastive training (Exp.~11).} Before spending GPU time on a contrastive objective, we checked whether faithful and unfaithful pairs already separate in the verifier's own embedding space. On a stratified sample of 1,200 pairs, a logistic regression on frozen, mean-pooled final-layer embeddings reaches an AUC of 0.983 (5-fold cross-validation), close to the full model's 0.992, with a silhouette score of 0.243 and a within-class versus between-class cosine gap of 0.151. Cross-entropy training already separates the classes, so a contrastive retrain is unlikely to help. Figure~\ref{fig:ch6-embed} shows the separation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\textwidth]{contrastive_embedding_tsne.png}
+  \caption{t-SNE of the \meh{} verifier's frozen final-layer embeddings (mean-pooled) for a stratified
+  sample of 1,200 benchmark pairs. Green: faithful; red: unfaithful. Circles are Injected pairs (labeled
+  MAFAT-Aug in the plot) and triangles are Natural pairs (mFACT-He). The classes form separate clusters in
+  both parts.}
+  \label{fig:ch6-embed}
+\end{figure}
+% src: docs/experiments.md Exp. 11
+
+\paragraph{Subword fragmentation (Exp.~2).} A natural hypothesis is that the classifier errs more on summaries that the tokenizer splits into many pieces. It does not: the correlation between fragmentation (1.275 subword tokens per word on average) and verifier error is $r=0.020$ ($p=0.20$), and error rates across fragmentation quartiles stay between 2.4\% and 3.4\%.
+
+\paragraph{Full fine-tuning versus training the head only.} This comparison was not run. Probing results in Chapter~\ref{chapter:internals} suggest that a head reading only the pretrained \texttt{[CLS]} vector would do poorly, but that a frozen encoder whose summary tokens are averaged might do well, so the question remains open. A four-way ablation (frozen encoder with a \texttt{[CLS]} head, frozen encoder with a mean-pooled head, low-rank adapters, full fine-tuning) would settle it.
+
+\section{Summary}
+\label{sec:ch6-summary}
+
+On the benchmark, \meh{} answers RQ3 positively. It separates faithful from unfaithful Hebrew summaries with an AUC of 0.992 and balanced accuracy of 0.969, is equally strong on native-Hebrew injected errors and on translated natural errors, holds up on its own held-out test split (AUC 0.990), and gives a well-calibrated probability. Overlap and embedding metrics are at or below chance, every peer-reviewed baseline stays at or below 0.68, and only an unpublished commercial model comes close. These results rest on reference labels and on a benchmark whose unfaithful summaries mostly carry several errors each. Chapter~\ref{chapter:stress} tests what happens when those conditions are removed.

@@ -1,0 +1,276 @@
+% ============================================================
+% Chapter 5: Morphology-Aware Data Augmentation (RQ2)
+% Sources: summary_augmentation/correctness_errors_augmentation_v2.py (workflow),
+%          summary_augmentation/utils.py (decomposition, combination, recomposition, filter),
+%          summary_augmentation/config.py, summary_augmentation/correctness_errors_prompts.py,
+%          paper/overleaf/latex/acl_latex.tex Secs. 4-5, docs/experiments.md Exp. 16,
+%          thesisdatasets/train_datasets/Correctness/data/benchmark/combined.csv
+%          (statistics via thesis/figures_src/ch05_dataset_figures.py).
+% ============================================================
+% Local helper: \codeid{name} typesets a code identifier in monospace and allows line breaks
+% after _ / - . (write the identifier raw, without backslash escapes). Defined once; harmless if repeated.
+\ExplSyntaxOn
+\ProvideDocumentCommand{\codeid}{m}
+  {
+    \texttt
+      {
+        \str_set:Nn \l_tmpa_str {#1}
+        \str_map_inline:Nn \l_tmpa_str
+          { \str_case:nnF {##1} { {_}{\_\allowbreak} {/}{/\allowbreak} {-}{-\allowbreak} {.}{.\allowbreak} } {##1} }
+      }
+  }
+\ExplSyntaxOff
+
+Training and testing a metric for the error families of Chapter~\ref{chapter:taxonomy} requires many unfaithful Hebrew summaries whose errors are known. Collecting real errors is too slow for this: Section~\ref{sec:ch4-persistence} found them in only 1--4\% of summaries from current models. This chapter describes how we generate them instead, by injecting controlled errors into faithful reference summaries. This answers the second research question: \emph{how can unfaithful Hebrew summaries with morphology-specific errors be generated at scale, with labels known by construction?}
+
+Figure~\ref{fig:ch5-pipeline} gives an overview. A reference summary is split into claims (Section~\ref{sec:ch5-decomposition}). Candidate edits are proposed for each claim by one of three mechanisms (Section~\ref{sec:ch5-edits}). The edits are combined into candidate unfaithful summaries, and a diversity filter keeps up to seven of them (Section~\ref{sec:ch5-combination}). Faithful rewrites are generated separately (Section~\ref{sec:ch5-positives}). The chapter ends with the quality of the labels (Section~\ref{sec:ch5-labels}) and statistics of the resulting data (Section~\ref{sec:ch5-stats}). Throughout, the description follows the code, and the constants are the ones the code uses. Where the code differs from what one might expect, or from what an earlier description said, we say so.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_augmentation_pipeline.pdf}
+  \caption{The augmentation pipeline: (1) claim decomposition of the reference summary; (2) mapping claims to error families with LLMs and DictaBERT-NER; (3) applying the edits to claims; (4) combining edits and recomposing unfaithful summaries; (5) filtering by transformation restrictions and near-duplicate similarity; (6) faithful rewrites by back-translation and paraphrasing.}
+  \label{fig:ch5-pipeline}
+\end{figure}
+
+% ------------------------------------------------------------
+\section{Source Corpus}
+\label{sec:ch5-corpus}
+
+We build on the MAFAT Hebrew summarization dataset~\citep{mafat_dataset}. It pairs native-Hebrew documents from five sources with Hebrew reference summaries. The sources are news (Israel Hayom), encyclopedic text (Wikipedia), science explainers (the Weizmann Institute), parliamentary transcripts (the Knesset) and High Court of Justice rulings. % src: acl_latex.tex Sec. 4.1
+The reference summaries are of two kinds. \emph{Gold} references were written by annotators. \emph{Silver} references were drafted by an LLM and then reviewed, and in most cases edited, by an annotator.
+
+The Injected part of our benchmark uses 303 MAFAT articles with a median length of 1,034 words. Their reference summaries have a median of 142 words. % src: combined.csv via ch05_dataset_figures.py
+Of the 209 reference summaries that appear as faithful pairs, 77 are gold, 89 are LLM drafts edited by an annotator, and 43 are LLM drafts left unchanged. % src: acl_latex.tex Sec. 5 (Datasets)
+The silver references matter for label quality: edits start from them, so an error already present in a silver reference is carried into every summary derived from it (Section~\ref{sec:ch5-labels}). Articles are assigned to training, validation and test splits before augmentation, so all summaries derived from one article fall into the same split. % src: acl_latex.tex Sec. 5 (Datasets)
+
+% ------------------------------------------------------------
+\section{Claim Decomposition}
+\label{sec:ch5-decomposition}
+
+Each reference summary $S$ is split into claims $c_1,\dots,c_n$, and all edits are proposed and applied per claim. The code supports two decomposition methods: an LLM prompt that splits a summary into atomic facts (Appendix~\ref{appendix:prompts}) and a rule that splits it into sentences. The configuration selects the sentence rule. % src: utils.py CLAIM_DECOMPOSITION_METHOD = SENTENCES; text_decomposition()
+A sentence boundary is any run of whitespace that follows a period, question mark or exclamation mark (the regular expression \verb|(?<=[.!?])\s+|). In this thesis a ``claim'' therefore means a sentence of the reference summary.
+
+Sentence-level claims have two practical advantages. First, they can be substituted back into the summary exactly, because each one is a substring of $S$; atomic facts written by an LLM are not. Second, they keep the context a Hebrew edit needs. Gender agreement, possessive suffixes and connectives all relate words inside one sentence, and an LLM-written atomic fact may normalize these away. The cost is that a long sentence can carry several facts and therefore several edits (Section~\ref{sec:ch5-combination}).
+
+% ------------------------------------------------------------
+\section{Three Edit Mechanisms}
+\label{sec:ch5-edits}
+
+Unlike earlier injection pipelines, whose operators edit entities, numbers and negation~\citep{kryscinskiFactCC2019,goyal-durrett-2021-annotating}, most of our operators act on Hebrew morphology. They produce summaries that stay grammatical but contradict the source. Candidate edits come from three mechanisms, depending on the family (Table~\ref{tab:ch4-implemented}).
+
+\paragraph{(i) LLM selection and rewriting (15 families).}
+For the 11 Hebrew families and four general families (negation, measure units, events and dates), an LLM works in two steps. % src: correctness_errors_augmentation_v2.py all_suitable_transformation_possible(), apply_factuality_transformation_on_claims()
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Selection.} The LLM receives the list of claims, the family names and their few-shot examples. It returns every claim to which at least one family applies, together with the span in the claim that the edit would change (Appendix~\ref{appendix:prompts}). All Hebrew families are requested in one call; each general family is requested in its own call, and the general-family calls run in parallel. Selection uses Gemini. % src: config.py choose_suitable_claim_model = MODEL_GEMINI
+  \item \textbf{Rewriting.} For each family, the selected claims and spans are sent to a second prompt with that family's few-shot examples and rules (Appendix~\ref{appendix:prompts}). The prompt asks for one changed word per family and a grammatical, fluent result. It also includes a \emph{mutual-exclusivity test}: an edit is accepted only if the original and the corrupted claim cannot both be true of the same situation. Rewriting uses Gemini for the root-pattern, idiom, connective, directional-preposition and construct-state families and GPT-4.1 for the others. % src: config.py HEBREW_ERROR_TYPE_TO_MODEL_MAPPING; llm_query_to_openai default gpt-4.1-2025-04-14 (temperature 0.1)
+\end{enumerate}
+The model returns each corrupted claim with the index of its original. The pipeline computes the word-level differences between the two and stores them, so that the edit can later be re-applied to a claim that already carries another edit (Section~\ref{sec:ch5-combination}). % src: compute_all_diffs(), apply_diffs()
+The paper describing this work reports that early runs used GPT-4o, and that the final configuration, from November 2025, uses GPT-4.1 and Gemini~2.5~Pro. % src: acl_latex.tex Sec. 4.2
+
+\paragraph{(ii) NER swaps (4 families).}
+For person, location, organization and title swaps, DictaBERT-NER~\citep{shmidman2023dictabert} (model \codeid{dicta-il/dictabert-ner}, minimum score 0.7) tags entities. % src: config.py ner_model, ner_min_score
+An entity found in a claim becomes an edit candidate. Its replacement is drawn from the entities of the same type in the \emph{source article}, excluding any that refer to the same entity. Two names count as the same entity if one contains the other, if their normalized Levenshtein similarity exceeds 0.8, or if they share a head noun and their modifiers are similar (above 0.7). % src: utils.py is_same_entity()
+Among the remaining candidates, the code draws one at random up to five times and accepts the first whose Levenshtein ratio to the original is below 0.57. If none qualifies, it takes the first candidate. % src: correctness_errors_augmentation_v2.py lines 318-331
+The replacement is substituted at word boundaries. Drawing replacements from the source makes the substitution plausible, because the name really occurs in the article, while ensuring that it contradicts the article. The similarity limit avoids replacing a name with a spelling variant of itself.
+
+\paragraph{(iii) The number rule (1 family).}
+Numbers in a claim are found with a regular expression and doubled: integers become $2x$ and decimals $2x$ rounded to two places. Thousands separators and any suffix attached to the number are kept. % src: correctness_errors_augmentation_v2.py lines 350-392; utils.py suitable_number_swap_transformation()
+Doubling always changes the value, and it keeps the number in a plausible range. It also makes the edit easy to detect for a model that compares numbers. Chapter~\ref{chapter:stress} examines whether the verifier exploits this.
+
+\paragraph{Discarding non-edits.}
+An edit that leaves a claim unchanged is discarded. If two families propose the same word in the same claim, the first proposal is dropped and the later ones are kept. % src: correctness_errors_augmentation_v2.py grouped_results filter
+The pipeline also contains a grammar-verification prompt (Appendix~\ref{appendix:prompts}) and a step that checks and repairs invalid words in candidate summaries. Neither is called in the workflow that built the benchmark: the verification function is never invoked, and the call to the word repairer is commented out. % src: config.py verification_model (unused); validate_and_fix_candidate_summaries call commented out in correctness_errors_augmentation_v2.py
+Grammaticality therefore rests on the rewriting prompt alone.
+
+% ------------------------------------------------------------
+\section{Combination and the Diversity Filter}
+\label{sec:ch5-combination}
+
+A reference summary usually admits many edits. The pipeline combines them into summaries that each contain many edits at once, and then keeps a diverse subset.
+
+\paragraph{How many edits per summary.}
+Let $T$ be the total number of candidate edits for a summary. Each unfaithful summary combines
+\begin{equation}
+  m = \min\bigl(T,\ \max(1, \lfloor \rho\, T \rfloor)\bigr)
+  \label{eq:ch5-num-errors}
+\end{equation}
+of them, where the corruption rate is $\rho = 0.9$. % src: utils.py control_claims_after_transformation(); PERCENTAGE_TRANSFORMATIONS_PERFORM_ON_NEGATIVE_SUMMARY = 90
+With $\rho = 0.9$, a summary with ten candidate edits receives nine. The resulting summaries are heavily corrupted: an unfaithful summary in the benchmark contains a median of seven distinct families (Section~\ref{sec:ch5-stats}). Chapter~\ref{chapter:stress} tests the verifier on summaries with a single error, a condition this design does not produce.
+
+\paragraph{Allocations.}
+The code enumerates \emph{allocations} of the $m$ edits to claims with a recursive generator over combinations, stopping after 20,000 allocations. Each allocation applies at most one edit per family to a claim. A restriction then removes \efam{sentence_negation} from any claim that also carries another family, because negating a claim that already has another edit can cancel or confuse it. % src: utils.py control_claims_after_transformation() max_results=20000; apply_transformation_restrictions()
+
+\paragraph{Recomposition.}
+For each allocation, the edited claims are substituted back into $S$. Each claim is located in the summary by fuzzy matching (\texttt{SequenceMatcher} ratio above 0.9). When a claim receives several edits, LLM edits are applied first, as diffs, and entity and number edits after them, as string replacements; for each family, the first proposed option is used. % src: utils.py recompose_transformed_summary()
+Each unfaithful summary $S'$ records the set $E'$ of families injected into it, and this set is its label for the multi-label detector (Chapter~\ref{chapter:metaeval}). Recomposition stops once more than 50 candidates have been built, so there are at most 51 candidates. % src: correctness_errors_augmentation_v2.py loop "if count > 50: break"
+
+\paragraph{Diversity filter.}
+Many candidates differ only slightly from each other. To avoid near-duplicates, we measure the surface overlap between two summaries as the larger of their word-unigram and word-bigram Jaccard similarities over whitespace tokens:
+\begin{equation}
+  o(a,b) = \max\bigl(J_1(a,b),\ J_2(a,b)\bigr), \qquad J_k(a,b) = \frac{|G_k(a)\cap G_k(b)|}{|G_k(a)\cup G_k(b)|},
+  \label{eq:ch5-overlap}
+\end{equation}
+where $G_k(x)$ is the set of word $k$-grams of $x$. The candidates are examined in generation order against a running threshold $\theta$, initialized to $\theta_0 = 0.85$. % src: utils.py filter_diverse_summaries(); MAXIMUM_ALLOWED_NEGATIVE_SUMMARIES_SIMILARITY_THRESHOLD = 0.85
+Before candidate $S'$ with family set $E'$ is tested, the threshold is raised:
+\begin{equation}
+  \theta \leftarrow \theta + 0.0013\,|E'|^{0.75}.
+  \label{eq:ch5-threshold}
+\end{equation}
+The increase is cumulative and is never reset. The allowance therefore grows both with the number of families a candidate injects and with the number of candidates already examined, so later candidates may be more similar to the reference. $S'$ is kept if $o(S',S) \le \theta$ and $o(S',S'') \le \theta$ for every candidate $S''$ kept so far. If no candidate passes, all candidates are kept unfiltered. Finally, the first seven kept candidates are returned. % src: utils.py filter_diverse_summaries(); workflow slice [:7]
+The configuration sets a maximum of ten final summaries, but the code returns at most seven; the benchmark follows the code. % src: config.py max_final_summaries = 10 vs. code slice of 7
+Algorithm~\ref{alg:ch5-negative} gives the whole procedure.
+
+\begin{algorithm}[t]
+\caption{Unfaithful-summary generation and diversity filtering, with the constants used in the code}
+\label{alg:ch5-negative}
+\begin{algorithmic}[1]
+\Require reference summary $S$, source article $A$; $\rho = 0.9$, $\theta_0 = 0.85$
+\State $c_1,\dots,c_n \gets \textsc{SplitSentences}(S)$ \Comment{split at sentence ends}
+\State $\mathcal{E} \gets \bigcup_{j} \textsc{ProposeEdits}(c_j, A)$ \Comment{LLM, NER or number rule, per family}
+\State discard edits that leave the claim unchanged
+\State $T \gets |\mathcal{E}|$;\quad $m \gets \min(T, \max(1, \lfloor \rho\, T \rfloor))$
+\State $\mathcal{A} \gets \textsc{EnumerateAllocations}(\mathcal{E}, m)$ \Comment{at most 20,000}
+\State remove negation from claims that carry another family
+\State $C \gets \langle\rangle$
+\For{each allocation $\alpha \in \mathcal{A}$}
+    \State $S' \gets \textsc{Recompose}(S, \alpha)$ \Comment{LLM diffs first, then replacements}
+    \State append $(S', E(\alpha))$ to $C$
+    \If{$|C| > 50$} \textbf{break} \EndIf
+\EndFor
+\State $\theta \gets \theta_0$;\quad $K \gets \langle\rangle$
+\For{each $(S', E') \in C$}
+    \State $\theta \gets \theta + 0.0013\,|E'|^{0.75}$ \Comment{cumulative, never reset}
+    \If{$o(S',S) \le \theta$ \textbf{and} $o(S',S'') \le \theta$ for all $(S'',\cdot) \in K$}
+        \State append $(S', E')$ to $K$
+    \EndIf
+\EndFor
+\If{$K$ is empty} $K \gets C$ \Comment{fallback: keep all candidates} \EndIf
+\State \Return the first $\min(7, |K|)$ elements of $K$ \Comment{grammar check and word repair are not called}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{What the filter does not do.}
+The filter measures surface overlap, not meaning, and it does not compare a candidate's family set with those of the kept candidates. Two kept summaries can therefore contain the same families on different claims. Because $\theta$ only grows, the order in which candidates are generated affects which are kept.
+
+% ------------------------------------------------------------
+\section{Faithful Rewrites}
+\label{sec:ch5-positives}
+
+If every faithful summary were an untouched reference and every unfaithful summary an edited one, a classifier could learn to detect editing instead of errors. To prevent this, we also generate \emph{faithful rewrites}. One GPT-4.1 call per reference summary returns two versions. The first is a back-translation (Hebrew $\rightarrow$ English $\rightarrow$ Hebrew); the second is a paraphrase with different sentence structure, synonyms and word order. % src: correctness_errors_llm_helper_functions.py back_translation_and_paraphrasing(); llm_query_to_openai default model
+The prompt (Appendix~\ref{appendix:prompts}) requires every name, number, date, negation and causal connective to be kept exactly. It also requires gender agreement, tense, definiteness and construct-state relations to be preserved, and it forbids adding or removing information or changing who did what to whom. The benchmark contains 430 faithful rewrites: 215 back-translations and 215 paraphrases. % src: combined.csv method column
+
+Faithful rewrites are labelled faithful by construction, but nothing checks them after generation. A rewrite can introduce exactly the kind of error the benchmark is meant to catch; for example, translation through English loses grammatical gender. Chapter~\ref{chapter:stress} and Appendix~\ref{appendix:translation} examine translation as a source of errors.
+
+% ------------------------------------------------------------
+\section{Labels and Their Quality}
+\label{sec:ch5-labels}
+
+Within the Injected part, labels follow from how the data was built: reference summaries and their faithful rewrites are labelled faithful, and edited summaries unfaithful. We call these \emph{reference labels}; no person labelled the pairs. They can be wrong in three ways:
+\begin{enumerate}[leftmargin=*]
+  \item an LLM edit does not actually change a fact, or changes a different one than its family says;
+  \item a faithful rewrite changes a fact;
+  \item a silver reference already contains an error, so a ``faithful'' pair is not faithful.
+\end{enumerate}
+
+\paragraph{Label-fidelity audit.}
+For the first kind of error, we checked whether an independent signal confirms the family each edit claims to be. We used a rule-based classifier of what changed between two sentences, built for another experiment, and applied it to each unfaithful summary and its reference. We restricted the check to the six families whose change has an unambiguous lexical signature: negation particles, digit strings, and gender changes realized as a suffix. % src: docs/experiments.md Exp. 16
+Table~\ref{tab:ch5-fidelity} gives the results. Overall, the independent signal agrees with the pipeline's family label for 84.8\% of 2,691 family occurrences, ranging from 71.0\% for \efam{noun_gender_swap} to 95.2\% for \efam{sentence_negation}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Label-fidelity audit: share of family occurrences in Injected unfaithful summaries for which an independent rule-based signal detects the claimed change. This is a lower bound on label correctness (see text). Rows are ordered by $n$.}
+\label{tab:ch5-fidelity}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Family} & $n$ & \textbf{Signal detected} \\
+\midrule
+\efam{noun_gender_swap}  & 300 & 71.0\% \\
+\efam{verb_gender_swap}  & 334 & 77.5\% \\
+\efam{entity_date_swap}  & 345 & 80.9\% \\
+\efam{measure_unit_swap} & 363 & 74.4\% \\
+\efam{sentence_negation} & 666 & 95.2\% \\
+\efam{number_swap}       & 683 & 91.7\% \\
+\midrule
+Overall & 2,691 & 84.8\% \\
+\bottomrule
+\end{tabular}
+% src: docs/experiments.md Exp. 16 result table
+\end{table}
+
+The 84.8\% is a lower bound on label correctness, not an error rate. A miss can mean that the edit was realized in a way the rule does not recognize, for instance a gender change made by choosing a different word rather than changing a suffix. It can also mean that the pair was excluded by the audit's strict one-to-one sentence matching. This would explain why the gender families have the most misses, since Hebrew gender is often expressed through word choice. The audit covers only 6 of the 20 generated families and cannot check whether an edit creates a contradiction rather than just a change. It says nothing about the second and third kinds of error. % src: docs/experiments.md Exp. 16 Conclusion
+The labels of the Natural part come from a different source, an ensemble of English metrics (Chapter~\ref{chapter:metaeval}), and have their own error rate.
+
+% ------------------------------------------------------------
+\section{Dataset Statistics}
+\label{sec:ch5-stats}
+
+Table~\ref{tab:ch5-stats} summarizes the benchmark. The Injected part is the output of this chapter's pipeline. The Natural part is described in Chapter~\ref{chapter:metaeval}: it contains short, English-translated summaries with naturally occurring errors, following the mFACT recipe~\citep{qiu2023detecting}. It is listed here for comparison. All 20 generated families occur in the Injected part. % src: combined.csv
+
+\begin{table}[t]
+\centering
+\small
+\caption{Benchmark statistics. Word counts are whitespace tokens. ``Families per unfaithful summary'' counts distinct families. Computed from \texttt{combined.csv} by \codeid{thesis/figures_src/ch05_dataset_figures.py}.}
+\label{tab:ch5-stats}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \textbf{Injected} & \textbf{Natural} \\
+\midrule
+Article--summary pairs & 1,889 & 2,135 \\
+\quad faithful & 639 & 1,077 \\
+\quad\quad reference summaries & 209 & -- \\
+\quad\quad back-translations / paraphrases & 215 / 215 & -- \\
+\quad unfaithful & 1,250 & 1,058 \\
+Distinct articles & 303 & 2,135 \\
+Median article length (words) & 1,034 & 231 \\
+Median reference summary length (words) & 142 & -- \\
+Median summary length, all pairs (words) & 147 & 16 \\
+Families per unfaithful summary: median (mean; range) & 7 (7.11; 1--15) & -- \\
+Error families present & 20 & -- \\
+Label source & construction & English metric ensemble \\
+\bottomrule
+\end{tabular}
+% src: combined.csv (part = Injected if source is set, else Natural); ch05_dataset_figures.py stdout
+\end{table}
+
+\paragraph{Sources.}
+Figure~\ref{fig:ch5-sources} breaks the Injected part down by MAFAT source. News (Israel Hayom, 864 pairs) and Wikipedia (655) make up most of it; the High Court contributes only 30 pairs. % src: combined.csv
+Every source has both faithful and unfaithful pairs, and the faithful pairs include both references and rewrites.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{ch05_source_composition.pdf}
+  \caption{Composition of the Injected part by MAFAT source: reference summaries, faithful rewrites and unfaithful (injected) summaries. Bagatz = High Court of Justice rulings.}
+  \label{fig:ch5-sources}
+\end{figure}
+
+\paragraph{Families.}
+Figure~\ref{fig:ch5-family-dist} counts the unfaithful summaries containing each family. Eighteen families occur in 280--838 of the 1,250 unfaithful summaries. The two exceptions, \efam{directional_preposition_swap} (45) and \efam{homographic_gender_errors} (28), need constructions that few references contain (Section~\ref{sec:ch4-implemented}). The figure orders families by frequency only; the frequencies reflect how often a family's trigger occurs in MAFAT summaries, not how important the family is. % src: combined.csv error_types
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{ch05_family_distribution.pdf}
+  \caption{Number of unfaithful Injected summaries that contain each error family ($n = 1{,}250$; a summary usually contains several families). Bars are shaded by group. The order is by frequency and does not imply any ranking of severity.}
+  \label{fig:ch5-family-dist}
+\end{figure}
+
+\paragraph{Families per summary.}
+Figure~\ref{fig:ch5-fams-per-neg} shows how many distinct families an unfaithful summary contains. The median is seven and the range one to fifteen; only 45 of 1,250 contain a single family. % src: combined.csv error_types
+This follows from $\rho = 0.9$ in Equation~\ref{eq:ch5-num-errors}. The benchmark therefore tests whether a metric notices that a summary is heavily corrupted, which is easier than noticing a single subtle error. Chapter~\ref{chapter:stress} measures the single-error case separately.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{ch05_families_per_negative.pdf}
+  \caption{Distribution of the number of distinct error families per unfaithful Injected summary ($n = 1{,}250$). Dashed line: median.}
+  \label{fig:ch5-fams-per-neg}
+\end{figure}
+
+\paragraph{Training splits.}
+The binary verifier is trained on 18,238 pairs and evaluated on 2,239 validation and 2,918 test pairs. The claim-to-claim detector (Setup~3) uses 65,510, 17,004 and 41,650 claims, respectively. % src: acl_latex.tex Sec. 5 (Datasets)
+Appendix~\ref{appendix:hyperparams} lists the data files used by each training setup.
+
+% ------------------------------------------------------------
+\section{Summary}
+\label{sec:ch5-summary}
+
+The pipeline turns a faithful Hebrew reference summary into up to seven unfaithful summaries, each labelled with the error families it contains, and two faithful rewrites. It splits the reference into sentences, proposes edits with LLM prompts for 15 families, NER for 4 and a doubling rule for numbers, combines 90\% of the candidate edits into each summary, and filters near-duplicates with a growing Jaccard threshold. Grammar is not verified after editing. An independent audit of 6 families confirms the claimed family for at least 84.8\% of occurrences. The resulting Injected part has 1,889 pairs from 303 long native-Hebrew articles. Its unfaithful summaries are heavily corrupted, with a median of seven families each, a property that Chapter~\ref{chapter:stress} returns to.

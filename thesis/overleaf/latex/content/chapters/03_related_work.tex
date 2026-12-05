@@ -1,0 +1,328 @@
+% ============================================================
+% Chapter 3: Related Work
+% Sources: paper/overleaf/latex/acl_latex.tex Section 2; docs/research_leads/README.md
+% Part 4 (68 papers read in full); docs/parsed_papers/docling/.
+% ============================================================
+
+\begingroup\emergencystretch=2em % local: avoid overfull lines from hyphenated compounds
+
+This chapter reviews six bodies of work that the thesis builds on: factual-consistency metrics
+(Section~\ref{sec:ch3-metrics}), synthetic error injection and error taxonomies
+(Section~\ref{sec:ch3-injection}), evaluation beyond English (Section~\ref{sec:ch3-multilingual}), Hebrew
+NLP resources (Section~\ref{sec:ch3-hebrew}), interpretability of factuality and hallucination
+(Section~\ref{sec:ch3-interp}), and tokenization for morphologically rich languages
+(Section~\ref{sec:ch3-tokenization}). Each section ends with the gap that this thesis addresses.
+Section~\ref{sec:ch3-gap} summarizes the gaps in one table.
+
+% ------------------------------------------------------------
+\section{Factual-Consistency Metrics}
+\label{sec:ch3-metrics}
+
+\paragraph{Overlap and embedding metrics.}
+The oldest automatic summary metrics measure surface overlap between a summary and a reference: ROUGE counts
+shared $n$-grams and longest common subsequences \citep{lin2004rouge}, BLEU measures $n$-gram precision
+\citep{papineni2002bleu}, and chrF compares character $n$-grams \citep{popovic2015chrf}. Embedding metrics
+replace exact matches with similarity between contextual embeddings, as in BERTScore \citep{zhang2020bertscore},
+or score a text by its likelihood under a sequence-to-sequence model, as in BARTScore \citep{yuan2021bartscore}.
+These metrics reward texts that look like the reference or the source. They were not designed to detect a
+contradiction hidden in an otherwise faithful sentence, and overlap correlates only weakly with human judgments
+of factual correctness \citep{kryscinski-etal-2019-neural}. Worse, the most abstractive and fluent outputs
+are often those most prone to factual errors \citep{falke-etal-2019-ranking}, so a metric that rewards fluency
+and overlap can prefer an unfaithful summary to a faithful paraphrase.
+
+\paragraph{NLI-based metrics.}
+NLI-based metrics score a summary by whether the source entails it. Applying a sentence-level NLI model to a
+whole document and summary fails because NLI models are trained on short premises; SummaC splits both texts
+into sentences, computes an entailment matrix, and aggregates it, either zero-shot (SummaC-ZS) or with a
+small learned convolution \citep{DBLP:journals/corr/abs-2111-09525}. AlignScore trains a single
+355M-parameter alignment function on many tasks unified as text-pair alignment and scores long documents by
+chunking them \citep{zha-etal-2023-alignscore}; its authors note that the approach ``only covers a single
+language, English.'' Both methods judge each summary sentence against the best-matching part of the
+source, an assumption that breaks when a summary sentence combines information from several article
+sentences (Chapter~\ref{chapter:stress}).
+
+\paragraph{QA-based metrics.}
+QA-based metrics generate questions from the summary, answer them from both the summary and the source, and
+compare the answers. Q$^2$ applies this idea to knowledge-grounded dialogue \citep{honovich2021}, and
+QAFactEval shows, through a component-by-component ablation, that a carefully configured QA pipeline
+outperforms earlier QA-based metrics on summarization \citep{fabbri-etal-2022-qafacteval}. QA-based
+metrics depend on extracting answer spans; in Hebrew, prefixes attached to words make span boundaries
+ambiguous \citep{cohen-etal-2025-heq}.
+
+\paragraph{Trained fact checkers.}
+A third family trains a classifier directly on (document, claim) pairs. FactCC injects rule-based errors,
+such as entity, number and negation swaps, into source sentences and trains a model to detect them
+\citep{kryscinskiFactCC2019}. FactKB adds factual knowledge to the checker \citep{feng-etal-2023-factkb};
+MiniCheck trains small checkers on synthetic claims that require reasoning over several sentences
+\citep{tang-etal-2024-minicheck}; FactCG generates multi-hop training data from document graphs
+\citep{lei-etal-2025-factcg}; and TrueTeacher labels real model-generated summaries with a large language
+model to obtain training data \citep{gekhman-etal-2023-trueteacher}. These checkers are compact and fast, and
+\meh{} belongs to this family. All of them, however, are trained on English data.
+
+\paragraph{LLM judges.}
+Large language models can be prompted to judge factual consistency directly. G-EVAL uses chain-of-thought
+prompting and a form-filling score \citep{liu-etal-2023-g}; FineSurE asks the model to label each summary
+sentence with a fine-grained error category and reports the share of error-free sentences
+\citep{song-etal-2024-finesure}; FActScore decomposes a text into atomic facts and verifies each against a
+knowledge source \citep{min-etal-2023-factscore}; and SelfCheckGPT checks consistency across sampled
+generations without a source \citep{manakul2023selfcheckgpt}. LLM judges are expensive and, as
+Section~\ref{sec:ch3-multilingual} shows, less reliable outside English. Their scores are also sensitive to
+how claims are decomposed \citep{wanner-etal-2024-closer,hu2025decomposition}.
+
+\paragraph{Benchmarks and robustness.}
+TRUE standardized the meta-evaluation of factual-consistency metrics across eleven datasets and recommended
+ROC AUC as the comparison statistic \citep{honovich2022true}. FRANK annotated summaries with a typology of
+factual errors \citep{pagnoni-etal-2021-understanding}, and \citet{tang-etal-2023-understanding} showed that
+detector performance depends strongly on which summarizers produced the errors. Recent work stresses metrics
+with meaning-preserving rewrites of long documents and finds that many metrics change their score when only
+the wording changes \citep{mujahid-etal-2026-stress}. FaithBench collects hallucinations made by modern LLMs
+in summaries \citep{bao2024faithbench}, and RAGTruth and FAVA annotate hallucinations at the span level
+\citep{niu-etal-2024-ragtruth,mishra2024fava}.
+
+\paragraph{Factuality in LLM agents.}
+LLMs increasingly operate as agents that retrieve, summarize and act on content in several steps. A recent
+survey finds that, unlike one-shot generation, agent hallucinations compound across steps, since each action
+conditions on earlier, already unfaithful intermediate outputs such as a summarized document or tool result
+\citep{lin2025agenthallucination}. A cheap, reliable source-based metric is therefore useful inside agent
+pipelines as well as for standalone summarization.
+
+\paragraph{Gap.}
+Nearly all factual-consistency metrics are developed and validated on English. None of them is designed for
+errors that change one morpheme while leaving the rest of the sentence intact, which is the dominant error
+pattern in Hebrew summaries (Chapter~\ref{chapter:taxonomy}).
+
+% ------------------------------------------------------------
+\section{Synthetic Error Injection and Error Taxonomies}
+\label{sec:ch3-injection}
+
+\paragraph{Injection pipelines.}
+Because human-labeled unfaithful summaries are scarce, most trained checkers learn from synthetic negatives:
+faithful texts that are deliberately corrupted. Early operators swap entities, numbers and pronouns, or
+insert negation \citep{kryscinskiFactCC2019}. CLIFF builds hard negatives for contrastive learning with
+similar operators and with masked-and-filled spans \citep{cao-wang-2021-cliff}. AMRFact parses a summary into
+an abstract meaning representation, perturbs the graph, and generates a text from the perturbed graph, which
+yields more diverse and more natural negatives \citep{qiu2024amrfact}. FAVA inserts typed hallucinations with
+an LLM to train a detector-and-editor model \citep{mishra2024fava}. Closest to this thesis, LLM-Oasis extracts
+claims from a text, falsifies one claim, and regenerates both an unfaithful text and a faithful paraphrase,
+so the model sees faithful rewording as well as corruption \citep{scire-etal-2026-truth}.
+
+\paragraph{Synthetic versus real errors.}
+Synthetic errors need not resemble the errors that real summarizers make. \citet{goyal-durrett-2021-annotating}
+annotated real model summaries and found that models trained on synthetic perturbations transfer poorly to
+real errors. TrueTeacher addresses this by labeling real model outputs instead of corrupting references
+\citep{gekhman-etal-2023-trueteacher}, and \citet{tang-etal-2023-understanding} show that error distributions
+shift as summarizers improve.
+
+\paragraph{Error taxonomies.}
+The intrinsic/extrinsic distinction of \citet{maynez-etal-2020-faithfulness} separates misrepresented source
+content from added content. FRANK refines this into semantic-frame errors (wrong predicate, entity,
+circumstance), discourse errors (wrong coreference or discourse link) and content-verifiability errors
+\citep{pagnoni-etal-2021-understanding}. FineSurE uses seven categories, including out-of-context, predicate,
+entity, circumstance, coreference and linking errors \citep{song-etal-2024-finesure}. These categories describe
+\emph{what} changed in English terms. None of them has a category for an error whose mechanism is
+morphological, such as a verb template that reverses agency, a single-letter clitic that reverses direction, or
+a broken construct-state compound.
+
+\paragraph{Gap.}
+Existing injection pipelines use operators that act on entities, numbers, negation and semantic graphs, and
+existing taxonomies contain no morphology-driven categories. No pipeline injects errors through morphological
+operators, and no taxonomy is derived from the errors that LLMs actually make in a morphologically rich
+language. Chapters~\ref{chapter:taxonomy} and~\ref{chapter:augmentation} address both.
+
+% ------------------------------------------------------------
+\section{Evaluation beyond English}
+\label{sec:ch3-multilingual}
+
+\paragraph{Transferring English supervision.}
+Most multilingual factual-consistency methods transfer English supervision to other languages. mFACE scores
+multilingual summarization data with a multilingual NLI model and uses the scores to filter and control
+training data \citep{aharoni-etal-2023-multilingual}. mFACT translates English factuality training data into
+target languages and trains classifiers on the translations; its authors also show that cross-lingual transfer
+can increase hallucination in lower-resource languages \citep{qiu2023detecting}. Multi-FAct extends FActScore
+to nine languages by translating the generated text into English before verification
+\citep{shafayat2024multifact}. STEMF trains multilingual faithfulness evaluators on self-generated synthetic
+data \citep{alfano-etal-2026-multilingual}. SEAHORSE collects human ratings of summaries in six languages for
+several quality dimensions, faithfulness among them \citep{clark-etal-2023-seahorse}.
+
+\paragraph{The cost of translation.}
+Translation introduces errors of its own and can erase distinctions that have no direct equivalent in the
+target language \citep{thellmann2026translation}. For Hebrew this matters directly: English verbs do not mark
+gender, and English has no construct state or attached clitics, so a translated summary can lose the very error
+a metric should detect. Chapter~\ref{chapter:stress} measures this effect: when Hebrew summaries with injected
+errors are machine-translated into English, a substantial share of injected negations disappear.
+% src: paper Appendix "Translation erasure" (19-27% of negations lost, whole-document MT)
+
+\paragraph{Detection and judging outside English.}
+% src: paper Section 2; Part 4 (mFAVA: Hebrew 16.81%, highest of 30)
+Hallucination detection degrades outside English. Across 30 languages and 11 open models,
+\citet{ul-islam-etal-2025-much} estimate the highest hallucination rate for Hebrew (16.81\%), and their
+detector recovers only about a third of Hebrew hallucinations. In Basque, factual consistency is the hardest
+criterion for both metrics and LLM judges \citep{barnes2025basse}. Multilingual LLM judges agree poorly across
+languages and worse for lower-resource ones \citep{fu-liu-2025-reliable,son2024mmeval}; open multilingual judges
+such as M-Prometheus are trained on synthetic multilingual data \citep{pombal2025mprometheus}; and a survey of
+LLM-as-judge studies in multilingual settings finds few that address lower-resource languages at all
+\citep{dogruoz2026llmjudge}. Shared tasks have begun to evaluate span-level hallucination detection in many
+languages \citep{vazquez-etal-2025-semeval}.
+
+\paragraph{Gap.}
+Multilingual factuality methods either translate, which can erase morphological errors, or rely on multilingual
+models trained mostly on English supervision. No method is trained on native text in a morphologically rich
+language with errors that reflect its morphology, and for Hebrew no meta-evaluation of factuality metrics and
+LLM judges exists.
+
+% ------------------------------------------------------------
+\section{Hebrew NLP Resources}
+\label{sec:ch3-hebrew}
+
+\paragraph{Morphological processing.}
+Hebrew NLP has long treated morphology as the central difficulty. Pre-neural work showed that morphological
+and syntactic disambiguation must be done jointly \citep{tsarfaty-2006-integrated}, and that parsing
+morphologically rich languages requires addressing segmentation ambiguity, morphological representation and
+lexical sparsity together \citep{tsarfaty2013parsing}. The ONLP suite implements joint morpho-syntactic
+parsing for Hebrew, motivated by the observation that early segmentation errors cannot be recovered later in a
+pipeline \citep{tsarfaty2019wrong}.
+
+\paragraph{Encoders.}
+AlephBERT introduced a large Hebrew BERT and a neural module that recovers morphological segments from its
+subword output \citep{seker-etal-2021-alephbert,seker-etal-2022-alephbert}. HeRo and LongHeRo provide
+RoBERTa-style Hebrew models, the latter with a longer context \citep{hay-etal-2023-hero}. DictaBERT added
+models fine-tuned for morphology, prefix segmentation and named-entity recognition \citep{shmidman2023dictabert};
+\meh{} uses its NER model for entity swaps (Chapter~\ref{chapter:augmentation}). NeoDictaBERT modernizes the
+architecture and extends the context window to 4,096 tokens \citep{BenDavid2025neodictabert}, which makes it
+possible to read a full article and summary together. HalleluBERT is a RoBERTa-style encoder with a
+Hebrew-specific byte-level tokenizer \citep{schmitt-2026-hallelubert}.
+
+\paragraph{Generators.}
+Hebrew generative models include multilingual sequence-to-sequence models \citep{eyal-etal-2022-multilingual},
+DictaLM~2.0 \citep{shmidman-etal-2024-dictalm}, and Dicta-LM~3.0, which continues pre-training of open
+models on Hebrew \citep{shmidman2026dictalm3}. Dicta-LM~3.0 evaluates summarization by pairwise preference
+from GPT-4o rather than by factual consistency. Public leaderboards track Hebrew LLM quality
+\citep{hebrew_llm_leaderboard}.
+
+\paragraph{Summarization and evaluation resources.}
+% src: Part 4 (HeQ: 30,147 questions; Beyond N-Grams: ROUGE-L -0.23)
+HeSum showed that Hebrew summaries are substantially more abstractive than English ones
+\citep{paz-argaman-etal-2024-hesum}. The MAFAT summarization dataset, the source of the articles in this
+thesis, pairs documents from five sources with Hebrew reference summaries \citep{mafat_dataset}. For high-fusional
+languages, including Hebrew, $n$-gram metrics correlate negatively with human judgments of coherence and
+completeness (ROUGE-L: $-0.23$ for coherence), while neural metrics correlate positively
+\citep{mondshine-etal-2025-beyond}. HeQ, a reading-comprehension benchmark of 30,147 questions, introduces a
+metric that tolerates prefix differences in answer spans \citep{cohen-etal-2025-heq}, and LCHAIM shows that
+long-context Hebrew NLI remains hard for LLMs \citep{malul-etal-2025-lchaim}.
+
+\paragraph{Grammar and agreement.}
+Hebrew minimal-pair benchmarks probe whether models prefer the grammatical member of a pair that differs in
+agreement: TafBERTa trains a small model on child-directed Hebrew \citep{gelboim-sulem-2025-tafberta}, and
+MultiBLiMP covers Hebrew among many languages \citep{jumelet-etal-2026-multiblimp}. The closest use of
+synthetic agreement errors is in translation quality estimation, where controlled gender and number errors
+are injected into Hebrew translations to train a quality-estimation model \citep{siani2026semisynthetic}.
+
+\paragraph{Gap.}
+Hebrew now has strong long-context encoders, Hebrew generators and summarization datasets. Agreement has been
+studied as grammaticality, and agreement-error injection as translation quality. No Hebrew resource evaluates
+whether a summary is factually consistent with its source, and no Hebrew training corpus for factual
+consistency exists.
+
+% ------------------------------------------------------------
+\section{Interpretability of Factuality and Hallucination}
+\label{sec:ch3-interp}
+
+\paragraph{Locating and tracing.}
+Causal tracing localizes factual recall in GPT-style models to middle-layer feed-forward modules acting on the
+last subject token \citep{meng2022rome}. Logit-lens tracking, refined by the tuned lens
+\citep{belrose2023tunedlens}, has been used to separate two causes of non-factual hallucination: knowledge
+that is never retrieved, and knowledge that is retrieved in some layer but loses to a competitor at the output
+\citep{yu2024mechanistic}. In multilingual models, the logit lens reveals an intermediate ``concept space''
+biased toward English token forms before the target-language form is promoted in the final layers
+\citep{wendler2024llamas}.
+
+\paragraph{Directions and steering.}
+Truthfulness and grammatical features can be represented as linear directions. Inference-time intervention
+finds ``truthful'' directions in attention heads and shifts activations along them during generation
+\citep{li2023iti}; adaptive activation steering uses several category-specific directions with per-token
+strength \citep{wang2025act}. For agreement specifically, \citet{ferrando2024circuits} find that Gemma~2B uses a
+language-independent ``subject number'' direction, shared by English and Spanish, and that injecting the
+English-derived direction flips the predicted verb number in Spanish.
+
+\paragraph{Decoding-time repairs.}
+DoLa contrasts early-layer and final-layer predictions at decoding time and improves factuality benchmarks
+without training \citep{chuang2024dola}. In summarization, beam search with larger beams produces more faithful
+summaries than sampling, and faithfulness-aware re-ranking improves them further \citep{wan2023faithfulness}.
+
+\paragraph{Gap.}
+Interpretability work on factuality studies English generators and treats unfaithfulness as one axis (truthful
+versus untruthful). Two questions remain open. First, nobody has examined what a fine-tuned faithfulness
+\emph{classifier} represents internally, or whether it uses the morphological evidence it encodes. Second,
+nobody has traced \emph{why} generators make morphology-driven errors in a morphologically rich language, or
+tested whether the repairs proposed for English factuality transfer to them. Chapters~\ref{chapter:internals}
+and~\ref{chapter:diagnosis} address these questions.
+
+% ------------------------------------------------------------
+\section{Tokenization and Morphology}
+\label{sec:ch3-tokenization}
+
+Subword tokenizers assume that meaningful units are contiguous substrings. This assumption fails for Hebrew in
+two ways: prefixes and suffixes fuse with stems, and roots interleave with templates. On Hebrew multi-tagging,
+assigning one tag per word piece of multilingual BERT dropped accuracy from 94.44\% (gold segmentation) to
+69.47\%, and informing each word piece of its morphological function recovered most of the gap
+\citep{klein2020life}. Pre-training a Hebrew BERT with morphology-driven tokenization improved named-entity
+recognition, part-of-speech tagging and parsing, with mixed results on question answering
+\citep{gueta-etal-2023-explicit}. SPLINTER rearranges Hebrew and Arabic words before tokenization so that root
+letters form contiguous units; it gives modest gains on encoder tasks but costs compression at every vocabulary
+size, and it was not evaluated on generation \citep{gazit2025splinter}. Compression matters because
+tokenizer compression correlates with downstream performance, most strongly for generation tasks and smaller
+models \citep{goldman2024unpacking}.
+
+\paragraph{Gap.}
+Tokenization studies for Hebrew measure tagging, parsing and question answering. None tests whether
+tokenization causes the factual errors that generators make in summaries, and none separates tokenization from
+other causes, such as frequency bias or context, on the model that actually made an error.
+Chapter~\ref{chapter:diagnosis} runs this test with token-ID splicing, which holds the surface text fixed while
+changing only the token boundaries.
+
+% ------------------------------------------------------------
+\section{Summary of the Research Gap}
+\label{sec:ch3-gap}
+
+Table~\ref{tab:ch3-gap} summarizes the properties of the main families of prior work against the
+requirements of a Hebrew factuality metric. The table groups methods by family; a mark describes the family as
+reported in the cited work.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{4.6cm}ccccc@{}}
+\toprule
+Family (examples) & \makecell{Source-\\grounded} & \makecell{Beyond\\English} & \makecell{Native\\Hebrew} & \makecell{Morphology-\\aware} & \makecell{Error\\types} \\
+\midrule
+Overlap / embedding metrics \citep{lin2004rouge,zhang2020bertscore} & $\sim$ & \checkmark & $\sim$ & $\times$ & $\times$ \\
+NLI / alignment metrics \citep{DBLP:journals/corr/abs-2111-09525,zha-etal-2023-alignscore} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+QA-based metrics \citep{fabbri-etal-2022-qafacteval} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+Trained checkers \citep{kryscinskiFactCC2019,tang-etal-2024-minicheck,lei-etal-2025-factcg} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+LLM judges \citep{liu-etal-2023-g,song-etal-2024-finesure} & \checkmark & $\sim$ & $\times$ & $\times$ & \checkmark \\
+Injection pipelines \citep{cao-wang-2021-cliff,qiu2024amrfact,scire-etal-2026-truth} & \checkmark & $\times$ & $\times$ & $\times$ & $\sim$ \\
+Multilingual metrics \citep{aharoni-etal-2023-multilingual,qiu2023detecting,alfano-etal-2026-multilingual} & \checkmark & \checkmark & $\times$ & $\times$ & $\times$ \\
+Hebrew agreement / QE resources \citep{gelboim-sulem-2025-tafberta,siani2026semisynthetic} & $\times$ & \checkmark & \checkmark & \checkmark & $\sim$ \\
+\midrule
+\textbf{\meh{} (this thesis)} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\caption{Prior work against the requirements of a Hebrew factuality metric. \emph{Source-grounded}: scores a
+summary against its source document. \emph{Beyond English}: designed or validated for other languages.
+\emph{Native Hebrew}: trained or evaluated on native (not translated) Hebrew text. \emph{Morphology-aware}:
+models or injects errors through morphological mechanisms. \emph{Error types}: outputs which kind of error
+occurred. \checkmark: yes; $\sim$: partly (e.g. overlap metrics can be computed against a source or in any
+language but do not model consistency; multilingual LLM judges exist but are less reliable outside English);
+$\times$: no.}
+\label{tab:ch3-gap}
+\end{table}
+
+Three gaps follow. First, no factual-consistency metric models Hebrew morphological error types, and no Hebrew
+training corpus for factual consistency exists; Chapters~\ref{chapter:taxonomy}--\ref{chapter:metaeval} build
+both and measure how existing metrics and LLM judges perform on Hebrew. Second, no work examines what a
+faithfulness classifier uses internally or where it fails on subtle single errors;
+Chapters~\ref{chapter:stress} and~\ref{chapter:internals} address this. Third, the causes of morphology-driven
+generation errors have not been traced inside the models that make them; Chapter~\ref{chapter:diagnosis}
+traces them and tests repairs matched to each cause.
+\endgroup

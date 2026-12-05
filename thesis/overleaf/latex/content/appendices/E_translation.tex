@@ -1,0 +1,102 @@
+% ============================================================
+% Appendix E: Translation experiments
+% Sources: docs/experiments.md (Exps. 15, 17, 17b),
+%          paper/results/eval/translation_experiments_summary.csv,
+%          paper/results/eval/translate_test_api_results.csv,
+%          paper/results/eval/translation_erasure_summary.csv,
+%          paper/results/eval/impossible_year.csv.
+% ============================================================
+
+This appendix documents the translation experiments summarized in Section~\ref{sec:ch7-translate}. They ask two questions: does translating Hebrew into English let an English faithfulness metric work (\emph{translate-then-check}), and does translation preserve the errors that the metric is supposed to find (\emph{erasure})?
+
+\section{Setup}
+\label{sec:appE-setup}
+
+\paragraph{Translate-then-check.} We drew a stratified sample of 250 benchmark pairs, 125 from each part. Each article and summary was translated as a whole document into English by two commercial models through AWS Bedrock, Claude Haiku 4.5 and Amazon Nova Micro, and scored with FactCG~\citep{lei-etal-2025-factcg}. \meh{} was scored on the original Hebrew. The Injected half of this sample contains no High Court rulings. The total API cost was about \$2. Script: \texttt{paper/results/eval/exp\_translation\_api.py}; raw data: \texttt{translate\_test\_api\_results.csv}.
+
+\paragraph{Erasure at the sentence level.} Every edited sentence of 1,192 Injected negatives (10,298 sentences) and its faithful version were translated sentence by sentence with the open model TranslateGemma-12B (\texttt{google/translategemma-12b-it}). An error counts as \emph{exactly erased} when the two English translations are identical and as \emph{nearly erased} when their chrF is at least 95. Script: \texttt{exp\_translation.py}.
+
+\paragraph{Erasure at the document level.} For a sample of 260 Injected pairs translated by both commercial models, each corrupted sentence was aligned to its translation, and an automatic check flagged injected negations that no longer appear in the English. One annotator read 49 flagged cases to estimate the precision of the check.
+
+\section{Translate-then-Check}
+\label{sec:appE-translate}
+Table~\ref{tab:appE-translate} gives the results.
+
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Scorer} & \textbf{All} ($n{=}250$) & \textbf{Injected} ($n{=}125$) & \textbf{Natural} ($n{=}125$) \\
+\midrule
+FactCG, Hebrew input & 0.58 [0.50, 0.65] & 0.53 [0.43, 0.63] & 0.77 [0.68, 0.85] \\
+FactCG, after Haiku 4.5 translation & 0.80 [0.75, 0.85] & 0.68 [0.58, 0.78] & 0.90 [0.84, 0.95] \\
+FactCG, after Nova Micro translation & 0.81 [0.76, 0.86] & 0.69 [0.59, 0.78] & 0.91 [0.85, 0.96] \\
+\midrule
+\meh{}, Hebrew input & \textbf{0.99 [0.97, 1.00]} & \textbf{0.99 [0.97, 1.00]} & \textbf{0.99 [0.97, 1.00]} \\
+\bottomrule
+\end{tabular}
+\caption{ROC AUC with 95\% bootstrap CIs for translate-then-check (Figure~\ref{fig:ch7-translate}). The Natural part was originally translated from English, so translating it back largely recovers the English source; the Injected column is the fair test of the approach. Source: \texttt{translation\_experiments\_summary.csv}, re-derived from the raw scores.}
+\label{tab:appE-translate}
+\end{table}
+
+\section{Erasure}
+\label{sec:appE-erasure}
+Table~\ref{tab:appE-negation} gives the results.
+
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+\textbf{Translation} & $n$ & \textbf{Negation lost} & \textbf{Flag precision} \\
+\midrule
+Claude Haiku 4.5, whole document & 208 & 27\% [22, 34] & 1.00 (20/20) \\
+Amazon Nova Micro, whole document & 206 & 19\% [15, 25] & 0.89 (17/19) \\
+TranslateGemma-12B, sentence by sentence & 212 & 37\% [31, 44] & -- \\
+\bottomrule
+\end{tabular}
+\caption{Share of injected negations that disappear in the English translation, on the same 260-pair sample. Precision comes from a manual reading of flagged cases. Source: \texttt{translation\_experiments\_summary.csv}.}
+\label{tab:appE-negation}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+\textbf{Injected family} & \textbf{Edited sentences} & \textbf{Exactly erased} & \textbf{Nearly erased (chrF $\geq$ 95)} \\
+\midrule
+\efam{verb_gender_swap} & 2,754 & 12.3\% & 21.6\% \\
+\efam{sentence_negation} & 5,728 & 11.8\% & 19.8\% \\
+\efam{pronoun_reference_errors} & 6,223 & 11.8\% & 18.4\% \\
+\efam{hebrew_root_pattern_confusion} & 6,950 & 10.7\% & 17.4\% \\
+\efam{noun_gender_swap} & 2,574 & 10.0\% & 17.8\% \\
+\efam{number_swap} & 6,095 & 8.1\% & 16.1\% \\
+\efam{entity_person_swap} & 4,882 & 5.6\% & 11.5\% \\
+\efam{entity_organization_swap} & 3,755 & 4.0\% & 11.5\% \\
+\efam{entity_title_swap} & 2,751 & 3.7\% & 10.2\% \\
+\efam{homographic_gender_errors} & 196 & 3.6\% & 7.1\% \\
+\midrule
+All edited sentences & 10,298 & 9.4\% & 16.9\% \\
+\bottomrule
+\end{tabular}}
+\caption{Sentence-level erasure with TranslateGemma-12B, by injected error family. A sentence can carry several families, so family counts sum to more than the number of sentences. Morphological families (gender, negation, pronoun, root pattern) are erased two to three times as often as entity swaps. Source: Experiment~15 in \texttt{docs/experiments.md}; independently re-run with identical output.}
+\label{tab:appE-family}
+\end{table}
+
+Table~\ref{tab:appE-family} shows that erasure is not uniform. The families that are specific to Hebrew morphology, such as verb gender, negation, pronoun reference and root pattern, are erased in 10--12\% of sentences, two to three times as often as entity swaps (4--6\%). English has no grammatical gender on verbs, so a translator that writes ``said'' for both \heb{אמר} (\textit{amar}, `said.\textsc{m}') and \heb{אמרה} (\textit{amra}, `said.\textsc{f}') cannot preserve a gender error. These are exactly the errors a Hebrew metric must check, and translation removes them before an English metric can see them.
+
+\section{A Retracted Finding: ``Repaired'' Years}
+\label{sec:appE-retracted}
+
+An earlier version of this analysis reported that the translators silently repaired impossible years (for example, a year in the future) in 44\% (Nova Micro) and 63\% (Haiku) of cases, using world knowledge. On closer inspection this does not hold, and we retract it. % src: experiments.md Exps. 17, 17b; impossible_year.csv
+\begin{itemize}[leftmargin=*]
+\item No saved script defined ``impossible''; the numbers came from an unrecorded analysis.
+\item A manual reading of 10 cases flagged by the underlying number check found 7 false alarms, where the translator had correctly rewritten a bare number into a conventional English form (for example, ``40'' as ``1940s'').
+\item A re-analysis of 208 sentences in 115 pairs found that 70.2\% of them come from one injection type that doubles a number. The translators mostly turned the impossible year into a different wrong year: Nova Micro recovered the true year in 0\% of 27 cases and Haiku in 10\% of 40, while a swap of the leading digit accounts for 60\% (Nova Micro) and 69\% (Haiku) of the analyzed items.
+\end{itemize}
+The negation and sentence-level erasure results above do not depend on this analysis.

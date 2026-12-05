@@ -1,0 +1,436 @@
+% ============================================================
+% Chapter 2: Preliminaries
+% Sources: paper/overleaf/latex/acl_latex.tex (Sections 1, 5, 6.3),
+% docs/experiments.md (Exps. 2, 5, 9, 12, 20, 21),
+% docs/research_leads/README.md (Parts 1-2, Part 4),
+% NeoDictaBERT config.json / modeling_neobert.py.
+% ============================================================
+
+\begingroup\emergencystretch=2em % local: avoid overfull lines from hyphenated compounds
+
+This chapter introduces the background that the rest of the thesis relies on. It is written for a reader
+who knows machine learning but not necessarily Hebrew linguistics or factual-consistency evaluation.
+Section~\ref{sec:ch2-morphology} describes the parts of Hebrew morphology that make small surface
+edits change facts. Section~\ref{sec:ch2-factuality} defines factual consistency for summaries.
+Section~\ref{sec:ch2-encoders} describes the encoder architecture and the classification set-ups used by
+\meh{}, including the natural language inference (NLI) formulation. Section~\ref{sec:ch2-stats} defines
+the statistics used to evaluate metrics, and Section~\ref{sec:ch2-interp} introduces the interpretability
+tools used in Chapters~\ref{chapter:internals} and~\ref{chapter:diagnosis}.
+
+% ------------------------------------------------------------
+\section{Hebrew Morphology for Factuality}
+\label{sec:ch2-morphology}
+
+Modern Hebrew is a Semitic language with rich derivational, inflectional and concatenative morphology.
+A single whitespace-delimited word often carries what English expresses with several words: a
+conjunction, a preposition, a definite article, a stem, and a possessive pronoun. Grammatical features
+such as gender, number and person are marked on verbs, nouns, adjectives and pronouns, and must agree
+across the sentence \citep{tsarfaty2013parsing,tsarfaty2019wrong}. This section introduces the five
+properties that matter most for this thesis. For each one, it shows how changing one or two letters can
+change a fact while leaving the sentence fluent and almost identical on the surface.
+
+Hebrew examples follow a four-line convention: the Hebrew script, a transliteration, a morpheme-by-morpheme
+gloss, and an English translation. Gloss abbreviations: \textsc{m}/\textsc{f} masculine/feminine,
+\textsc{s}/\textsc{p} singular/plural, \textsc{1}/\textsc{3} first/third person, \textsc{pst} past,
+\textsc{def} definite article, \textsc{cs} construct state, \textsc{rel} relativizer.
+
+\subsection{Roots and Templates}
+\label{sec:ch2-roots}
+
+Most Hebrew content words are built from a consonantal \emph{root}, usually three consonants that carry a
+core meaning, interleaved with a \emph{template} of vowels and affixes that carries grammatical and
+semantic information. Verbs use seven templates called \emph{binyanim} (singular \emph{binyan}); nouns and
+adjectives use patterns called \emph{mishkalim} (singular \emph{mishkal}). Table~\ref{tab:ch2-root}
+shows the root \heb{כ־ת־ב} (\textit{k-t-v}, ``write'') in several templates.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+Template & Hebrew & Transliteration & Gloss & Translation \\
+\midrule
+\textit{pa'al} (active) & \heb{כתב} & \textit{katav} & write.\textsc{pst.3ms} & ``he wrote'' \\
+\textit{nif'al} (passive) & \heb{נכתב} & \textit{nixtav} & be.written.\textsc{pst.3ms} & ``it was written'' \\
+\textit{hif'il} (causative) & \heb{הכתיב} & \textit{hixtiv} & dictate.\textsc{pst.3ms} & ``he dictated'' \\
+\textit{hitpa'el} (reciprocal) & \heb{התכתב} & \textit{hitkatev} & correspond.\textsc{pst.3ms} & ``he corresponded'' \\
+noun \textit{mishkal} & \heb{מכתב} & \textit{mixtav} & letter & ``a letter'' \\
+noun \textit{mishkal} & \heb{כתיבה} & \textit{ktiva} & writing & ``writing'' \\
+\bottomrule
+\end{tabular}
+\caption{One root, \heb{כ־ת־ב} (\textit{k-t-v}, ``write''), realized in different verb templates
+(\textit{binyanim}) and noun patterns (\textit{mishkalim}). The written forms differ by one or two
+letters; the meanings differ in voice, agency and part of speech.}
+\label{tab:ch2-root}
+\end{table}
+
+Two consequences matter for factuality. First, moving a verb from an active to a passive template reverses
+\emph{who did what}: \heb{חשף} (\textit{xasaf}, ``exposed'') and \heb{נחשף} (\textit{nexsaf}, ``was
+exposed'') differ by one prefix letter, yet a summary that uses the wrong one assigns the action to the
+wrong participant. Chapter~\ref{chapter:diagnosis} traces a real error of exactly this kind (case~7).
+Second, unrelated words can share a root and differ only in their template, so a model can produce a
+fluent word with the same consonants and a different meaning (\emph{root-pattern confusion}).
+
+\subsection{Agreement}
+\label{sec:ch2-agreement}
+
+Verbs agree with their subject in gender, number and person, and adjectives agree with their noun. Because
+gender is marked on the verb itself, the verb alone often tells the reader who acted:
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l@{}}
+\heb{השר אמר כי} & \heb{השרה אמרה כי} \\
+\textit{ha-sar amar ki} & \textit{ha-sara amra ki} \\
+\textsc{def}-minister.\textsc{m} say.\textsc{pst.3ms} that & \textsc{def}-minister.\textsc{f} say.\textsc{pst.3fs} that \\
+``the (male) minister said that'' & ``the (female) minister said that'' \\
+\end{tabular}
+\end{center}
+
+In a sentence that mentions two people of different genders, changing only the verb suffix (\heb{אמר}
+$\rightarrow$ \heb{אמרה}) re-attributes the statement to the other person. Errors of this kind
+(\efam{verb_gender_swap}, \efam{noun_gender_swap}) appear in real summaries from several models
+(Chapter~\ref{chapter:taxonomy}).
+
+\subsection{Proclitics and Suffixes}
+\label{sec:ch2-clitics}
+
+Seven frequent function words are written as single-letter prefixes attached to the next word: \heb{ו}
+(\textit{ve-}, ``and''), \heb{ב} (\textit{be-}, ``in''), \heb{ל} (\textit{le-}, ``to''), \heb{מ}
+(\textit{mi-}, ``from''), \heb{ש} (\textit{she-}, ``that/who''), \heb{ה} (\textit{ha-}, ``the''), and
+\heb{כ} (\textit{ke-}, ``as''). Several can stack: \heb{ובבית} (\textit{u-va-bayit}) is
+``and-in-the-house''. Possessive pronouns are attached as suffixes: \heb{התאבדותו}
+(\textit{hit'abdut-o}, ``his suicide'') versus \heb{התאבדותה} (\textit{hit'abdut-a}, ``her suicide'').
+
+Because these function words are single letters, one-letter substitutions change relations between events
+and entities. Two real errors from this project show the effect:
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.47\textwidth} p{0.47\textwidth}@{}}
+\toprule
+Source & Model summary \\
+\midrule
+\heb{שהואשמו בהסתה} & \heb{והואשמו בהסתה} \\
+\textit{she-hu'ashmu be-hasata} & \textit{ve-hu'ashmu be-hasata} \\
+\textsc{rel}-be.accused.\textsc{pst.3p} in-incitement & and-be.accused.\textsc{pst.3p} in-incitement \\
+``\dots{} who had been accused of incitement [were acquitted]'' & ``\dots{} [were acquitted] and accused of incitement'' \\
+\midrule
+\heb{מחזית הדרום לחזית הצפון} & \heb{מצפון לדרום} \\
+\textit{mi-xazit ha-darom le-xazit ha-tsafon} & \textit{mi-tsafon le-darom} \\
+from-front \textsc{def}-south to-front \textsc{def}-north & from-north to-south \\
+``from the southern front to the northern front'' & ``from north to south'' \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% src: paper Table 1 and Appendix table (DictaLM 3.0 1.7B-Instruct; Ministral-3-14B-Instruct)
+In the first pair (DictaLM~3.0, \efam{morphological_connective_confusion}), replacing the relativizer
+\heb{ש} with the conjunction \heb{ו} reverses the order of events: the accusation now follows the acquittal.
+In the second (Ministral-3-14B, \efam{directional_preposition_swap}), swapping the direction clitics
+\heb{מ} and \heb{ל} reverses the direction in which forces were moved.
+
+\subsection{The Construct State}
+\label{sec:ch2-smichut}
+
+Hebrew expresses many noun--noun relations with the construct state (\emph{smichut}): the first noun takes a
+bound form and the second noun follows it directly, as in \heb{עורך דין} (\textit{orex din},
+editor.\textsc{cs} law, ``lawyer''). The meaning of the compound is often not predictable from its parts.
+% src: paper Table 1 (GLM-4.7-Flash, construct_state_confusion)
+In a real error by GLM-4.7-Flash, the source's \heb{עורך דינו של נביל} (``Nabil's lawyer'') became
+\heb{עורכו של נביל} (``Nabil's editor''): when the second noun \heb{דין} (``law'') dropped out, the compound
+collapsed into its literal first part, and the profession changed.
+
+\subsection{Unvoweled Script and Ambiguity}
+\label{sec:ch2-ambiguity}
+
+Everyday Hebrew is written without vowel marks. Many letter strings therefore have several readings that
+only context resolves. The string \heb{ספר} can be read as \textit{sefer} (``book''), \textit{sapar}
+(``barber''), \textit{safar} (``counted''), or \textit{siper} (``told''). The same ambiguity applies to
+inflected forms: \heb{דודי} can be \textit{dodi} (``my beloved'') or \textit{dodi} (``my uncle'').
+% src: paper Table 1 (DeepSeek V4 Pro 0813, hebrew_root_pattern_confusion)
+In a real error by DeepSeek~V4~Pro, ``a love letter to \heb{דודי}'' (``my beloved'') became ``a love letter
+to \heb{דודה}'' (``[her] aunt''): one changed letter turned an endearment into a kinship term.
+Ambiguity also means that morphological analysis must be done in context \citep{tsarfaty-2006-integrated},
+and that the boundary between ``the same word'' and ``a different word'' is not visible from spelling alone.
+
+\subsection{Consequences for Subword Tokenization}
+\label{sec:ch2-tokenization}
+
+Neural language models split text into \emph{subword tokens} learned from frequency statistics (WordPiece,
+BPE or SentencePiece). These algorithms assume that meaningful units are contiguous substrings, which fails
+for root-and-template morphology, where the root letters are interleaved with the template
+\citep{gazit2025splinter}. On Hebrew multi-tagging with multilingual BERT, assigning one tag per word piece
+dropped accuracy to 69.47\% against 94.44\% for gold morphological segmentation
+\citep{klein2020life}, and pre-training a Hebrew BERT with morphology-driven tokenization improved
+morphological tasks \citep{gueta-etal-2023-explicit}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{ch02_tokenization.pdf}
+\caption{Subword tokens per whitespace-delimited Hebrew word. Red: the NeoDictaBERT tokenizer used by
+\meh{}, on named-entity spans and on the rest of the same summaries ($n{=}2{,}875$ summaries with at least
+one entity) and on all $4{,}024$ benchmark summaries. Gray: the English SentencePiece tokenizer of the
+cross-lingual baseline FactCG, on $300$ benchmark source articles. Named entities are almost always single
+tokens; fragmentation happens on inflected words, and an English tokenizer splits Hebrew far more.
+Sources: \texttt{docs/experiments.md}, Exps.~2, 5 and~9.}
+\label{fig:ch2-tokenization}
+\end{figure}
+
+Figure~\ref{fig:ch2-tokenization} shows how this plays out on the data used in this thesis.
+% src: experiments.md Exp. 2 (1.275), Exp. 5 (1.00 vs 1.24, n=2,875, Wilcoxon p<0.001), Exp. 9 (4.30)
+The Hebrew-native NeoDictaBERT tokenizer produces 1.275 subword tokens per word on average across all
+benchmark summaries. Named entities, mostly transliterated proper nouns, are almost always a single token
+(1.00 per word), while the surrounding inflected words are split more (1.24 per word; Wilcoxon $p<0.001$).
+An English tokenizer that has almost no Hebrew vocabulary, such as the SentencePiece tokenizer of the
+FactCG checker \citep{lei-etal-2025-factcg}, splits Hebrew into 4.30 pieces per word. The morphological
+material that carries agreement, prefixes and suffixes is therefore exactly the material that tokenizers
+fragment. Whether this fragmentation causes generation errors is a question Chapter~\ref{chapter:diagnosis}
+tests directly.
+
+% ------------------------------------------------------------
+\section{Summarization and Factual Consistency}
+\label{sec:ch2-factuality}
+
+An abstractive summarizer receives a source document $A$ (in this thesis, a Hebrew article) and produces a
+shorter text $S$ that rewrites its content. A summary is \emph{factually consistent} (or \emph{faithful})
+with its source if every claim in $S$ is supported by $A$. Following \citet{maynez-etal-2020-faithfulness},
+unsupported content is either \emph{intrinsic}, when it misrepresents information that is in the source
+(for example, swapping who did what), or \emph{extrinsic}, when it adds information that is not in the
+source. Faithfulness is distinct from \emph{factuality} with respect to world knowledge: an added fact can
+be true in the world and still be unfaithful to the source. This thesis evaluates faithfulness to the
+source. Almost all morphology-driven errors studied here are intrinsic: the summary keeps the entities and
+events of the source but changes a relation between them.
+
+Human evaluations find that a large share of outputs from strong abstractive summarizers contain content
+unsupported by the source \citep{maynez-etal-2020-faithfulness}, and that overlap metrics correlate only
+weakly with human judgments of factual correctness \citep{kryscinski-etal-2019-neural,falke-etal-2019-ranking}.
+Factual consistency is therefore usually evaluated by a separate metric.
+
+\paragraph{Reference-based and source-based evaluation.}
+Metrics such as ROUGE \citep{lin2004rouge}, BLEU \citep{papineni2002bleu}, chrF \citep{popovic2015chrf}
+and BERTScore \citep{zhang2020bertscore} compare a summary with a reference text. A \emph{source-based}
+factual-consistency metric is instead a function
+\begin{equation}
+  f(A, S) \in [0, 1],
+  \label{eq:ch2-metric}
+\end{equation}
+where higher values mean the summary is more likely to be faithful to the article. \meh{} is a metric of
+this kind: its score is the probability, predicted by a classifier, that $S$ is faithful to $A$
+(Chapter~\ref{chapter:metaeval}). Because a metric of this form needs no human reference, it can also be
+applied to intermediate summaries produced inside LLM agents, where unfaithful content propagates into
+later steps \citep{lin2025agenthallucination}.
+
+\paragraph{Why surface metrics fail on morphology.}
+% src: paper Section 1 ("because" -> "so that" example)
+A morphological error changes one or two letters, so surface overlap stays high. In an example from the
+benchmark, replacing ``because'' with ``so that'' reverses a causal relation, yet ROUGE-1~F1 stays at
+about 0.94 and BERTScore~F1 at about 0.96 against the source sentence. Section~\ref{sec:ch2-stats}
+explains how this thesis measures whether a metric separates faithful from unfaithful summaries;
+Chapter~\ref{chapter:metaeval} shows that surface and embedding metrics are close to chance on this task.
+
+% ------------------------------------------------------------
+\section{Encoders, Cross-Encoders and NeoDictaBERT}
+\label{sec:ch2-encoders}
+
+\subsection{Transformer Encoders}
+
+A transformer \emph{encoder} maps a sequence of tokens to a sequence of contextual vectors, one per token,
+using self-attention in which every token can attend to every other token. BERT-style encoders are
+pre-trained with \emph{masked language modeling}: a fraction of input tokens is hidden and the model learns
+to predict them from context. After pre-training, an encoder is adapted to a task by adding a small output
+layer, the \emph{classification head}, and fine-tuning on labeled examples.
+
+\meh{} is built on NeoDictaBERT \citep{BenDavid2025neodictabert}, a Hebrew encoder from the DICTA group.
+% src: NeoDictaBERT paper (docs/parsed_papers) and config.json in the HF cache
+It follows the NeoBERT architecture: 28 transformer layers with hidden size 768 and a vocabulary of
+128{,}000 subword tokens, about 363 million parameters in total. It was pre-trained only with masked
+language modeling, without the next-sentence prediction task of the original BERT, first with a
+1{,}024-token window and then with a 4{,}096-token window. The long window matters here: a typical
+benchmark article has a median of 1{,}034 words (Chapter~\ref{chapter:augmentation}), which fits, together
+with its summary, into 4{,}096 tokens. % src: paper Section 6.1 (median article length)
+Earlier Hebrew encoders such as AlephBERT \citep{seker-etal-2022-alephbert} and DictaBERT
+\citep{shmidman2023dictabert} have a 512-token window and could not read a full article.
+
+\subsection{Cross-Encoders and the NLI Formulation}
+\label{sec:ch2-nli}
+
+A \emph{cross-encoder} reads two texts together as one input sequence,
+\[
+  \texttt{[CLS]}\;\; \text{premise} \;\; \texttt{[SEP]} \;\; \text{hypothesis} \;\; \texttt{[SEP]},
+\]
+so self-attention can compare every token of one text with every token of the other. This is the standard
+architecture for \emph{natural language inference} (NLI), the task of deciding whether a \emph{premise}
+entails or contradicts a \emph{hypothesis} \citep{conneau2018xnli,nie-etal-2020-adversarial}. Factual
+consistency can be cast as NLI with the article as premise and the summary as hypothesis: a faithful
+summary is entailed by its article, and an unfaithful one is not
+\citep{DBLP:journals/corr/abs-2111-09525,honovich2022true}. \meh{}'s main classifier, the \emph{binary
+verifier}, uses this formulation with two labels: entailment (faithful) and contradiction (unfaithful).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{ch02_crossencoder.pdf}
+\caption{The cross-encoder used by all \meh{} classifiers. The article and the summary (or a single claim)
+are read together by NeoDictaBERT. The vector at the \texttt{[CLS]} position passes through a small head
+(dropout, a $768\times768$ dense layer with $\tanh$, dropout, and a linear output layer). The binary
+verifier uses two outputs with a softmax; the multi-label detector uses one sigmoid output per error
+family. Source: NeoDictaBERT \texttt{modeling\_neobert.py}.}
+\label{fig:ch2-crossencoder}
+\end{figure}
+
+Figure~\ref{fig:ch2-crossencoder} shows the architecture. The classification head reads only the vector
+at the \texttt{[CLS]} position of the last layer, so during fine-tuning the encoder must learn to collect
+the evidence of a contradiction, which sits on the tokens of the edited word, into that single vector.
+Chapter~\ref{chapter:internals} examines where in the network this happens.
+
+\subsection{Classification Objectives}
+\label{sec:ch2-objectives}
+
+For the binary verifier with logits $z \in \mathbb{R}^2$ and label $y\in\{0,1\}$, training minimizes the
+cross-entropy loss
+\begin{equation}
+  \mathcal{L}_{\mathrm{CE}} = -\log \frac{\exp(z_y)}{\exp(z_0) + \exp(z_1)},
+\end{equation}
+and the \meh{} score of a summary is the softmax probability of the faithful class. The multi-label detector
+predicts a set of error families instead of a single class. It has one logit $z_k$ per family $k$ and
+treats each family as an independent yes/no decision. With $y_k \in \{0,1\}$, $\sigma$ the logistic
+function and a per-family weight $w_k$, the weighted binary cross-entropy is
+\begin{equation}
+  \mathcal{L}_{\mathrm{BCE}} = -\sum_{k} \Bigl[ w_k\, y_k \log \sigma(z_k) + (1-y_k)\log\bigl(1-\sigma(z_k)\bigr) \Bigr].
+  \label{eq:ch2-bce}
+\end{equation}
+Setting $w_k$ to the ratio of negative to positive training examples of family $k$ raises the cost of
+missing a rare family. In all \meh{} classifiers, every weight of the encoder and the head is updated
+during fine-tuning (full fine-tuning); Chapter~\ref{chapter:metaeval} gives the hyperparameters.
+
+% ------------------------------------------------------------
+\section{Statistics for Evaluating Metrics}
+\label{sec:ch2-stats}
+
+Evaluating a metric is called \emph{meta-evaluation}: the metric's scores are compared with reference
+labels. In this thesis the reference labels are binary (faithful or unfaithful), and they come from how
+the data was constructed rather than from human annotators (Chapter~\ref{chapter:augmentation}). This
+section defines the statistics used throughout; the protocol follows the paper this thesis extends.
+
+\paragraph{ROC AUC.}
+For a metric $f$, the area under the receiver operating characteristic curve is the probability that a
+randomly chosen faithful summary receives a higher score than a randomly chosen unfaithful one, with ties
+counted as one half:
+\begin{equation}
+  \mathrm{AUC} = \Pr\bigl[f(A, S^{+}) > f(A', S^{-})\bigr] + \tfrac{1}{2}\Pr\bigl[f(A, S^{+}) = f(A', S^{-})\bigr].
+\end{equation}
+An AUC of 0.5 is chance and 1.0 is perfect separation. AUC needs no decision threshold and is not affected
+by the ratio of faithful to unfaithful examples, which is why \citet{honovich2022true} recommend it for
+comparing factual-consistency metrics. A score below 0.5 means the metric systematically ranks unfaithful
+summaries above faithful ones.
+
+\paragraph{Balanced accuracy.}
+To turn a continuous score into a decision, a threshold $t$ is needed. Balanced accuracy is the mean of the
+true-positive rate and the true-negative rate,
+\begin{equation}
+  \mathrm{BAcc} = \tfrac{1}{2}\left( \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}} + \frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}} \right),
+\end{equation}
+so a constant prediction scores 0.5 regardless of class balance \citep{DBLP:journals/corr/abs-2111-09525}.
+Choosing $t$ on the test data itself inflates the result. This thesis therefore tunes the threshold of every
+metric the same way: data are split into five folds grouped by article, $t$ is chosen to maximize balanced
+accuracy on four folds, and it is applied to the fifth. % src: paper Section 6.3
+
+\paragraph{Kendall's $\tau_b$.}
+Correlation between metric scores and labels is the traditional meta-evaluation statistic. Kendall's
+$\tau$ counts concordant pairs $n_c$ (the pair with the higher label also has the higher score) and
+discordant pairs $n_d$. With binary labels most pairs are tied in the label, so the tie-adjusted variant
+is used \citep{deutsch-etal-2023-ties}:
+\begin{equation}
+  \tau_b = \frac{n_c - n_d}{\sqrt{(n_0 - n_1)(n_0 - n_2)}},
+\end{equation}
+where $n_0 = n(n-1)/2$ is the number of pairs, and $n_1$ and $n_2$ are the numbers of pairs tied in the
+label and in the score, respectively.
+
+\paragraph{Bootstrap confidence intervals over articles.}
+Summaries of the same article are not independent: they share a source, and often a reference summary.
+Resampling individual summaries would underestimate the uncertainty. Following
+\citet{deutsch-etal-2021-statistical}, confidence intervals are computed with a percentile bootstrap that
+resamples \emph{articles} with replacement and keeps all summaries of a sampled article together. Each of
+$B=1{,}000$ resamples yields a value of the statistic; the 2.5th and 97.5th percentiles form the 95\%
+interval. % src: paper Section 6.3 (B = 1000)
+
+\paragraph{Paired bootstrap and multiple comparisons.}
+To test whether metric $A$ separates the classes better than metric $B$, both are evaluated on the same
+resampled articles, and the one-sided $p$-value is the fraction of resamples in which $A$'s AUC is not
+higher than $B$'s. Because \meh{} is compared with many baselines, the family of $p$-values is corrected
+with the Holm--Bonferroni procedure, which sorts the $m$ $p$-values in increasing order and rejects the
+$i$-th hypothesis only if $p_{(j)} \le \alpha/(m-j+1)$ for all $j \le i$. Significance testing practice in
+NLP is reviewed by \citet{dror2018hitchhiker}.
+
+% ------------------------------------------------------------
+\section{Interpretability Tools}
+\label{sec:ch2-interp}
+
+Chapters~\ref{chapter:internals} and~\ref{chapter:diagnosis} look inside two kinds of model: the \meh{}
+encoder, to see what it uses to decide, and generator LLMs, to see why they produce errors. This section
+introduces the tools. All of them operate on the \emph{hidden states} of a transformer, the vector each
+layer produces for each token.
+
+\paragraph{Linear probes.}
+A probe is a simple classifier, here logistic regression, trained to predict a property from the hidden
+states of one layer. If a property can be predicted well, it is linearly encoded at that layer. A probe
+shows that information is present, not that the model uses it. Probes in this thesis are cross-validated
+with folds grouped by article, so the probe never sees the test article.
+
+\paragraph{Concept erasure.}
+To test whether the model \emph{uses} a direction $d$ in hidden-state space, the component along $d$ is
+projected out of the hidden states during the forward pass, $h \leftarrow h - \frac{(h^\top d)}{\|d\|^2} d$,
+and the change in the model's output is measured. Comparing with a random direction of the same norm
+controls for the effect of any perturbation.
+
+\paragraph{Gradient-times-input attribution.}
+The contribution of an input token to an output is estimated as the dot product of the token's input
+embedding and the gradient of the output with respect to it. Aggregating token scores to words gives a
+ranking of which words the classifier relies on, without any span-level supervision.
+
+\paragraph{Activation patching and causal tracing.}
+Activation patching runs the model on two inputs that differ minimally, for example a faithful and a
+corrupted sentence, and copies the hidden state at one layer and position from one run into the other.
+If copying that single state restores the original output, the state carries the information that decides
+it. \citet{meng2022rome} use a three-run version of this procedure, \emph{causal tracing} (clean run,
+corrupted run, corrupted run with one state restored), and find that factual recall in GPT-style models
+is localized to middle-layer feed-forward modules.
+
+\paragraph{The logit lens.}
+The logit lens applies the model's final unembedding matrix directly to an intermediate hidden state,
+giving the next-token distribution the model ``would'' predict if it stopped at that layer. Tracking
+the probability of a correct and an erroneous token across layers shows when in the network the wrong
+option takes the lead. The raw logit lens can be biased on some model families; the tuned lens corrects
+this with a trained affine map per layer \citep{belrose2023tunedlens}. Logit-lens tracking has been used
+to separate hallucinations caused by missing knowledge from hallucinations in which the correct answer is
+retrieved but loses at the output \citep{yu2024mechanistic}, and to show that multilingual models pass
+through an English-biased ``concept space'' in middle layers \citep{wendler2024llamas}.
+
+\paragraph{Activation steering.}
+If a property corresponds to a direction in hidden-state space, adding a multiple of that direction during
+generation can induce or suppress the property. Directions are typically estimated as the mean difference
+between hidden states of contrasting examples. Inference-time intervention shifts selected attention heads
+along ``truthful'' directions \citep{li2023iti}, and adaptive activation steering uses several
+category-specific directions with per-token strength \citep{wang2025act}. A grammatical precedent is the
+language-independent ``subject number'' direction that controls subject--verb agreement in Gemma~2B
+\citep{ferrando2024circuits}.
+
+\paragraph{Contrastive layer decoding (DoLa).}
+DoLa changes decoding instead of the model: at each step it contrasts the final layer's next-token logits
+with those of an earlier layer, promoting tokens whose probability grows in the late layers
+\citep{chuang2024dola}. It requires no training and was proposed to reduce factual hallucinations.
+Decoding choices more generally affect faithfulness in summarization \citep{wan2023faithfulness}.
+
+% ------------------------------------------------------------
+\section{Summary}
+\label{sec:ch2-summary}
+
+Hebrew packs conjunctions, prepositions, articles, possessives and agreement features into single words.
+As a result, one- or two-letter edits can reverse agency, re-attribute statements, reverse the order or
+direction of events, or swap a profession or a kinship relation, while the sentence stays fluent and almost
+identical on the surface. Subword tokenizers fragment precisely this morphological material. A source-based
+factual-consistency metric must therefore compare the article and the summary at the level of these small
+edits, which motivates a Hebrew cross-encoder fine-tuned on targeted examples. The next chapter reviews how
+existing metrics, error taxonomies, multilingual methods and Hebrew resources address this problem, and
+where they fall short.
+\endgroup

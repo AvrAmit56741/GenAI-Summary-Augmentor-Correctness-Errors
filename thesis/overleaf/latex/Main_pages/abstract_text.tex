@@ -1,0 +1,33 @@
+% English abstract. Sources: Chapters 1 and 10.
+Large language models (LLMs) are widely used to summarize documents, but a summary is useful only if it is
+faithful to its source. Checking faithfulness automatically is hard in any language and harder in
+morphologically rich, low-resource languages such as Hebrew. In Hebrew, a single changed letter, such as a
+gender inflection, a verb-template (\textit{binyan}) shift, a construct-state change or a one-letter prefix,
+can reverse a fact while the summary stays fluent and almost identical to its source. Overlap and embedding
+metrics cannot see such errors, entailment and question-answering metrics rely on English-centric models, and
+translating to English first can erase the error itself.
+
+This thesis presents \meh{}, a Hebrew-native metric that scores the factual consistency of a summary
+directly against its source article. It combines a taxonomy of 26 Hebrew factual-error families, defined with
+a linguist and confirmed in summaries from 14 LLMs released between 2023 and 2026; a morphology-aware
+pipeline that injects errors from 20 of these families into faithful summaries and pairs them with faithful
+rewrites; and NeoDictaBERT classifiers trained on the resulting data. On a 4,024-pair Hebrew benchmark,
+\meh{} reaches an ROC AUC of 0.992 and is well calibrated, while every peer-reviewed baseline stays at or
+below 0.68 and an unpublished commercial judge reaches 0.963.
+
+We then test where the metric fails. It is robust to faithful rewording and to very small edits, but, like
+every metric we tested, it rarely catches a single wrong word (about 12\% at a 5\% false-alarm rate) and
+flags only 9.1\% of errors found in real LLM summaries. Interpretability analysis explains why: the
+classifier encodes the changed word, but its decision, carried along one shared ``unfaithful'' direction,
+uses that information only when many errors accumulate. Finally, causal tracing of 11 real errors in
+generator models shows that they have no single cause; tokenization, frequency priors, near-tied decisions
+and source length each play a role in different cases, and repairs such as activation steering succeed only
+when matched to the cause.
+
+The thesis contributes a Hebrew factuality metric with its data, benchmark and models, the first
+meta-evaluation of factuality metrics for Hebrew, and a diagnosis of both the metric's and the generators'
+failures, which together point to single-error training and human-labeled evaluation as the next steps.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} factual consistency, summarization evaluation, Hebrew, morphologically rich
+languages, synthetic data, interpretability, LLM errors

@@ -1,0 +1,50 @@
+% ============================================================
+% MorphEvalHeb MSc thesis. Compile: tectonic -X compile main.tex
+% Structure follows thesis/Example_thesis.pdf.
+% ============================================================
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}
+\input{thesis_metadata}
+
+\begin{document}
+
+% ---------- English cover pages (unnumbered) ----------
+\pagenumbering{gobble}
+\input{Main_pages/cover}
+
+% ---------- front matter (roman) ----------
+\clearpage
+\pagenumbering{roman}
+\input{Main_pages/abstract}
+\input{Main_pages/acknowledgements}
+\clearpage
+{\sloppy\tableofcontents}
+\clearpage
+\phantomsection\label{lof@page}
+{\sloppy\listoffigures}
+\clearpage
+\phantomsection\label{lot@page}
+{\sloppy\listoftables}
+
+% ---------- main text (arabic) ----------
+\clearpage
+\pagenumbering{arabic}
+\input{thesis_chapters}
+
+% ---------- bibliography ----------
+\clearpage
+\phantomsection\label{bib@page}
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliographystyle{plainnat}
+\bibliography{content/bib/paper,content/bib/ch01_10,content/bib/ch02_03,content/bib/ch04_05,content/bib/ch06_07,content/bib/ch08_09}
+
+% ---------- Hebrew back matter ----------
+\clearpage
+\pagenumbering{gobble}
+\printhebrewtoc
+\clearpage
+\input{Main_pages/abstract_heb}
+\clearpage
+\input{Main_pages/cover_heb}
+
+\end{document}

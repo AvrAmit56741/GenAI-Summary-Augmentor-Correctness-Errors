@@ -1,0 +1,230 @@
+% ============================================================
+% Chapter 1: Introduction
+% Sources: paper/overleaf/latex/acl_latex.tex (Sec. 1), docs/experiments.md,
+% docs/research_leads/README.md, thesis/research/*.md
+% ============================================================
+
+\section{The Promise and Risk of LLM Summaries}
+\label{sec:ch1-motivation}
+
+Automatic summarization is one of the most widely used applications of large language models (LLMs).
+A summary is useful only if it is faithful: every claim it makes must be supported by the source document.
+Of all the properties of a good summary, faithfulness is the most consequential and the hardest to check
+automatically. Human evaluations of strong abstractive summarizers find that most of their outputs contain
+content that the source does not support \citep{maynez-etal-2020-faithfulness}, and overlap metrics such as
+ROUGE correlate only weakly with human judgments of factual correctness \citep{kryscinski-etal-2019-neural}.
+The most fluent and most abstractive summaries are often the ones most likely to contain errors
+\citep{falke-etal-2019-ranking}.
+
+The problem is no longer limited to one-shot summarization. LLM agents routinely summarize retrieved
+documents and tool outputs as an intermediate step before they act, so a single unfaithful summary can
+propagate, uncorrected, into every later decision \citep{lin2025agenthallucination}. A reliable automatic
+factuality metric is therefore infrastructure, not only an evaluation convenience.
+
+For English, the field has produced a range of such metrics: entailment-based scorers, question-answering
+pipelines, trained fact checkers and LLM judges (Chapter~\ref{chapter:related}). For low-resource and
+morphologically rich languages, almost none of these tools has been built or validated. This thesis
+addresses that gap for Hebrew.
+
+\section{Why Hebrew Breaks Standard Metrics}
+\label{sec:ch1-hebrew}
+
+Modern Hebrew packs a great deal of grammatical information into a single written word. Verbs and many nouns
+are built from a consonantal root placed in a template (\textit{binyan} for verbs, \textit{mishkal} for
+nouns); gender, number and person are marked by agreement; conjunctions, prepositions, the definite article
+and the relative marker attach to the following word as one-letter prefixes; possessive and pronominal
+markers attach as suffixes; and the construct state (\textit{smichut}) expresses possession and attribution
+by juxtaposing nouns. Ordinary text is written without vowels, so one written form often has several
+readings. Chapter~\ref{chapter:preliminaries} explains these phenomena in detail.
+
+The consequence for factuality evaluation is direct: a change of a single letter can reverse the meaning of a
+claim while leaving the surface text almost unchanged. A \textit{binyan} shift can turn an agent into a
+patient; a gender-agreement change can change who acted; a one-letter prefix can reverse a direction or a
+causal relation. Figure~\ref{fig:ch1-teaser} shows two real examples produced by LLMs when summarizing
+Hebrew news articles.
+
+\begin{figure}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{2.3cm}p{12cm}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{(a) Directional preposition swap} (Ministral-3-14B-Instruct)} \\
+Source & \heb{הזזת כוחות החיל מחזית הדרום לחזית הצפון} \\
+ & \textit{hazazat kokhot ha-khayil \textbf{mi}-khazit ha-darom \textbf{le}-khazit ha-tsafon} \\
+ & ``moving the forces \underline{from the southern front to the northern front}'' \\
+Summary & \heb{הצורך להעביר כוחות מצפון לדרום} \\
+ & \textit{ha-tsorekh le-ha'avir kokhot \textbf{mi}-tsafon \textbf{le}-darom} \\
+ & ``the need to transfer forces \underline{from north to south}'' \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{(b) Morphological connective confusion} (DictaLM~3.0 1.7B-Instruct)} \\
+Source & \heb{זוכו ארבעה יהודים מהימין שהואשמו בהסתה} \\
+ & \textit{zuku arba'a yehudim me-ha-yamin \textbf{she}-hu'ashmu be-hasata} \\
+ & ``four right-wing Jews \underline{who had been accused} of incitement were acquitted'' \\
+Summary & \heb{זוכו ארבעה יהודים מהימין והואשמו בהסתה} \\
+ & \textit{zuku arba'a yehudim me-ha-yamin \textbf{ve}-hu'ashmu be-hasata} \\
+ & ``four right-wing Jews were acquitted \underline{and were accused} of incitement'' \\
+\bottomrule
+\end{tabular}
+\caption[Two real factual errors in LLM-generated Hebrew summaries]{Two real factual errors in
+LLM-generated Hebrew summaries. Each pair shows the Hebrew, a transliteration (the changed morpheme in bold)
+and an English translation (the changed span underlined). In (a), the one-letter prepositional prefixes
+\heb{מ־} (``from'') and \heb{ל־} (``to'') trade places and the direction of the troop movement reverses. In
+(b), the relative prefix \heb{ש־} (``who'') becomes the conjunction \heb{ו־} (``and''), so an accusation that
+preceded the acquittal now follows it. Both summaries remain fluent and share almost every word with the
+source. Examples from the verified error catalogue (Appendix~\ref{appendix:catalogue}).}
+\label{fig:ch1-teaser}
+% src: paper Table 1 / Appendix table tab:cross_model_examples_full (Ministral, DictaLM 3.0 rows)
+\end{figure}
+
+Errors like these defeat the metrics that are commonly used to evaluate summaries:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Overlap and embedding metrics} (ROUGE, BLEU, chrF, BERTScore) reward shared tokens. A
+        one-letter change keeps almost every token, so the corrupted summary scores almost as well as a
+        faithful one. In the example that opens our paper, replacing ``because'' with ``so that'' reverses a
+        causal relation while ROUGE-1 F1 stays at about 0.94 and BERTScore F1 at about 0.96.
+        % src: acl_latex.tex Sec. 1 (Tourism Ministry example)
+  \item \textbf{Entailment and question-answering pipelines} (SummaC, QAFactEval) rely on English-centric
+        models, and QA answer spans become ambiguous when prepositions and articles are attached to words.
+  \item \textbf{Translating to English first} introduces its own errors and can erase exactly the
+        distinction that carried the error: in our experiments, 19--27\% of injected negations disappear
+        in the English translation (Chapter~\ref{chapter:stress}).
+        % src: experiments.md Exp. 17; acl_latex.tex App. translation
+\end{itemize}
+
+\section{Factual Errors in Real Hebrew Summaries}
+\label{sec:ch1-real}
+
+These errors are not hypothetical, and they are not limited to old or small models. Over the course of this
+work we collected factual errors in Hebrew summaries produced by 14 models from 9 labs, released between
+2023 and 2026, ranging from GPT-3.5-Turbo and DictaLM~2.0 to Claude Haiku~4.5, DeepSeek~V4~Pro and
+Qwen3.8-Flash. The resulting catalogue contains 503 findings (Appendix~\ref{appendix:catalogue}).
+% src: acl_latex.tex Sec. 1 and App. current_model_check
+A targeted re-check of two models released late in 2026 still found errors from our taxonomy in 4.0\% of
+Qwen3.8-Flash summaries (6 of 149) and 1.6\% of DeepSeek~V4~Pro summaries (4 of 248).
+% src: thesis/research/current_model_check.md
+These rates come from difficult, partly targeted article pools and should be read as evidence that the
+error class persists, not as general base rates (Section~\ref{sec:ch4-persistence}).
+
+\section{Research Objectives and Questions}
+\label{sec:ch1-rq}
+
+The overall objective of this thesis is to build and understand an automatic metric that tells whether a
+Hebrew summary is faithful to its source article, with particular attention to the errors that Hebrew
+morphology makes possible. We pursue it through six research questions:
+
+\begin{description}[leftmargin=1.2cm,labelwidth=1cm]
+  \item[RQ1.] Which factual errors do LLMs make when summarizing Hebrew, and which of them arise from Hebrew
+              morphology? (Chapter~\ref{chapter:taxonomy})
+  \item[RQ2.] Can controlled, morphology-aware error injection produce training data for a Hebrew factuality
+              metric? (Chapter~\ref{chapter:augmentation})
+  \item[RQ3.] How well does a Hebrew-native classifier trained on that data detect unfaithful summaries,
+              compared with existing metrics and LLM judges? (Chapter~\ref{chapter:metaeval})
+  \item[RQ4.] Where does it fail? We test edit size, faithful rewrites, claims that draw on several source
+              sentences, translation, single errors and errors made by real LLMs.
+              (Chapter~\ref{chapter:stress})
+  \item[RQ5.] What does the classifier use internally to reach its decision? (Chapter~\ref{chapter:internals})
+  \item[RQ6.] Why do generator LLMs make these errors, and can a diagnosed cause be repaired?
+              (Chapter~\ref{chapter:diagnosis})
+\end{description}
+
+\section{The Proposed Approach: MorphEvalHeb}
+\label{sec:ch1-approach}
+
+We present \meh{}, a Hebrew-native metric that scores the factual consistency of a summary directly against
+its source article, without needing a human reference summary. It is built in three steps:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{A taxonomy of 26 Hebrew factual-error families}, defined by a linguist and checked against
+        errors in real LLM summaries. Seventeen families are morpho-syntactic and specific to Hebrew, such as
+        \efam{verb_gender_swap}, \efam{construct_state_confusion} and
+        \efam{morphological_connective_confusion}; three are logical (negation, numbers, units of measure);
+        six are entity substitutions.
+  \item \textbf{A morphology-aware augmentation pipeline} that breaks faithful reference summaries into
+        claims and injects errors from 20 of the families, through few-shot LLM rewriting, named-entity
+        swaps and rule-based number edits. It also produces faithful rewrites (back-translations and
+        paraphrases), so the training data contrasts near-identical corruptions with heavily reworded but
+        faithful text.
+  \item \textbf{NeoDictaBERT classifiers} trained on this data: a binary verifier, whose probability that a
+        summary is faithful is the \meh{} score, and multi-label detectors that name the error families.
+\end{enumerate}
+Figure~\ref{fig:ch1-workflow} shows the whole workflow.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_method_workflow.pdf}
+\caption{Overview of the \meh{} workflow. Top: a Hebrew linguist defines a taxonomy of 26 Hebrew-specific
+error families (1); we confirm that LLMs make these errors in practice, with 503 verified errors from 14
+models (2); and existing metrics fail to detect them (3). Bottom: the augmentation pipeline injects the 20
+operationalized families into real MAFAT reference summaries to build faithful and corrupted examples (4),
+on which NeoDictaBERT is fully fine-tuned, with all encoder layers updated, as three classifiers: NLI-based
+detection, whose $P(\text{faithful})$ is the \meh{} score, error-type detection, and claim-to-claim error
+typing (5).}
+\label{fig:ch1-workflow}
+\end{figure}
+% src: paper/overleaf/latex/acl_latex.tex fig:workflow (same file, same caption)
+
+\section{Key Empirical Results}
+\label{sec:ch1-results}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Detection (RQ3).} On a 4,024-pair Hebrew benchmark, \meh{} reaches an ROC AUC of 0.992 (95\%
+        CI 0.987--0.996), balanced accuracy 0.969 and Kendall $\tau_b$ 0.689. Every peer-reviewed baseline
+        stays at or below AUC 0.68; the strongest baseline overall is an unpublished commercial decision
+        model (AUC 0.963). The score is also well calibrated (Brier score 0.028).
+        % src: acl_latex.tex Sec. 7 and Table full_results; experiments.md Exp. 4
+  \item \textbf{Robustness (RQ4).} \meh{} ranks a corrupted summary below a faithful rewrite of the same
+        article in 100\% of 1,330 pairs, where overlap metrics are at or below chance, and it still detects
+        99.5\% of corruptions whose text is at least 98\% identical to the reference.
+        % src: experiments.md Exp. 13
+  \item \textbf{Limits (RQ4).} Detection depends on errors accumulating. When a faithful summary contains
+        \emph{one} wrong word, \meh{} flags it only about 12\% of the time at a 5\% false-alarm rate, and no
+        metric we tested does better than 15\%. On 265 errors found in real LLM summaries, it flags 9.1\%.
+        % src: experiments.md Exp. 21 (+ baselines, Jev), Exp. 10
+  \item \textbf{Mechanism (RQ5).} The classifier forms its decision in its middle layers along one shared
+        ``unfaithful'' direction; removing that direction drops detection to chance. The morphological
+        change is visible in its representations, but the decision uses it only when many errors are
+        present.
+        % src: experiments.md Exps. 20-21
+  \item \textbf{Causes (RQ6).} Causal tracing of 11 real errors finds no single cause: depending on the case,
+        tokenizer fragmentation, frequency priors, near-tied decisions or the length of the source article
+        drive the error. Repairs must match the cause: activation steering repairs 75\% of held-out gender
+        errors (against 55\% for a random control), but neither steering nor contrastive decoding repairs a
+        connective error.
+        % src: docs/research_leads/README.md TL;DR, Secs. 2.1-2.2c
+\end{itemize}
+
+\section{Summary of Contributions}
+\label{sec:ch1-contributions}
+
+\begin{enumerate}[leftmargin=*]
+  \item A \textbf{taxonomy of 26 Hebrew factual-error families}, dominated by morpho-syntactic phenomena,
+        together with a catalogue of real errors from 14 LLMs (Chapter~\ref{chapter:taxonomy},
+        Appendix~\ref{appendix:catalogue}).
+  \item A \textbf{morphology-aware augmentation pipeline} and the labeled contrastive data it produces
+        (Chapter~\ref{chapter:augmentation}).
+  \item \textbf{\meh{}}, a Hebrew-native factual-consistency metric, and the first meta-evaluation of
+        existing metrics and LLM judges on Hebrew summary factuality (Chapter~\ref{chapter:metaeval}).
+  \item A \textbf{stress-test analysis} that locates where \meh{} and every other tested metric fail, most
+        importantly on single errors and on errors made by real models (Chapter~\ref{chapter:stress}).
+  \item An \textbf{interpretability analysis} of what a fine-tuned faithfulness classifier encodes and what
+        it uses (Chapter~\ref{chapter:internals}).
+  \item A \textbf{causal diagnosis method} for generator errors, applied to 11 real cases, with tested
+        repairs (Chapter~\ref{chapter:diagnosis}).
+\end{enumerate}
+
+\section{Thesis Organization}
+\label{sec:ch1-organization}
+
+Chapter~\ref{chapter:preliminaries} introduces Hebrew morphology, factual consistency, the models and the
+statistics used throughout. Chapter~\ref{chapter:related} reviews related work and states the research gap.
+Chapters~\ref{chapter:taxonomy} and~\ref{chapter:augmentation} present the error taxonomy and the
+augmentation pipeline. Chapter~\ref{chapter:metaeval} describes the \meh{} classifiers and the
+meta-evaluation, and Chapter~\ref{chapter:stress} tests their limits. Chapter~\ref{chapter:internals}
+examines what the metric uses internally, and Chapter~\ref{chapter:diagnosis} turns to the models that make
+the errors. Chapter~\ref{chapter:conclusion} answers the research questions and discusses limitations, ethics
+and future work. The appendices give the prompts, training details, full results, the error catalogue, the
+translation experiments, the commercial-judge study and reproducibility details.
+
+Throughout the thesis, ``Exp.~$N$'' refers to entry $N$ of the project's experiment log, which records the
+script, the raw data and the outcome of every experiment, including those whose results were negative.
+Appendix~\ref{appendix:repro} explains where the log, the code and the data are stored.

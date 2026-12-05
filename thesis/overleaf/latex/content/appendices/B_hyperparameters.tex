@@ -1,0 +1,126 @@
+% ============================================================
+% Appendix B: Training Details and Hyperparameters
+% Sources: models_finetune/bertencoderclassifiers/binaryclassifiers/traning_args.txt,
+%          models_finetune/bertencoderclassifiers/multillabelclassifier/*/training_args.txt,
+%          models_finetune/llmclassifiers/finetune_gemma2_9b_evidence.py,
+%          docs/finetune_setups_explained.md, paper/overleaf/latex/acl_latex.tex Sec. 5 (training para.)
+% Server paths are shortened: the prefix of the training server's working directory is removed.
+% ============================================================
+% Local helper: \codeid{name} typesets a code identifier in monospace and allows line breaks
+% after _ / - . (write the identifier raw, without backslash escapes). Defined once; harmless if repeated.
+\ExplSyntaxOn
+\ProvideDocumentCommand{\codeid}{m}
+  {
+    \texttt
+      {
+        \str_set:Nn \l_tmpa_str {#1}
+        \str_map_inline:Nn \l_tmpa_str
+          { \str_case:nnF {##1} { {_}{\_\allowbreak} {/}{/\allowbreak} {-}{-\allowbreak} {.}{.\allowbreak} } {##1} }
+      }
+  }
+\ExplSyntaxOff
+
+This appendix gives the training configuration of every classifier: the binary verifier whose output is the \meh{} score, and the multi-label detectors of Setups~1--3 (Chapter~\ref{chapter:metaeval}). It also covers a parameter-efficient Gemma-2 9B classifier that was trained but is not part of the reported results. Every value in Table~\ref{tab:appB-args} is copied from the argument file that the training script reads. Section~\ref{sec:appB-mismatch} lists the places where these files disagree with the description in the paper.
+
+\section{Shared Model and Training Code}
+\label{sec:appB-shared}
+
+\paragraph{Encoder and head.}
+All four encoder classifiers fine-tune \codeid{dicta-il/neodictabert}~\citep{BenDavid2025neodictabert}, loaded with \texttt{AutoModelForSequenceClassification}. The encoder has 28 layers, hidden size 768, a vocabulary of about 128k tokens and a maximum input length of 4,096 tokens. The classification head is newly initialized, because the released checkpoint is a masked-language model. The head takes the final hidden state of the \texttt{[CLS]} token and applies dropout (0.1), a dense $768 \times 768$ layer, $\tanh$, dropout again and a linear layer with one output per class. % src: docs/finetune_setups_explained.md Sec. 0 (modeling_neobert.py lines 536-584)
+The encoder has about 362M parameters and the head about 0.6M.
+
+\paragraph{Full fine-tuning.}
+No script freezes any parameter, so AdamW updates all of about 363M weights, of which the head is 0.16\%. This is why every encoder setup uses a small learning rate ($2\times10^{-5}$) with warmup. % src: docs/finetune_setups_explained.md Secs. 0, 5b
+
+\paragraph{Input.}
+The article (premise) and the summary or claim (hypothesis) are encoded as one sequence, \texttt{[CLS]} premise \texttt{[SEP]} hypothesis \texttt{[SEP]}, padded to the maximum length. NeoBERT ignores token-type ids, so only \texttt{[SEP]} separates the two texts. When the pair is too long, truncation removes tokens from the longer text first, which is almost always the article. % src: docs/finetune_setups_explained.md Sec. 0 "How the input pair is built"
+
+\paragraph{Losses and prediction.}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Binary verifier.} The labels are \texttt{contradiction} (0, unfaithful) and \texttt{entailment} (1, faithful), and the loss is unweighted cross-entropy. The \meh{} score is the softmax probability of class 1. % src: docs/finetune_setups_explained.md Sec. 1
+  \item \textbf{Multi-label detectors (Setups 1--3).} The label is a multi-hot vector over the families in the training data; a faithful example is all zeros. The loss is binary cross-entropy with a per-family positive weight $w_i = N^{-}_i / N^{+}_i$, the ratio of negative to positive training examples for family $i$:
+  \begin{equation}
+    \mathcal{L} = -\frac{1}{F}\sum_{i=1}^{F}\Bigl[w_i\, y_i \log\sigma(z_i) + (1-y_i)\log\bigl(1-\sigma(z_i)\bigr)\Bigr].
+    \label{eq:appB-bce}
+  \end{equation}
+  A \texttt{WeightedRandomSampler} also oversamples each training example by the mean weight $w_i$ of the families it contains; examples without errors use the mean over all families. A family is predicted when $\sigma(z_i) \ge 0.5$, and results are scored with micro-averaged precision, recall and F1. % src: docs/finetune_setups_explained.md Sec. 2
+\end{itemize}
+
+\paragraph{Other settings.}
+All encoder runs use AdamW, weight decay 0.01, gradient clipping at 1.0, fp32 precision and the default seed 42 (no seed is set). At most one checkpoint is kept on disk. % src: training_args files; docs/finetune_setups_explained.md Sec. 0, issue 9-10
+The scripts are adapted from the Hugging Face \codeid{run_xnli.py} and \codeid{run_glue.py} examples. The arguments \texttt{--language he} and \texttt{--train\_language he} are left over from these and have no effect.
+
+\section{Per-Setup Arguments}
+\label{sec:appB-args}
+
+Table~\ref{tab:appB-args} lists every argument in the four argument files. Setup~3 is a \emph{claim-to-claim} task: each input pairs an original reference claim with its corrupted version, or with itself as a faithful example, and contains no article and no retrieved evidence. % src: docs/finetune_setups_explained.md Sec. 4 (parse_evidence_claim_level.py)
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Arguments in each encoder setup's argument file. ``--'' means the argument is absent (the library default applies). Data directories are given relative to the training server's working directory.}
+\label{tab:appB-args}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Argument} & \textbf{Binary verifier} & \textbf{Setup 1} (article + summary) & \textbf{Setup 2} (article + claim) & \textbf{Setup 3} (claim + claim) \\
+\midrule
+\codeid{model_name_or_path} & \multicolumn{4}{l}{\codeid{dicta-il/neodictabert}} \\
+\codeid{do_train/eval/predict} & \multicolumn{4}{l}{all three set} \\
+train / val / test data & 17122025 build (corrupted level) & same as binary & train: 04122025 build; val, test: 01122025 build (claim level) & 01122025 build (\codeid{parse_orgclaim_augclaim}) \\
+\codeid{max_seq_length} & 4096 & 4096 & 3072 & 512 \\
+\codeid{per_device_train_batch_size} & 2 & 2 & 2 & 4 \\
+\codeid{gradient_accumulation_steps} & 8 & 16 & 16 & 8 \\
+effective batch & 16 & 32 & 32 & 32 \\
+\codeid{learning_rate} & 2e-5 & 2e-5 & 2e-5 & 2e-5 \\
+\codeid{num_train_epochs} & 2 & 2.0 & 2.0 & 2.0 \\
+\codeid{lr_scheduler_type} & -- (linear) & cosine & cosine & cosine \\
+\codeid{warmup_steps} & 500 & 500 & 300 & 300 \\
+\codeid{weight_decay} & 0.01 & 0.01 & 0.01 & 0.01 \\
+\codeid{max_grad_norm} & 1.0 & 1.0 & 1.0 & 1.0 \\
+evaluation strategy & \codeid{evaluation_strategy} steps & \codeid{eval_strategy} steps & -- & -- \\
+\codeid{eval_steps} & 500 & 100 & 50 (no effect) & 50 (no effect) \\
+\codeid{save_strategy} / \codeid{save_steps} & steps / 500 & steps / 100 & -- / 100 & -- / 300 \\
+\codeid{save_total_limit} & 1 & 1 & 1 & 1 \\
+best checkpoint & \codeid{eval_f1}, higher is better & \texttt{f1}, higher is better & none (last kept) & none (last kept) \\
+\codeid{logging_steps} & 10 & 10 & 10 & 10 \\
+\codeid{train_dataset_percentage} & -- & -- & 1.0 & 1.0 \\
+\codeid{overwrite_output_dir} & set & set & set & set \\
+output model (date tag) & \codeid{...-binary-171225} & 171225 & 041225 & 021225 \\
+loss & cross-entropy & weighted BCE + sampler & weighted BCE + sampler & weighted BCE + sampler \\
+\bottomrule
+\end{tabularx}
+% src: binaryclassifiers/traning_args.txt; multillabelclassifier/{article_summary_errortypes, article_summaryClaim_errortypes, articleEvidence_summaryClaim_errorTypes}/training_args.txt
+\end{table}
+
+\section{Gemma-2 9B with LoRA}
+\label{sec:appB-gemma}
+
+One further classifier was trained as a generative model rather than an encoder. It is the only parameter-efficient setup, and its results are not reported in this thesis. \codeid{unsloth/gemma-2-9b} is loaded in 4-bit precision with a maximum length of 4,096 tokens and kept frozen. Rank-16 LoRA adapters ($\alpha = 16$, dropout 0) are trained on all attention and MLP projections (\texttt{q,k,v,o,gate,up,down}), about 0.5\% of the parameters. % src: docs/finetune_setups_explained.md Sec. 5
+Training uses learning rate $2\times10^{-4}$, the \codeid{adamw_8bit} optimizer, batch size $2 \times 8 = 16$, one epoch, a linear schedule with 50 warmup steps, evaluation every 100 steps on 5\% of the validation set, a checkpoint every 1,000 steps, best checkpoint by validation loss, and seed 3407.
+Unlike Setup~3, this setup does retrieve evidence. The input is the original claim plus up to two article sentences similar to it, followed by the corrupted claim, and the model generates a JSON object naming the family (or \codeid{no_error}). The loss is next-token cross-entropy over the whole text, prompt included.
+
+\section{Compute}
+\label{sec:appB-compute}
+
+All encoder models were trained on a single NVIDIA RTX~6000 Ada GPU. The binary verifier trained in about three hours. % src: acl_latex.tex Sec. 5 training paragraph
+The custom data loader with the weighted sampler works only on a single GPU. Padding every example to the maximum length and training in fp32 make the runs slower than necessary. Mixed precision and dynamic padding would likely shorten them several times, but we did not re-train to confirm this. % src: docs/finetune_setups_explained.md issue 9
+% TODO(author): add training times for Setups 1-3 and the GPU memory used, if recorded on the server.
+
+\section{Known Differences Between the Code and the Paper}
+\label{sec:appB-mismatch}
+
+Reviewing the training code for this thesis revealed several differences from the paper's description. % src: docs/finetune_setups_explained.md Sec. 7
+We list them so that a reader reproducing the work knows which description to trust; the argument files and scripts are the record of what ran, unless noted otherwise.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Epochs.} The paper reports one epoch for the binary verifier and for the claim-to-claim detector. The argument files set two for both. For the binary verifier, the selected best checkpoint may come from the first epoch. Setup~3 has no best-checkpoint selection, so either a different file was used or the paper is wrong. % TODO(author): check best_model_checkpoint in trainer_state.json on the server.
+  \item \textbf{Setup 3 is claim-to-claim.} An earlier description presented Setup~3 as a claim paired with retrieved evidence. Its data pairs an original claim with its corrupted version and contains no evidence, so it measures error typing given the faithful claim, not detection against the source. The folder name \codeid{articleEvidence_...} reflects the earlier plan. This thesis describes it as claim-to-claim throughout.
+  \item \textbf{No evaluation during training in Setups 2 and 3.} Without an evaluation strategy, \codeid{eval_steps} has no effect, and the last checkpoint is kept rather than the best.
+  \item \textbf{Imbalance corrected twice.} The multi-label setups use both the positive weights of Equation~\ref{eq:appB-bce} and the weighted sampler. Together they push the detector towards predicting families: Setup~3 reaches recall 0.945 at precision 0.674 (micro-F1 0.787). Chapter~\ref{chapter:metaeval} reports results with this configuration.
+  \item \textbf{Empty ground truth in the prediction files.} The Setup~2 and Setup~3 scripts wrote an empty \codeid{ground_truth_error_types} column, because the test labels were read after the column had been removed. This was fixed on 2026-12-04. Per-family scores need a prediction-only run with the fixed scripts, not retraining.
+  \item \textbf{Model version.} The binary argument file writes a model ending in \texttt{-171225}, while the inference scripts load one ending in \texttt{-011225}. % TODO(author): confirm which binary checkpoint produced the reported numbers.
+  \item \textbf{Mixed data builds in Setup 2.} Its training data comes from the \texttt{04122025} build and its validation and test data from \texttt{01122025}. The split is made by article before augmentation (Chapter~\ref{chapter:augmentation}), but whether the two builds share articles has not been checked. % TODO(author): check doc_id overlap between Setup 2 train and test.
+  \item \textbf{Label list.} The multi-label scripts build the family list from the training, validation and test files together. A family with no positive training example would receive an infinite positive weight. % TODO(author): verify that no family has zero training positives.
+  \item \textbf{One seed.} Every encoder run uses seed 42 only, so the results carry no estimate of variance across seeds.
+  \item \textbf{Outdated argument name.} The binary argument file uses \codeid{evaluation_strategy}, which newer versions of \texttt{transformers} have renamed \codeid{eval_strategy}. The file must be updated to run with a current version.
+\end{enumerate}

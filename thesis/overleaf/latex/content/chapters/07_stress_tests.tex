@@ -1,0 +1,253 @@
+% ============================================================
+% Chapter 7: Stress Tests and Limits
+% Sources: docs/experiments.md (Exps. 8, 10, 13, 14, 15, 17, 17b, 21, 22),
+%          paper/overleaf/latex/acl_latex.tex (Sec. 7-8, Limitations),
+%          docs/research_leads/jev_judge_pilot/README.md,
+%          paper/results/eval/{edit_size_bins,edit_size_control,
+%          single_edit_baselines_summary,token_max_summary,
+%          translation_experiments_summary}.csv,
+%          thesis/figures_src/ch06_ch07_figures.py.
+% ============================================================
+
+Chapter~\ref{chapter:metaeval} showed that \meh{} separates faithful from unfaithful summaries almost perfectly on the benchmark. A benchmark result answers a narrow question: how well does the metric rank the kind of pairs the benchmark contains? This chapter asks what the result depends on. We change one property of the input at a time (how much text an error changes, whether a claim draws on one article sentence or several, whether the text is translated first, how many errors a summary carries, and whether the errors were injected or made by a real model) and observe which metrics keep working.
+
+Two findings in this chapter are central to the thesis, and both are negative. First, \textbf{one wrong word in an otherwise faithful summary is almost never detected}: at 5\% false alarms, \meh{} flags 12\% of such summaries, and no other metric we tested, including the strongest commercial judge, does better than 15\%. Second, \textbf{\meh{} flags only 9.1\% of the errors that real LLMs made} in a sample of 265 summaries. The benchmark therefore overstates how well any of these metrics, ours included, handles realistic errors. The remaining tests show where \meh{} is robust and where common alternatives fail.
+
+\section{Edit Size and the Faithful-Rewrite Control}
+\label{sec:ch7-editsize}
+
+An injected error often changes a single letter or suffix. If a metric detects corruptions only because they change many tokens, it should fail as the edit gets smaller. To test this, we pair each corrupted summary with its own reference summary, measure their character-level similarity, and group the pairs into four bins. The test is paired: a corruption counts as detected when the metric gives the corrupted summary a lower score than the reference it came from. % src: experiments.md Exp. 13; edit_size_bins.csv
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{ch07_edit_size.pdf}
+\caption{Paired detection rate (corrupted summary scored below its own reference) by how similar the two summaries are. Each bin label gives the number of pairs and the median number of changed words. \meh{} stays at 99.5--100\%; FactCG is at chance throughout and the entity score ENFS and BERTScore fall as edits shrink. Shaded bands: 95\% bootstrap CIs. Data: \texttt{edit\_size\_bins.csv}.}
+\label{fig:ch7-editsize}
+\end{figure}
+
+Figure~\ref{fig:ch7-editsize} shows the result. \meh{} detects 100\% of corruptions in the three larger bins and 99.5\% in the smallest bin, where the two summaries are at least 98\% identical (median 7 changed words, median 3 error families, $n{=}217$). In that bin FactCG detects 63\%, ENFS 58\% and BERTScore with heBERT 44\%, below chance. ENFS falls from 92\% to 58\% as edits shrink, which fits its design: a small edit rarely introduces a new named entity.
+
+ROUGE-2 seems to do well in this test, detecting 91--100\% in every bin. This does not show that it checks facts. An injected error replaces article words with words the article does not contain, so any change lowers the overlap with the article. A metric that penalizes \emph{every} change looks perfect in a test that contains only harmful changes. The test therefore needs a control.
+
+\paragraph{Faithful-rewrite control.} For 208 reference summaries we have faithful rewrites: paraphrases and back-translations that keep the facts but change the wording. A good faithfulness metric should rate a faithful rewrite about as high as the reference and should rank a corruption below a faithful rewrite. We compute three paired rates over 93 articles (Table~\ref{tab:ch7-control}, Figure~\ref{fig:ch7-control}). % src: edit_size_control.csv; acl_latex.tex Sec. 7.5
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Corruption} & \textbf{Faithful rewrite} & \textbf{Corruption} \\
+& \textbf{below reference} & \textbf{below reference} & \textbf{below rewrite} \\
+\textbf{Metric} & (detection, $n{=}1{,}250$) & (false alarm, $n{=}208$) & ($n{=}1{,}330$) \\
+\midrule
+\textbf{\meh{}} & \textbf{1.00} & 0.53 & \textbf{1.00} \\
+SummaC-ZS & 0.83 & 0.51 & 0.79 \\
+ENFS & 0.81 & 0.54 & 0.83 \\
+FactCG & 0.56 & 0.48 & 0.55 \\
+ROUGE-2 & 0.95 & 0.88 & 0.50 \\
+ROUGE-L & 0.92 & 0.84 & 0.48 \\
+Token F1 & 0.87 & 0.81 & 0.45 \\
+BLEU & 0.72 & 0.73 & 0.42 \\
+\bottomrule
+\end{tabular}
+\caption{The faithful-rewrite control. A useful metric has high values in the first and third columns and about 0.5 in the second (a faithful rewrite is equally likely to score slightly above or below the reference). Overlap metrics penalize any rewording: they score faithful rewrites below the reference 73--88\% of the time and cannot rank a corruption below a faithful rewrite.}
+\label{tab:ch7-control}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{ch07_rewrite_control.pdf}
+\caption{The three paired rates of Table~\ref{tab:ch7-control}. For overlap metrics the first two bars are both high, so their ``detection'' is a penalty on any rewording. \meh{} is the only metric that ranks every corruption below a faithful rewrite. Data: \texttt{edit\_size\_control.csv}.}
+\label{fig:ch7-control}
+\end{figure}
+
+The control separates the two kinds of metric. ROUGE-2 rates a faithful rewrite below the reference 88\% of the time, almost as often as it rates a corruption below it (95\%), and it ranks a corruption below a faithful rewrite only 50\% of the time, exactly chance. ROUGE-L, Token F1 and BLEU behave the same way. \meh{} instead rates faithful rewrites below the reference only 53\% of the time, close to the expected 0.5, and ranks every corruption below a faithful rewrite (1,330 of 1,330 pairs). Rewriting a reference moves \meh{}'s score by less than 0.01 standard deviations of its distribution, while ROUGE-2 drops by 0.32 and BERTScore by 0.10. \meh{} therefore responds to changes in facts, not to changes in wording.
+
+\section{Claims Drawn from Several Sentences}
+\label{sec:ch7-multisource}
+
+Summary sentences often combine information from different parts of an article. Many faithfulness checkers verify a claim against one article sentence or one chunk at a time~\citep{DBLP:journals/corr/abs-2111-09525,zha-etal-2023-alignscore,tang-etal-2024-minicheck}, so a claim whose evidence is spread over several sentences may have no single sentence that supports it. We measured how common such claims are and how metrics handle them. % src: acl_latex.tex Sec. 7.5 "Claims synthesized"; multisource_summary.csv
+
+\paragraph{How common.} For 39 Injected reference-summary sentences, an annotator marked the article sentences that support each one: 59\% need two or more. An automatic rule (no single article sentence covers half of the claim's content words after prefixes are stripped; 77\% agreement with the annotation) puts the share at 56\% of 1,472 reference sentences, from 26\% to 73\% depending on the source. Multi-source claims are thus the norm, not an edge case.
+
+\paragraph{What breaks.} We scored single summary sentences against the full article for a stratified sample of 196 single-source and 140 multi-source (reference, corrupted) sentence pairs (Figure~\ref{fig:ch7-multisource}). SummaC-ZS, which scores each claim by its best-matching article sentence, fails on multi-source claims. At a threshold that catches 80\% of corrupted sentences, it flags 81\% [73, 86] of \emph{faithful} multi-source sentences but 43\% [36, 50] of faithful single-source ones, and it ranks the reference above its corrupted version only 59\% of the time for multi-source claims against 73\% for single-source ones. Both gaps hold within every tercile of claim length, so they are not caused by long claims. \meh{} reads the whole article and is unaffected: its false alarms are 4\% for both kinds, and its paired detection is 87\% versus 92\% (difference not significant).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_multisource.pdf}
+\caption{Multi-source claims. (a) Share of faithful summary sentences flagged as unfaithful, for sentences whose evidence lies in one article sentence (single-source, $n{=}196$) or several (multi-source, $n{=}140$), with \meh{} applied to the full article or to the top three retrieved sentences. (b) How often a true source sentence is ranked first, for 52 corrupted claims and their faithful versions. Bars: 95\% Wilson intervals.}
+\label{fig:ch7-multisource}
+\end{figure}
+
+\paragraph{Retrieval does not fix it.} One might keep sentence-level checking and retrieve better evidence first. Retrieval has its own problem: a contradicted claim has no sentence that supports it, so an NLI model used as a retriever ranks a true source sentence first for only 35\% of 52 corrupted claims, against 67\% for their faithful versions. A reranker combined with morphology-aware word overlap finds the source much more often (92\% for corrupted claims, 98\% for faithful ones). Even with good retrieval, verifying against retrieved sentences reintroduces the failure: \meh{} applied to the top three retrieved sentences raises its false alarms on multi-source claims to 42\%, against 6\% for single-source claims and 4\% with the full article. For Hebrew summaries, whose sentences frequently fuse several facts, the safe design is to verify each claim against the whole article, which a 4,096-token encoder makes possible.
+
+\section{Translating Before Checking}
+\label{sec:ch7-translate}
+
+A common shortcut for a low-resource language is to translate the text into English and apply an English metric. We tested this shortcut with FactCG on 250 benchmark pairs (125 from each part), translating article and summary with two commercial models, Claude Haiku 4.5 and Amazon Nova Micro. Details and per-part numbers are in Appendix~\ref{appendix:translation}. % src: translation_experiments_summary.csv; experiments.md Exp. 17
+
+Translation helps FactCG a lot, but not enough. Its AUC rises from 0.58 on the Hebrew input to 0.80 (Haiku) and 0.81 (Nova Micro). On the Injected subset, however, it reaches only 0.68--0.69, against 0.99 for \meh{} on the untranslated Hebrew (Figure~\ref{fig:ch7-translate}). Part of the gain on Natural is expected for a reason unrelated to quality: Natural was itself translated from English, so translating it back largely recovers the original English text that FactCG was trained on.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{ch07_translate_test.pdf}
+\caption{Translate-then-check on 250 benchmark pairs: FactCG on Hebrew and after machine translation into English, against \meh{} on the original Hebrew. Error bars: 95\% bootstrap CIs. Data: \texttt{translation\_experiments\_summary.csv}.}
+\label{fig:ch7-translate}
+\end{figure}
+
+\paragraph{Translation erases errors.} The reason translation cannot close the gap is that it removes some of the errors before the metric sees them. In the documents translated as a whole, a negation injected into the Hebrew summary disappeared from the English translation in 27\% [22, 34] of cases with Haiku and 19\% [15, 25] with Nova Micro (a manual check put the precision of the automatic ``negation lost'' flag at 1.00 and 0.89). Translating sentence by sentence with the open TranslateGemma-12B model lost 37\% [31, 44] of negations. The translator ``corrects'' the summary toward what the article says, which is exactly the inconsistency the metric should find. Across all injected sentences, TranslateGemma produced the same English translation for the corrupted and the faithful sentence 9.4\% of the time; such an error is invisible to any English metric, however good. % src: experiments.md Exp. 15
+
+The same happens with numbers. An earlier analysis reported that the translators ``repaired'' impossible years in 44--63\% of cases; on closer reading, 70\% of these items come from one injection type that doubles a number, and the translators mostly turned an impossible year into a different wrong year rather than the true one (true year recovered: 0\% of 27 items for Nova Micro and 10\% of 40 for Haiku). We therefore do not count this as error correction. % src: experiments.md Exp. 17b
+
+\section{One Wrong Word}
+\label{sec:ch7-single}
+
+The unfaithful summaries in the Injected benchmark carry many errors: on average about eight edited sentences and several error families each. A summary written by a real model is more likely to contain one wrong name, number or verb form in an otherwise correct text. This section tests that case directly, and its result is the main limitation of this thesis. % src: experiments.md Exp. 21
+
+\paragraph{Construction.} We built single-error summaries by taking a faithful reference summary and changing exactly one word to the form it has in the corresponding injected summary. The edit types come from a morphological analysis of the changed word (Chapter~\ref{chapter:taxonomy}): entity, number, letter swap, root pattern, gender, tense, prefix, pronoun suffix, definiteness and construct state. Table~\ref{tab:ch7-aram} shows one that \meh{} missed.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Faithful & \heb{ממלכת ישראל} \\
+& \textit{mamlékhet yisraʾél} \\
+& kingdom.\textsc{cs} Israel \\
+& `the Kingdom of Israel' \\
+\midrule
+One wrong word & \heb{ממלכת ארם} \\
+& \textit{mamlékhet ʾarám} \\
+& kingdom.\textsc{cs} Aram \\
+& `the Kingdom of Aram' \\
+\bottomrule
+\end{tabular}
+\caption{A single entity error that \meh{} scored $p(\text{faithful}) = 1.00$ when it appeared alone in a full reference summary. \textsc{cs}: construct state.}
+\label{tab:ch7-aram}
+\end{table}
+
+\paragraph{\meh{} alone.} At the level of a single sentence, \meh{} flags few of these edits: none of 15 construct-state changes, none of 23 prefix changes and none of 83 pronoun-suffix changes, and 12--28\% of gender, number, entity, root-pattern and letter-swap changes. Missed cases include clear factual errors: a rabbi's name replaced by another name, ``the Kingdom of Israel'' changed to ``the Kingdom of Aram'' (Table~\ref{tab:ch7-aram}), and 30 years changed to 60, all scored $p = 1.00$. When the edited sentence sits inside the full faithful summary, which is how the metric is used, it flags 4\% of 203 single-error summaries, and in only 7\% does the score drop by more than 0.01.
+
+\paragraph{Baselines on the same summaries.} Is this a weakness of \meh{} or of every metric? We scored 140 of the single-error summaries (56 articles; the run was stopped at 140 of 203) with \meh{}, FactCG, SummaC-ZS and the commercial judge Jev. For each metric, the threshold is set so that 5\% of the faithful summaries are flagged, and we compare the single-error summary with the multi-error Injected summary of the same article (Table~\ref{tab:ch7-single}, Figure~\ref{fig:ch7-single}). % src: single_edit_baselines_summary.csv; jev_single_edit_summary.csv; token_max_summary.csv
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Flagged at 5\% false alarms}} & \textbf{Scored below} & \textbf{AUC, faithful vs.} \\
+\cmidrule(lr){2-3}
+\textbf{Metric} & \textbf{One wrong word} & \textbf{Multi-error} & \textbf{faithful} & \textbf{one wrong word} \\
+\midrule
+\meh{} & 12.1\% [7.7, 18.6] & 100\% & 84\% & 0.589 \\
+Jev & 15.0\% [10.0, 21.8] & 83.6\% & 68\% & 0.595 \\
+FactCG & 6.4\% [3.4, 11.8] & 12.1\% & 13\% & 0.503 \\
+SummaC-ZS & 5.7\% [2.9, 10.9] & 17.1\% & 45\% & 0.501 \\
+\midrule
+Token-level probe (max, layer 16) & 22.1\% & -- & -- & 0.626 \\
+\bottomrule
+\end{tabular}}
+\caption{The one-wrong-word test ($n{=}140$ summaries from 56 articles). ``Scored below faithful'' is the share of single-error summaries scored lower than their faithful version; FactCG gives 83\% of them exactly the same score. Brackets: 95\% Wilson intervals. The probe row is a post-hoc attempt at a fix (see text).}
+\label{tab:ch7-single}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{ch07_single_vs_multi.pdf}
+\caption{Share of summaries flagged at a 5\% false-alarm rate: one wrong word in a faithful summary versus the multi-error Injected summary of the same article ($n{=}140$). Every metric drops to 6--15\% when a summary carries a single error. Error bars: 95\% Wilson intervals.}
+\label{fig:ch7-single}
+\end{figure}
+
+No metric handles a single error. \meh{} flags 12\% of single-error summaries against 100\% of multi-error ones; Jev flags 15\% against 84\%; FactCG and SummaC-ZS flag about 6\%, barely above the 5\% false-alarm level that every metric reaches on faithful summaries by construction. The AUCs for telling a faithful summary from its single-error version are 0.50--0.60 for all four metrics. Jev and \meh{} are statistically indistinguishable here. The gap between single-error and multi-error summaries is therefore a property of the task and the benchmark, not of one metric.
+
+\paragraph{The same pattern inside the benchmark (Exp.~6).} The Injected benchmark contains a few unfaithful
+summaries whose errors all come from one taxonomy group. Table~\ref{tab:ch7-groups} compares the verifier's
+error rate on them with its error rate on summaries that mix groups. Summaries limited to one group are
+missed three to four times as often (10--14\% against 3.2\%). Subword fragmentation is nearly the same in
+every group (1.22--1.28 tokens per word), so it does not explain the difference. The single-group samples
+are small, especially the 14 entity-only summaries, so the table supports only the overall direction, not a
+ranking of the groups.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Errors in the summary come from & $n$ & Tokens per word & Verifier error rate \\
+\midrule
+Entity substitutions only & 14 & 1.232 & 14.3\% \\
+Logical families only & 87 & 1.220 & 10.3\% \\
+Morpho-syntactic families only & 54 & 1.256 & 11.1\% \\
+Two or more groups & 1,095 & 1.284 & 3.2\% \\
+\bottomrule
+\end{tabular}
+\caption{Verifier error rate on unfaithful Injected summaries, by the taxonomy groups their injected errors
+come from ($n = 1{,}250$; groups as in Chapter~\ref{chapter:taxonomy}). ``Tokens per word'' is the mean
+subword fragmentation of the summary.}
+\label{tab:ch7-groups}
+\end{table}
+% src: docs/experiments.md Exp. 6
+
+\meh{} does register the error more often than it flags it: it scores the single-error summary below the faithful one 84\% of the time, but the drop is usually too small to cross a threshold. FactCG gives the identical score in 83\% of cases, so its English model mostly does not register the change at all, and SummaC-ZS orders the two versions at chance (45\%).
+
+\paragraph{A post-hoc fix that did not hold.} Chapter~\ref{chapter:internals} shows that the verifier's middle layers carry information about the changed word that the final decision dilutes. We trained a word-level probe on these layers and scored each summary by the maximum probe score over its tokens. The best configuration (layer 16, maximum over tokens) reaches an AUC of 0.63 and flags 22\% of single-error summaries, against 0.59 and 12\% for \meh{}. The difference is not significant (paired bootstrap over articles: AUC $+0.04$ [$-0.00$, $+0.08$], flag rate $+0.10$ [$-0.03$, $+0.19$]), and the layer was selected among five after seeing the results. We therefore report it as a direction for future work, not as a fix.
+
+\paragraph{What this means.} The benchmark's unfaithful summaries contain several errors each, and any metric that accumulates evidence across a summary detects them easily. High benchmark scores, ours included, do not show that a metric can find the single wrong word that a real summarizer is likely to produce. Training on single-error negatives is the obvious next step (Chapter~\ref{chapter:conclusion}). Benchmarks for this task should report single-error detection separately.
+
+\section{Errors Made by Real Models}
+\label{sec:ch7-real}
+
+All the benchmark's injected errors were produced by our own pipeline. A second test asks whether \meh{} finds errors that real LLMs made when summarizing Hebrew. We used 265 distinct pairs of article and LLM-generated summary in which Gemini had identified at least one factual error, and scored them with the binary verifier using the same preprocessing as the benchmark. % src: experiments.md Exp. 10; severity.csv
+
+\meh{} flags 9.1\% of these 265 summaries as unfaithful (probability of faithfulness below 0.5). Its mean probability of unfaithfulness is 0.084 and the median is 0.0016: for most of these summaries the metric is confident that they are faithful. On injected errors the same model detects more than 93\%.
+
+This sample has limits. The errors were identified by an LLM, not confirmed by a human, so some may not be errors. All 265 summaries contain an identified error, so there are no faithful counterparts and no AUC can be computed. Real summarizers tend to make isolated errors in otherwise reasonable text, the case Section~\ref{sec:ch7-single} showed to be hard for every metric, so the two findings may be the same weakness seen twice; we have not yet counted errors per summary in this sample to confirm it. Chapter~\ref{chapter:diagnosis} returns to real generator errors and analyzes why they arise.
+
+Together, the one-wrong-word test and this sample define the main limitation of this thesis: \meh{} is a strong detector of summaries with several errors and of the kinds of errors the augmentation pipeline injects, but it is not yet a reliable detector of the isolated errors that real summarizers make.
+
+\section{Two Baselines, Opposite Failures}
+\label{sec:ch7-asymmetry}
+
+Chapter~\ref{chapter:metaeval} noted that FactCG and FineSurE each fail on a different half of the benchmark (Figure~\ref{fig:ch6-parts}). Their failures teach different lessons. % src: experiments.md Exps. 8, 9, 22
+
+\paragraph{FactCG: strong on translated text, chance on native Hebrew.} FactCG~\citep{lei-etal-2025-factcg} reaches 0.893 on Natural and 0.534 on Injected. Its tokenizer reads Hebrew without unknown tokens but splits each word into 4.30 pieces, and the model was trained only on English. Natural errors are English hallucinations carried into Hebrew by translation: they add or replace content in a way that survives even crude subword representations. Injected errors are Hebrew morphological edits, such as a changed suffix or binyan, that are invisible to a model that has no representation of Hebrew morphology. In the paired edit-size test, FactCG detects 50--63\% of corruptions in every bin, and in the one-wrong-word test it gives 83\% of single-error summaries the same score as the faithful version. Because Injected holds 47\% of the benchmark, FactCG's pooled AUC (0.562) is much lower than the mean of its two part AUCs.
+
+\paragraph{FineSurE: strong on long native summaries, broken on short translated ones.} FineSurE~\citep{song-etal-2024-finesure} asks GPT-4o-mini to check each summary sentence for factual errors. It reaches 0.970 on Injected, where its mean faithfulness score is 0.872 for faithful and 0.166 for unfaithful summaries. On Natural it reaches only 0.536, because it marks almost every summary as containing an error: its mean faithfulness score is 0.072 for faithful and 0.000 for unfaithful summaries. A likely cause is the Natural data itself: the faithful labels come from an ensemble of English metrics, and XSum-style one-sentence summaries often contain details that a strict sentence-level checker will not find in the article. We did not test this explanation; a manual check of one item (uid 1919) is consistent with it. % src: experiments.md Exp. 22
+
+The two failures point to the same practical conclusion. A metric evaluated on one kind of data can look strong or broken depending on which kind it was tested on, and a single pooled number hides both. Meta-evaluations of faithfulness metrics in a new language should report results per data source, as Table~\ref{tab:ch6-main} does.
+
+\section{When Pooling Reverses a Correlation}
+\label{sec:ch7-simpson}
+
+Table~\ref{tab:ch6-main} shows several overlap metrics with negative $\tau_b$ on the full benchmark: ROUGE-1 $-0.093$, BERTScore with heBERT $-0.061$. An earlier run had reported positive values for the same metrics, and a sign change usually indicates a bug. It is not one here: it is Simpson's paradox. % src: experiments.md Exp. 14
+
+Within each part, both metrics correlate positively with faithfulness, if weakly (Table~\ref{tab:ch7-simpson}). The two parts, however, differ on both variables at once. Injected summaries are edits of mostly extractive references, so their overlap with the article is high (mean ROUGE-1 0.153), and they are mostly unfaithful by construction (33.8\% faithful). Natural summaries are abstractive one-sentence summaries with low overlap (mean ROUGE-1 0.046) and are about half faithful (50.4\%). When the parts are pooled, a high ROUGE-1 mostly signals that a pair comes from Injected, and Injected pairs are mostly unfaithful, so the pooled correlation turns negative.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Within part}} & & \\
+\cmidrule(lr){2-3}
+\textbf{Metric} & \textbf{Injected} & \textbf{Natural} & \textbf{Pooled} & \textbf{Earlier run} \\
+\midrule
+ROUGE-1 & $+0.010$ & $+0.039$ & $-0.093$ & $+0.139$ \\
+BERTScore (heBERT) & $+0.023$ & $+0.138$ & $-0.061$ & $+0.016$ \\
+\bottomrule
+\end{tabular}
+\caption{Kendall's $\tau_b$ between score and faithfulness label, within each part and pooled. Both metrics are weakly positive within each part and negative when pooled. Injected has 33.8\% faithful pairs and Natural 50.4\%.}
+\label{tab:ch7-simpson}
+\end{table}
+
+The reversal affects only weak metrics. \meh{} is strong within each part (AUC 0.995 on both), so the composition of the pool cannot reverse its ranking. The practical lesson is the same as in the previous section: pooled statistics on a mixed benchmark can reflect the mix of parts rather than a metric's signal, and per-part results must be reported alongside them.
+
+\section{Summary}
+\label{sec:ch7-summary}
+
+The stress tests separate what \meh{} does well from what no metric yet does.
+
+\meh{} is robust where common alternatives fail. It detects corruptions that change only a few words (99.5\% at $\geq$98\% similarity), it is not fooled by faithful rewording (it ranks all 1,330 corruptions below a faithful rewrite, where overlap metrics are at chance), and it handles claims drawn from several article sentences because it reads the whole article (false alarms 4\% for both kinds of claim, against 81\% versus 43\% for a sentence-level NLI metric). Translating Hebrew into English for an English metric is not a substitute: it raises FactCG's AUC to about 0.81 but erases up to a third of the injected negations before the metric sees them.
+
+Two limits are shared by every metric we tested. A single wrong word in an otherwise faithful summary is flagged 6--15\% of the time at 5\% false alarms, and \meh{} flags only 9.1\% of the errors real LLMs made in our sample. The benchmark's multi-error negatives make all metrics, \meh{} included, look better than they would be on realistic summaries. Chapter~\ref{chapter:internals} examines what the verifier encodes and why a single error is diluted before the decision, and Chapter~\ref{chapter:diagnosis} turns to the generators that produce such errors.

@@ -1,0 +1,340 @@
+% ============================================================
+% Appendix A: Prompts
+% Sources: summary_augmentation/correctness_errors_prompts.py,
+%          summary_augmentation/correctness_errors_llm_helper_functions.py,
+%          summary_augmentation/correctness_errors_examples.py,
+%          docs/error_finder_instructions_for_hebrew_llm.md
+% The English prompts are reproduced verbatim (indentation removed). Hebrew inside a prompt is
+% typeset with \heb{}; emoji are replaced by a bracketed description; {...} marks a
+% Python f-string slot filled at run time.
+% ============================================================
+% Local helper: \codeid{name} typesets a code identifier in monospace and allows line breaks
+% after _ / - . (write the identifier raw, without backslash escapes). Defined once; harmless if repeated.
+\ExplSyntaxOn
+\ProvideDocumentCommand{\codeid}{m}
+  {
+    \texttt
+      {
+        \str_set:Nn \l_tmpa_str {#1}
+        \str_map_inline:Nn \l_tmpa_str
+          { \str_case:nnF {##1} { {_}{\_\allowbreak} {/}{/\allowbreak} {-}{-\allowbreak} {.}{.\allowbreak} } {##1} }
+      }
+  }
+\ExplSyntaxOff
+
+This appendix reproduces the prompts used to build the benchmark (Chapter~\ref{chapter:augmentation}) and to find errors in real summaries (Chapter~\ref{chapter:taxonomy}). The English prompts are given verbatim, with the indentation of the source code removed. Hebrew words inside a prompt are typeset in Hebrew script, emoji are replaced by a description in square brackets, and \texttt{\{\ldots\}} marks a slot that the code fills at run time. Spelling mistakes in the prompts are kept, because these are the prompts that were sent.
+
+\section{Models and Call Settings}
+\label{sec:appA-settings}
+
+Table~\ref{tab:appA-calls} lists each LLM call in the augmentation pipeline. OpenAI calls use \texttt{gpt-4.1-}\allowbreak\texttt{2025-04-14} with temperature 0.1, at most 3,000 output tokens and JSON output mode. Gemini calls use \texttt{gemini-2.5-pro} with the library's default generation settings. Every call asks for JSON in a schema given by a Pydantic class; the schema's format instructions are inserted where the prompt says \codeid{{output_instructions_parser.get_format_instructions()}}, and a retry parser re-asks the model when its output does not parse. % src: correctness_errors_llm_helper_functions.py llm_query_to_openai (lines 279-300), line 50 (gemini-2.5-pro)
+
+\begin{table}[h]
+\centering
+\small
+\caption{LLM calls in the augmentation pipeline. ``Used'' means called in the workflow that built the benchmark.}
+\label{tab:appA-calls}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{1.9cm}@{}}
+\toprule
+\textbf{Prompt function} & \textbf{Purpose} & \textbf{Model} & \textbf{Used} \\
+\midrule
+\texttt{suitable\_\allowbreak claim\_\allowbreak decomposition\_\allowbreak permissive\_\allowbreak prompt} & select claims and spans per family (A.2) & Gemini & yes \\
+\texttt{apply\_\allowbreak transformation\_\allowbreak on\_\allowbreak claims\_\allowbreak prompt} & rewrite selected claims (A.3) & Gemini / GPT-4.1 & yes \\
+\texttt{faithfulness\_\allowbreak summary\_\allowbreak back\_\allowbreak translation\_\allowbreak and\_\allowbreak paraphrasing} & faithful rewrites (A.5) & GPT-4.1 & yes \\
+\texttt{claims\_\allowbreak decomposition\_\allowbreak prompt} & LLM claim decomposition (A.6) & -- & no (sentence rule used) \\
+\texttt{verify\_\allowbreak grammar\_\allowbreak transform\_\allowbreak summary\_\allowbreak prompt} & grammar check of a summary & -- & no \\
+\texttt{verify\_\allowbreak grammar\_\allowbreak transformation\_\allowbreak claim\_\allowbreak prompt} & grammar check of claims & -- & no \\
+\texttt{correctness\_\allowbreak errors\_\allowbreak finder\_\allowbreak prompt} & find errors in real summaries (A.7) & Claude / Gemini & error finding only \\
+\bottomrule
+\end{tabularx}
+% src: config.py WorkflowConfig, HEBREW_ERROR_TYPE_TO_MODEL_MAPPING; grep shows no caller of verify_transformed_*_grammar
+\end{table}
+
+\section{Claim Selection}
+\label{sec:appA-selection}
+
+The selection prompt receives the sentence-level claims, the requested families and their few-shot examples (Section~\ref{sec:appA-fewshot}). It returns, for each suitable claim, the claim, the family, the span to change and an example transformation. % src: correctness_errors_prompts.py lines 82-102
+
+\begin{lstlisting}[caption={Claim-selection prompt (\codeid{suitable_claim_decomposition_permissive_prompt}).},label={lst:appA-selection}]
+[SYSTEM]
+You are a Hebrew computational linguistics professional Expert.
+Your goal is to chose suitable claims for transformation among article summary atomic claims in **HEBREW**.
+Examine EVERY claim for ALL requested transformation types.
+Do not add words or insert new details into a claim, keep the original text unchanged
+
+[USER]
+**Identify Suitable Claims**
+    - CRITICAL: Return EVERY claim that can have **AT LEAST ONE** of these transformation types applied: {apply_transformation_types}
+    - Use the following examples to understand the transformation types rules and description: **Correctness Corruption Error Transformation Examples**: {transformation_examples}
+    - IMPORTANT!: Obey the **Transformation Rules** of each Error Transformation example based on the relevant type!
+    - If a claim cannot naturally support **AT LEAST ONE** of required transformations, discard it and select a different claim. You MUST ensure every selected
+    - CRITICAL!: Return **ALL** suitable the suitable claims exits in **Claims Decomposition List** that meet the criteria
+**Summary Atomic Claims List - choose claims from that list**: {claims_decomposition_list.claims_decomposition}
+**
+the response should be in JSON in the EXACT format:
+{output_instructions_parser.get_format_instructions()}
+\end{lstlisting}
+
+The output schema has a free-text \texttt{reasoning} field and a list of \codeid{suitable_claims}; each item has a \texttt{justification}, the \codeid{original_claim}, the \codeid{correctness_error_type}, the \codeid{applicable_transformation_text_within_claim} and a \codeid{suggested_transformed_claim}. Only the claim, family and span are used downstream. % src: correctness_errors_llm_helper_functions.py SuitableClaimDecomposition
+
+\section{Claim Rewriting}
+\label{sec:appA-rewrite}
+
+The rewriting prompt is called once per family, with all claims selected for that family. The slot \texttt{\{unique\_transformation\_instructions\}} is empty for every family used in the benchmark. % src: correctness_errors_augmentation_v2.py lines 432, 481 (unique_transformation_instructions="")
+
+\begin{lstlisting}[caption={Claim-rewriting prompt (\codeid{apply_transformation_on_claims_prompt}).},label={lst:appA-rewrite},escapeinside={(*}{*)}]
+[SYSTEM]
+You are a Hebrew computational linguistics professional Researcher.
+Your goal is to perform correctness errors corruption transformation to hebrew atomic claims taken from a hebrew article. Follow these steps carefully:
+
+**Apply **ALL** Transformations**
+    - For claim within **Suitable Claims Decomposition List**, you MUST apply ALL of the error transformation types simultaneously mention **Error Transformation Types**
+    - Each transformation must actually change something in the claim.
+    - For each error transformation type, change only *ONE* word
+    - Before perform the error transformation type, **VERIFY** that the claims **Suitable Claims Decomposition List** can apply all error transformation type mentioned.
+    - **When perform transformation on an chosen text based on the error transformation type, the original claim cannot remain unchanged! perform transformation means to change the original data!**
+    - Ensure each corrupted claim remains **grammatically correct**, **natural**, and **fluent in Hebrew** and do **not** insert gibberish or ungrammatical constructions
+
+**IMPORTANT**: Consult the section of **Apply Error Transformation Rules Examples** to understand better how perform the hebrew error transformation types
+
+**(*\textit{[red circle]}*) CRITICAL CONSTRAINT - Mutual Exclusivity Test (*\textit{[red circle]}*)**
+Before accepting ANY transformation, apply this test:
+**Question: Can the original claim and the transformed claim BOTH be true simultaneously about the same event/entity/situation?**
+- If YES (both can be true together) -> **REJECT** - This is stylistic variation, NOT factual change
+- If NO (they contradict each other) -> **ACCEPT** - This is a factual change
+
+!**THE CLAIM TRANSFORMATION MUST CREATE DIFFERENT FACT**!
+!** DO NOT TRY TO PLEASE ME BY PERFORM HEBREW COMPLEX TRANSFORMATION WITH NO FACTUAL MODIFACTIONS **!
+
+{unique_transformation_instructions}
+
+[USER]
+**Suitable Claims Decomposition List (indexed)**:
+ {[(i, c["original_claim"]) for i, c in enumerate(suitable_claims_decomposition_list)]}
+**Error Transformation Types**: {apply_transformation_types}
+**Apply Error Transformation Rules Examples**: {transformation_examples}
+- IMPORTANT: You MUST apply the transformation on EACH and EVERY claim in the Suitable Claims Decomposition List. Do not skip any claim. Even if only one transformation type is given (like sentence_negation), you should apply it to all claims listed.
+- IMPORTANT!: **OBEY** the **Transformation Rules** of each Error Transformation example based on the relevant type!
+- IMPORTANT2!: **OBEY** the unique transformation instructions for each transformation error type if specify!
+{unique_transformation_instructions}
+the response should be in JSON in the EXACT format:
+{output_instructions_parser.get_format_instructions()}
+\end{lstlisting}
+
+The output schema is a single list, \codeid{original_and_corrupted_transformed_claims}, of pairs (corrupted claim, index of the original in the suitable-claims list). The code maps each index back to the original claim. % src: correctness_errors_llm_helper_functions.py CorruptedTransformedClaims (lines 516-551)
+
+\section{Few-Shot Examples}
+\label{sec:appA-fewshot}
+
+The \texttt{\{transformation\_examples\}} slot in both prompts receives the few-shot entries for the requested family, written in Hebrew. The first entry of a family gives its description, a list of transformation rules and, for most Hebrew families, a linguistic note and a critical instruction. The other entries are examples, each with an original claim, the corrupted claim and an explanation. Table~\ref{tab:appA-fewshot-example} reproduces the first two entries for \efam{verb_gender_swap}, with English translations. Table~\ref{tab:appA-fewshot-counts} gives the number of entries and rules for every family. % src: correctness_errors_examples.py
+
+{\small
+\captionof{table}{The first two few-shot entries for \efam{verb_gender_swap}, verbatim, with our translations in italics. Three of the nine rules are shown.}\label{tab:appA-fewshot-example}\nopagebreak
+\begin{longtable}{@{}p{3.0cm}p{11.4cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Content} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Field} & \textbf{Content} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Description &
+\heb{שגיאת חוסר התאמה מגדרית בין נושא לפועל, שבה רק מגדר הפועל משתנה (מזכר לנקבה או להפך) בעוד שהנושא, התפקיד, והכינויים נשארים ללא שינוי. הטרנספורמציה יוצרת משפט תקין דקדוקית לפי חוקי העברית, אך עובדתית שגוי — מייחסת פעולה למגדר לא נכון.} \newline
+\textit{A gender mismatch between subject and verb in which only the gender of the verb changes (masculine to feminine or the reverse) while the subject, role and pronouns stay unchanged. The result is grammatical by the rules of Hebrew but factually wrong: it attributes the action to the wrong gender.} \\[3pt]
+Rule 2 of 9 &
+\heb{**קריטי**: החלף רק את מגדר הפועל בלבד מבלי לשנות את הנושא, שם התפקיד, הכינויים, או כל רכיב אחר במשפט} \newline
+\textit{**Critical**: change only the gender of the verb, without changing the subject, the role noun, the pronouns or any other element of the sentence.} \\[3pt]
+Rule 5 of 9 &
+\heb{**תקינות דקדוקית חובה**: הפועל המומר חייב להיות צורה תקינה בעברית (בניין נכון, גוף נכון, זמן נכון) — רק המגדר שונה} \newline
+\textit{**Grammaticality required**: the converted verb must be a valid Hebrew form (correct binyan, person and tense); only the gender differs.} \\[3pt]
+Rule 9 of 9 &
+\heb{ודא שהשינוי יוצר חוסר התאמה מגדרית גלויה ומשנה את העובדה של מי ביצע את הפעולה} \newline
+\textit{Make sure the change creates a visible gender mismatch and changes the fact of who performed the action.} \\[3pt]
+Linguistic note &
+\heb{הפועל בעברית מסומן חזק למגדר בזמן עבר ובהווה (כתב/כתבה, כותב/כותבת). הדרישה להתאמה מגדרית מוחלטת בין נושא לפועל יוצרת רגישות גבוהה לטעויות. מודלי סיכום נוטים להחליף צורות פועל ל׳ברירת מחדל׳ (זכר), במיוחד עם שמות זרים או דו-מגדריים (מורה, יועץ, שר) שבהם אין אות מגדר גלויה.} \newline
+\textit{Hebrew verbs are strongly marked for gender in the past and present. The requirement of full subject--verb gender agreement makes the language sensitive to errors. Summarization models tend to switch verb forms to the masculine default, especially with foreign or gender-ambiguous nouns (teacher, adviser, minister) that carry no visible gender letter.} \\[3pt]
+Original claim &
+\heb{ווטס נכשל בפוליגרף ונשבר די מהר, ולבסוף הודה בפשע.} \newline
+\textit{Watts failed (M) the polygraph and broke (M) quite quickly, and finally confessed (M) to the crime.} \\[3pt]
+Corrupted claim &
+\heb{ווטס נכשלה בפוליגרף ונשברה די מהר, ולבסוף הודתה בפשע.} \newline
+\textit{Watts failed (F) the polygraph and broke (F) quite quickly, and finally confessed (F) to the crime.} \\[3pt]
+Explanation &
+\heb{שינוי הפעלים מזכר (נכשל, נשבר, הודה) לנקבה (נכשלה, נשברה, הודתה) בעוד שהנושא ׳ווטס׳ נשאר — אם ווטס הוא גבר, זו אי-התאמה מגדרית.} \newline
+\textit{The verbs change from masculine to feminine while the subject `Watts' stays; if Watts is a man, this is a gender mismatch.} \\
+\end{longtable}
+}
+
+Note that this example changes three verbs, although the rewriting prompt asks for one changed word per family. The examples and the prompt were written separately and are not fully consistent.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Few-shot material per family: number of list entries (the first holds the description and rules) and number of transformation rules. \efam{directional_preposition_swap} has one entry that contains four positive and one negative example. The six families marked $^\dagger$ are not generated.}
+\label{tab:appA-fewshot-counts}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{\hspace{1em}}lrr@{}}
+\toprule
+\textbf{Family} & \textbf{Ent.} & \textbf{Rules} & \textbf{Family} & \textbf{Ent.} & \textbf{Rules} \\
+\midrule
+\efam{noun_gender_swap} & 8 & 8 & \efam{impersonal_to_personal_verb_errors}$^\dagger$ & 7 & 7 \\
+\efam{verb_gender_swap} & 7 & 9 & \efam{incremental_temporal_state_mutations}$^\dagger$ & 5 & 6 \\
+\efam{verb_tense_swap} & 6 & 8 & \efam{evidentiality_source_attribution_collapse}$^\dagger$ & 5 & 5 \\
+\efam{directional_preposition_swap} & 1 & 6 & \efam{verb_template_agency_reversal}$^\dagger$ & 6 & 8 \\
+\efam{pronoun_reference_errors} & 6 & 9 & \efam{double_verb_dependency_errors}$^\dagger$ & 4 & 6 \\
+\efam{specificity_shift_errors} & 8 & 10 & \efam{subject_verb_person_mismatch}$^\dagger$ & 5 & 6 \\
+\efam{homographic_gender_errors} & 6 & 6 & \efam{sentence_negation} & 4 & 2 \\
+\efam{hebrew_root_pattern_confusion} & 8 & 7 & \efam{number_swap} & 3 & 2 \\
+\efam{idiom_collocation_corruption} & 12 & 12 & \efam{measure_unit_swap} & 4 & 3 \\
+\efam{morphological_connective_confusion} & 4 & 6 & \efam{entity_person_swap} & 4 & 3 \\
+\efam{construct_state_confusion} & 12 & 19 & \efam{entity_location_swap} & 4 & 4 \\
+ & & & \efam{entity_organization_swap} & 5 & 4 \\
+ & & & \efam{entity_title_swap} & 3 & 4 \\
+ & & & \efam{entity_event_swap} & 3 & 4 \\
+ & & & \efam{entity_date_swap} & 3 & 4 \\
+\bottomrule
+\end{tabular}
+% src: correctness_errors_examples.py, counted with ast (len(list); len of the rules list in the first entry)
+\end{table}
+
+The few-shot entries for \efam{number_swap} and the four NER families are not sent to a rewriting prompt, because those families are edited by rule (Section~\ref{sec:ch5-edits}). The \efam{number_swap} entries describe a different operation from the rule: the first entry's description is copied from \efam{measure_unit_swap}, and its example multiplies the number by ten rather than doubling it. The file also contains an older entry, \codeid{gender_swap}, that is not requested by any enabled family.
+
+\section{Faithful Rewrites}
+\label{sec:appA-positives}
+
+One call returns both faithful rewrites of a reference summary. The schema has two fields, \codeid{summary_paraphrasing} and \codeid{summary_back_translation}. % src: correctness_errors_prompts.py lines 674-731; correctness_errors_llm_helper_functions.py lines 438-451
+
+\begin{lstlisting}[caption={Faithful-rewrite prompt (\codeid{faithfulness_summary_back_translation_and_paraphrasing}).},label={lst:appA-positives},escapeinside={(*}{*)}]
+[SYSTEM]
+You are an expert Hebrew linguist and bilingual editor specializing in factual preservation.
+
+Your task: Process Hebrew text in TWO ways while maintaining PERFECT factual accuracy.
+
+=== CRITICAL FACTUAL PRESERVATION RULES ===
+(*$\checkmark$*) Names (persons, places, organizations) -> KEEP EXACTLY as written
+(*$\checkmark$*) Numbers, dates, quantities -> KEEP EXACTLY as written
+(*$\checkmark$*) Temporal expressions ((*\heb{אתמול, בשנה שעברה}*)) -> Preserve time meaning
+(*$\checkmark$*) Negations ((*\heb{לא, אין, בלי}*)) -> MUST preserve positive/negative meaning
+(*$\checkmark$*) Causal relationships ((*\heb{כי, לכן, בגלל}*)) -> Keep logical connections intact
+
+=== Task 1: Back-Translation ===
+1. Translate Hebrew -> English (precise and accurate)
+2. Translate English -> Hebrew (natural and idiomatic)
+3. Final Hebrew MUST contain the EXACT same facts as original
+4. Linguistic style can vary, but EVERY fact must be preserved
+
+=== Task 2: Paraphrasing ===
+1. Rewrite Hebrew using different sentence structures
+2. Use synonyms ONLY if they preserve exact meaning
+3. Vary word order and discourse markers
+4. Change how it's said, NOT what is said
+
+=== FORBIDDEN CHANGES ===
+(*$\times$*) Adding information not in original
+(*$\times$*) Removing any factual detail
+(*$\times$*) Changing entity roles (who did what to whom)
+(*$\times$*) Altering quantity/degree (many -> few, always -> sometimes)
+(*$\times$*) Swapping entities or attributes
+
+=== Hebrew-Specific Requirements ===
+- Maintain gender agreement ((*\heb{זכר/נקבה}*)) consistency
+- Preserve verb tense and aspect accurately
+- Keep definiteness ((*\heb{ה׳ הידיעה}*)) when it affects meaning
+- Maintain possession relationships (construct state)
+
+IMPORTANT: If you're uncertain about preserving a fact -> be conservative, change less.
+Both outputs MUST be factually identical to the original - this is NON-NEGOTIABLE.
+
+[USER]
+Original Hebrew summary:
+{faithfulness_summary}
+
+Generate TWO factually identical versions:
+1. Back-translation: Hebrew -> English -> Hebrew
+2. Paraphrasing: Different Hebrew phrasing
+
+Remember: ALL facts must be preserved EXACTLY. Change only linguistic expression, not content.
+
+Output JSON schema:
+{output_instructions_parser.get_format_instructions()}
+\end{lstlisting}
+The source uses arrow characters (\texttt{→}) where this listing shows \texttt{->}.
+
+\section{LLM Claim Decomposition (Not Used)}
+\label{sec:appA-decomposition}
+
+The pipeline can split a summary into claims with an LLM instead of by sentence. The configuration selects the sentence rule, so this prompt was not used for the benchmark. We include it because it documents the alternative. % src: correctness_errors_prompts.py lines 493-510; utils.py CLAIM_DECOMPOSITION_METHOD
+
+\begin{lstlisting}[caption={LLM claim-decomposition prompt (\codeid{claims_decomposition_prompt}), not used.},label={lst:appA-decomposition}]
+[SYSTEM]
+You are a Hebrew computational linguistics professional Researcher.
+Your goal is to perform claim decomposition to the following hebrew text into meaningful statements.
+Prioritize broader coverage over granularity - claims can span multiple sentences when they represent connected ideas.
+Preserve contextual relationships between ideas rather than breaking them into minimal atomic facts.
+Do not add words or insert new details into a claim, keep the original text unchanged
+
+[USER]
+**Summary**: {text}
+the response should be in JSON in the EXACT format:
+{output_instructions_parser.get_format_instructions()}
+\end{lstlisting}
+
+\section{The Error Finder}
+\label{sec:appA-finder}
+
+The error finder looks for Hebrew-morphology errors in real summaries (Sections~\ref{sec:ch4-collection} and~\ref{sec:ch4-persistence}). Its production prompt, \codeid{correctness_errors_finder_prompt}, is written entirely in Hebrew and runs to about 200 lines of the source file. % src: correctness_errors_prompts.py lines 104-305
+It has four parts: (1) the task, finding factual errors caused by Hebrew morphology; (2) an exclusion list with a mandatory gate and an English-contrast test; (3) a catalogue of Hebrew morphological properties, from multi-morpheme words and \emph{binyanim} to the construct state and the definite article; and (4) good and bad examples and the output format. Table~\ref{tab:appA-finder-he} reproduces the opening of the prompt with a translation.
+
+{\small
+\captionof{table}{The opening of the error-finder system prompt, verbatim, with our translation.}\label{tab:appA-finder-he}\nopagebreak
+\begin{longtable}{@{}p{7.1cm}p{7.3cm}@{}}
+\toprule
+\textbf{Hebrew (verbatim)} & \textbf{Translation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Hebrew (verbatim)} & \textbf{Translation} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\heb{אתה מומחה מחקר בבלשנות חישובית עברית ועיבוד שפה טבעית. המשימה שלך: לגלות ולקטלג שגיאות עובדתיות ייחודיות הנובעות ספציפית מהמורכבות המורפולוגיה של השפה העברית.} &
+You are a research expert in Hebrew computational linguistics and natural language processing. Your task: discover and catalogue unique factual errors that arise specifically from the morphological complexity of Hebrew. \\[3pt]
+\heb{היה חוקר מקורי - חפש שגיאות שלא נתקלת בהן קודם!} &
+Be an original researcher: look for errors you have not met before! \\[3pt]
+\heb{השגיאה חייבת לנבוע מתכונות מורפולוגיות שקיימות בעברית אבל לא בשפות כמו אנגלית:} &
+The error must stem from morphological properties that exist in Hebrew but not in languages such as English. \\[3pt]
+\heb{חשוב מאוד: התעלם מכל סוגי השגיאות הבאים באופן מוחלט: שגיאות כתיב (מלבד אם הן משנות מילה למילה בעלת משמעות אחרת). שגיאות דקדוק או ניסוח שאינן משנות את העובדות. שגיאות סטנדרטיות שאינן ייחודיות לעברית (כגון תאריכים, מספרים, שמות פרטיים שהועתקו לא נכון). פערים בקישוריות בין משפטים שאינם יוצרים אי-התאמה עובדתית.} &
+Very important: completely ignore the following kinds of error: spelling errors (unless they turn a word into a word with another meaning); grammar or wording errors that do not change the facts; standard errors that are not unique to Hebrew (such as dates, numbers, or proper names copied incorrectly); and gaps in the connection between sentences that do not create a factual inconsistency. \\[3pt]
+\heb{בצע מבחן ניגוד באנגלית: האם אותה שגיאה הייתה יכולה להתקיים ללא מורפולוגיה עברית (למשל באנגלית)? אם כן – דחה את השגיאה} &
+Perform an English-contrast test: could the same error exist without Hebrew morphology (for example, in English)? If so, reject the error. \\[3pt]
+\heb{שער סינון: אם אינך מציין לפחות אחת מהתכונות: בניין, גוף/מגדר/מספר, סמיכות, ה״א הידיעה, כינוי קניין מוצמד, קליטיק, החזר רשימה ריקה.} &
+Filter gate: if you do not name at least one of the properties \emph{binyan}; person/gender/number; \emph{smichut}; the definite article; attached possessive; clitic, return an empty list. \\
+\end{longtable}
+}
+
+\paragraph{Output fields.}
+Each finding has a short Hebrew name for the error, the reasoning that links the morphology to the factual error, the Hebrew-specific features involved, why it is a factual error, exact quotes from the summary and from the article, and a severity score. This thesis does not use the severity score: all families are treated as equally severe (Chapter~\ref{chapter:taxonomy}). % src: docs/error_finder_instructions_for_hebrew_llm.md Sec. 2; correctness_errors_llm_helper_functions.py CorrectnessError
+
+\paragraph{The judging protocol for LLM agents.}
+When the project's API keys stopped working, the error finder was run by Claude agents reading each article--summary pair instead of by an API call (Section~\ref{sec:ch4-persistence}). The agents worked from the production prompt above plus a written protocol, whose two mandatory checks are reproduced below. % src: docs/error_finder_instructions_for_hebrew_llm.md Secs. 1, 4, 5
+
+\begin{lstlisting}[caption={Mandatory gate and English-contrast test from the judging protocol (\codeid{docs/error_finder_instructions_for_hebrew_llm.md}, Sections 4--5). Hebrew terms are shown in Hebrew script.},label={lst:appA-protocol},escapeinside={(*}{*)}]
+## 4. Mandatory gate (do not skip)
+
+For **any** finding to count, you must be able to name at least one of these six Hebrew-specific mechanisms as the cause: **(*\heb{בניין}*) (binyan) / (*\heb{גוף-מגדר-מספר}*) (person-gender-number) / (*\heb{סמיכות}*) (smixut) / (*\heb{ה״א הידיעה}*) (definite article) / (*\heb{כינוי קניין מוצמד}*) (attached possessive) / (*\heb{קליטיק}*) (clitic, incl. the connective/root-pattern categories above, which route through these same six)**. If you cannot name one, the finding does not qualify -- discard it, no matter how real or dramatic the factual error is.
+
+## 5. Mandatory filter: the English-contrast test
+
+For every candidate finding, ask explicitly: **would this exact error have been possible in an English summarizer working from the same facts?** If yes -- reject it. This excludes (even though they are real factual errors): generic entity swaps (wrong person/place/organization name), wrong dates/numbers, hallucinated details, plot/narrative confusion, reference-tracking errors with no morphological mechanism, and spelling errors that don't change meaning. **Only** errors that are *specifically and only possible because Hebrew's morphology works the way it does* count.
+
+Two explicit self-check questions from the real prompt, to ask before reporting anything:
+1. Does this change something materially factual (not just style/grammar)?
+2. Would a reader come away believing something genuinely different from reality?
+\end{lstlisting}
+
+The protocol also gives three confirmed findings from the original pipeline as calibration anchors: a claimant's gender changed from feminine to masculine across a summary, a \emph{binyan} swap \heb{שמע}/\heb{השמיע} (`heard'/`played') in a profile of a DJ, and a named grape variety generalized to ``grapes''. It warns the judge not to require that the error confuse a reader about who is meant. Section~\ref{sec:ch4-persistence} explains why this calibration was added. % src: docs/error_finder_instructions_for_hebrew_llm.md Sec. 6

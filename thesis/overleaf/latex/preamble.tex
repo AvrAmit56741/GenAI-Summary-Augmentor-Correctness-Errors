@@ -1,0 +1,101 @@
+% ============================================================
+% Preamble for the MorphEvalHeb thesis.
+% Rebuilt to match the layout of thesis/Example_thesis.pdf
+% (report class, A4, 12pt, roman front matter, chapter-numbered
+% figures and tables, numbered bibliography, Hebrew back matter).
+% Compile with XeLaTeX (tectonic -X compile main.tex).
+% ============================================================
+
+% ---------- page layout ----------
+\usepackage[a4paper,top=3cm,bottom=3cm,left=3cm,right=3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\emergencystretch}{3em}   % fewer overfull lines with long identifiers
+
+% ---------- math, tables, figures ----------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{content/images/}}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{needspace}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+        columns=fullflexible,keepspaces=true,showstringspaces=false}
+
+% ---------- citations ----------
+\usepackage[numbers,sort&compress]{natbib}
+
+% ---------- links (must come before polyglossia/bidi) ----------
+\usepackage[hidelinks]{hyperref}
+
+% ---------- fonts and languages (load last: bidi) ----------
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Menlo}[Scale=0.85]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont[Script=Hebrew]{Times New Roman}
+\newfontfamily\hebrewfontsf[Script=Hebrew]{Arial}
+\newfontfamily\hebrewfonttt[Script=Hebrew]{Arial}
+
+% Inline Hebrew: \heb{...}
+\newcommand{\heb}[1]{\texthebrew{#1}}
+% Error-family names: \efam{verb_gender_swap} (underscores allowed)
+% (breakable after each underscore, so long names don't overrun the margin)
+\ExplSyntaxOn
+\NewDocumentCommand{\efam}{m}{\textit{\str_set:Nn \l_tmpa_str {#1}\str_map_inline:Nn \l_tmpa_str {\str_if_eq:nnTF {##1}{_}{\_\allowbreak}{##1}}}}
+\ExplSyntaxOff
+% Breakable monospace for code identifiers and paths
+\ExplSyntaxOn
+\NewDocumentCommand{\codeid}{m}
+  {\texttt{\str_set:Nn \l_tmpa_str {#1}
+    \str_map_inline:Nn \l_tmpa_str
+      { \str_case:nnF {##1} { {_}{\_\allowbreak} {/}{/\allowbreak} {-}{-\allowbreak} {.}{.\allowbreak} } {##1} }}}
+\ExplSyntaxOff
+% Our metric
+\newcommand{\meh}{MorphEvalHeb}
+
+% ---------- chapter / appendix registration ----------
+% \thesischapter{English title}{label}{Hebrew title}{file}
+% \thesisappendix{English title}{label}{Hebrew title}{file}
+% Each call typesets the chapter and records a line for the Hebrew TOC.
+\makeatletter
+\newcommand{\hetoc@lines}{}
+\newcommand{\thesischapter}[4]{%
+  \chapter{#1}\label{#2}%
+  \g@addto@macro\hetoc@lines{\hetocline{\ref{#2}}{#3}{\pageref{#2}}}%
+  \input{#4}%
+}
+\newcommand{\thesisappendix}[4]{%
+  \chapter{#1}\label{#2}%
+  \g@addto@macro\hetoc@lines{\hetocline{\ref{#2}}{#3}{\pageref{#2}}}%
+  \input{#4}%
+}
+\newcommand{\hetocline}[3]{#1 & #2 & #3 \\}
+\newcommand{\printhebrewtoc}{%
+  \begin{hebrew}
+  \section*{תוכן עניינים}
+  \begin{tabular}{@{}r p{11cm} l@{}}
+  & רשימת איורים & \pageref{lof@page} \\
+  & רשימת טבלאות & \pageref{lot@page} \\
+  \hetoc@lines
+  & ביבליוגרפיה & \pageref{bib@page} \\
+  \end{tabular}
+  \end{hebrew}
+}
+\makeatother

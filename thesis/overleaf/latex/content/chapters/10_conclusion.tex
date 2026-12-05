@@ -1,0 +1,152 @@
+% ============================================================
+% Chapter 10: Conclusion and Future Work
+% Sources: as cited in Chapters 4-9; paper Limitations/Ethics;
+% docs/experiments.md; docs/research_leads/README.md
+% ============================================================
+
+\section{Conclusion}
+\label{sec:ch10-conclusion}
+
+This thesis set out to build an automatic metric that tells whether a Hebrew summary is faithful to its
+source, and to understand both the metric and the errors it is meant to catch. We answer the six research
+questions in turn.
+
+\paragraph{RQ1: Which factual errors do LLMs make in Hebrew, and which come from morphology?}
+LLMs summarizing Hebrew make a recognizable class of errors in which a small morphological change, often a
+single letter, alters a fact while the text stays fluent and almost identical to the source. We organized
+these errors into 26 families, defined with a Hebrew linguist: 17 morpho-syntactic families specific to
+Hebrew, 3 logical families and 6 entity substitutions (Chapter~\ref{chapter:taxonomy}). Errors from the taxonomy appear in the output of every
+one of the 14 models we examined, from 2023 to late 2026, including recent reasoning models. The class is
+not a relic of older systems.
+
+\paragraph{RQ2: Can morphology-aware injection produce training data?}
+Yes. By decomposing faithful references into claims, injecting family-specific edits and pairing the results
+with faithful rewrites, the pipeline produces labeled contrastive data at scale
+(Chapter~\ref{chapter:augmentation}). An independent lexical audit confirms the injected label for at least
+84.8\% of the checkable edits. The data has a clear limitation: a typical negative summary carries several
+injected families at once, which, as RQ4 shows, makes detection easier than it is in practice.
+% src: experiments.md Exp. 16
+
+\paragraph{RQ3: How well does a Hebrew-native classifier detect unfaithful summaries?}
+On the 4,024-pair benchmark, \meh{} separates faithful from unfaithful summaries with an AUC of 0.992,
+balanced accuracy 0.969 and $\tau_b$ 0.689, and its probability is well calibrated
+(Chapter~\ref{chapter:metaeval}). Overlap and embedding metrics are near chance on injected morphological
+errors, English fact checkers and LLM judges each fail on one of the two benchmark parts, and the only
+baseline that comes close is an unpublished commercial decision model (AUC 0.963). A 363M-parameter
+Hebrew encoder outperforms the LLM judges it was compared with.
+% src: acl_latex.tex Table full_results
+
+\paragraph{RQ4: Where does it fail?}
+\meh{} is robust where surface metrics break: it is unaffected by faithful rewording, by small edit size and
+by claims that draw on several source sentences. Its failures are elsewhere, and they are shared by every
+metric we tested (Chapter~\ref{chapter:stress}). A summary with a single wrong word is flagged only about
+12\% of the time at a 5\% false-alarm rate, and only 9.1\% of 265 errors found in real LLM summaries are
+flagged. High accuracy on a benchmark of multi-error negatives therefore overstates how well the metric
+catches the isolated, subtle errors that real models make.
+% src: experiments.md Exps. 10, 13, 21
+
+\paragraph{RQ5: What does the metric use?}
+The fine-tuned classifier forms its decision in its middle layers and carries it along a single shared
+``unfaithful'' direction; removing that direction reduces detection to chance, while small type-specific
+components matter for negation and numbers (Chapter~\ref{chapter:internals}). The representations do encode
+the changed word, so the information needed to catch a single error is present. The decision uses it only
+when many errors accumulate. This explains the single-error failure of RQ4 and points to its remedy.
+% src: experiments.md Exps. 20-21
+
+\paragraph{RQ6: Why do generators err, and can the cause be repaired?}
+Causal tracing of 11 real errors shows that there is no single cause (Chapter~\ref{chapter:diagnosis}). Some
+errors trace to tokenizer fragmentation, some to frequency priors toward the wrong form, some to decisions
+that are nearly tied, and one to the length of the source article; several cases show no bias in the models
+we could test. Repairs work only when matched to the cause: activation steering repairs 75\% of held-out
+gender errors, against 55\% for a random control, while the same method and contrastive decoding both fail
+on a connective error. The general result is the diagnostic method, which routes a new error to a causal
+category before a repair is chosen.
+% src: docs/research_leads/README.md TL;DR, Secs. 2.1-2.4h
+
+\medskip
+Taken together, the results support a precise claim. A Hebrew-native classifier trained on
+morphology-aware synthetic data is a far better factuality metric for Hebrew than any existing alternative,
+and it is ready to use as a continuous, calibrated risk score. It is not yet a reliable detector of a single
+subtle error, and neither is any other metric we tested.
+
+\section{Future Work}
+\label{sec:ch10-future}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Human-labeled evaluation.} The most important next step is a test set of real LLM-generated
+        Hebrew summaries with faithfulness labels from native speakers, collected under a written protocol
+        with measured agreement. It would turn the real-error result of Chapter~\ref{chapter:stress} from an
+        estimate into a benchmark.
+  \item \textbf{Single-error training.} Training on negatives that contain exactly one injected error, and
+        reporting detection as a function of the number of errors (1, 2, 4, 8), directly targets the main
+        failure we found. The interpretability results suggest the information is already in the encoder.
+  \item \textbf{Token-level decisions.} A probe applied to every summary token, with the maximum taken over
+        the summary, already raises single-error detection from 12\% to 22\%. A model trained to make
+        span-level decisions may go further and would also localize the error for the user.
+        % src: experiments.md Exp. 21 (token-max probe)
+  \item \textbf{The six unused families.} Six taxonomy families are defined but not yet injected
+        (Chapter~\ref{chapter:taxonomy}).
+  \item \textbf{Design ablations.} Full fine-tuning, the decision threshold and the pipeline's corruption
+        rate and diversity threshold were not ablated. In particular, a comparison of head-only, LoRA and
+        full fine-tuning would show whether the full fine-tune is needed.
+  \item \textbf{Repair at scale.} The repairs of Chapter~\ref{chapter:diagnosis} were tested on few cases and
+        mostly in forced-choice scoring. Testing them in free generation and on unseen cases is the natural
+        continuation.
+  \item \textbf{Agents and other tasks.} The same failure mode affects intermediate summaries inside
+        Hebrew-speaking LLM agents and other generation tasks, such as question answering over documents.
+\end{itemize}
+
+\section{Limitations}
+\label{sec:ch10-limitations}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{No human faithfulness labels.} Neither benchmark part is labeled by human annotators. In the
+        Injected part, labels follow from how the data was built, and the references are assumed faithful
+        even though many are LLM drafts reviewed by annotators. In the Natural part, labels come from English
+        metrics, and the texts are machine-translated.
+  \item \textbf{Synthetic negatives.} Injected errors need not resemble those of real summarizers
+        \citep{goyal-durrett-2021-annotating}, and most negatives contain several errors. The single-error
+        and real-error results of Chapter~\ref{chapter:stress} quantify this gap.
+  \item \textbf{Error coverage.} Only 20 of the 26 families are injected.
+  \item \textbf{Who judged the errors.} The taxonomy was defined with a Hebrew linguist and then checked
+        against real output: errors flagged by LLMs in about 300 summaries were verified, for a subset, by a
+        native Hebrew speaker. Many later
+        error-finding and judging rounds, including the current-model checks, were carried out by LLM-agent
+        reviewers following a written protocol, with adversarial second passes but without systematic human
+        verification. Counts from those rounds are existence evidence, not calibrated error rates.
+  \item \textbf{Single runs.} Each classifier was trained once, with one random seed, so variance across
+        seeds is not reported. Several baselines use a single LLM backbone (GPT-4o-mini).
+  \item \textbf{Proxy models.} Several causal analyses in Chapter~\ref{chapter:diagnosis} were run on open
+        proxy models rather than on the closed model that made the error. Each case states which applies.
+  \item \textbf{Pilot-scale analyses.} The error-family geometry study uses 27 examples and one model, and
+        several interpretability results cover a subset of the error families.
+  \item \textbf{Code and documentation mismatches.} A few implementation details differ from earlier
+        descriptions of the method, such as a grammar-verification step that is never called and training
+        configurations that differ in the number of epochs. They are documented in
+        Appendix~\ref{appendix:hyperparams}.
+\end{itemize}
+
+\section{Ethical Considerations}
+\label{sec:ch10-ethics}
+
+\paragraph{Data.} The source articles come from the MAFAT Hebrew summarization dataset and from a Hebrew
+translation of mFACT data. We use them for research, under the terms under which they were released. The
+articles are news, encyclopedic, scientific, parliamentary and judicial texts, and some concern real people.
+We release only derived data that the original licences permit.
+% TODO: confirm licence terms for MAFAT and mFACT before release.
+
+\paragraph{Use of LLMs in this work.} LLMs were used to propose and rewrite error spans, to generate faithful
+rewrites, to translate, as baselines and judges, and as reviewers in several error-finding rounds. Each
+such use is described where it occurs. LLM assistance was also used for code and for drafting text, which
+the author reviewed.
+% TODO: adjust this statement to the university's disclosure requirements.
+
+\paragraph{Risks.} A factuality metric can be misused as a guarantee. \meh{} misses most single, subtle
+errors, so its score should not be read as a certificate that a summary is correct, particularly in legal,
+medical or news settings. We report these limits prominently for that reason. The error-injection pipeline
+could in principle be used to produce misleading text; the edits it makes are small and documented, and the
+same data is what allows such errors to be detected.
+
+\paragraph{Commercial systems.} One baseline is an unpublished commercial model reached through an alpha API.
+We report it as an exploratory comparison point with its version and access date, not as an established
+metric, and we cannot rule out that its training data overlaps with public corpora used here.

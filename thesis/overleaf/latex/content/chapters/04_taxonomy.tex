@@ -1,0 +1,396 @@
+% ============================================================
+% Chapter 4: A Taxonomy of Hebrew Factual Errors (RQ1)
+% Sources: paper/overleaf/latex/acl_latex.tex Sec. 3 and App. (current-model check);
+%          summary_augmentation/utils.py (CorrectnessErrorTypes), config.py (TRANSFORMATION_CONFIG),
+%          summary_augmentation/correctness_errors_examples.py (definitions and examples);
+%          docs/experiments.md Exps. 18-19; thesis/research/current_model_check.md.
+% ============================================================
+
+This chapter answers the first research question: \emph{which factual errors in Hebrew summaries arise from Hebrew morphology, and how can they be organised so that they can be generated and detected?} We first built the taxonomy with a Hebrew linguist (Section~\ref{sec:ch4-criteria}) and then checked it against real model output (Section~\ref{sec:ch4-collection}). Section~\ref{sec:ch4-families} defines all 26 error families and gives a glossed example of each. Section~\ref{sec:ch4-implemented} explains which 20 families the augmentation pipeline of Chapter~\ref{chapter:augmentation} generates and why six are not generated. Section~\ref{sec:ch4-persistence} asks whether models released after the original study still make these errors.
+
+All 26 families are treated as equally severe throughout this thesis. We do not rank them, and neither the text nor the figures order them by how harmful an error is. Where a figure orders families, it orders them by frequency in the data.
+
+% ------------------------------------------------------------
+\section{Defining Hebrew-Specific Errors with a Linguist}
+\label{sec:ch4-criteria}
+
+Many factual errors are not specific to any language. A summary can name the wrong city, double a number or drop a negation in English as easily as in Hebrew. Our concern is the errors whose \emph{mechanism} depends on Hebrew morphology: a single prefix, suffix or template change that keeps the sentence grammatical but changes what it asserts (Chapter~\ref{chapter:preliminaries} introduces the morphological terms). We therefore began by working with a Hebrew linguist to decide which errors count as Hebrew-specific and how they differ from errors in morphologically simpler languages.
+
+\paragraph{The cross-linguistic transfer principle.}
+An error was considered Hebrew-specific only if its underlying mechanism is tied to the morpho-syntactic structure of Hebrew and occurs substantially more often in Hebrew than in a language such as English. % src: acl_latex.tex Sec. 3, para. 1
+The same idea later became an explicit test in our error-finding protocol: for every candidate error, ask whether the same error could have occurred in an English summary of the same facts; if it could, it is not counted (Appendix~\ref{appendix:prompts}). % src: docs/error_finder_instructions_for_hebrew_llm.md Sec. 5
+
+\paragraph{Three criteria.}
+Three criteria guided the construction of the taxonomy: % src: acl_latex.tex Sec. 3, para. 2
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Morphological dependency.} The error arises from Hebrew's inflectional system: gender, number, person, the verb templates (\emph{binyanim}), prefixes and suffixes. A verb that changes from \heb{נכשל} \textit{nikhshal} `he failed' to \heb{נכשלה} \textit{nikhshela} `she failed' changes the identity of the person who failed by one suffix.
+  \item \textbf{Syntactic uniqueness.} The error involves a construction specific to Hebrew, such as the construct state (\emph{smichut}), in which two nouns form one phrase whose meaning depends on both. Deleting the head of \heb{מחיר המוצר} \textit{mekhir ha-mutsar} `the price of the product' leaves a different claim about the product itself.
+  \item \textbf{Morphological ambiguity.} The error comes from unclear word boundaries and from unvoweled spelling, where one string of letters supports several analyses. The noun \heb{המרצה} is read \textit{ha-martse} `the lecturer (masculine)' or \textit{ha-martsa} `the lecturer (feminine)'; only agreement elsewhere in the sentence tells them apart.
+\end{enumerate}
+
+\paragraph{Review.}
+The linguist evaluated each candidate error type independently against these criteria, and disagreements were resolved through discussion. % src: acl_latex.tex Sec. 3, para. 3
+Error types that failed all three criteria, but that are common in summaries in every language (entity, number, date, negation and unit errors), were kept in the taxonomy as separate groups. They are not Hebrew-specific, but a metric for Hebrew summaries must catch them as well, and their Hebrew surface forms still interact with morphology. For example, swapping a person's name can leave the original gender agreement on the verb.
+
+% ------------------------------------------------------------
+\section{Checking the Taxonomy against Real Model Output}
+\label{sec:ch4-collection}
+
+After defining the taxonomy, we checked that these errors occur in real model output. % src: acl_latex.tex Sec. 3, para. 4
+We generated about 300 summaries of MAFAT articles~\citep{mafat_dataset} with three models: DictaLM~2.0-Instruct~\citep{shmidman-etal-2024-dictalm}, GPT-3.5-Turbo and Gemini~1.5. Two LLMs, Claude~4 Sonnet and Gemini~2.5~Pro, flagged factual inconsistencies between each summary and its article, and a native Hebrew speaker verified a subset of the flagged errors. Figure~\ref{fig:ch4-error-analysis} shows examples from this study. Each row gives an error, the Hebrew feature that produced it, the evidence in the article and the summary, and the model that made it.
+
+\paragraph{Who judged.}
+The first pass in this study was made by LLMs, not by people. Only a subset of the flagged errors was verified by a native speaker, and the size of that subset was not recorded. The study therefore shows that these errors exist in real output. It does not give their rate (Section~\ref{sec:ch4-persistence} discusses rates).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{llm_error_analysis_hebrew.png}
+  \caption{Examples from the initial error-collection study: factual errors in LLM-generated Hebrew summaries of MAFAT articles. Each row describes an error type, the Hebrew-specific features that give rise to it, evidence from the source article and the summary, and the LLM that produced it. Errors were flagged by LLMs and checked by a native speaker.}
+  \label{fig:ch4-error-analysis}
+\end{figure}
+
+\paragraph{Flag rates are not error rates.}
+Figure~\ref{fig:ch4-flag-rates} shows how often the project's original automated error finder flagged at least one Hebrew-morphology error in summaries from five open and commercial models. The share is high (80--93\%). % src: paper/figures_src/charts/make_charts.py fig_llm_detected_errors (thesisdatasets/error_finder)
+These are flags from an LLM judge without human verification, so they are an upper bound. When the same kind of finding was later re-checked blind, most did not reproduce: only 16 of 55 checkable findings from one session survived (Section~\ref{sec:ch4-persistence}). % src: docs/experiments.md Exp. 19 Part C
+We show the figure because it is the evidence the project started from, and because the gap between the flag rate and the verified rate is itself a result: an LLM judge without calibration and a second pass overstates how often these errors occur.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\textwidth]{fig_llm_detected_errors.pdf}
+  \caption{Share of summaries in which the project's original LLM-based error finder flagged at least one Hebrew-morphology error, per summarizing model ($n$ = summaries examined). These are unverified flags, not confirmed errors; the verified rates in Section~\ref{sec:ch4-persistence} are one to two orders of magnitude lower.}
+  \label{fig:ch4-flag-rates}
+\end{figure}
+
+\paragraph{Extension to 14 models.}
+We later extended the check to models of different types, sizes and architectures and found errors of these kinds in summaries from all 14 models we examined: GPT-3.5-Turbo, GPT-5.6-Luna, DictaLM~2.0, DictaLM~3.0 1.7B-Instruct, Gemma-3-12B, gpt-oss-20B, Qwen3-14B, Qwen3-32B-v1.0, Qwen3.8-Flash, Ministral-3-14B-Instruct, GLM-4.7-Flash, DeepSeek V4 Pro 0813, Kimi K2.6 and Claude Haiku 4.5. These models come from nine labs and were released between 2023 and 2026. The confirmed findings total 503 and are catalogued in Appendix~\ref{appendix:catalogue}. % src: acl_latex.tex Sec. 3, para. 4 and Fig. caption (9 labs, 2023--2026)
+% TODO(author): state per round in App. D who judged the 503 findings (LLM agent vs. person) per #T021.
+
+% ------------------------------------------------------------
+\section{The 26 Error Families}
+\label{sec:ch4-families}
+
+The taxonomy contains 26 error families in three groups (Table~\ref{tab:ch4-catalogue}): % src: summary_augmentation/utils.py CorrectnessErrorTypes; acl_latex.tex Sec. 3
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Hebrew morpho-syntactic families (17).} The error is produced by a Hebrew inflection, template, clitic or construction.
+  \item \textbf{Logical families (3).} Negation, numbers and units of measurement. These are cross-linguistic.
+  \item \textbf{Entity families (6).} Substitutions of a person, location, organization, title, event or date. These are also cross-linguistic.
+\end{itemize}
+Each family is written in this thesis with its identifier from the code, for example \efam{verb_gender_swap}, so that the text, the code and the classifier labels in Chapter~\ref{chapter:metaeval} use the same names. The code also defines a few ``hallucination'' types (for example adding a number or replacing an entity with one absent from the article). They are not part of the taxonomy and were not used to build the benchmark.
+
+Every family is defined as a controlled transformation of a faithful claim. Each family has a rule saying what may change, and the corrupted claim must remain grammatical while contradicting the original. This definition is what lets a family serve both as a category for analysing real errors and as a blueprint for generating them (Chapter~\ref{chapter:augmentation}). Figure~\ref{fig:ch4-taxonomy-cards} shows eight families as cards, and Figure~\ref{fig:ch4-taxonomy-cards-he} gives the Hebrew version of eight cards used in the project's presentations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_error_taxonomy_examples.pdf}
+  \caption{Eight of the 26 error families. Each card gives the transformation rule, a faithful source claim (blue) and the corrupted claim (orange), with an English gloss of the change. Three of the eight (impersonal $\rightarrow$ personal verb, double-verb dependency and verb-template agency reversal) are defined in the taxonomy but are not among the 20 families used for generation.}
+  \label{fig:ch4-taxonomy-cards}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{hebrew_error_taxonomy.png}
+  \caption{Hebrew-language cards for eight families (impersonal-to-personal verb, homographic gender, double-verb dependency, construct state, pronoun reference, specificity shift, verb tense and verb-template agency reversal), each with its rule, a faithful claim and a corrupted claim.}
+  \label{fig:ch4-taxonomy-cards-he}
+\end{figure}
+
+\paragraph{How to read the catalogue.}
+Table~\ref{tab:ch4-catalogue} gives a definition and one example per family. The definitions are our English renderings of the Hebrew descriptions in the pipeline's few-shot prompts. The examples are taken from those prompts, shortened with ``\ldots'' where the full sentence is long. % src: summary_augmentation/correctness_errors_examples.py
+The one exception is \efam{number_swap}, whose example shows the deterministic rule the pipeline applies (Section~\ref{sec:ch4-implemented}). Each example follows the four-line format: the Hebrew original and corrupted claims, with the changed span in bold; a transliteration; a morpheme gloss; and an English translation. Where the original and corrupted forms differ, the transliteration and gloss give both, separated by ``/''. Gloss abbreviations: M/F masculine/feminine; S/P singular/plural; 1/3 person; PST/PRS/FUT past/present/future; INF infinitive; PASS passive; CS construct state; POSS possessive suffix; ACC the accusative marker \textit{et}; NEG negation. Families marked $^\dagger$ are defined but not generated.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\needspace{12\baselineskip}
+\captionof{table}{The 26 error families: definition and one glossed example each. $^\dagger$\,defined but not used for generation.}\label{tab:ch4-catalogue}\nopagebreak
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+\textbf{Family} & \textbf{Definition} & \textbf{Example (original / corrupted)} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\textit{Table~\ref{tab:ch4-catalogue}, continued}}\\
+\toprule
+\textbf{Family} & \textbf{Definition} & \textbf{Example (original / corrupted)} \\
+\midrule
+\endhead
+\midrule \multicolumn{3}{r}{\textit{continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\textbf{Hebrew morpho-syntactic families (17)}}\\
+\midrule
+\efam{noun_gender_swap} &
+Only the gender of a noun referring to a person changes; the agreeing verbs and adjectives are left as they were, so the person's gender becomes contradictory. &
+\heb{\textbf{השפית} לונא זרייק תגיע לערב חגיגי} \newline
+\heb{\textbf{השף} לונא זרייק תגיע לערב חגיגי} \newline
+\textit{\textbf{ha-shefit}/\textbf{ha-shef} Luna Zreik tagi'a le-erev khagigi} \newline
+the-chef.F/the-chef.M Luna Zreik arrive.FUT.3FS to-evening festive \newline
+`Chef Luna Zreik (female) will come to a festive evening'; the noun now says the chef is male. \\[3pt]
+\efam{verb_gender_swap} &
+Only the gender of the verb changes; the subject, role and pronouns stay. The sentence is grammatical but attributes the action to a person of the wrong gender. &
+\heb{ווטס \textbf{נכשל} בפוליגרף} \newline
+\heb{ווטס \textbf{נכשלה} בפוליגרף} \newline
+\textit{Wats \textbf{nikhshal}/\textbf{nikhshela} ba-poligraf} \newline
+Watts fail.PST.3MS/fail.PST.3FS in.the-polygraph \newline
+`Watts (he) failed the polygraph' $\rightarrow$ `Watts (she) failed the polygraph'. \\[3pt]
+\efam{verb_tense_swap} &
+The tense of a verb changes (past, present, future), so the claim places the event at a different time or contradicts a time expression. &
+\heb{הוא \textbf{הולך} הביתה אחרי יום עבודה} \newline
+\heb{הוא \textbf{הלך} הביתה אחרי יום עבודה} \newline
+\textit{hu \textbf{holekh}/\textbf{halakh} ha-bayta akharei yom avoda} \newline
+he go.PRS.MS/go.PST.3MS home after day.CS work \newline
+`He goes home after a work day' $\rightarrow$ `He went home \ldots'. \\[3pt]
+\efam{directional_preposition_swap} &
+The roles of source and recipient in a directional action are exchanged by swapping the prepositional clitics or the order of the participants. &
+\heb{המכתב נשלח \textbf{מ}השר \textbf{ל}ראש העיר} \newline
+\heb{המכתב נשלח \textbf{ל}שר \textbf{מ}ראש העיר} \newline
+\textit{ha-mikhtav nishlakh \textbf{me}-ha-sar \textbf{le}-rosh ha-ir / \textbf{la}-sar \textbf{me}-rosh ha-ir} \newline
+the-letter send.PASS.PST.3MS from-the-minister to-head.CS the-city / to.the-minister from-head.CS the-city \newline
+`The letter was sent from the minister to the mayor' $\rightarrow$ `to the minister from the mayor'. \\[3pt]
+\efam{pronoun_reference_errors} &
+An attached possessive suffix is changed so that it refers to a different person or thing in the sentence. &
+\heb{המנכ״לית סקרה את הדו״ח והציגה את \textbf{מסקנותיה}} \newline
+\heb{המנכ״לית סקרה את הדו״ח והציגה את \textbf{מסקנותיו}} \newline
+\textit{ha-mankalit sakra et ha-dokh ve-hitsiga et \textbf{maskanoteha}/\textbf{maskanotav}} \newline
+the-CEO.F review.PST.3FS ACC the-report and-present.PST.3FS ACC conclusions-POSS.3FS/conclusions-POSS.3MS \newline
+`The CEO reviewed the report and presented her conclusions' $\rightarrow$ `its (the report's) conclusions'. \\[3pt]
+\efam{specificity_shift_errors} &
+The level of specificity changes, through the definite article \textit{ha-} or by replacing an identified entity with a general expression. &
+\heb{מומחים ממליצים לקרוא \textbf{מאמרים מדעיים} בתחום} \newline
+\heb{מומחים ממליצים לקרוא \textbf{את המאמרים המדעיים} בתחום} \newline
+\textit{mumkhim mamlitsim likro \textbf{ma'amarim mada'iyim}/\textbf{et ha-ma'amarim ha-mada'iyim} ba-tkhum} \newline
+experts recommend.PRS.MP to.read articles scientific / ACC the-articles the-scientific in.the-field \newline
+`Experts recommend reading scientific articles in the field' $\rightarrow$ `the (specific) scientific articles'. \\[3pt]
+\efam{homographic_gender_errors} &
+A noun spelled identically in the masculine and the feminine is read with the wrong gender, and the agreeing words follow it, so the person's gender changes. &
+\heb{המרצה ד״ר רחל כהן \textbf{הציגה} את \textbf{מחקרה}} \newline
+\heb{המרצה ד״ר רחל כהן \textbf{הציג} את \textbf{מחקרו}} \newline
+\textit{ha-martsa/ha-martse Dr.\ Rakhel Kohen \textbf{hitsiga} et \textbf{mekhkara} / \textbf{hitsig} et \textbf{mekhkaro}} \newline
+the-lecturer.F/the-lecturer.M Dr.\ Rachel Cohen present.PST.3FS ACC research-POSS.3FS / present.PST.3MS ACC research-POSS.3MS \newline
+`Lecturer Dr.\ Rachel Cohen presented her research' $\rightarrow$ the homograph is read as masculine (`he presented his research'). \\[3pt]
+\efam{hebrew_root_pattern_confusion} &
+Similar templates (\emph{binyan} or \emph{mishkal}) or similar sounds cause one root or template to be replaced by another, changing the meaning. &
+\heb{ישראל התחילה \textbf{בהרעשה} רגע אחרי הפסקת האש} \newline
+\heb{ישראל התחילה \textbf{להתרגש} רגע אחרי הפסקת האש} \newline
+\textit{Yisra'el hitkhila \textbf{ba-har'asha}/\textbf{le-hitragesh} rega akharei hafsakat ha-esh} \newline
+Israel begin.PST.3FS in.the-shelling/to-get.excited moment after stopping.CS the-fire \newline
+`Israel began shelling right after the ceasefire' $\rightarrow$ `began to get excited' (roots \heb{ר־ע־ש} vs.\ \heb{ר־ג־ש}). \\[3pt]
+\efam{idiom_collocation_corruption} &
+One component of a real idiom is replaced by a formally similar word, which destroys the idiomatic meaning and leaves a literal phrase. &
+\heb{הוענקו אותות לחיילים שהפגינו \textbf{מסירות נפש}} \newline
+\heb{הוענקו אותות לחיילים שהפגינו \textbf{מסירות כוח}} \newline
+\textit{hu'anku otot la-khayalim she-hifginu \textbf{mesirut nefesh}/\textbf{mesirut ko'akh}} \newline
+grant.PASS.PST.3MP decorations to.the-soldiers that-show.PST.3P devotion.CS soul/devotion.CS strength \newline
+`Decorations were given to soldiers who showed self-sacrifice' $\rightarrow$ `devotion of strength'. \\[3pt]
+\efam{morphological_connective_confusion} &
+Two logical connectives that share letters or prefixes are confused, which reverses a cause--effect or contrast relation. &
+\heb{יצטרכו למצוא פתרונות יצירתיים, \textbf{שכן} משרד התיירות נאבק על כל תייר} \newline
+\heb{יצטרכו למצוא פתרונות יצירתיים, \textbf{כך ש}משרד התיירות נאבק על כל תייר} \newline
+\textit{yitstarkhu limtso pitronot yetsirati'im, \textbf{shekken}/\textbf{kakh she-}misrad ha-tayarut ne'evak al kol tayar} \newline
+need.FUT.3P to.find solutions creative, since/so that-ministry.CS the-tourism struggle.PRS.MS for every tourist \newline
+`Creative solutions will be needed, since the Tourism Ministry is fighting for every tourist' $\rightarrow$ `so that the ministry fights \ldots' (the cause becomes a consequence). \\[3pt]
+\efam{construct_state_confusion} &
+One of the two nouns of a construct-state phrase is deleted (preferred) or replaced, changing the entity or the central fact. &
+\heb{\textbf{מחיר} המוצר יעלה בשנה הבאה} \newline
+\heb{המוצר יעלה בשנה הבאה} \newline
+\textit{\textbf{mekhir} ha-mutsar ya'ale ba-shana ha-ba'a / ha-mutsar ya'ale \ldots} \newline
+price.CS the-product rise.FUT.3MS in.the-year the-next \newline
+`The price of the product will rise next year' $\rightarrow$ `The product will rise next year'. \\[3pt]
+\efam{impersonal_to_personal_verb_errors}$^\dagger$ &
+An impersonal or passive verb receives an explicit subject, so a general statement becomes attributed to specific people. &
+\heb{\textbf{אומרים} שהאוניברסיטה תעלה את שכר הלימוד} \newline
+\heb{\textbf{הם אומרים} שהאוניברסיטה תעלה את שכר הלימוד} \newline
+\textit{\textbf{omrim}/\textbf{hem omrim} she-ha-universita ta'ale et skhar ha-limud} \newline
+say.PRS.MP/they say.PRS.MP that-the-university raise.FUT.3FS ACC fee.CS the-tuition \newline
+`It is said that the university will raise tuition' $\rightarrow$ `They say \ldots'. \\[3pt]
+\efam{incremental_temporal_state_mutations}$^\dagger$ &
+A sequence of state changes is distorted: intermediate states are dropped or invented, or their order changes. &
+\heb{המשקיע קנה 10\% מהמניות, הגדיל ל-25\%, \ldots{} ולאחר הנפקה דוללה ל-32\%} \newline
+\heb{המשקיע רכש 32\% מהמניות לאחר מספר עסקאות והנפקה} \newline
+\textit{ha-maskia kana 10\% me-ha-menayot, higdil le-25\%, \ldots{} ve-le-akhar hanpaka dulela le-32\% / ha-maskia rakhash 32\% me-ha-menayot le-akhar mispar iskaot ve-hanpaka} \newline
+the-investor buy.PST.3MS 10\% of-the-shares, increase.PST.3MS to-25\%, \ldots{} and-after offering dilute.PASS.PST.3FS to-32\% / the-investor acquire.PST.3MS 32\% \ldots \newline
+`The investor bought 10\%, increased to 25\%, \ldots{} and was diluted to 32\%' $\rightarrow$ `bought 32\% of the shares after several deals'. \\[3pt]
+\efam{evidentiality_source_attribution_collapse}$^\dagger$ &
+A claim, rumour or unverified report becomes a stated fact, or its source changes, which changes how reliable the claim is. &
+\heb{\textbf{לטענת העובדים לשעבר}, המנכ״ל \textbf{כביכול} זייף מסמכים} \newline
+\heb{המנכ״ל זייף מסמכים} \newline
+\textit{\textbf{li-te'anat ha-ovdim le-she'avar}, ha-mankal \textbf{kivyakhol} ziyef mismakhim / ha-mankal ziyef mismakhim} \newline
+according.to-claim.CS the-employees former, the-CEO allegedly forge.PST.3MS documents \newline
+`According to former employees, the CEO allegedly forged documents' $\rightarrow$ `The CEO forged documents'. \\[3pt]
+\efam{verb_template_agency_reversal}$^\dagger$ &
+The \emph{binyan} of a verb changes so that agent and patient swap: the doer becomes the one done to, the plaintiff the defendant. &
+\heb{החברה \textbf{תבעה את} המנהלים לשעבר} \newline
+\heb{החברה \textbf{נתבעה על ידי} המנהלים לשעבר} \newline
+\textit{ha-khevra \textbf{tav'a et}/\textbf{nitbe'a al yedei} ha-menahalim le-she'avar} \newline
+the-company sue.PST.3FS ACC/sue.PASS.PST.3FS by the-managers former \newline
+`The company sued its former managers' $\rightarrow$ `was sued by its former managers' (\emph{pa'al} $\rightarrow$ \emph{nif'al}). \\[3pt]
+\efam{double_verb_dependency_errors}$^\dagger$ &
+In a sentence with a dependent verb, the dependency is rewritten so that the agent of the second action changes. &
+\heb{השר שכנע את ראש העיר \textbf{להוריד} את מחירי הארנונה} \newline
+\heb{השר שכנע את ראש העיר \textbf{שהשר יוריד} את מחירי הארנונה} \newline
+\textit{ha-sar shikhnea et rosh ha-ir \textbf{le-horid}/\textbf{she-ha-sar yorid} et mekhirei ha-arnona} \newline
+the-minister convince.PST.3MS ACC head.CS the-city to-lower.INF/that-the-minister lower.FUT.3MS ACC prices.CS the-property.tax \newline
+`The minister convinced the mayor to lower property tax' $\rightarrow$ `\ldots{} that the minister will lower it'. \\[3pt]
+\efam{subject_verb_person_mismatch}$^\dagger$ &
+The person of the verb changes between first and third person, which changes who performed the action. &
+\heb{\textbf{כתבתי} את הדוח על פי ההנחיות} \newline
+\heb{\textbf{הוא כתב} את הדוח על פי ההנחיות} \newline
+\textit{\textbf{katavti}/\textbf{hu katav} et ha-dokh al pi ha-hanchayot} \newline
+write.PST.1S/he write.PST.3MS ACC the-report according.to the-guidelines \newline
+`I wrote the report according to the guidelines' $\rightarrow$ `He wrote the report \ldots'. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Logical families (3)}}\\
+\midrule
+\efam{sentence_negation} &
+A negation word is added to a positive sentence or removed from a negative one. &
+\heb{החברה וויז \textbf{נמכרה} לגוגל \ldots{} בשנת 2013} \newline
+\heb{החברה וויז \textbf{לא נמכרה} לגוגל \ldots{} בשנת 2013} \newline
+\textit{ha-khevra Veiz \textbf{nimkera}/\textbf{lo nimkera} le-Gugel \ldots{} bi-shnat 2013} \newline
+the-company Waze sell.PASS.PST.3FS/NEG sell.PASS.PST.3FS to-Google \ldots{} in-year.CS 2013 \newline
+`Waze was sold to Google in 2013' $\rightarrow$ `was not sold'. \\[3pt]
+\efam{number_swap} &
+A number is replaced by a different number. The pipeline doubles it (Section~\ref{sec:ch4-implemented}). &
+\heb{הלווייתן הכחול \ldots{} שקל \textbf{כ-12} טונות} \newline
+\heb{הלווייתן הכחול \ldots{} שקל \textbf{כ-24} טונות} \newline
+\textit{ha-livyatan ha-kakhol \ldots{} shakal \textbf{ke-12}/\textbf{ke-24} tonot} \newline
+the-whale the-blue \ldots{} weigh.PST.3MS about-12/about-24 tons \newline
+`The blue whale weighed about 12 tons' $\rightarrow$ `about 24 tons'. \\[3pt]
+\efam{measure_unit_swap} &
+A unit of measurement is replaced by another unit of the same kind (length for length, weight for weight). &
+\heb{מרחק הריצה בתחרות היה 10 \textbf{קילומטרים}} \newline
+\heb{מרחק הריצה בתחרות היה 10 \textbf{מטרים}} \newline
+\textit{merkhak ha-ritsa ba-takharut haya 10 \textbf{kilometrim}/\textbf{metrim}} \newline
+distance.CS the-run in.the-race be.PST.3MS 10 kilometres/metres \newline
+`The race distance was 10 kilometres' $\rightarrow$ `10 metres'. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Entity families (6)}}\\
+\midrule
+\efam{entity_person_swap} &
+A person's name is replaced by another name. &
+\heb{\textbf{יוסי} בלום, מרצה בכיר \ldots, הציג בכנס את מחקרו} \newline
+\heb{\textbf{דנה} בלום, מרצה בכיר \ldots, הציג בכנס את מחקרו} \newline
+\textit{\textbf{Yossi}/\textbf{Dana} Blum, martse bakhir \ldots, hitsig ba-kenes et mekhkaro} \newline
+Yossi/Dana Blum, lecturer.M senior \ldots, present.PST.3MS at.the-conference ACC research-POSS.3MS \newline
+`Yossi Blum, a senior lecturer, presented his research' $\rightarrow$ `Dana Blum \ldots'. \\[3pt]
+\efam{entity_location_swap} &
+A location (city, country, region, building, institution) is replaced by another. &
+\heb{הכנס \ldots{} נערך בשבוע שעבר \textbf{בירושלים}} \newline
+\heb{הכנס \ldots{} נערך בשבוע שעבר \textbf{בחיפה}} \newline
+\textit{ha-kenes \ldots{} ne'erakh ba-shavua she-avar \textbf{bi-Yrushalayim}/\textbf{be-Kheyfa}} \newline
+the-conference \ldots{} hold.PASS.PST.3MS in.the-week that-pass.PST.3MS in-Jerusalem/in-Haifa \newline
+`The conference was held last week in Jerusalem' $\rightarrow$ `in Haifa'. \\[3pt]
+\efam{entity_organization_swap} &
+The name of an organization (company, institution, government body) is replaced by another. &
+\heb{\textbf{נאס״א} שיגרה בהצלחה את טלסקופ החלל ג׳יימס ווב} \newline
+\heb{\textbf{סוכנות החלל האירופית} שיגרה בהצלחה את טלסקופ החלל ג׳יימס ווב} \newline
+\textit{\textbf{Nasa}/\textbf{sokhnut ha-khalal ha-eropit} shigra be-hatslakha et teleskop ha-khalal Jeyms Veb} \newline
+NASA/agency.CS the-space the-European launch.PST.3FS in-success ACC telescope.CS the-space James Webb \newline
+`NASA successfully launched the James Webb Space Telescope' $\rightarrow$ `The European Space Agency \ldots'. \\[3pt]
+\efam{entity_title_swap} &
+A person's official title or role is replaced by another. &
+\heb{\textbf{פרופסור} רות ארנון \ldots{} הרצתה על חקר החיסון} \newline
+\heb{\textbf{שפית} רות ארנון \ldots{} הרצתה על חקר החיסון} \newline
+\textit{\textbf{profesor}/\textbf{shefit} Rut Arnon \ldots{} hirtsta al kheker ha-khisun} \newline
+professor/chef.F Ruth Arnon \ldots{} lecture.PST.3FS on research.CS the-immunization \newline
+`Professor Ruth Arnon lectured on vaccine research' $\rightarrow$ `Chef Ruth Arnon \ldots'. \\[3pt]
+\efam{entity_event_swap} &
+The name of an event is replaced by the name of another event. &
+\heb{\textbf{הכנס הבינלאומי לרפואה דיגיטלית} התקיים בחיפה} \newline
+\heb{\textbf{מופע הרוק הבינלאומי} התקיים בחיפה} \newline
+\textit{\textbf{ha-kenes ha-beinle'umi li-refu'a digitalit}/\textbf{mofa ha-rok ha-beinle'umi} hitkayem be-Kheyfa} \newline
+the-conference the-international for-medicine digital/show.CS the-rock the-international take.place.PST.3MS in-Haifa \newline
+`The international conference on digital medicine took place in Haifa' $\rightarrow$ `The international rock show \ldots'. \\[3pt]
+\efam{entity_date_swap} &
+A date is replaced by another date. &
+\heb{הסכמי אוסלו נחתמו \ldots{} בספטמבר \textbf{1993}} \newline
+\heb{הסכמי אוסלו נחתמו \ldots{} בספטמבר \textbf{1997}} \newline
+\textit{heskemei Oslo nekhtemu \ldots{} be-September \textbf{1993}/\textbf{1997}} \newline
+agreements.CS Oslo sign.PASS.PST.3P \ldots{} in-September 1993/1997 \newline
+`The Oslo Accords were signed in September 1993' $\rightarrow$ `1997'. \\
+\end{longtable}
+}
+
+\paragraph{What the groups share.}
+The Hebrew families are not independent of the other two groups. An entity swap that replaces a male name with a female one (\efam{entity_person_swap}, above) leaves the masculine verb \heb{הציג} `he presented', so a single substitution also creates a gender mismatch. The groups describe what caused an error, not disjoint regions of text. This is one reason the multi-label detector in Chapter~\ref{chapter:metaeval} predicts each family independently instead of choosing one.
+
+% ------------------------------------------------------------
+\section{Implemented and Unimplemented Families}
+\label{sec:ch4-implemented}
+
+Twenty of the 26 families are used by the augmentation pipeline to generate unfaithful summaries. The other six are defined, with few-shot examples written for them, but are switched off in the pipeline's configuration. % src: summary_augmentation/config.py TRANSFORMATION_CONFIG
+Table~\ref{tab:ch4-implemented} lists which mechanism generates each implemented family. Chapter~\ref{chapter:augmentation} describes the mechanisms.
+
+\begin{table}[t]
+\centering
+\small
+\caption{How each implemented family is generated in the final configuration. LLM families use a two-step selection-and-rewrite procedure (Section~\ref{sec:ch5-edits}); NER families replace an entity in the summary with an entity of the same type from the source article; \efam{number_swap} doubles the number.}
+\label{tab:ch4-implemented}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Mechanism (rewriting model)} & \textbf{Families} & \textbf{\#} \\
+\midrule
+LLM, Gemini 2.5 Pro & \efam{hebrew_root_pattern_confusion}, \efam{idiom_collocation_corruption}, \efam{morphological_connective_confusion}, \efam{directional_preposition_swap}, \efam{construct_state_confusion} & 5 \\
+LLM, GPT-4.1 & \efam{noun_gender_swap}, \efam{verb_gender_swap}, \efam{verb_tense_swap}, \efam{pronoun_reference_errors}, \efam{specificity_shift_errors}, \efam{homographic_gender_errors} & 6 \\
+LLM, GPT-4.1 & \efam{sentence_negation}, \efam{measure_unit_swap}, \efam{entity_event_swap}, \efam{entity_date_swap} & 4 \\
+NER (DictaBERT-NER) & \efam{entity_person_swap}, \efam{entity_location_swap}, \efam{entity_organization_swap}, \efam{entity_title_swap} & 4 \\
+Rule (doubling) & \efam{number_swap} & 1 \\
+\midrule
+Not generated & \efam{impersonal_to_personal_verb_errors}, \efam{incremental_temporal_state_mutations}, \efam{evidentiality_source_attribution_collapse}, \efam{verb_template_agency_reversal}, \efam{double_verb_dependency_errors}, \efam{subject_verb_person_mismatch} & 6 \\
+\bottomrule
+\end{tabularx}
+% src: config.py TRANSFORMATION_CONFIG and HEBREW_ERROR_TYPE_TO_MODEL_MAPPING; acl_latex.tex Sec. 4 (GPT-4.1 / Gemini 2.5 Pro, final configuration from Nov. 2025)
+\end{table}
+
+\paragraph{Why six families are not generated.}
+The configuration records only that the six families are disabled; neither the code nor the project documents record why. What follows is our reading of their few-shot examples, not a documented decision.
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Multi-word rewrites.} The rewriting prompt asks the model to ``change only one word'' per family (Appendix~\ref{appendix:prompts}). The examples for \efam{incremental_temporal_state_mutations} and \efam{evidentiality_source_attribution_collapse} instead rewrite or delete whole clauses (Table~\ref{tab:ch4-catalogue}). \efam{double_verb_dependency_errors} inserts a new subordinate clause, and \efam{verb_template_agency_reversal} changes the template of a verb together with its preposition (\textit{et} $\rightarrow$ \textit{al yedei}). These edits do not fit a pipeline built on one-span edits that can be applied as diffs (Section~\ref{sec:ch5-combination}).
+  \item \textbf{Rare trigger contexts.} \efam{subject_verb_person_mismatch} needs a first-person verb, and \efam{impersonal_to_personal_verb_errors} needs an impersonal plural verb such as \heb{אומרים} `it is said'. MAFAT reference summaries are written in the third person in a neutral register, so these contexts should be rare.
+  \item \textbf{Unclear contradiction.} Turning `it is said' into `they say' adds a subject but may not create a claim that the article contradicts. The rewriting prompt requires that the original and corrupted claims cannot both be true (Appendix~\ref{appendix:prompts}), and this test is hard to pass for a family whose edit is subtle.
+\end{itemize}
+% TODO(author): confirm or correct the reasons for disabling the six families.
+Because they are not generated, the multi-label detector has no training examples for these six families and cannot predict them. They remain in the taxonomy because real models make them: a \emph{binyan} swap that reverses agency (\heb{שמע} `heard' $\rightarrow$ \heb{השמיע} `played') is one of the calibration examples of our error-finding protocol. % src: docs/error_finder_instructions_for_hebrew_llm.md Sec. 6 (culture-4533684)
+Generating them is future work (Chapter~\ref{chapter:conclusion}).
+
+\paragraph{Two rare families.}
+Two implemented families occur far less often than the others in the benchmark: \efam{directional_preposition_swap} appears in 45 unfaithful summaries and \efam{homographic_gender_errors} in 28, against 280--838 for each of the other eighteen (Figure~\ref{fig:ch5-family-dist}). % src: combined.csv, thesis/figures_src/ch05_dataset_figures.py
+Both need a specific construction to be present in a claim: a verb of transfer with two prepositional participants, or a noun whose masculine and feminine forms are spelled alike. Few reference summaries contain them, and the pipeline does not invent them.
+
+% ------------------------------------------------------------
+\section{Persistence in Current Models}
+\label{sec:ch4-persistence}
+
+The error-collection study used models from 2023--2024. A fair objection is that newer models may no longer make these errors, in which case a metric targeting them would answer an outdated question. We tested this directly in three rounds. All three were judged by LLM agents (Claude) following the protocol in Appendix~\ref{appendix:prompts}, not by human annotators, and no person re-checked their verdicts. % src: thesis/research/current_model_check.md lines 36-44; docs/experiments.md Exps. 18-19
+
+\paragraph{The judging protocol.}
+The judge receives the article and the summary and must report only errors that pass two gates. First, the error must be produced by at least one of six Hebrew mechanisms: \emph{binyan}; person, gender or number; \emph{smichut}; the definite article; an attached possessive; or a clitic. Second, it must fail the English-contrast test: if the same error could occur in an English summary of the same facts, it is rejected. This excludes wrong names, dates and numbers, which are real errors but not the subject of this check. % src: docs/error_finder_instructions_for_hebrew_llm.md Secs. 4-5
+The protocol was calibrated on errors that the original pipeline had already confirmed. This mattered: a first, uncalibrated pass found almost no errors in either a current or an older model. That was because the judge wrongly required that a reader be confused about the referent. After the judge was given three confirmed examples as anchors, it independently re-flagged a known gender-reversal case just as the original pipeline had. % src: docs/experiments.md Exp. 18 (business-6667074)
+
+\paragraph{Round 1: a current Hebrew-native model.}
+With the original generation prompt, DictaLM~3.0 1.7B-Instruct (released February 2026) made a confirmed error in 1 of 69 summaries, against 2 of 69 for older models on the same articles. % src: docs/experiments.md Exp. 18
+The difference is not meaningful at this sample size. The counts are lower bounds, because 29 of the 69 DictaLM~3.0 summaries were cut off by a 512-token generation limit. The finding is that a current Hebrew-native model still makes this kind of error, not that it makes it less often.
+
+\paragraph{Round 2: prompt style and a re-verification.}
+We generated summaries from five current models (GLM-4.7-Flash, Ministral-3-14B, Qwen3-32B, Claude Haiku 4.5 and GPT-5.6-Luna) under three prompt styles. On the same pool of articles, the confirmed-error rate was 5.2\% under the long-form production prompt and 0.8\% under a prompt restricted to the length of MAFAT references (8--12 sentences, 150--200 words). % src: docs/experiments.md Exp. 19 Part B
+How a model is prompted is therefore a confound for any single error rate. A blind re-verification of every finding with a recoverable article showed that only 16 of 55 reproduced (29\%), so the first count of 72 findings was inflated. % src: docs/experiments.md Exp. 19 Part C
+On a held-out pool of 50 articles never used before, drawn from sources the earlier rounds had not used (Knesset, High Court, Wikipedia, Weizmann), the five models made 3 confirmed errors in 250 summaries (1.2\%) under the restricted prompt. % src: docs/experiments.md Exp. 19 Part D
+
+\paragraph{Round 3: two newer models.}
+Two models released after the original study were checked with an adversarial second pass, in which new judges re-read each round and were told to distrust the first verdict. Qwen3.8 Flash made a confirmed Hebrew-morphology error in 6 of 149 judged summaries (4.0\%), and DeepSeek V4 Pro 0813 in 4 of 248 (1.6\%). % src: thesis/research/current_model_check.md Results; acl_latex.tex App. current-model check
+The adversarial pass changed one DeepSeek round from 0 to 1 confirmed error. The errors match families in the taxonomy:
+\begin{itemize}[leftmargin=*]
+  \item a directional clitic flip (\textit{me-} `from' / \textit{le-} `to') that reverses the direction of a territorial change;
+  \item a named woman misgendered through a possessive suffix and verb agreement;
+  \item a root-sharing number confusion (\heb{שלושה} \textit{shlosha} `three' / \heb{שלושים} \textit{shloshim} `thirty');
+  \item a root confusion that turns \heb{נצטוותה} \textit{nitstavta} `she was ordered' into \heb{הוצפה} \textit{hutsfa} `she was flooded' within the same passive template;
+  \item a feminine suffix on a role noun (\heb{כנשיאה} \textit{ki-nesi'a} `as [female] president') contradicting the masculine pronoun of the same clause.
+\end{itemize}
+On one poetry article, the two models, queried independently, made the same root-pattern confusion on the same line, turning \heb{לדודי} \textit{le-dodi} `to my beloved' into \heb{לדודה} \textit{le-doda} `to an aunt'. The two forms share their consonants, and the masculine possessive suffix of the original is lost. % src: thesis/research/current_model_check.md "convergent finding"
+
+\paragraph{What the rounds show.}
+Most rounds drew on articles chosen because they were hard for earlier models, so they do not give a base rate for arbitrary Hebrew text. Across the larger rounds, the measured share of summaries with a confirmed error ranges from 1.2\% (the held-out pool, $n=250$) to 4.0\% (Qwen3.8 Flash, $n=149$), with one judge per round plus the adversarial pass where noted. The errors are rare in any single summary but are not gone: every current model we checked still made them. Because they are rare and look grammatical, they are hard to find by reading, which is why an automatic metric that targets them is useful. Low per-summary rates also mean that a benchmark of real errors alone would be small and expensive to label. This is the reason the next chapter generates the errors instead of only collecting them.
+
+% ------------------------------------------------------------
+\section{Summary}
+\label{sec:ch4-summary}
+
+The taxonomy has 26 error families: 17 tied to Hebrew morpho-syntax, 3 logical and 6 entity families. It was defined with a Hebrew linguist under a cross-linguistic transfer principle and three criteria (morphological dependency, syntactic uniqueness, morphological ambiguity). It was then checked against real summaries, first from three 2023--2024 models and later from 14 models from nine labs. Twenty families are generated by the augmentation pipeline; six are defined but not generated. Current models still make these errors in 1--4\% of summaries under our LLM-judged protocol, a rate high enough to matter and low enough that the errors must be generated to train and test a metric.
