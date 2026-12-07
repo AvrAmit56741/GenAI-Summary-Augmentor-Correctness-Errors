@@ -198,8 +198,8 @@ Jev & 0.963 [0.96, 0.97] & 0.893 & 0.660 & 0.988 & 0.942 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\textwidth]{ch06_part_auc.pdf}
-\caption{ROC AUC per benchmark part for selected metrics (Injected: solid; Natural: hatched). FactCG and FineSurE fail on opposite parts; \meh{} reaches 0.995 on both. Dashed line: chance. Data: \texttt{meta\_eval.json}.}
+\includegraphics[width=\textwidth]{ch06_part_auc.pdf}
+\caption{ROC AUC per benchmark part for selected metrics, with 95\% article-grouped bootstrap CIs (Injected: filled markers, $n=1{,}889$; Natural: open markers, $n=2{,}135$). Each metric keeps the same color and marker in every figure. FactCG and FineSurE fail on opposite parts; \meh{} reaches 0.995 on both. Dashed line: chance. Data: \texttt{meta\_eval.json}.}
 \label{fig:ch6-parts}
 \end{figure}
 
@@ -235,7 +235,7 @@ AUC and balanced accuracy measure ranking and classification. A practitioner who
 \begin{subfigure}[t]{0.48\textwidth}
 \centering
 \includegraphics[width=\textwidth]{ch06_calibration.pdf}
-\caption{Reliability diagram (10 bins). Numbers give pairs per bin.}
+\caption{Reliability diagram (10 equal-width bins). The lower panel gives the number of pairs per bin on a log scale.}
 \label{fig:ch6-calib}
 \end{subfigure}\hfill
 \begin{subfigure}[t]{0.48\textwidth}

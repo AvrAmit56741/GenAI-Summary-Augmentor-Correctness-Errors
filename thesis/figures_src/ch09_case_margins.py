@@ -7,10 +7,10 @@ numbers are full-phrase scores, not a single-token fork; H1b = in context, H2 = 
 full 9-story article from exp44). Nothing is recomputed here (#T001, #T002).
 Run: ~/.cache/morphevalheb_env/bin/python thesis/figures_src/ch09_case_margins.py
 """
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from pathlib import Path
+from matplotlib.lines import Line2D
+
+from thesis_figstyle import BLACK, FULL, LIGHT, NEUTRAL, VERMILLION, save, size
 
 # (label, zero-context margin, in-context margin, model is the real erring model?)
 ROWS = [
@@ -27,37 +27,30 @@ ROWS = [
 ]
 FULL_ARTICLE_CASE9_QWEN = -11.40  # exp44, full 9-story article
 
-RED, GREY = "#C0392B", "#7F7F7F"
+RED, GREY = VERMILLION, NEUTRAL
 LO, HI = -15, 20
 
-fig, ax = plt.subplots(figsize=(7.2, 4.4))
+fig, ax = plt.subplots(figsize=size(FULL, 0.66))
 for i, (lab, z, c, real) in enumerate(ROWS):
     y = len(ROWS) - 1 - i
     zc, cc = max(min(z, HI), LO), max(min(c, HI), LO)
-    ax.plot([zc, cc], [y, y], color="#BBBBBB", lw=1.5, zorder=1)
+    ax.plot([zc, cc], [y, y], color=LIGHT, lw=1.5, zorder=1)
     ax.scatter([zc], [y], marker="o", facecolor="white", edgecolor=GREY, s=36, zorder=2)
-    ax.scatter([cc], [y], marker="o", color=RED if real else GREY, s=40, zorder=3)
+    ax.scatter([cc], [y], marker="s" if real else "o", color=RED if real else GREY, s=40, zorder=3)
     if z < LO:
-        ax.annotate(f"{z:.1f}", (LO, y), xytext=(LO + 0.4, y + 0.28), fontsize=7, color=GREY)
+        ax.annotate(f"{z:.1f}", (LO, y), xytext=(LO + 0.4, y + 0.28), fontsize=8, color=GREY)
     if "Case 9" in lab and "Qwen" in lab:
         ax.scatter([FULL_ARTICLE_CASE9_QWEN], [y], marker="D", color="black", s=28, zorder=3)
 ax.axvline(0, color="black", lw=0.8, ls=":")
 ax.set_yticks(range(len(ROWS)))
-ax.set_yticklabels([r[0] for r in ROWS][::-1], fontsize=7.5)
+ax.set_yticklabels([r[0] for r in ROWS][::-1], fontsize=8.5)
 ax.set_xlim(LO, HI)
 ax.set_xlabel(r"$\log p(\mathrm{correct}) - \log p(\mathrm{error})$ at the fork token"
-              "\n(> 0: model prefers the correct form)", fontsize=8.5)
-ax.tick_params(axis="x", labelsize=8)
-from matplotlib.lines import Line2D
+              "\n(> 0: model prefers the correct form)")
 ax.legend(handles=[
     Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=GREY, label="no article (zero context)"),
     Line2D([], [], marker="o", ls="", color=GREY, label="with article, proxy model"),
-    Line2D([], [], marker="o", ls="", color=RED, label="with article, real erring model"),
+    Line2D([], [], marker="s", ls="", color=RED, label="with article, real erring model"),
     Line2D([], [], marker="D", ls="", color="black", label="case 9, full 9-story article"),
-], fontsize=7, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2, frameon=False)
-for s in ("top", "right"):
-    ax.spines[s].set_visible(False)
-fig.tight_layout()
-out = Path(__file__).resolve().parents[1] / "overleaf/latex/content/images/ch09_case_margins.pdf"
-fig.savefig(out)
-print("wrote", out)
+], fontsize=8.5, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2)
+save(fig, "ch09_case_margins.pdf")

@@ -20,7 +20,7 @@ An injected error often changes a single letter or suffix. If a metric detects c
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{ch07_edit_size.pdf}
+\includegraphics[width=\textwidth]{ch07_edit_size.pdf}
 \caption{Paired detection rate (corrupted summary scored below its own reference) by how similar the two summaries are. Each bin label gives the number of pairs and the median number of changed words. \meh{} stays at 99.5--100\%; FactCG is at chance throughout and the entity score ENFS and BERTScore fall as edits shrink. Shaded bands: 95\% bootstrap CIs. Data: \texttt{edit\_size\_bins.csv}.}
 \label{fig:ch7-editsize}
 \end{figure}
@@ -56,7 +56,7 @@ BLEU & 0.72 & 0.73 & 0.42 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\textwidth]{ch07_rewrite_control.pdf}
+\includegraphics[width=\textwidth]{ch07_rewrite_control.pdf}
 \caption{The three paired rates of Table~\ref{tab:ch7-control}. For overlap metrics the first two bars are both high, so their ``detection'' is a penalty on any rewording. \meh{} is the only metric that ranks every corruption below a faithful rewrite. Data: \texttt{edit\_size\_control.csv}.}
 \label{fig:ch7-control}
 \end{figure}
@@ -90,8 +90,8 @@ Translation helps FactCG a lot, but not enough. Its AUC rises from 0.58 on the H
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{ch07_translate_test.pdf}
-\caption{Translate-then-check on 250 benchmark pairs: FactCG on Hebrew and after machine translation into English, against \meh{} on the original Hebrew. Error bars: 95\% bootstrap CIs. Data: \texttt{translation\_experiments\_summary.csv}.}
+\includegraphics[width=\textwidth]{ch07_translate_test.pdf}
+\caption{Translate-then-check on 250 benchmark pairs: FactCG on Hebrew and after machine translation into English, against \meh{} on the original Hebrew. Markers: point estimates; error bars: 95\% bootstrap CIs. Data: \texttt{translation\_experiments\_summary.csv}.}
 \label{fig:ch7-translate}
 \end{figure}
 
@@ -155,7 +155,7 @@ Token-level probe (max, layer 16) & 22.1\% & -- & -- & 0.626 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.75\textwidth]{ch07_single_vs_multi.pdf}
-\caption{Share of summaries flagged at a 5\% false-alarm rate: one wrong word in a faithful summary versus the multi-error Injected summary of the same article ($n{=}140$). Every metric drops to 6--15\% when a summary carries a single error. Error bars: 95\% Wilson intervals.}
+\caption{Share of summaries flagged at a 5\% false-alarm rate: one wrong word in a faithful summary versus the multi-error Injected summary of the same article ($n{=}140$). Every metric drops to 6--15\% when a summary carries a single error. Solid bars: one wrong word; hatched bars: multi-error summary; dashed line: the 5\% false-alarm level. Error bars: 95\% Wilson intervals.}
 \label{fig:ch7-single}
 \end{figure}
 

@@ -167,8 +167,8 @@ morphological tasks \citep{gueta-etal-2023-explicit}.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.85\textwidth]{ch02_tokenization.pdf}
-\caption{Subword tokens per whitespace-delimited Hebrew word. Red: the NeoDictaBERT tokenizer used by
+\includegraphics[width=\textwidth]{ch02_tokenization.pdf}
+\caption{Subword tokens per whitespace-delimited Hebrew word. Blue: the NeoDictaBERT tokenizer used by
 \meh{}, on named-entity spans and on the rest of the same summaries ($n{=}2{,}875$ summaries with at least
 one entity) and on all $4{,}024$ benchmark summaries. Gray: the English SentencePiece tokenizer of the
 cross-lingual baseline FactCG, on $300$ benchmark source articles. Named entities are almost always single
@@ -269,7 +269,7 @@ verifier}, uses this formulation with two labels: entailment (faithful) and cont
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.9\textwidth]{ch02_crossencoder.pdf}
+\includegraphics[width=\textwidth]{ch02_crossencoder.pdf}
 \caption{The cross-encoder used by all \meh{} classifiers. The article and the summary (or a single claim)
 are read together by NeoDictaBERT. The vector at the \texttt{[CLS]} position passes through a small head
 (dropout, a $768\times768$ dense layer with $\tanh$, dropout, and a linear output layer). The binary

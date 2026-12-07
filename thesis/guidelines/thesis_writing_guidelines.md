@@ -415,7 +415,111 @@ thesis.
 - [ ] Judging rounds and LLM assistance disclosed (#T021).
 - [ ] All prompts, hyperparameters and data paths in the appendices (#P029).
 - [ ] Every figure referenced in the text, captions self-contained, vector where possible.
+- [ ] Figure checklist of Section 7.6 passed.
 - [ ] Source comments (`% src:`) removed.
 - [ ] Bibliography entries checked against the papers (#P033).
 - [ ] Hebrew abstract reviewed by a native speaker.
 - [ ] Advisor sign-off.
+
+## 7. Figures
+
+These rules extend #T016–#T019. Their sources and the evidence behind them are in
+`reports/Academic figure design for ML papers.md` (cited research on figure design, venue
+requirements, uncertainty plots, diagrams and matplotlib production). Every thesis figure script imports
+`thesis/figures_src/thesis_figstyle.py`, which implements the production rules below.
+
+### 7.1 Message and chart choice
+
+**#F001 One message per figure.** Write the caption's takeaway sentence before drawing. Make that
+comparison the most visible element; draw references (chance, diagonals, thresholds) thin and grey.
+
+**#F002 Encode the key comparison as position on a common scale.** Prefer dot plots and line plots to bars
+when values are far from zero (AUCs of 0.5–1.0); a bar must start at 0. No pies, no 3-D, no dual y-axes.
+
+**#F003 Show uncertainty and say what it is.** Every interval names the statistic (SD, SE, 95% CI), what
+was resampled (articles, pairs, seeds), and the method (bootstrap percentile, Wilson). Bounded metrics (AUC,
+BAcc, τ_b, ECE) get asymmetric intervals that stay in range. A single run is labeled as a single run.
+
+**#F004 Compare paired systems with paired statistics.** Two metrics scored on the same pairs are
+compared by the paired-bootstrap CI of their difference (Ch. 6), not by whether their separate CIs overlap.
+
+**#F005 Show raw points when n is small.** With ≤ 10–20 values per group (seeds, folds, pilot pairs), plot
+the points with the mean ± SE beside them; no bar-plus-whisker ("dynamite") plots.
+
+**#F006 ML-specific plots.**
+- Calibration: reliability diagram with the per-bin counts shown, the diagonal, and the binning stated;
+  report ECE with its bin settings, together with the Brier score.
+- ROC: add a precision–recall curve when classes are imbalanced, and mark the operating threshold.
+- Layer probes: plot chance and a baseline model (base vs. fine-tuned); a control task or random-init model
+  where available.
+- t-SNE / UMAP / PCA: illustrative only. Cluster sizes and distances carry no meaning. State the method and
+  settings, and back any separability claim with a number computed in the original space (probe AUC,
+  silhouette, kNN accuracy).
+- Attention and attribution maps: show as examples, not evidence; say what sanity check was run.
+
+### 7.2 Color and accessibility
+
+**#F007 Okabe–Ito colors, one per entity, everywhere.** Categorical colors come from the Okabe–Ito palette
+(≤ 8 hues). Each metric has one fixed color and marker (`metric_style()` in `thesis_figstyle.py`):
+MorphEvalHeb blue circle, Jev orange diamond, FactCG green square, SummaC-ZS vermilion triangle, ENFS
+purple, FineSurE sky blue. Sequential data uses viridis or cividis; never jet or rainbow. Every heatmap has a
+colorbar.
+
+**#F008 Never rely on color alone.** Pair color with marker shape, line style, hatching or a direct
+label, so that each figure reads in grayscale and for color-blind readers (about 8% of men).
+
+### 7.3 Production
+
+**#F009 Draw at the printed width.** The thesis text width is 15 cm (A4, 3 cm margins): `FULL`,
+`0.75*FULL`, `0.6*FULL`, or `HALF` for one panel of a two-panel row. Include the PDF at the same width
+(`width=\textwidth`, `0.75\textwidth`, …), so the fonts print at the size the script set.
+
+**#F010 Font sizes.** Times New Roman (matches the body; it also has Hebrew), STIX for math. Figure text
+9–10 pt at printed size; nothing below 8 pt.
+
+**#F011 Vector PDF with TrueType fonts.** `pdf.fonttype = 42` (never Type 3), constrained layout, no
+`bbox_inches="tight"` (it changes the printed size). Rasterize only dense layers (large scatters) with
+`rasterized=True`. No JPEG. Screenshots and PNGs only where no vector source exists, at ≥ 300 dpi.
+
+**#F012 Reproducible.** One script per figure group in `thesis/figures_src/` reads saved results only
+(CSV/JSON/NPZ), prints the numbers the text quotes, and writes to `content/images/` via `save()`, which
+stamps the script name and git commit in the PDF metadata. Re-run the script after any data change.
+
+**#F013 Hebrew in figures.** On matplotlib ≥ 3.11, pass Hebrew strings in normal (logical) order; do not
+call `python-bidi.get_display()`, which now draws the text backwards. Start a label with U+200F (RLM) when
+it begins with Latin text or a digit, and check every Hebrew label visually.
+
+### 7.4 Diagrams
+
+**#F014 Method and pipeline diagrams.** Read left to right with numbered stages whose names match the
+section headings. Carry one typical (not cherry-picked) Hebrew example through every stage, with an
+English gloss. Use one shape and color per entity type (data, model, LLM call, human step) and one meaning
+per arrow; label where arrows merge. Mark the injected error by underline or bold as well as color. Draw in
+TikZ or draw.io and export vector PDF; AI-generated diagrams are drafts only.
+
+**#F015 Teaser vs. overview.** Figure 1.1 is a teaser (real errors that motivate the work); Figure 1.2 is
+the overview (the whole workflow). Do not make one figure do both jobs.
+
+### 7.5 Captions and placement
+
+**#F016 Self-contained captions.** Takeaway first, then: what is plotted, n, what the markers, bars and
+intervals are, and the data source. Explain every color, hatch and line style used. Use
+`\caption[short]{long}` when the caption is long, so the List of Figures stays readable.
+
+**#F017 Placement.** Every figure is referenced in the text (`Figure~\ref{}`) and placed after its first
+mention. Figures reused from our own ACL papers are credited (the Anthology is CC BY 4.0).
+
+### 7.6 Figure checklist (run before submission)
+
+- [ ] Each figure has one stated message; the key comparison is position on a common scale (#F001–F002).
+- [ ] Every interval says what it is, n and resampling unit; single runs are labeled (#F003).
+- [ ] Same-test-set comparisons use paired differences (#F004); small n shows raw points (#F005).
+- [ ] Calibration shows bin counts; t-SNE/PCA is labeled illustrative and backed by a number (#F006).
+- [ ] Okabe–Ito palette; each metric has the same color and marker in every figure (#F007).
+- [ ] Readable in grayscale; color is never the only cue (#F008).
+- [ ] Drawn at printed width and included at that width; text ≥ 8 pt (#F009–F010).
+- [ ] Vector PDF, Type 42 fonts (check with `pdffonts`, after `brew install poppler`) (#F011).
+- [ ] Every figure regenerates from its script and saved data (#F012).
+- [ ] Hebrew labels in logical order and checked visually (#F013).
+- [ ] Captions self-contained and match the current encoding (colors, markers, hatching) (#F016).
+- [ ] Every figure referenced in the text (#F017).

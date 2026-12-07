@@ -97,7 +97,7 @@ Section~\ref{sec:ch8-probing} used four lexical types. To study Hebrew morpholog
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.75\textwidth]{morph_attack.png}
+  \includegraphics[width=0.75\textwidth]{ch08_morph_attack.pdf}
   \caption{Morphology attacker: share of single-word edits to faithful reference sentences that MorphEvalHeb misses ($p(\text{faithful}) \geq 0.5$), by morphological type, with $n$ per type and 95\% confidence intervals. 200 source sentences, 1,723 edits; the unedited sentences are never flagged. Negation is a non-morphological control. Source: Exp.~21 (\texttt{exp\_\allowbreak{}morph\_\allowbreak{}attack.py}).}
   \label{fig:ch8-attack}
 \end{figure}
@@ -171,15 +171,15 @@ The previous sections studied the \emph{reader}: a classifier that judges summar
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig_repr_geometry_pilot.png}
+  \includegraphics[width=\textwidth]{ch08_repr_geometry.pdf}
   \caption{Error-family geometry in DictaLM-3.0-1.7B-Instruct ($n=27$ confirmed real error pairs, 7 families; the model reads the sentences). (a) Leave-one-pair-out accuracy of a binary faithful-vs-erroneous probe per layer (dashed: chance). (b) Mean cosine similarity of (erroneous $-$ faithful) direction vectors within and between families, for all 7 families and for the 2 largest only; permutation $p$ at layer 24 (dotted). (c) PCA of the direction vectors at layer 24, coloured by family. Source: \texttt{thesis/\allowbreak{}research/\allowbreak{}representation\_\allowbreak{}geometry\_\allowbreak{}pilot.md}.}
   \label{fig:ch8-geometry}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig_confound_robustness.png}
-  \caption{Topic-confound check for Figure~\ref{fig:ch8-geometry}. (a) The test compares error-shift directions, not raw sentences. (b) Within \textit{verb\_\allowbreak gender\_\allowbreak swap} at layer 24, direction vectors from the same article topic ($n=3$ pairs of pairs) are \emph{less} similar than vectors from unrelated topics ($n=21$); bars are means with standard errors, dots are individual pairs. Source: \texttt{confound\_\allowbreak{}check.py}.}
+  \includegraphics[width=0.6\textwidth]{ch08_confound.pdf}
+  \caption{Topic-confound check for Figure~\ref{fig:ch8-geometry}. The test compares error-shift directions (erroneous $-$ faithful), not raw sentences. Within \textit{verb\_\allowbreak gender\_\allowbreak swap} at layer 24, direction vectors from the same article topic ($n=3$ pairs of pairs) are \emph{less} similar than vectors from unrelated topics ($n=21$); diamonds are means with standard errors, grey dots are individual pairs. Source: \texttt{confound\_\allowbreak{}check.py}.}
   \label{fig:ch8-confound}
 \end{figure}
 
