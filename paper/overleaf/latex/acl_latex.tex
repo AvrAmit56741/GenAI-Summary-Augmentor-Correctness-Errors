@@ -196,18 +196,11 @@ HeSum \citep{paz-argaman-etal-2024-hesum} showed that Hebrew summaries are subst
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_method_workflow.pdf}
-\caption{Overview of the MorphEvalHeb workflow. Top: a Hebrew linguist defines a taxonomy of 26 Hebrew-specific error families (1); we confirm that LLMs make these errors in practice, with 503 verified errors from 14 models (2); and existing metrics fail to detect them (3). Bottom: the augmentation pipeline injects the 20 operationalized families into real MAFAT reference summaries to build faithful and corrupted examples (4), on which NeoDictaBERT is fully fine-tuned, with all encoder layers updated, as three classifiers: NLI-based detection, whose $P(\text{faithful})$ is the MorphEvalHeb score, error-type detection, and claim-to-claim error typing (5).}
+\caption{Overview of the MorphEvalHeb workflow. Top: with a Hebrew linguist we define a taxonomy of 26 error families, 17 unique to Hebrew and 9 cross-lingual (1); a semi-automated error finder, verified by manual review and a frontier-LLM judge, finds errors of these same types in summaries from 14 LLMs (2); and existing metrics fail to detect them (3). Bottom: starting from long, fact-rich articles with human-verified faithful summaries (MAFAT), the augmentation pipeline injects the 20 operationalized families into summary claims to build corrupted examples, and back-translation and paraphrase build faithful ones (4), on which NeoDictaBERT is fully fine-tuned, with all encoder layers updated, as three classifiers: NLI-based detection, whose $P(\text{faithful})$ is the MorphEvalHeb score, error-type detection, and claim-to-claim error typing (5).}
 \label{fig:workflow}
 \end{figure*}
 
 Figure~\ref{fig:workflow} gives an overview of the full workflow.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{llm_error_analysis_hebrew.png}
-\caption{Initial empirical analysis of factual errors in LLM-generated Hebrew summaries. Each row describes an error type, the Hebrew-specific features that give rise to it, evidence from the source article and the generated summary, and the LLM that produced it.}
-\label{fig:llm_error_analysis}
-\end{figure*}
 
 
 
@@ -224,7 +217,7 @@ Three criteria guided the taxonomy construction process: (1) \textbf{Morphologic
 
 Each candidate error type was independently evaluated by a Hebrew linguist against these criteria, with disagreements resolved through discussion. The resulting taxonomy (Figure~\ref{fig:taxonomy}) comprises 26 error families in three groups: (i) 17 Hebrew-specific morpho-syntactic families (e.g., \textit{verb\_gender\_swap}, \textit{construct\_state\_confusion}, \textit{hebrew\_root\_pattern\_confusion}, \textit{morphological\_connective\_confusion}); (ii) 3 cross-linguistic logical families (\textit{sentence\_negation}, \textit{number\_swap}, \textit{measure\_unit\_swap}); and (iii) 6 entity substitutions (person, location, organization, title, event, and date). Twenty families are operationalized in our augmentation pipeline (Section~\ref{sec:augmentation}); the remaining six morpho-syntactic families are defined but not yet used for generation. Each operationalized family is a blueprint for one controlled transformation of an otherwise faithful claim. As preliminary evidence that these families reflect distinguishable internal model structure rather than only a human-imposed labeling scheme, Appendix~\ref{app:repr_geometry} probes a Hebrew-native model's hidden states on confirmed errors from several of these families. Appendix~\ref{app:current_model_check} further confirms the taxonomy's continued relevance: a manual re-check on two models released after our original error collection still finds the target error class.
 
-We then checked that these errors occur in real model output. We generated about 300 summaries of MAFAT articles \citep{mafat_dataset} with DictaLM~2.0-Instruct, GPT-3.5-Turbo, and Gemini~1.5, used Claude~4 Sonnet and Gemini~2.5~Pro to flag factual inconsistencies, and had a native Hebrew speaker verify a subset of the flagged errors (examples in Figure~\ref{fig:llm_error_analysis}). We later extended this check to models of different types, sizes, and architectures, and confirmed errors of these kinds in summaries from all 14 models listed in Section~\ref{sec:intro}: GPT-3.5-Turbo, GPT-5.6-Luna, DictaLM~2.0, DictaLM~3.0 1.7B-Instruct, Gemma-3-12B, gpt-oss-20B, Qwen3-14B, Qwen3-32B-v1.0, Qwen3.8-Flash, Ministral-3-14B-Instruct, GLM-4.7-Flash, DeepSeek V4 Pro 0813, Kimi K2.6, and Claude Haiku 4.5 (503 confirmed findings in total; Appendix~\ref{app:current_model_check}).
+We then checked that these errors occur in real model output. We generated about 300 summaries of MAFAT articles \citep{mafat_dataset} with DictaLM~2.0-Instruct, GPT-3.5-Turbo, and Gemini~1.5, used Claude~4 Sonnet and Gemini~2.5~Pro to flag factual inconsistencies, and had a native Hebrew speaker verify a subset of the flagged errors (examples in Figure~\ref{fig:llm_error_analysis}, Appendix~\ref{app:llm_error_examples}). We later extended this check to models of different types, sizes, and architectures, and confirmed errors of these kinds in summaries from all 14 models listed in Section~\ref{sec:intro}: GPT-3.5-Turbo, GPT-5.6-Luna, DictaLM~2.0, DictaLM~3.0 1.7B-Instruct, Gemma-3-12B, gpt-oss-20B, Qwen3-14B, Qwen3-32B-v1.0, Qwen3.8-Flash, Ministral-3-14B-Instruct, GLM-4.7-Flash, DeepSeek V4 Pro 0813, Kimi K2.6, and Claude Haiku 4.5 (503 confirmed findings in total; Appendix~\ref{app:current_model_check}).
 
 \section{Data Augmentation Pipeline}
 Figure~\ref{fig:pipeline} gives an overview of the augmentation pipeline.
@@ -415,7 +408,7 @@ Table~\ref{tab:main_results} compares Kendall's $\tau$ across all metrics; Table
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_baseline_comparison.pdf}
-\caption{ROC AUC on the full benchmark ($n{=}4{,}024$), sorted ascending, with 95\% bootstrap CIs. MorphEvalHeb (highlighted) leads every baseline; the only one that approaches it is Jev (AUC 0.963), an unpublished commercial decision model included as an exploratory comparison point (Appendix~\ref{app:jev}), not an established metric from the literature. Every peer-reviewed baseline stays at or below AUC 0.68.}
+\caption{ROC AUC on the full benchmark ($n{=}4{,}024$), sorted ascending; markers are point estimates and whiskers 95\% article-grouped bootstrap CIs. Each metric keeps its color and marker in every figure. MorphEvalHeb (blue) leads every baseline; the only one that approaches it is Jev (AUC 0.963), an unpublished commercial decision model included as an exploratory comparison point (Appendix~\ref{app:jev}), not an established metric from the literature. Every peer-reviewed baseline stays at or below AUC 0.68.}
 \label{fig:baseline_comparison}
 \end{figure}
 % CHECK: these labels come from construction (Section~4.2), not from human annotators.
@@ -452,7 +445,7 @@ The claim-to-claim detector, trained and tested on pairs of an original claim an
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_multisource.pdf}
-\caption{Multi-source claims. (a) Share of faithful summary sentences flagged as unfaithful, for sentences whose evidence lies in one article sentence (single-source, $n{=}196$) or several (multi-source, $n{=}140$). Ours = MorphEvalHeb, applied to the full article or to the top three retrieved sentences. (b) How often a true source sentence is ranked first, for 52 corrupted claims and their faithful versions. Bars show 95\% Wilson intervals.}
+\caption{Multi-source claims. (a) Share of faithful summary sentences flagged as unfaithful, for sentences whose evidence lies in one article sentence (single-source, $n{=}196$) or several (multi-source, $n{=}140$). Ours = MorphEvalHeb, applied to the full article or to the top three retrieved sentences. (b) How often a true source sentence is ranked first, for 52 corrupted claims and their faithful versions. Solid bars: single-source sentences (a) or faithful claims (b); hatched bars: multi-source sentences (a) or corrupted claims (b). Whiskers: 95\% Wilson intervals.}
 \label{fig:multisource}
 \end{figure}
 
@@ -493,6 +486,16 @@ All source documents are drawn from the public MAFAT Hebrew summarization datase
 \bibliography{custom}
 
 \appendix
+
+\section{Examples of Factual Errors in Real LLM Summaries}
+\label{app:llm_error_examples}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_llm_error_analysis.pdf}
+\caption{Initial empirical analysis of factual errors in LLM-generated Hebrew summaries (Section~\ref{sec:taxonomy}). Each row gives the error type, the source-article wording and the summary wording in Hebrew (source wording in blue, changed wording in orange and bold), an English gloss of what changed, and the LLM that produced the summary. ``\dots'' marks text omitted in the original analysis table.}
+\label{fig:llm_error_analysis}
+\end{figure*}
 
 \section{Full Meta-Evaluation Results}
 \label{app:full_results}
@@ -583,17 +586,17 @@ This result is scoped narrowly. All hidden states come from one Hebrew-native re
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig_repr_geometry_pilot.png}
-\caption{Error-family geometry in DictaLM-3.0-1.7B-Instruct hidden states ($n{=}27$ pairs across 7 taxonomy families). (a) Leave-one-pair-out binary faithful-vs-erroneous probe accuracy, per layer. (b) Mean cosine similarity of (erroneous$-$faithful) direction vectors, within- vs.\ between-family, per layer, with permutation-test $p$-values at the peak layer. (c) PCA of the layer-24 difference vectors, colored by taxonomy family.}
+\includegraphics[width=\textwidth]{fig_repr_geometry_pilot.pdf}
+\caption{Error-family geometry in DictaLM-3.0-1.7B-Instruct hidden states ($n{=}27$ pairs across 7 taxonomy families). (a) Leave-one-pair-out binary faithful-vs-erroneous probe accuracy, per layer. (b) Mean cosine similarity of (erroneous$-$faithful) direction vectors, within- vs.\ between-family, per layer, with permutation-test $p$-values at the peak layer. (c) PCA of the layer-24 difference vectors, by taxonomy family (color and marker); PCA is illustrative, and the claim rests on the permutation test in (b).}
 \label{fig:repr_geometry}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{fig_confound_robustness.png}
-\caption{Robustness check for the family-geometry result. (a) What is and is not being compared: not raw topic similarity between sentences (trivial), but the similarity of the (erroneous$-$faithful) shift vector between examples that may share nothing but the error mechanism. (b) Cosine similarity within verb\_gender\_swap, split by whether the pair is same-topic (dog-shelter listings), mixed, or on unrelated topics -- same-topic pairs are not the most similar, ruling out a topic/lexical confound.}
+\includegraphics[width=\columnwidth]{fig_confound_robustness.pdf}
+\caption{Robustness check for the family-geometry result. The test compares the (erroneous$-$faithful) shift vectors of examples that may share nothing but the error mechanism, not raw topic similarity between sentences. Cosine similarity of these vectors within verb\_gender\_swap at layer 24, split by whether the pair of examples is same-topic (dog-shelter listings), mixed, or on unrelated topics. Grey dots: individual pairs; diamonds: mean $\pm$ SE. Same-topic pairs are not the most similar, ruling out a topic/lexical confound.}
 \label{fig:confound_robustness}
-\end{figure*}
+\end{figure}
 
 \section{Jev: a Commercial Decision-Model Judge}
 \label{app:jev}

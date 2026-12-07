@@ -12,6 +12,19 @@ Each figure has three files: `.tex` (editable source), `.pdf` (use in the paper)
 
 All three are built for ACL's 16 cm text width. Included with `width=\textwidth` they print at 1:1, so the text comes out at 8–9 pt, the same size as captions. That is the main legibility rule for paper figures.
 
+
+## Data charts (`charts/`)
+
+All paper charts follow guidelines #P042–#P049 (`paper/guidelines/paper_writing_guidelines.md`, Section K) through the shared style `charts/paper_figstyle.py`: built at ACL width (column 7.7 cm, text 16 cm), Times New Roman 8 pt, vector PDF with Type 42 fonts, Okabe–Ito colors with one fixed color and marker per metric (same table as the thesis), never color alone. Run with `~/.cache/morphevalheb_env/bin/python paper/figures_src/charts/<script>.py`; each script reads saved results only.
+
+| Script | Output | Data |
+|---|---|---|
+| `make_baseline_comparison.py` | `overleaf/figures/fig_baseline_comparison.pdf` | `results/eval/meta_eval.json` |
+| `make_multisource.py` | `overleaf/latex/fig_multisource.pdf` | `results/eval/multisource_summary.csv`, `false_claims_*.csv` |
+| `make_pilot_figures.py` | `overleaf/figures/fig_repr_geometry_pilot.pdf`, `fig_confound_robustness.pdf` | `docs/research_leads/representation_geometry_pilot/` |
+
+`fig1_llm_error_analysis.pdf` (vector, English-glossed) now replaces `llm_error_analysis_hebrew.png` in the paper, where it moved to Appendix A to save body space (#P039), and in thesis Chapter 4.
+
 ---
 
 ## Best practices applied

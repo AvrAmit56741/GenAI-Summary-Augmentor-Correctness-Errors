@@ -72,6 +72,16 @@ The closest models for our paper are **SummaC, TRUE and AlignScore** (metric met
 - #P040 Figure 1 is the overview of the whole paper, at the top of page 1
 - #P041 Use the earlier ARR stance submission as a structural reference only
 
+**K. Figure design and production**
+- #P042 One message per figure, encoded as position on a common scale
+- #P043 Every interval says what it is; paired comparisons use paired statistics
+- #P044 Okabe–Ito colors, one fixed style per metric, never color alone
+- #P045 ML-specific plots: calibration, ROC/PR, probes, t-SNE, attribution
+- #P046 Draw at ACL width, include at native width, fonts 8–10 pt
+- #P047 Vector PDF, Type 42 fonts, reproducible chart scripts
+- #P048 Method diagrams: numbered left-to-right stages with one running example
+- #P049 Hebrew in figures
+
 Checklist at the end.
 
 ---
@@ -597,7 +607,53 @@ The first figure's job is to give an overview of the whole paper.
 
 The advisor attached the stance paper the group submitted to ARR about 8 months earlier. Use it for a general sense of structure: section order, length per section, and how figures and the appendix are used. Do not copy its content or treat it as a model of quality. The advisor said it has weaknesses and it was not accepted.
 
-**Draft:** reference PDF not yet saved in the repo. Add its path here once it is.
+**Draft:** the reference is `~/Downloads/7786_StanceSum_An_Initial_Benc.pdf` (kept out of the repo). The section-by-section comparison and the resulting actions are in `paper/guidelines/stancesum_structure_comparison.md`.
+
+---
+
+# K. Figure design and production
+
+Sources and evidence: `reports/Academic figure design for ML papers.md`. The same rules, adapted to the thesis, are Section 7 of `thesis/guidelines/thesis_writing_guidelines.md`.
+
+## #P042 One message per figure, encoded as position on a common scale
+
+Write the caption's takeaway before drawing, and make that comparison the most visible element. Position on a common scale is read most accurately (Cleveland & McGill), so use dot plots or line plots with intervals when values sit far from zero, such as AUCs between 0.5 and 1.0. A bar must start at 0. No pies, 3-D or dual y-axes. Draw references (chance, diagonals, thresholds) thin and grey.
+
+**Draft:** `fig_baseline_comparison` was a bar chart of AUCs; it is now a sorted dot plot with CIs.
+
+## #P043 Every interval says what it is; paired comparisons use paired statistics
+
+The caption names the statistic (SD, SE, 95% CI), the resampling unit (articles, pairs, seeds), B, and the method (percentile bootstrap, Wilson). Bounded metrics (AUC, BAcc, τ, ECE) get asymmetric intervals that stay in range. Two metrics scored on the same pairs are compared with the paired-bootstrap CI of their difference, not by overlap of their separate CIs. A single run is labeled as one (ARR checklist C3; NeurIPS checklist item 7 asks the same). With few values per group (pilot pairs, seeds), plot the raw points next to the mean ± SE; no bar-plus-whisker plots.
+
+## #P044 Okabe–Ito colors, one fixed style per metric, never color alone
+
+Categorical colors come from the Okabe–Ito palette (at most 8 hues). Each metric keeps one color and marker in every figure: MorphEvalHeb blue circle, Jev orange diamond, FactCG green square, SummaC-ZS vermilion triangle, ENFS purple, FineSurE sky blue, overlap and embedding metrics grey. The table is `METRIC_STYLE` in `paper/figures_src/charts/paper_figstyle.py`; keep it identical to `thesis/figures_src/thesis_figstyle.py`. ACL requires that figures not rely on color alone and encourages grayscale readability, so pair color with marker shape, line style, hatching or a direct label. Sequential data uses viridis or cividis, never jet or rainbow; every heatmap has a colorbar.
+
+## #P045 ML-specific plots: calibration, ROC/PR, probes, t-SNE, attribution
+
+- Calibration: reliability diagram with per-bin counts, the diagonal and the binning stated; ECE with its bin settings, plus the Brier score.
+- ROC: add a precision–recall curve when classes are imbalanced, and mark the operating threshold.
+- Layer probes: plot chance and a baseline model; a control task (Hewitt & Liang 2019) or random-init model where available.
+- t-SNE, UMAP and PCA are illustrations. Cluster sizes and distances carry no meaning; back any separability claim with a number computed in the original space (probe AUC, silhouette, kNN accuracy).
+- Attention and attribution maps are examples, not evidence; say what sanity check was run.
+
+## #P046 Draw at ACL width, include at native width, fonts 8–10 pt
+
+ACL A4: column 7.7 cm (3.03 in), text width 16 cm (6.30 in). Build each chart at the width it is printed and include it at that width (`\columnwidth` or `\textwidth`), so its fonts print at the size the script set. ACL asks for figure text at the document's font size "whenever possible"; in practice 8–10 pt, never below 7 pt, and not smaller than the 10 pt caption for key labels. Captions go below figures and tables (ACLPUB). No figures in the Limitations section.
+
+**Draft:** the two representation-pilot figures were 14–17 in wide PNGs shrunk to `\textwidth`, so their text printed at about 4–5 pt. They are now vector PDFs built at text width.
+
+## #P047 Vector PDF, Type 42 fonts, reproducible chart scripts
+
+Save charts as vector PDF with `pdf.fonttype = 42` (TrueType). Type 3 fonts are rejected by several publishers, and ACL requires all fonts embedded (check with `pdffonts` and aclpubcheck). Use constrained layout and do not save with `bbox_inches="tight"`, which changes the printed size. Rasterize only dense layers (`rasterized=True`). No JPEG; PNG only for screenshots. Each chart comes from a script in `paper/figures_src/charts/` that reads saved results (`paper/results/eval/`, pilot `.npz`/`.json`) and writes into `paper/overleaf/figures/`, with the script name and git commit in the PDF metadata.
+
+## #P048 Method diagrams: numbered left-to-right stages with one running example
+
+Read left to right, number the stages, and name them as the section headings name them. Carry one typical (not cherry-picked) Hebrew example through every stage with an English gloss. One shape and color per entity type (data, model, LLM call, human step); one meaning per arrow; label merges. Mark the injected error by bold or underline as well as color. Draw in TikZ (as `figures_src/*.tex` already do) or draw.io; AI-generated diagrams are drafts only. A teaser and an overview are different jobs; per #P040 the overview is Figure 1.
+
+## #P049 Hebrew in figures
+
+TikZ figures: XeLaTeX with a font that has Hebrew (FreeSerif, as in `figures_src/README.md`). Matplotlib ≥ 3.11 lays out Hebrew itself: pass strings in logical order and do not call `python-bidi.get_display()`, which now prints them backwards. Start a label with U+200F (RLM) when it begins with Latin text or a digit. Check every Hebrew label visually.
 
 ---
 
@@ -629,3 +685,8 @@ The advisor attached the stance paper the group submitted to ARR about 8 months 
 - [ ] Intro and section order follow the abstract's topic order, with no logical jumps (#P038)
 - [ ] Main body ≤ 8 pages; overflow moved to the appendix (#P039)
 - [ ] Overview figure is Figure 1, at the top of page 1 or 2, made compact (#P040)
+- [ ] Each chart encodes its key comparison as position; bars start at 0 (#P042)
+- [ ] Every interval names its statistic, n and resampling unit; paired comparisons use paired CIs (#P043)
+- [ ] Okabe–Ito palette, same color and marker per metric in every figure, readable in grayscale (#P044)
+- [ ] Charts built at 3.03 in / 6.30 in and included at that width; text ≥ 7 pt (#P046)
+- [ ] All figure PDFs vector with embedded Type 42 fonts; aclpubcheck passes (#P047)
