@@ -246,6 +246,10 @@ Bibliography; Hebrew abstract, Hebrew table of contents and Hebrew cover pages (
 | #P031 Confident headline claims, hedged explanations | Keep |
 | #P032 Frame the gap by type, not as "nobody did X" | Keep |
 | #P033 Cite what a paper actually says | Keep |
+| #P038 Abstract is the blueprint for the intro and section order | Keep: Ch. 1 and the chapter order follow the abstract's topic order |
+| #P039 8-page limit, overflow to the appendix | **Adapted:** no 8-page limit (see §0), but material that is not part of the main argument still goes in the appendices |
+| #P040 Figure 1 is the overview of the whole work | Keep: the workflow overview is the first figure in Ch. 1, compact |
+| #P041 Earlier ARR stance paper as a structural reference | Paper only; `thesis/Example_thesis.pdf` plays this role for the thesis |
 | #P001–#P002 Title and abstract format | **Adapted:** the thesis title can be longer; abstract length follows §0 |
 
 ---
@@ -402,6 +406,8 @@ thesis.
 - [ ] §0 filled in from the department's rules; page count within the limit.
 - [ ] `thesis_metadata.tex` complete in both languages.
 - [ ] Every RQ answered in Section 10.1, and every contribution traced to a chapter.
+- [ ] Ch. 1 and the chapter order follow the abstract, with no logical jumps (#P038).
+- [ ] The workflow overview is the first figure in Ch. 1 (#P040).
 - [ ] Every number has a source (#T001), an n (#T007), and matches the paper (#T003).
 - [ ] No "pending" rows left in results tables (#P018).
 - [ ] Every Hebrew example has the four lines (#T013); Hebrew compiles in the body and the Hebrew parts.

@@ -66,6 +66,12 @@ The closest models for our paper are **SummaC, TRUE and AlignScore** (metric met
 - #P032 Frame the gap by type, not as "nobody did X"
 - #P033 Citation hygiene: cite what the paper actually says
 
+**J. Advisor feedback (2026-12-08)**
+- #P038 The abstract is the blueprint for the intro and the section order
+- #P039 8-page limit: cut, and move material to the appendix
+- #P040 Figure 1 is the overview of the whole paper, at the top of page 1
+- #P041 Use the earlier ARR stance submission as a structural reference only
+
 Checklist at the end.
 
 ---
@@ -553,6 +559,48 @@ Name each one in a sentence and cite it, and state only the settings that matter
 
 ---
 
+# J. Advisor feedback (2026-12-08)
+
+Source: the advisor's review message of 2026-12-08, in Hebrew. The advisor also edited the abstract directly.
+
+## #P038 The abstract is the blueprint for the intro and the section order
+
+Advisor: the first draft of the abstract was in a good direction, but it had logical jumps and was disorganized.
+
+1. List the topics in the edited abstract, in order.
+2. Build the introduction to follow that order, one paragraph or a block of paragraphs per topic.
+3. Order the remaining sections the same way.
+4. Each step must follow from the one before it. If a topic needs a missing premise to make sense, add the premise or move the topic.
+
+**Draft:** the advisor edited the abstract. The intro and the section order have not yet been aligned to it.
+
+## #P039 8-page limit: cut, and move material to the appendix
+
+The ACL main body is limited to 8 pages, which does not count Limitations, Ethics, references or appendices. The draft runs to page 13.
+
+1. Shorten the text.
+2. Move secondary material to the appendix: full tables, extra analyses, prompts and hyperparameters (#P029).
+3. Keep in the body only what the abstract claims (#P038).
+
+**Draft:** about 5 pages over the limit.
+
+## #P040 Figure 1 is the overview of the whole paper, at the top of page 1
+
+The first figure's job is to give an overview of the whole paper.
+- Make the workflow overview Figure 1, and place it as high as possible, ideally at the top of page 1 or 2.
+- Keep its width but make it more compact. Cut empty space inside the figure.
+- Specific request: bring the augmentation frame's bottom border up to just below "back translation and paraphrasing".
+
+**Draft:** `fig_method_workflow.pdf` sits at the start of §3, on page 5. It still needs to move up and the frame still needs cropping.
+
+## #P041 Use the earlier ARR stance submission as a structural reference only
+
+The advisor attached the stance paper the group submitted to ARR about 8 months earlier. Use it for a general sense of structure: section order, length per section, and how figures and the appendix are used. Do not copy its content or treat it as a model of quality. The advisor said it has weaknesses and it was not accepted.
+
+**Draft:** reference PDF not yet saved in the repo. Add its path here once it is.
+
+---
+
 ## Pre-submission checklist
 
 - [ ] Title has a descriptive subtitle (#P001)
@@ -578,3 +626,6 @@ Name each one in a sentence and cite it, and state only the settings that matter
 - [ ] Appendix with prompts, hyperparameters and model versions (#P029)
 - [ ] Release links and license (#P030)
 - [ ] All rows of the citation table fixed (#P033)
+- [ ] Intro and section order follow the abstract's topic order, with no logical jumps (#P038)
+- [ ] Main body ≤ 8 pages; overflow moved to the appendix (#P039)
+- [ ] Overview figure is Figure 1, at the top of page 1 or 2, made compact (#P040)
