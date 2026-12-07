@@ -32,6 +32,8 @@
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{enumitem}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 % Figures live in ../figures (relative to this file); also try figures/ for root-relative builds
@@ -127,8 +129,7 @@ Unlike classification or translation, where reference outputs are relatively wel
 No single automated metric captures all these dimensions reliably.
 Among these criteria, factual consistency is both the most consequential and the hardest to automate: human evaluations find that the majority of outputs from strong abstractive summarizers contain content unsupported by the source \citep{maynez-etal-2020-faithfulness}, and overlap-based metrics such as ROUGE correlate only weakly with human judgments of factual correctness \citep{kryscinski-etal-2019-neural}, since the most fluent, most abstractive outputs are often exactly the ones most prone to factual errors \citep{falke-etal-2019-ranking}.
 This challenge is amplified in low-resource languages, where large language models (LLMs) trained predominantly on English data exhibit degraded generation quality, while the lack of native-language evaluation benchmarks makes failures difficult to detect or quantify.
-Moreover, most existing summarization benchmarks and evaluation metrics primarily focus on short abstractive summaries rather than long, information-dense summaries grounded in long source documents, where factual consistency becomes substantially more difficult to maintain and evaluate.
-These failures are not confined to single-shot summarization: autonomous LLM agents routinely summarize retrieved documents or tool outputs as an intermediate step before acting, so a single unfaithful summary can propagate uncorrected through every subsequent decision \citep{lin2025agenthallucination}, which makes a reliable, automatic factuality metric infrastructure for agentic use as much as for standalone summarization.
+The stakes extend beyond standalone summarization: LLM agents summarize retrieved documents and tool outputs before acting, so one unfaithful summary can propagate through every later step \citep{lin2025agenthallucination}.
 
 Factuality evaluation, which verifies that a generated summary does not introduce information inconsistent with the source, is particularly challenging for morphologically rich languages such as Hebrew.
 Modern Hebrew combines derivational, inflectional, and concatenative morphology: tri-consonantal roots are realized through verbal and nominal templates (\textit{binyanim} and \textit{mishkalim}), agreement features encode gender, number, and person, and syntactic particles such as conjunctions, prepositions, and articles are attached directly as prefixes, while possessive and pronominal markers appear as suffixes. Consequently, whitespace-delimited tokens often fail to align with semantic units, making surface-level comparison fundamentally unreliable.
@@ -139,36 +140,18 @@ We illustrate this with a representative example from our corpus. The source sen
 % CHECK (audit E): on the sentence pair itself, repo code gives ROUGE-1 F1 0.53 and BERTScore 0.81 (heBERT) / 0.82 (AlephBERT),
 % not 0.94 / 0.96. State which texts and settings the reported numbers used, or replace them.
 
-Such errors are common in practice, and not specific to any one model or era. We manually verified real factual errors of exactly this kind in LLM-generated Hebrew summaries from 14 models spanning 9 labs and three years (2023--2026): GPT-3.5-Turbo, GPT-5.6-Luna, DictaLM 2.0, DictaLM 3.0 1.7B-Instruct, Gemma-3-12B, gpt-oss-20B, Qwen3-14B, Qwen3-32B-v1.0, Qwen3.8-Flash, Ministral-3-14B-Instruct, GLM-4.7-Flash, DeepSeek V4 Pro 0813, Kimi K2.6, and Claude Haiku 4.5. Table~\ref{tab:cross_model_examples} gives a sample; Table~\ref{tab:cross_model_examples_full} (Appendix~\ref{app:current_model_check}) gives one confirmed example, each from a different source article, for 13 of the 14 (GPT-3.5-Turbo omitted as the oldest and least representative of current LLM quality). We report existence across this broad a model set deliberately rather than a pooled detection rate, since the underlying runs differ in article pool, prompting, and verification rigor (Appendix~\ref{app:current_model_check}) and are not a fair basis for a single comparable percentage. A striking illustration of how consistent the underlying mechanism is: three unrelated models (GLM-4.7-Flash, Kimi K2.6, and Qwen3-14B) independently corrupt the same author credit, ``\textit{by Shoham Smith},'' in three different ways, all stemming from the same cause -- misparsing the name's leading \textit{sh-} as the unrelated relative clitic \textit{she-} (``that''); and two more (Claude Haiku 4.5 and GPT-5.6-Luna) independently reattribute the same first-person memoir clause from the narrator to a named third party, both by flipping the single-letter possessive clitic \textit{li} (``to me'') to \textit{la} (``to her'').
+Such errors are common in practice, and not specific to any one model or era. We manually verified real factual errors of this kind in Hebrew summaries from 14 LLMs spanning 9 labs and 2023--2026, from GPT-3.5-Turbo and DictaLM~2.0 to Claude Haiku~4.5, Kimi~K2.6, and DeepSeek~V4~Pro (Table~\ref{tab:cross_model_examples_full}, Appendix~\ref{app:current_model_check}); we report their existence rather than a pooled rate, since the runs differ in article pool, prompting, and verification rigor. The mechanism is consistent across models: GLM-4.7-Flash, Kimi K2.6, and Qwen3-14B independently corrupt the same author credit, ``\textit{by Shoham Smith},'' each by misparsing the name's leading \textit{sh-} as the relative clitic \textit{she-} (``that'').
 
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{p{1.7cm}p{2.5cm}p{5.4cm}p{5.4cm}}
-\toprule
-\textbf{Model} & \textbf{Error type} & \textbf{Source claim (Hebrew + translation)} & \textbf{Model's false claim (Hebrew + translation)} \\
-\midrule
-Ministral-3-14B-Instruct & \textit{directional\_\allowbreak preposition\_\allowbreak swap} & \<hzzt kwxwt hxyl mxzyt hdrwm lxzyt hvpwn>\newline ``moving forces \underline{from the south to the north}'' & \<hvwrk lh`byr kwxwt mvpwn ldrwm>\newline ``the need to transfer forces \underline{from north to south}'' \\
-Qwen3-32B-v1.0 & \textit{verb\_\allowbreak gender\_\allowbreak swap} & \<`lth l'rv ySr'l whtyySbh btl 'byb hqTnh>\newline ``In 1920 \underline{she} immigrated...and settled in `little Tel Aviv''' & \<`lh l'rv ySr'l whtgwrrh btl 'byb hqTnh>\newline ``In 1920 \underline{he} immigrated...and \underline{she} resided...'' (inconsistent, same sentence) \\
-DeepSeek V4 Pro 0813 & \textit{hebrew\_\allowbreak root\_\allowbreak pattern\_\allowbreak confusion} & \<mktb 'hbh Shyyty ldwdy>\newline ``a love letter that was to \underline{my beloved}'' (masc. endearment) & \<mktb 'hbh Shyyth ldwdh>\newline ``a love letter that was to \underline{[her] aunt}'' (unrelated kinship noun) \\
-GLM-4.7-Flash & \textit{construct\_\allowbreak state\_\allowbreak confusion} & \<`wrk dynw Sl nbyl drq wwyrswm>\newline ``...Nabil's \underline{lawyer}, Derek Wuirsum...'' & \<`wrkw Sl nbyl>\newline ``...Nabil's \underline{editor}...'' (the compound ``attorney-of-law'' collapses when ``law'' drops out) \\
-Kimi K2.6 & \textit{noun\_\allowbreak gender\_\allowbreak swap} & \<wl' vwynw ht'bdwtw wmny`yh>\newline ``...and \underline{his} suicide and its motives were not mentioned'' & \<ll' vywn ht'bdwth wmny`yh>\newline ``...without noting \underline{her} suicide and its motives'' (possessive clitic gender flipped) \\
-Claude Haiku 4.5 & \textit{pronoun\_\allowbreak reference\_\allowbreak errors} & \<ydyd mSpxh Shqvh ly xdr>\newline ``a family friend who allocated \underline{me} a room'' (1st person) & \<ydyd mSpxh Shqvh lh xdr>\newline ``...allocated \underline{her} a room'' (reattributed to ``Maria,'' 3rd person) \\
-\bottomrule
-\end{tabular}
-\caption{Manually verified factual errors for six of the 14 models evaluated in this project (sample; full table in Appendix~\ref{app:current_model_check}), each from a different source article. Hebrew is given alongside an English translation; underlines mark the specific span that changed; error types are taxonomy families from Section~\ref{sec:taxonomy}.}
-\label{tab:cross_model_examples}
-\end{table*}
 
-Existing factuality evaluation pipelines face additional language-specific limitations. NLI-based approaches such as SummaC rely on English-only entailment models that are not trained to capture Hebrew morphological contradictions. QA-based methods such as QAFactEval depend on extractive span boundaries that become ambiguous under Hebrew morphology. Translation-based adaptation further introduces artifacts that obscure authentic Hebrew error patterns and erase distinctions that lack direct English equivalents. As a result, practitioners evaluating Hebrew LLM outputs currently lack reliable Hebrew-native factuality metrics.
+Existing factuality pipelines do not close this gap: NLI-based approaches such as SummaC rely on English entailment models, QA-based methods such as QAFactEval depend on span boundaries that Hebrew morphology makes ambiguous, and translation erases distinctions that lack English equivalents.
 
-We address this gap with \textbf{MorphEvalHeb}, a Hebrew-native framework that scores the factual correctness of a Hebrew summary generated by an LLM directly against its source article, with three contributions:
-(1) a \textbf{Hebrew correctness-error taxonomy} of 26 fine-grained error families, derived from errors observed in real LLM-generated summaries and dominated by morpho-syntactic phenomena such as \textit{binyan}, agreement, and construct-state errors (\S\ref{sec:taxonomy});
-(2) a \textbf{morphology-aware augmentation pipeline} that decomposes faithful Hebrew summaries into claims and injects controlled errors from 20 of these families, through few-shot LLM rewriting, NER-based entity swaps, and rule-based number edits, yielding labeled contrastive data (\S\ref{sec:augmentation});
-and (3) \textbf{MorphEvalHeb classifiers}: a binary faithfulness verifier and a multi-label error detector fine-tuned from NeoDictaBERT, benchmarked against existing metrics and LLM judges on Hebrew summarization (\S\ref{sec:model}, \S\ref{sec:meta_eval}).
-
-Our work is motivated by four central gaps in Hebrew LLM evaluation: limited language coverage in existing metrics, lack of morphology-aware evaluation design, scarcity of long-form correctness-oriented Hebrew benchmarks, and high sensitivity to subtle morphological ambiguities that routinely evade current baselines. By introducing a language-native factuality framework tailored to Hebrew morphology, we aim to provide more reliable evaluation tools for summarization systems in morphologically rich low-resource languages.
+We address this gap with \textbf{MorphEvalHeb}, a Hebrew-native framework that scores the factual correctness of a Hebrew summary generated by an LLM directly against its source article. Our contributions are:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item a \textbf{Hebrew correctness-error taxonomy} of 26 fine-grained error families, derived from errors observed in real LLM-generated summaries and dominated by morpho-syntactic phenomena such as \textit{binyan}, agreement, and construct-state errors (\S\ref{sec:taxonomy});
+\item a \textbf{morphology-aware augmentation pipeline} that decomposes faithful Hebrew summaries into claims and injects controlled errors from 20 of these families, yielding labeled contrastive data (\S\ref{sec:augmentation});
+\item \textbf{MorphEvalHeb classifiers}, a binary faithfulness verifier and a multi-label error detector fine-tuned from NeoDictaBERT (\S\ref{sec:model});
+\item a \textbf{4,024-pair Hebrew meta-evaluation} against overlap, embedding, NLI, LLM-judge and trained baselines, with analyses of where they fail (\S\ref{sec:meta_eval}--\S\ref{sec:analysis}).
+\end{itemize}
 
 \label{sec:Introduction}
 \section{Related Work}\label{sec:related_work}
@@ -177,16 +160,16 @@ Our work is motivated by four central gaps in Hebrew LLM evaluation: limited lan
 NLI-based metrics score a summary by its entailment from the source, either by aggregating sentence-level entailment \citep{DBLP:journals/corr/abs-2111-09525} or with a unified alignment model \citep{zha-etal-2023-alignscore}, whose authors note that their approach ``only covers a single language, English.'' QA-based metrics such as QAFactEval \citep{fabbri-etal-2022-qafacteval} compare answers to questions generated from the summary. Trained verifiers learn consistency from synthetic supervision: FactCC \citep{kryscinskiFactCC2019} injects rule-based inconsistencies, FactCG \citep{lei-etal-2025-factcg} and MiniCheck \citep{tang-etal-2024-minicheck} train compact checkers on synthetic claims, and TrueTeacher \citep{gekhman-etal-2023-trueteacher} instead labels real model summaries with an LLM. LLM judges such as G-EVAL \citep{liu-etal-2023-g} and FineSurE \citep{song-etal-2024-finesure} prompt large models directly, the latter with fine-grained error categories. These metrics are unstable under meaning-preserving rewrites \citep{mujahid-etal-2026-stress} and sensitive to how summaries are decomposed into claims \citep{wanner-etal-2024-closer,hu2025decomposition}, and nearly all of them are developed and validated in English.
 
 \textbf{Factuality in LLM agents.}
-LLMs increasingly operate as autonomous agents that retrieve, summarize, and act on external content in sequence rather than in a single generation call; a recent survey finds that, unlike one-shot generation, agent hallucinations compound across steps, since each action conditions on earlier, already-unfaithful intermediate outputs such as a summarized document or tool result \citep{lin2025agenthallucination}. None of this work addresses non-English or morphologically rich languages, where the same source-grounding failures we study would compound in the same way.
+Agent hallucinations compound across steps, since each action conditions on earlier, possibly unfaithful intermediate outputs such as a summarized document \citep{lin2025agenthallucination}; this work does not address non-English languages.
 
 \textbf{Synthetic error injection and error taxonomies.}
 Perturbation-based negatives range from entity, number and negation swaps \citep{kryscinskiFactCC2019,cao-wang-2021-cliff} to AMR-driven perturbations \citep{qiu2024amrfact} and typed LLM-based insertion \citep{mishra2024fava}. Closest to our pipeline, LLM-Oasis \citep{scire-etal-2026-truth} extracts claims, falsifies one, and regenerates both an unfaithful text and a faithful paraphrase. Because synthetic errors need not resemble those of real summarizers \citep{goyal-durrett-2021-annotating,gekhman-etal-2023-trueteacher}, we derive our error families from errors observed in real LLM-generated Hebrew summaries. Existing taxonomies, including FRANK \citep{pagnoni-etal-2021-understanding} and the intrinsic/extrinsic typology of \citet{tang-etal-2023-understanding}, contain no category for morphology-driven errors, and no injection pipeline uses morphological operators.
 
 \textbf{Evaluation beyond English.}
-Multilingual metrics transfer English supervision through multilingual NLI \citep{aharoni-etal-2023-multilingual}, translated training data \citep{qiu2023detecting}, or translated atomic-fact verification \citep{shafayat2024multifact}, STEMF \citep{alfano-etal-2026-multilingual} trains multilingual evaluators on synthetic data, and SEAHORSE \citep{clark-etal-2023-seahorse} collects human ratings across six languages for several summary-quality dimensions, faithfulness among them. Translation, however, introduces errors of its own and can erase distinctions without English equivalents \citep{thellmann2026translation}. Detection also degrades outside English: \citet{ul-islam-etal-2025-much} estimate the highest hallucination rate for Hebrew among 30 languages, with their detector recovering only about a third of Hebrew hallucinations, and \citet{barnes2025basse} find factual consistency the hardest criterion for metrics and LLM judges in Basque. Multilingual LLM judges, including open ones such as M-Prometheus \citep{pombal2025mprometheus}, agree poorly across languages and worse for lower-resource ones \citep{fu-liu-2025-reliable,son2024mmeval}, and few judge studies address such languages at all \citep{dogruoz2026llmjudge}.
+Multilingual metrics transfer English supervision through multilingual NLI \citep{aharoni-etal-2023-multilingual}, translated training data \citep{qiu2023detecting}, or translated atomic-fact verification \citep{shafayat2024multifact}, STEMF \citep{alfano-etal-2026-multilingual} trains multilingual evaluators on synthetic data, and SEAHORSE \citep{clark-etal-2023-seahorse} collects human ratings across six languages for several summary-quality dimensions, faithfulness among them. Translation, however, introduces errors of its own and can erase distinctions without English equivalents \citep{thellmann2026translation}. Detection also degrades outside English: \citet{ul-islam-etal-2025-much} estimate the highest hallucination rate for Hebrew among 30 languages, with their detector recovering only about a third of Hebrew hallucinations, and \citet{barnes2025basse} find factual consistency the hardest criterion for metrics and LLM judges in Basque. Multilingual LLM judges, including M-Prometheus \citep{pombal2025mprometheus}, agree poorly across languages, worse for lower-resource ones \citep{fu-liu-2025-reliable,son2024mmeval,dogruoz2026llmjudge}.
 
 \textbf{Hebrew NLP.}
-HeSum \citep{paz-argaman-etal-2024-hesum} showed that Hebrew summaries are substantially more abstractive than English ones, and \citet{mondshine-etal-2025-beyond} found negative correlations between overlap metrics and human judgments of coherence and completeness for Hebrew. Morphology also makes QA answer spans ambiguous \citep{cohen-etal-2025-heq}, and long-context Hebrew NLI remains hard for LLMs \citep{malul-etal-2025-lchaim}. Hebrew minimal-pair benchmarks probe grammatical agreement rather than factual consistency \citep{gelboim-sulem-2025-tafberta,jumelet-etal-2026-multiblimp}, and synthetic agreement-error injection has been used only for translation quality estimation \citep{siani2026semisynthetic}. Native encoders such as NeoDictaBERT \citep{BenDavid2025neodictabert} and HalleluBERT \citep{schmitt-2026-hallelubert}, and generators such as DictaLM~2.0 \citep{shmidman-etal-2024-dictalm} and Dicta-LM~3.0 \citep{shmidman2026dictalm3}, now support Hebrew-native evaluation; yet Dicta-LM~3.0 itself evaluates summarization by GPT-4o pairwise preference rather than factual consistency.
+HeSum \citep{paz-argaman-etal-2024-hesum} showed that Hebrew summaries are substantially more abstractive than English ones, and \citet{mondshine-etal-2025-beyond} found negative correlations between overlap metrics and human judgments of coherence and completeness for Hebrew. Morphology also makes QA answer spans ambiguous \citep{cohen-etal-2025-heq}, and long-context Hebrew NLI remains hard for LLMs \citep{malul-etal-2025-lchaim}. Hebrew minimal-pair benchmarks probe grammatical agreement rather than factual consistency \citep{gelboim-sulem-2025-tafberta,jumelet-etal-2026-multiblimp}, and synthetic agreement-error injection has been used only for translation quality estimation \citep{siani2026semisynthetic}. Native encoders such as NeoDictaBERT \citep{BenDavid2025neodictabert} and HalleluBERT \citep{schmitt-2026-hallelubert} enable Hebrew-native evaluation, yet Dicta-LM~3.0 \citep{shmidman2026dictalm3} still evaluates summarization by GPT-4o pairwise preference rather than factual consistency.
 
 \noindent To our knowledge, no prior work models Hebrew morphological error types in a factuality metric, builds a Hebrew factual-consistency training corpus through morphology-aware error injection, or measures how existing metrics and LLM judges perform on Hebrew summary factuality. MorphEvalHeb addresses all three.
 
@@ -211,23 +194,14 @@ Figure~\ref{fig:workflow} gives an overview of the full workflow.
 \label{fig:taxonomy}
 \end{figure*}
 
-We first worked with a Hebrew linguist to define which factual errors in a summary are specific to Hebrew, and how they differ from errors in morphologically simpler languages. Classification followed a cross-linguistic transfer principle: an error was considered Hebrew-specific only if its underlying mechanism is intrinsically tied to the language's morpho-syntactic structure and occurs substantially more frequently in Hebrew than in morphologically simpler languages such as English.
+With a Hebrew linguist, we defined an error as Hebrew-specific only if its mechanism is tied to the language's morpho-syntactic structure and it occurs substantially more often in Hebrew than in morphologically simpler languages such as English. A candidate error type qualified if it met at least one of three criteria: \textbf{morphological dependency} (it arises from inflection: gender, number, \textit{binyan}, prefixes, suffixes), \textbf{syntactic uniqueness} (it involves a Hebrew-specific construction such as the construct state, \textit{smichut}), or \textbf{morphological ambiguity} (it emerges from word boundaries blurred by affixation). The linguist evaluated each candidate against these criteria, resolving disagreements through discussion. The resulting taxonomy (Figure~\ref{fig:taxonomy}) comprises 26 error families in three groups: (i) 17 Hebrew-specific morpho-syntactic families (e.g., \textit{verb\_gender\_swap}, \textit{construct\_state\_confusion}, \textit{hebrew\_root\_pattern\_confusion}, \textit{morphological\_connective\_confusion}); (ii) 3 cross-linguistic logical families (\textit{sentence\_negation}, \textit{number\_swap}, \textit{measure\_unit\_swap}); and (iii) 6 entity substitutions (person, location, organization, title, event, and date). Twenty families are operationalized in our augmentation pipeline (Section~\ref{sec:augmentation}); the remaining six morpho-syntactic families are defined but not yet used for generation. Each operationalized family is a blueprint for one controlled transformation of an otherwise faithful claim. As preliminary evidence that these families reflect distinguishable internal model structure rather than only a human-imposed labeling scheme, Appendix~\ref{app:repr_geometry} probes a Hebrew-native model's hidden states on confirmed errors from several of these families. Appendix~\ref{app:current_model_check} further confirms the taxonomy's continued relevance: a manual re-check on two models released after our original error collection still finds the target error class.
 
-Three criteria guided the taxonomy construction process: (1) \textbf{Morphological Dependency}, where the error arises from Hebrew's inflectional system (e.g., gender, number, binyan patterns, prefixes, and suffixes); (2) \textbf{Syntactic Uniqueness}, where the error involves Hebrew-specific constructions such as the construct state (\textit{smichut}); and (3) \textbf{Morphological Ambiguity}, where factual errors emerge from unclear word boundaries caused by affixation and morphological attachment.
-
-Each candidate error type was independently evaluated by a Hebrew linguist against these criteria, with disagreements resolved through discussion. The resulting taxonomy (Figure~\ref{fig:taxonomy}) comprises 26 error families in three groups: (i) 17 Hebrew-specific morpho-syntactic families (e.g., \textit{verb\_gender\_swap}, \textit{construct\_state\_confusion}, \textit{hebrew\_root\_pattern\_confusion}, \textit{morphological\_connective\_confusion}); (ii) 3 cross-linguistic logical families (\textit{sentence\_negation}, \textit{number\_swap}, \textit{measure\_unit\_swap}); and (iii) 6 entity substitutions (person, location, organization, title, event, and date). Twenty families are operationalized in our augmentation pipeline (Section~\ref{sec:augmentation}); the remaining six morpho-syntactic families are defined but not yet used for generation. Each operationalized family is a blueprint for one controlled transformation of an otherwise faithful claim. As preliminary evidence that these families reflect distinguishable internal model structure rather than only a human-imposed labeling scheme, Appendix~\ref{app:repr_geometry} probes a Hebrew-native model's hidden states on confirmed errors from several of these families. Appendix~\ref{app:current_model_check} further confirms the taxonomy's continued relevance: a manual re-check on two models released after our original error collection still finds the target error class.
-
-We then checked that these errors occur in real model output. We generated about 300 summaries of MAFAT articles \citep{mafat_dataset} with DictaLM~2.0-Instruct, GPT-3.5-Turbo, and Gemini~1.5, used Claude~4 Sonnet and Gemini~2.5~Pro to flag factual inconsistencies, and had a native Hebrew speaker verify a subset of the flagged errors (examples in Figure~\ref{fig:llm_error_analysis}, Appendix~\ref{app:llm_error_examples}). We later extended this check to models of different types, sizes, and architectures, and confirmed errors of these kinds in summaries from all 14 models listed in Section~\ref{sec:intro}: GPT-3.5-Turbo, GPT-5.6-Luna, DictaLM~2.0, DictaLM~3.0 1.7B-Instruct, Gemma-3-12B, gpt-oss-20B, Qwen3-14B, Qwen3-32B-v1.0, Qwen3.8-Flash, Ministral-3-14B-Instruct, GLM-4.7-Flash, DeepSeek V4 Pro 0813, Kimi K2.6, and Claude Haiku 4.5 (503 confirmed findings in total; Appendix~\ref{app:current_model_check}).
+We then checked that these errors occur in real model output. We generated about 300 summaries of MAFAT articles \citep{mafat_dataset} with DictaLM~2.0-Instruct \citep{shmidman-etal-2024-dictalm}, GPT-3.5-Turbo, and Gemini~1.5, used Claude~4 Sonnet and Gemini~2.5~Pro to flag factual inconsistencies, and had a native Hebrew speaker verify a subset of the flagged errors (examples in Figure~\ref{fig:llm_error_analysis}, Appendix~\ref{app:llm_error_examples}). We later extended this check to models of different types, sizes, and architectures, and confirmed errors of these kinds in summaries from all 14 models of Section~\ref{sec:intro} (503 confirmed findings in total; Appendix~\ref{app:current_model_check}).
 
 \section{Data Augmentation Pipeline}
-Figure~\ref{fig:pipeline} gives an overview of the augmentation pipeline.
+Figure~\ref{fig:workflow} (bottom) summarizes the pipeline; Figure~\ref{fig:pipeline} (Appendix~\ref{app:generation}) details its six stages.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig3_augmentation_pipeline.pdf}
-\caption{Overview of the data augmentation pipeline: (1) summary claim decomposition; (2) claim--error-type mapping with LLMs and DictaBERT NER; (3) claim correctness error transformations; (4) combining errors and recomposing negative summaries; (5) filtering by transformation-restriction rules and near-duplicate similarity; (6) positive augmentations via back-translation and paraphrasing.}
-\label{fig:pipeline}
-\end{figure*}
+
 \subsection{Source Documents}
 We build on the MAFAT Hebrew summarization dataset \citep{mafat_dataset}, which pairs documents from five sources (Israel Hayom news, Wikipedia, the Weizmann Institute, the Knesset, and High Court of Justice rulings) with Hebrew reference summaries $S$. MAFAT references are either written by annotators (\emph{gold}) or drafted by an LLM and then reviewed, and in most cases edited, by an annotator (\emph{silver}).
 
@@ -235,48 +209,12 @@ We build on the MAFAT Hebrew summarization dataset \citep{mafat_dataset}, which 
 \label{sec:augmentation}
 
 \paragraph{Negative summaries.}
-Unlike prior injection pipelines, whose operators edit entities, numbers or negation, most of our operators act on Hebrew morphology, producing negatives that remain grammatical but contradict the source. Each reference summary is split into sentence-level claims $c_1,\dots,c_n$, and candidate edits are proposed by one of three mechanisms, depending on the family. (i) For the 11 Hebrew-specific families and four general families (negation, measure units, events, and dates), an LLM first marks the claims and spans to which each family applies and then rewrites each span with family-specific few-shot prompts. (ii) For person, location, organization, and title swaps, DictaBERT-NER \citep{shmidman2023dictabert} detects entities in the summary, and each is replaced by a different entity of the same type taken from the source article, so the substitution is plausible yet contradicts the source; candidates with normalized Levenshtein similarity of $0.57$ or more to the original are avoided. (iii) Numbers are changed by a deterministic rule (doubling). Edits that leave a claim unchanged are discarded. Span selection and rewriting use OpenAI GPT and Google Gemini models (GPT-4o in early runs; GPT-4.1 and Gemini~2.5~Pro in the final configuration, from November 2025); in the final configuration, Gemini rewrites the root-pattern, idiom, connective, directional-preposition, and construct-state families and GPT the others.
+Unlike prior injection pipelines, whose operators edit entities, numbers or negation, most of our operators act on Hebrew morphology, producing negatives that remain grammatical but contradict the source. Each reference summary is split into sentence-level claims $c_1,\dots,c_n$, and candidate edits are proposed by one of three mechanisms, depending on the family. (i) For the 11 Hebrew-specific families and four general families (negation, measure units, events, and dates), an LLM first marks the claims and spans to which each family applies and then rewrites each span with family-specific few-shot prompts. (ii) For person, location, organization, and title swaps, DictaBERT-NER \citep{shmidman2023dictabert} detects entities in the summary, and each is replaced by a different entity of the same type taken from the source article, so the substitution is plausible yet contradicts the source; candidates with normalized Levenshtein similarity of $0.57$ or more to the original are avoided. (iii) Numbers are changed by a deterministic rule (doubling). Edits that leave a claim unchanged are discarded. Span selection and rewriting use GPT-4.1 and Gemini~2.5~Pro (Appendix~\ref{app:generation}).
 
-Let $T$ be the total number of candidate edits for a summary. A negative summary combines
-\begin{equation}
-  m = \max\bigl(1, \lfloor \rho\, T \rfloor\bigr)
-  \label{eq:num_errors}
-\end{equation}
-of these edits, where the corruption rate $\rho$ controls how heavily a summary is corrupted ($\rho=0.9$ in all experiments). We enumerate allocations of the $m$ edits to claims (at most $20{,}000$), applying at most one edit per family to a claim and never combining negation with another edit on the same claim, and substitute the edited claims back into the summary. Each negative inherits the set $E$ of families injected into it.
+If a summary has $T$ candidate edits, a negative combines $m=\max(1,\lfloor\rho T\rfloor)$ of them, where the corruption rate $\rho=0.9$ controls how heavily it is corrupted. We enumerate allocations of the $m$ edits to claims (at most $20{,}000$), applying at most one edit per family to a claim and never combining negation with another edit on the same claim, and substitute the edited claims back into the summary. Each negative inherits the set $E$ of families injected into it.
 
 \paragraph{Diversity filter.}
-To avoid near-duplicate negatives, we measure the surface overlap $o(a,b)$ between two summaries as the larger of their word-unigram and word-bigram Jaccard similarities. We examine the at most 51 recomposed candidates in generation order and maintain a running threshold $\theta$, initialized to $\theta_0=0.85$; before testing candidate $S'$ with error set $E'$, $\theta$ is incremented by $0.0013\,|E'|^{0.75}$, so the allowance grows both with how many families a candidate injects and with how many candidates have already been examined. $S'$ is kept only if $o(S',S)\le\theta$ and $o(S',S'')\le\theta$ for every candidate $S''$ already kept. If no candidate survives this filter, we fall back to keeping all recomposed candidates unfiltered. At most seven negatives are kept per reference summary. Algorithm~\ref{alg:negative} gives the full negative-summary generation and filtering procedure.
-
-\begin{algorithm}[t]
-\caption{Negative summary generation and diversity filtering}
-\label{alg:negative}
-\begin{algorithmic}[1]
-\Require reference summary $S$, source article $A$, corruption rate $\rho$, base threshold $\theta_0$
-\State $c_1,\dots,c_n \gets \textsc{Decompose}(S)$ \Comment{sentence-level claims}
-\State $\mathcal{E} \gets \bigcup_{j=1}^{n} \textsc{ProposeEdits}(c_j, A)$ \Comment{LLM, NER, or rule, per family}
-\State $T \gets |\mathcal{E}|$;\quad $m \gets \max(1, \lfloor \rho\, T \rfloor)$
-\State $\mathcal{A} \gets \textsc{EnumerateAllocations}(\mathcal{E}, m)$ \Comment{$\le\! 20{,}000$; $\le\! 1$ edit/family per claim; no edit with negation on same claim}
-\State $C \gets \langle\rangle$ \Comment{candidate negatives, in generation order}
-\For{each allocation $\alpha \in \mathcal{A}$}
-    \State $S' \gets \textsc{Recompose}(S, \alpha)$
-    \State append $(S', E(\alpha))$ to $C$
-    \If{$|C| > 50$}
-        \State \textbf{break}
-    \EndIf
-\EndFor
-\State $\theta \gets \theta_0$;\quad $K \gets \emptyset$ \Comment{kept negatives}
-\For{each $(S', E') \in C$}
-    \State $\theta \gets \theta + 0.0013\,|E'|^{0.75}$ \Comment{cumulative, not reset per candidate}
-    \If{$o(S',S) \le \theta$ \textbf{and} $o(S',S'') \le \theta\ \forall (S'',\cdot) \in K$}
-        \State $K \gets K \cup \{(S', E')\}$
-    \EndIf
-\EndFor
-\If{$K = \emptyset$}
-    \State $K \gets C$ \Comment{fallback: no candidate survived the filter}
-\EndIf
-\State \Return the first $\min(7, |K|)$ elements of $K$
-\end{algorithmic}
-\end{algorithm}
+To avoid near-duplicate negatives, a candidate is kept only if its word-unigram/bigram Jaccard overlap with the reference and with every negative already kept stays below a threshold that starts at 0.85 and grows with the number of injected families; at most seven negatives are kept per reference (Algorithm~\ref{alg:negative}, Appendix~\ref{app:generation}).
 
 \paragraph{Positive summaries.}
 Faithful positives are generated by an OpenAI GPT model prompted to rewrite a reference summary twice, once by back-translation through English and once by paraphrasing, while preserving every entity, number, negation, and causal connective as well as gender, tense, definiteness, and construct-state relations.
@@ -296,60 +234,19 @@ The verifier is NeoDictaBERT fine-tuned as a sequence-pair classifier: the artic
 \label{sec:multilabel}
 The detector predicts which error families a summary contains. It uses the same encoder with one independent sigmoid output per family, and predicts every family whose probability is at least 0.5. Error families are highly imbalanced, so we train with binary cross-entropy in which each family's positive examples are weighted by that family's ratio of negative to positive training instances, and we oversample instances that contain rare families.
 
-We train the detector at two input granularities: the full article and summary (up to 4,096 tokens), and a claim-to-claim variant whose input is an original reference claim paired with its corrupted version (up to 512 tokens), which isolates error typing because the faithful claim is given. Together with the binary verifier, this gives three classifiers on the same encoder (Figure~\ref{fig:setups}): NLI-based faithfulness detection, error-type detection, and claim-to-claim error typing.
+We train the detector at two input granularities: the full article and summary (up to 4,096 tokens), and a claim-to-claim variant whose input is an original reference claim paired with its corrupted version (up to 512 tokens), which isolates error typing because the faithful claim is given. Together with the binary verifier, this gives three classifiers on the same encoder (Figure~\ref{fig:setups}, Appendix~\ref{app:generation}): NLI-based faithfulness detection, error-type detection, and claim-to-claim error typing.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig4_model_setups.pdf}
-\caption{The three MorphEvalHeb classifiers, each fine-tuning NeoDictaBERT on sequence pairs. NLI-based detection (the binary verifier) outputs the probability that a summary is faithful, which serves as the MorphEvalHeb score; error-type detection predicts which of the 20 operationalized error families a summary contains; claim-to-claim error typing predicts which family turned an original claim into its corrupted version.}
-\label{fig:setups}
-\end{figure*}
+
 
 \section{Experimental Setup}
 \subsection{Datasets}
 \label{sec:datasets}
-Our benchmark combines two parts that differ in both error provenance and text style. \textbf{Injected} contains 1,889 article--summary pairs built from 303 long, native-Hebrew articles (median length 1,034 words) drawn from the MAFAT Hebrew summarization dataset \citep{mafat_dataset}, a thematic corpus of five sources (news, encyclopedic, scientific, parliamentary, and judicial text) with high-quality reference summaries (median 142 words) that are either written by annotators or drafted by an LLM and then annotator-reviewed. We apply the augmentation pipeline of Section~\ref{sec:augmentation} to these references: 639 faithful summaries (209 original references, of which 77 are gold, 89 are LLM drafts edited by an annotator, and 43 are LLM drafts left unchanged; and 430 LLM back-translations or paraphrases of them) and 1,250 unfaithful summaries with injected errors. \textbf{Natural} adds 2,135 pairs (1,077 faithful, 1,058 unfaithful) of short, English-translated abstractive summaries with naturally occurring (not injected) errors: it follows the mFACT recipe \citep{qiu2023detecting}, which labels journalist-written XSum summaries as faithful or hallucinated by ranking them with an ensemble of four English faithfulness metrics; we translated its test split from English into Hebrew with GPT-4o-mini. These summaries are much shorter (median 16 words) than Injected's, and their labels are automatic rather than human. Articles are assigned to training, validation, and test splits before augmentation, so all variants of an article fall into the same split. The binary verifier is trained on 18,238 pairs and evaluated on 2,239 validation and 2,918 test pairs; the claim-level Setup~3 detector uses 65,510, 17,004, and 41,650 claims, respectively.
+Our benchmark combines two parts that differ in both error provenance and text style. \textbf{Injected} contains 1,889 article--summary pairs built from 303 long, native-Hebrew MAFAT articles (median 1,034 words; references median 142 words) by the pipeline of Section~\ref{sec:augmentation}: 639 faithful summaries (209 original references, of which 77 are gold, 89 are LLM drafts edited by an annotator, and 43 are LLM drafts left unchanged; and 430 LLM back-translations or paraphrases of them) and 1,250 unfaithful summaries with injected errors. \textbf{Natural} adds 2,135 pairs (1,077 faithful, 1,058 unfaithful) of short, English-translated abstractive summaries with naturally occurring (not injected) errors: mFACT \citep{qiu2023detecting} labels XSum summaries as faithful or hallucinated with an ensemble of four English faithfulness metrics, and we translated its test split into Hebrew with GPT-4o-mini. These summaries are short (median 16 words) and their labels automatic, not human. Articles are assigned to training, validation, and test splits before augmentation, so all variants of an article fall into the same split. The binary verifier is trained on 18,238 pairs and evaluated on 2,239 validation and 2,918 test pairs; the claim-level Setup~3 detector uses 65,510, 17,004, and 41,650 claims, respectively.
 % combined.csv = test_mfact.csv (2,135) + bk_combined.csv (430) + mafat_combined.csv (1,459); see benchmark/combination_summary.txt.
 % CHECK: confirm combined.csv is disjoint from the binary verifier's 18,238 training pairs.
 \subsection{Baseline Metrics}
-
-We compare MorphEvalHeb against a comprehensive set of automatic evaluation metrics spanning five major paradigms.
-
-\paragraph{N-gram and Surface Metrics.}
-We evaluate \textbf{ROUGE-1}, \textbf{ROUGE-2}, and \textbf{ROUGE-L} \cite{lin2004rouge}, which measure unigram, bigram, and longest common subsequence overlap between the summary and the source document. We additionally compute \textbf{BLEU} \cite{papineni2002bleu}, \textbf{ChrF} \cite{popovic2015chrf}, and \textbf{Token F1} following the formulation of \citet{honovich2022true}. To quantify abstractiveness, we report the percentage of novel unigrams, bigrams, and trigrams not appearing in the source document \citep{aharoni-etal-2023-multilingual}.
-
-\paragraph{Semantic Similarity.}
-We evaluate \textbf{BERTScore} \cite{zhang2020bertscore}, which measures semantic similarity using contextual embeddings. To assess the effect of encoder choice, we report results using three Hebrew language models: \texttt{avichr/heBERT}, \texttt{onlplab/alephbert-base} \citep{seker-etal-2022-alephbert}, and \texttt{dicta-il/neodictabert} \citep{shmidman2023dictabert}.
-
-\paragraph{NLI-Based Factuality.}
-We implement \textbf{SummaC-ZS} \cite{DBLP:journals/corr/abs-2111-09525}, replacing the original English-only NLI backbone with the multilingual model \texttt{MoritzLaurer/mDeBERTa-v3-base-mnli-xnli} \cite{laurer-etal-2022-deberta}. Consistency scores are computed using sentence-level entailment aggregation as proposed by the original framework.
-
-% TODO (QAFactEval, required before submission): not yet scored on the benchmark -- the author will give
-%   instructions. Run summary_augmentation/pages/metrics/qa_facteval.py PipelineFactory.hybrid(client,
-%   openai_model="gpt-4o-mini") on all 4,024 pairs (factory default is gpt-3.5-turbo -- pass the model
-%   explicitly). Needs: OPENAI_API_KEY (rotated), dicta-il/dictabert-syntax, deepset/xlm-roberta-large-squad2.
-%   Est. ~55k questions, ~$3-5 (hybrid) / ~$15-25 (fully generative). Then fill its row in Table 1
-%   (tab:main_results) and Table 4 (tab:full_results).
-\paragraph{QA-Based Factuality.}
-We implement a Hebrew adaptation of \textbf{QAFactEval} \cite{fabbri-etal-2022-qafacteval}. Since the original pipeline relies on English-only components, we evaluate two Hebrew-capable configurations. The \emph{hybrid} configuration combines DictaBERT dependency parsing \cite{shmidman2023dictabert}, \texttt{GPT-4o-mini} question generation, and \texttt{deepset/xlm-roberta-large-squad2} extractive question answering. The \emph{fully generative} configuration uses \texttt{GPT-4o-mini} for question generation, answer extraction, and answer comparison. Final scores are computed by averaging answer-level consistency scores across generated questions.
-
-\paragraph{LLM-as-Judge Metrics.}
-We evaluate \textbf{G-EVAL} \cite{liu-etal-2023-g}, which uses chain-of-thought prompting to score factuality, and a \textbf{vanilla zero-shot LLM judge} that directly assesses factual consistency without structured evaluation criteria. Both methods employ \texttt{GPT-4o-mini} with deterministic decoding.
-
-\paragraph{Entity Hallucination.}
-\textbf{ENFS} \citep{cao-etal-2022-hallucinated} is the share of named entities in the summary, detected with DictaBERT-NER \citep{shmidman2023dictabert}, that do not appear among the source's entities; we negate it so that higher means more faithful.
-
-\paragraph{Trained Fact Checker.}
-\textbf{FactCG} \citep{lei-etal-2025-factcg} is a DeBERTa-v3-large fact checker trained on graph-based multi-hop synthetic data, among the strongest small checkers on English grounding benchmarks. We apply the released English model to Hebrew as a cross-lingual baseline, following its reference inference: the source is split into sentence-aligned chunks of up to 550 tokens, and the score is the probability that the summary is supported, maximized over chunks. Its SentencePiece tokenizer has no Hebrew-specific vocabulary but, unlike a word-piece tokenizer with a fixed vocabulary, falls back to small Unicode-level pieces rather than failing outright, so it still runs on Hebrew text (0.001\% unknown-token rate on a 300-document sample) but fragments it heavily: 4.30 subword tokens per word, versus 1.00--1.24 for our NeoDictaBERT-based verifier (Appendix~\ref{app:enfs}). \S\ref{sec:analysis} tests the natural alternative to this cross-lingual transfer problem: translating to English before checking.
-
-\paragraph{Trained Hebrew Classifier.}
-\textbf{mFACT-He} follows the mFACT recipe \citep{qiu2023detecting}: NeoDictaBERT, the same encoder as ours, fine-tuned only on the Hebrew translation of the mFACT training data. It therefore isolates the effect of our training data. MorphEvalHeb's binary verifier is trained on the training splits of both the Injected and Natural parts.
-
-\paragraph{Generation Probability Metrics.}
-We evaluate \textbf{BARTScore} \cite{yuan2021bartscore}, which measures the conditional likelihood of a summary given its source document under a pre-trained sequence-to-sequence model; we use \texttt{facebook/bart-large-cnn}, an English model, so BARTScore serves only as a reference point for Hebrew.
-
-
-
+\label{sec:baselines}
+We compare against metrics from five families (implementation details in Appendix~\ref{app:baselines}). \textbf{Surface overlap}: ROUGE-1/2/L \citep{lin2004rouge}, BLEU \citep{papineni2002bleu}, chrF \citep{popovic2015chrf}, and Token F1. \textbf{Embedding similarity}: BERTScore \citep{zhang2020bertscore} with three Hebrew encoders. \textbf{NLI and QA}: SummaC-ZS \citep{DBLP:journals/corr/abs-2111-09525} with a multilingual NLI backbone, and a Hebrew adaptation of QAFactEval \citep{fabbri-etal-2022-qafacteval}. \textbf{LLM judges}: G-Eval \citep{liu-etal-2023-g}, a zero-shot judge, and FineSurE \citep{song-etal-2024-finesure}, all on GPT-4o-mini. \textbf{Trained and other}: entity hallucination (ENFS; \citealp{cao-etal-2022-hallucinated}); the English fact checker FactCG \citep{lei-etal-2025-factcg} applied cross-lingually; mFACT-He, our NeoDictaBERT encoder trained only on translated mFACT data \citep{qiu2023detecting}, which isolates the effect of our training data; BARTScore \citep{yuan2021bartscore}; and Jev, an unpublished commercial decision model (Appendix~\ref{app:jev}).
 
 \subsection{Evaluation Protocol}
 \label{sec:protocol}
@@ -369,54 +266,47 @@ All classifiers fine-tune \texttt{dicta-il/neodictabert} \citep{BenDavid2025neod
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{lcc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Metric} & \textbf{Kendall $\tau$} & \textbf{Kendall $\tau_b$} \\
- & \textit{original run} & \textit{[95\% CI]} \\
+ & \multicolumn{3}{c}{\textbf{ROC AUC}} & \textbf{BAcc} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-5}
+\textbf{Metric} & All & Inj. & Nat. & All \\
 \midrule
-\textbf{MorphEvalHeb} (ours) & \textbf{0.6996} & \shortstack{\textbf{0.689}\\{\scriptsize[0.68,0.70]}} \\
+\textbf{MorphEvalHeb} & \textbf{0.992} & \textbf{0.995} & \textbf{0.995} & \textbf{0.969} \\
+Jev$^{\mathsection}$ & 0.963 & 0.988 & 0.942 & 0.893 \\
 \midrule
-Jev (TypeSafe decisions API) & -- & \shortstack{0.660\\{\scriptsize[0.65,0.67]}} \\
-Vanilla Model (zero-shot judge) & 0.5989 & pending \\
-mFACT & 0.5290 & pending \\
-G-EVAL & 0.2418 & pending \\
-ENFS & -- & \shortstack{0.265\\{\scriptsize[0.23,0.30]}} \\
-FineSurE (GPT-4o-mini) & -- & \shortstack{0.212\\{\scriptsize[0.17,0.25]}} \\
-ROUGE-2 & -- & \shortstack{0.009\\{\scriptsize[-0.02,0.05]}} \\
-BERTScore (AlephBERT) & -- & \shortstack{-0.013\\{\scriptsize[-0.04,0.02]}} \\
-SummaC & 0.0064 & \shortstack{0.125\\{\scriptsize[0.10,0.16]}} \\
-QAFactEval (hybrid) & -- & pending \\
-FactCG & -- & \shortstack{0.087\\{\scriptsize[0.05,0.13]}} \\
-BERTScore (heBERT) & 0.0162 & \shortstack{-0.061\\{\scriptsize[-0.09,-0.03]}} \\
-Token F1 & -- & \shortstack{-0.071\\{\scriptsize[-0.10,-0.04]}} \\
-ROUGE-1 & 0.1391 & \shortstack{-0.093\\{\scriptsize[-0.12,-0.06]}} \\
-ROUGE-L & -- & \shortstack{-0.094\\{\scriptsize[-0.12,-0.06]}} \\
-BLEU & -- & \shortstack{-0.105\\{\scriptsize[-0.14,-0.07]}} \\
-chrF & -- & \shortstack{-0.209\\{\scriptsize[-0.23,-0.18]}} \\
+\multicolumn{5}{@{}l}{\textit{Trained, LLM-judge, entity, and NLI}} \\
+ENFS & 0.677 & 0.652 & 0.739 & 0.639 \\
+FineSurE & 0.614 & 0.970 & 0.536 & 0.683 \\
+SummaC-ZS & 0.589 & 0.645 & 0.710 & 0.573 \\
+FactCG & 0.562 & 0.534 & 0.893 & 0.638 \\
+\multicolumn{5}{@{}l}{\textit{Embedding similarity}} \\
+BERTScore (AlephBERT) & 0.491 & 0.547 & 0.678 & 0.551 \\
+BERTScore (heBERT) & 0.456 & 0.517 & 0.598 & 0.533 \\
+\multicolumn{5}{@{}l}{\textit{Surface overlap}} \\
+ROUGE-2 & 0.506 & 0.514 & 0.696 & 0.579 \\
+Token F1 & 0.449 & 0.502 & 0.571 & 0.525 \\
+BLEU & 0.447 & 0.495 & 0.501 & 0.499 \\
+ROUGE-1 & 0.434 & 0.508 & 0.527 & 0.522 \\
+ROUGE-L & 0.433 & 0.505 & 0.504 & 0.517 \\
+chrF & 0.350 & 0.515 & 0.301 & 0.497 \\
 \bottomrule
 \end{tabular}
-\renewcommand{\arraystretch}{1}
-\caption{Kendall's $\tau$ between metric scores and the reference faithfulness labels on the Hebrew benchmark ($n{=}4{,}024$). Higher values indicate stronger agreement with the labels. Bold marks our method. The first column reports our original run; the second re-computes the tie-adjusted $\tau_b$ with the protocol of Section~\ref{sec:protocol}, with 95\% bootstrap confidence intervals over articles (``pending'': not yet re-run). Appendix~\ref{app:full_results} gives AUC and balanced accuracy for each benchmark part. For the weakest lexical-overlap baselines (ROUGE-1, BERTScore), the pooled $\tau_b$ is negative even though both correlate positively with faithfulness within each benchmark part taken separately; the two parts differ systematically in both overlap level and faithful rate, so pooling them flips the sign (Simpson's paradox), not a scoring error.}
+\caption{Meta-evaluation on the Hebrew benchmark: ROC AUC on all pairs ($n{=}4{,}024$), the Injected part ($n{=}1{,}889$), and the Natural part ($n{=}2{,}135$), and balanced accuracy (BAcc) with thresholds tuned on held-out folds (Section~\ref{sec:protocol}); chance is 0.5 for both. Bold marks the best value in each column. MorphEvalHeb outperforms every baseline overall ($p<0.001$, paired bootstrap on AUC, Holm-corrected). Table~\ref{tab:full_results} (Appendix~\ref{app:full_results}) adds 95\% CIs, Kendall's $\tau_b$, and the zero-shot judge, G-EVAL, and mFACT-He, which have only $\tau$ so far. $^{\mathsection}$Unpublished commercial model (Appendix~\ref{app:jev}).}
 \label{tab:main_results}
 \end{table}
 
 
-Table~\ref{tab:main_results} compares Kendall's $\tau$ across all metrics; Table~\ref{tab:full_results} (Appendix~\ref{app:full_results}) adds AUC and balanced accuracy for each benchmark part. Figure~\ref{fig:baseline_comparison} shows the same AUCs visually.
+Table~\ref{tab:main_results} reports AUC overall and per benchmark part, with balanced accuracy; Table~\ref{tab:full_results} (Appendix~\ref{app:full_results}) adds confidence intervals and Kendall's $\tau_b$. Figure~\ref{fig:baseline_comparison} plots overall AUC with its confidence intervals.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_baseline_comparison.pdf}
-\caption{ROC AUC on the full benchmark ($n{=}4{,}024$), sorted ascending; markers are point estimates and whiskers 95\% article-grouped bootstrap CIs. Each metric keeps its color and marker in every figure. MorphEvalHeb (blue) leads every baseline; the only one that approaches it is Jev (AUC 0.963), an unpublished commercial decision model included as an exploratory comparison point (Appendix~\ref{app:jev}), not an established metric from the literature. Every peer-reviewed baseline stays at or below AUC 0.68.}
-\label{fig:baseline_comparison}
-\end{figure}
+
 % CHECK: these labels come from construction (Section~4.2), not from human annotators.
 % If a human-annotated subset exists, report it separately.
 
 
 
-MorphEvalHeb reaches an AUC of 0.992 (95\% CI 0.987--0.996), a balanced accuracy of 0.969, and $\tau_b$ of 0.689, and it is equally strong on both the Injected and Natural parts, with an AUC of 0.995 on each. Surface-overlap and embedding metrics are near chance on Injected (AUC 0.50--0.55), since an injected morphological error leaves almost every token in place; several fall below 0.5 overall because faithful rewrites change more tokens than corruptions do. The single strongest baseline overall is Jev$^{\mathsection}$ (AUC 0.963, balanced accuracy 0.893, $\tau_b$ 0.660), an unpublished commercial calibrated-decision model (Appendix~\ref{app:jev}); among the established, peer-reviewed baselines, ENFS is the strongest (AUC 0.677), mainly on Natural, whose naturally occurring errors often introduce new entities (see Appendix~\ref{app:enfs} for its Hebrew-specific failure mode); among the LLM judges evaluated so far, the zero-shot GPT-4o-mini judge is the strongest ($\tau=0.599$), despite MorphEvalHeb's 363M-parameter encoder being far smaller than the LLM judges it outperforms. FactCG, an English fact checker among the strongest small checkers on English grounding benchmarks, makes the transfer gap explicit: it reaches an AUC of 0.893 on Natural's naturally occurring errors but falls to 0.534, near chance, on Injected's injected Hebrew morphological and entity errors, a 36-point drop that does not appear for MorphEvalHeb (0.995 on both parts). FineSurE \citep{song-etal-2024-finesure}, a structured LLM-judge metric that we implement with its fact-checking task (same GPT-4o-mini backbone as the zero-shot judge, decomposed per-sentence rather than scored holistically), shows the \emph{opposite} asymmetry: AUC 0.970 on Injected, nearly matching MorphEvalHeb, but 0.536, near chance, on Natural. Its per-sentence error categories are not the issue -- both faithful and unfaithful Natural summaries receive an almost-identical, near-zero "no error" fraction, so FineSurE is not missing real errors there but flagging nearly everything, plausibly because Natural's short, heavily abstractive summaries (median $\sim$16 words) read as unsupported paraphrase to a strict sentence-level fact-checking prompt even when faithful. Two different LLM-based baselines thus fail on opposite halves of the same benchmark.
+MorphEvalHeb reaches an AUC of 0.992 (95\% CI 0.987--0.996) and $\tau_b$ of 0.689, equally strong on both parts (0.995 each). Surface-overlap and embedding metrics are near chance on Injected (AUC 0.50--0.55), since an injected morphological error leaves almost every token in place; several fall below 0.5 overall because faithful rewrites change more tokens than corruptions do. The strongest baseline is Jev$^{\mathsection}$ (AUC 0.963), an unpublished commercial model (Appendix~\ref{app:jev}); among peer-reviewed baselines, ENFS is strongest (0.677), mainly on Natural, whose errors often introduce new entities (Appendix~\ref{app:enfs}); the strongest LLM judge, zero-shot GPT-4o-mini, reaches $\tau=0.599$, below MorphEvalHeb's far smaller 363M-parameter encoder. Two baselines fail on opposite halves of the benchmark. The English checker FactCG reaches AUC 0.893 on Natural but 0.534 on Injected's Hebrew morphological errors; FineSurE, a per-sentence GPT-4o-mini judge, reaches 0.970 on Injected but 0.536 on Natural. It flags nearly every Natural summary, faithful or not, plausibly because short, heavily abstractive summaries (median 16 words) read as unsupported paraphrase to a strict sentence-level prompt (Appendix~\ref{app:baselines}).
 
 \subsection{Binary Faithfulness Verification}
 \label{sec:res_binary}
@@ -425,7 +315,7 @@ On its own held-out test split (2,918 pairs), the verifier reaches 96.6\% accura
 % was excluded from the verifier's 18,238 training pairs, otherwise Table 1 is optimistic.
 % TODO: score the baselines on this same test split so both evaluations line up.
 
-\paragraph{Calibration and selective prediction.} Beyond discrimination, MorphEvalHeb's probability is well-calibrated on the full benchmark ($n{=}4{,}024$): Brier score 0.0281 (0.25 for an uninformative constant-0.5 predictor) and expected calibration error 0.0256 (10 bins), so the score is usable as a continuous risk estimate rather than only a binary decision. It also supports selective prediction: abstaining only on the pairs within $\pm0.1$ of the decision threshold flags just 10 pairs (0.25\%) for human review, and that small flagged set concentrates the hard cases, with 30\% accuracy on the flagged pairs versus 96.9\% overall.
+\paragraph{Calibration and selective prediction.} MorphEvalHeb's probability is well calibrated on the full benchmark (Brier score 0.028, against 0.25 for a constant 0.5; expected calibration error 0.026, 10 bins), so it is usable as a continuous risk score. Abstaining within $\pm0.1$ of the threshold sends just 10 pairs (0.25\%) to human review, and they concentrate the hard cases (30\% accuracy, versus 96.9\% overall).
 
 \subsection{Multi-label Error Detection}
 \label{sec:res_multilabel}
@@ -436,11 +326,9 @@ The claim-to-claim detector, trained and tested on pairs of an original claim an
 
 \subsection{Analysis}
 \label{sec:analysis}
-\paragraph{Difficulty.} Using each metric's Injected decision threshold, MorphEvalHeb flags 93\% of negatives with a single injected error family ($n{=}45$) and 90--99\% at every number of families, whereas the best surface or embedding baseline flags at most 43\% at any level.
+\paragraph{Difficulty and edit size.} At each metric's Injected threshold, MorphEvalHeb flags 93\% of negatives with a single injected family ($n{=}45$) and 90--99\% at every number of families; the best surface or embedding baseline flags at most 43\%. On the most subtle edits ($\geq$0.98 character similarity to the reference, $n{=}217$), it still detects 99.5\%, while FactCG, ENFS, and BERTScore (heBERT) fall to 63\%, 58\%, and 44\%.
 
-\paragraph{Robustness to meaning-preserving rewrites.} Following \citet{mujahid-etal-2026-stress}, we compare scores of 208 reference summaries with their faithful rewrites: MorphEvalHeb's score moves by under 0.01 standard deviations, while ROUGE-2 drops by 0.32 and BERTScore by 0.10. The verifier saw such rewrites in training, so this is partly in-distribution. A stricter, paired test confirms this is not merely a magnitude difference: for 1,330 (corrupted, rewrite) pairs from the same article, MorphEvalHeb ranks the corrupted summary below its faithful rewrite 100.0\% of the time, while ROUGE-2, ROUGE-L, BERTScore (heBERT), Token F1, and BLEU are at or \emph{below} chance (0.50, 0.48, 0.46, 0.45, 0.42) -- they cannot tell a real factual error apart from a harmless paraphrase. The surface metrics' apparent error detection (Table~\ref{tab:full_results}) comes largely from penalizing \emph{any} wording change, faithful or not: on 208 faithful rewrites, ROUGE-2 and ROUGE-L score the rewrite below the gold reference 84--88\% of the time, a false-alarm rate nearly as high as their 92--95\% detection rate on real corruptions.
-
-\paragraph{Detection vs.\ edit size.} Binning Injected negatives by character similarity to their gold summary isolates the hardest, most subtle edits: at $\geq$0.98 similarity (median 7 words changed out of a median 3 error families, $n{=}217$), MorphEvalHeb still detects 99.5\% of corruptions, while FactCG, ENFS, and BERTScore (heBERT) fall to 63\%, 58\%, and 44\% respectively -- all three degrade sharply as the edit shrinks, unlike MorphEvalHeb.
+\paragraph{Robustness to meaning-preserving rewrites.} Following \citet{mujahid-etal-2026-stress}, we compare scores of 208 reference summaries with their faithful rewrites: MorphEvalHeb's score moves by under 0.01 standard deviations, while ROUGE-2 drops by 0.32 and BERTScore by 0.10. (The verifier saw such rewrites in training.) In a paired test on 1,330 (corrupted, faithful rewrite) pairs from the same article, MorphEvalHeb ranks the corrupted summary lower 100.0\% of the time, while ROUGE-2, ROUGE-L, BERTScore (heBERT), Token F1, and BLEU are at or \emph{below} chance (0.42--0.50): their apparent error detection comes from penalizing \emph{any} wording change, and they score 84--88\% of faithful rewrites below the reference.
 
 \begin{figure}[t]
 \centering
@@ -449,18 +337,10 @@ The claim-to-claim detector, trained and tested on pairs of an original claim an
 \label{fig:multisource}
 \end{figure}
 
-\paragraph{Claims synthesized from several sentences.} Summary sentences often fuse information from several parts of the article (Figure~\ref{fig:multisource}). In 39 Injected reference-summary sentences annotated with their evidence, 59\% need two or more article sentences; an automatic rule (no single article sentence covers half of the claim's prefix-stripped content words; 77\% agreement with the annotation) puts the share at 56\% of 1,472 sentences, ranging from 26\% to 73\% across sources. We score single sentences against the full article, using 196 single-source and 140 multi-source (reference, corrupted) sentence pairs from a stratified sample. SummaC-ZS, which relies on the best-matching individual article sentence, breaks on multi-source claims: at a threshold that catches 80\% of corrupted sentences, it flags 81\% [73, 86] of the \emph{faithful} multi-source sentences versus 43\% [36, 50] of single-source ones, and it scores the reference above its corrupted version only 59\% vs.\ 73\% of the time. Both gaps hold within every claim-length tercile. MorphEvalHeb, which reads the whole article, is unaffected: its false alarms are 4\% vs.\ 4\%, and its paired detection is 87\% vs.\ 92\% (difference not significant). The failure already appears when locating evidence. For 52 corrupted claims whose source sentences we annotated, an NLI model ranks a true source sentence first for only 35\% of them, versus 67\% for their faithful versions: a contradicted claim has no entailing sentence to find. A reranker combined with morphology-aware word overlap still finds it for 92\% (98\% for faithful claims). Restricting verification to retrieved evidence, as chunk- and claim-level checkers do \citep{zha-etal-2023-alignscore,tang-etal-2024-minicheck}, reintroduces the problem: MorphEvalHeb applied to the top three retrieved sentences raises false alarms on multi-source claims to 42\%, against 6\% for single-source claims and 4\% with the full article.
+\paragraph{Claims synthesized from several sentences.} About 56\% of summary sentences fuse information from several article sentences (59\% of 39 annotated; automatic rule over 1,472, 77\% agreement). Scored against the full article at 80\% recall, SummaC-ZS, which relies on the best-matching article sentence, flags 81\% [73, 86] of \emph{faithful} multi-source sentences versus 43\% [36, 50] of single-source ones; MorphEvalHeb, which reads the whole article, is unaffected (4\% vs.\ 4\%; Figure~\ref{fig:multisource}a). Evidence retrieval is the weak point: an NLI model ranks a true source sentence first for only 35\% of 52 corrupted claims (67\% for their faithful versions), and restricting MorphEvalHeb to the top three retrieved sentences, as chunk- and claim-level checkers do \citep{zha-etal-2023-alignscore,tang-etal-2024-minicheck}, raises its multi-source false alarms to 42\%.
 
-\paragraph{Error localization.} The binary verifier is trained only on a pair-level faithfulness label, with no span supervision, unlike FAVA \citep{mishra2024fava}, RAGTruth \citep{niu-etal-2024-ragtruth}, and FineSurE \citep{song-etal-2024-finesure}, which localize errors with span-level supervision in English. We test whether it nonetheless localizes errors as a byproduct of training: for 171 Injected negatives with a matching gold summary, we attribute its contradiction-minus-entailment logit margin to each hypothesis token via gradient-times-input and aggregate to word level, then diff against the gold summary to find the actual edited words. The word with the largest attribution \emph{magnitude} is an edited word 73.1\% of the time (11.5\% chance; AUC 0.724, 95\% CI [0.710,0.738]), while the signed attribution alone is far weaker (55.0\% top-1, AUC 0.523) -- magnitude, not direction, carries the localization signal. Figure~\ref{fig:attribution_example} shows a real example.
+\paragraph{Error localization and translation.} Although trained only on pair-level labels, the verifier's gradient-times-input attribution puts its largest-magnitude word on an injected edit 73.1\% of the time (11.5\% chance; Appendix~\ref{app:localization}). Translating to English and applying FactCG instead raises it only to AUC 0.80--0.81, against 0.99 for MorphEvalHeb, partly because 19--27\% of injected negations disappear in translation (Appendix~\ref{app:translation}).
 
-\paragraph{Why not translate and use an English checker?} A common alternative to a Hebrew-native metric is to translate the article and summary into English and apply an English fact checker. On a stratified sample of 250 pairs (125 Injected, 125 Natural; half faithful), we translated each full article and summary in one request with two commercial LLM translators (Claude Haiku~4.5 and Amazon Nova Micro) and scored the English with FactCG. Translation raises FactCG from near chance (AUC 0.58) to 0.80--0.81, but it stays well below MorphEvalHeb (0.99), and the gap is largest on native Hebrew text (Injected: 0.68--0.69 vs.\ 0.99). Part of the reason is that translation silently removes the error itself: 19--27\% of injected negations disappear in the English translation (Appendix~\ref{app:translation}).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig5_attribution_example.pdf}
-\caption{A real Injected-part example (four injected edits: an entity swap, two inserted negations, and a noun swap). The verifier's two highest-attribution words by $|\text{gradient}\times\text{input}|$ (boxed, ranked) are both injected edits -- the inserted negations -- even though the model was never trained to localize errors.}
-\label{fig:attribution_example}
-\end{figure*}
 
 \section{Conclusion}
 We presented MorphEvalHeb, a Hebrew-native factual-consistency framework built on a taxonomy of 26 error families derived from real LLM summaries and a morphology-aware augmentation pipeline. MorphEvalHeb separates faithful from unfaithful Hebrew summaries with an AUC of 0.992, while surface and embedding metrics stay near chance. Future work will add human judgments of native LLM summaries, the remaining six error families, and other generation tasks, including the intermediate summarization steps inside Hebrew-speaking LLM agent pipelines, where an unfaithful summary can propagate into downstream actions.
@@ -472,7 +352,7 @@ We presented MorphEvalHeb, a Hebrew-native factual-consistency framework built o
 
 \textbf{Dependence on proprietary LLMs.} Span selection, error rewriting, and positive rewriting rely on Gemini and GPT models whose behavior can change across versions, and the pipeline does not automatically verify that edited claims remain grammatical.
 
-\textbf{Data and scope.} The Injected part of the benchmark covers 303 MAFAT articles from five sources; more than half of the benchmark is the Natural part, mFACT data translated by an LLM, which has much shorter summaries and shares its origin with the mFACT-He baseline. The cross-model examples in Table~\ref{tab:cross_model_examples} are each individually verified, but 450 of the underlying 503 findings (89\%) come from an earlier collection pass that predates our strict verification protocol (Appendix~\ref{app:current_model_check}) and were not re-checked at the same rigor; per-model finding counts should be read as existence evidence, not a comparable error rate across models. We study summarization only, with a single LLM-judge model (GPT-4o-mini).
+\textbf{Data and scope.} The Injected part of the benchmark covers 303 MAFAT articles from five sources; more than half of the benchmark is the Natural part, mFACT data translated by an LLM, which has much shorter summaries and shares its origin with the mFACT-He baseline. The cross-model examples in Table~\ref{tab:cross_model_examples_full} are each individually verified, but 450 of the underlying 503 findings (89\%) come from an earlier collection pass that predates our strict verification protocol (Appendix~\ref{app:current_model_check}) and were not re-checked at the same rigor; per-model finding counts should be read as existence evidence, not a comparable error rate across models. We study summarization only, with a single LLM-judge model (GPT-4o-mini).
 
 \textbf{Representation-geometry pilot.} The hidden-state analysis in Appendix~\ref{app:repr_geometry} uses a single reader model (DictaLM-3.0-1.7B-Instruct) and 27 examples across 7 error families; it is not replicated across models and should be read as preliminary evidence, not an established property of Hebrew-processing LLMs in general.
 
@@ -499,6 +379,13 @@ All source documents are drawn from the public MAFAT Hebrew summarization datase
 
 \section{Full Meta-Evaluation Results}
 \label{app:full_results}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_baseline_comparison.pdf}
+\caption{ROC AUC on the full benchmark ($n{=}4{,}024$), sorted ascending; markers are point estimates and whiskers 95\% article-grouped bootstrap CIs. Each metric keeps its color and marker in every figure. MorphEvalHeb (blue) leads every baseline; the only one that approaches it is Jev (AUC 0.963), an unpublished commercial decision model included as an exploratory comparison point (Appendix~\ref{app:jev}), not an established metric from the literature. Every peer-reviewed baseline stays at or below AUC 0.68.}
+\label{fig:baseline_comparison}
+\end{figure}
+
 \begin{table*}[t]
 \centering
 \small
@@ -538,7 +425,7 @@ G-EVAL$^{\ddagger}$ & -- & -- & 0.242 & -- & -- & -- & -- \\
 \textbf{MorphEvalHeb} (ours) & \textbf{0.992\,{\scriptsize[0.99,1.00]}} & \textbf{0.969} & \textbf{0.689} & \textbf{0.995} & \textbf{0.980} & \textbf{0.995} & \textbf{0.968} \\
 \bottomrule
 \end{tabular}
-\caption{Full meta-evaluation on the Hebrew benchmark. Bold marks our method. AUC and Kendall's $\tau_b$ are threshold-free; balanced accuracy (BAcc) uses a decision threshold tuned on held-out folds (Section~\ref{sec:protocol}). Brackets give 95\% bootstrap confidence intervals over articles. MorphEvalHeb outperforms every recomputed baseline ($p<0.001$ overall, paired bootstrap on AUC, Holm-corrected; $p=0.017$ specifically on MAFAT-Aug for Jev). $^{\ddagger}$Not yet recomputed: $\tau$ from our earlier run; the remaining columns are pending. $^{\mathsection}$Jev (TypeSafe, \texttt{typesafe/jev-1.14}) is an unpublished, non-peer-reviewed commercial calibrated-decision model reached through an alpha API endpoint, not an established metric from the literature; see Appendix~\ref{app:jev} for method and robustness checks.}
+\caption{Full meta-evaluation on the Hebrew benchmark. Bold marks our method. AUC and Kendall's $\tau_b$ are threshold-free; balanced accuracy (BAcc) uses a decision threshold tuned on held-out folds (Section~\ref{sec:protocol}). Brackets give 95\% bootstrap confidence intervals over articles. MorphEvalHeb outperforms every recomputed baseline ($p<0.001$ overall, paired bootstrap on AUC, Holm-corrected; $p=0.017$ specifically on MAFAT-Aug for Jev). $^{\ddagger}$Not yet recomputed: $\tau$ from our earlier run; the remaining columns are pending. $^{\mathsection}$Jev (TypeSafe, \texttt{typesafe/jev-1.14}) is an unpublished, non-peer-reviewed commercial calibrated-decision model reached through an alpha API endpoint, not an established metric from the literature; see Appendix~\ref{app:jev} for method and robustness checks. For the weakest overlap baselines (e.g., ROUGE-1, BERTScore), the pooled $\tau_b$ is negative although both correlate positively with faithfulness within each part: the parts differ in overlap level and faithful rate, so pooling flips the sign (Simpson's paradox).}
 \label{tab:full_results}
 \end{table*}
 
@@ -551,6 +438,8 @@ Named entities themselves fragment less under the NeoDictaBERT tokenizer than th
 
 \section{Translation Experiments}
 \label{app:translation}
+\paragraph{Why not translate and use an English checker?} A common alternative to a Hebrew-native metric is to translate the article and summary into English and apply an English fact checker. On a stratified sample of 250 pairs (125 Injected, 125 Natural; half faithful), we translated each full article and summary in one request with two commercial LLM translators (Claude Haiku~4.5 and Amazon Nova Micro) and scored the English with FactCG. Translation raises FactCG from near chance (AUC 0.58) to 0.80--0.81, but it stays well below MorphEvalHeb (0.99), and the gap is largest on native Hebrew text (Injected: 0.68--0.69 vs.\ 0.99). Part of the reason is that translation silently removes the error itself: 19--27\% of injected negations disappear in the English translation (below).
+
 \paragraph{Translate-then-check.} Table~\ref{tab:translate_test} reports AUC with 95\% bootstrap confidence intervals (2,000 resamples) on a stratified sample of 250 pairs: 125 Injected pairs (four of the five MAFAT sources with reference summaries -- no High Court rulings in this subset --, balanced faithful/unfaithful, including faithful rewrites) and 125 Natural pairs (stratified by article and summary length). Each full article and summary is translated in a single request with a neutral prompt (``Translate the following Hebrew text into English''). Natural was itself machine-translated from English, so back-translation largely recovers the English source; this explains the higher translate-test scores on that part.
 
 \begin{table*}[t]
@@ -573,6 +462,104 @@ FactCG, Nova Micro MT & \shortstack{0.81\\{\scriptsize[0.76,0.86]}} & \shortstac
 \end{table*}
 
 \paragraph{Translation erasure.} On 260 Injected unfaithful summaries (stratified by source, summary length, edit size, and number of injected error families, with all 20 families covered), we translated each unfaithful summary and its faithful reference and tested, for every edited sentence, whether the injected error survives in English. A negation is lost in 27\% [22, 34] of negation edits with Haiku~4.5 and 19\% [15, 25] with Nova Micro when whole summaries are translated (flag precision 1.00 and 0.89 on a sample spot-checked by hand), and in 37\% [31, 44] when translating sentence by sentence (TranslateGemma-12B). Exact string comparison is unreliable for whole-document translation (only about 25\% of \emph{unchanged} sentences are translated identically in the two documents), so we report only this content-based check rather than raw edit distance.
+
+\section{Generation and Classifier Details}
+\label{app:generation}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_augmentation_pipeline.pdf}
+\caption{Overview of the data augmentation pipeline: (1) summary claim decomposition; (2) claim--error-type mapping with LLMs and DictaBERT NER; (3) claim correctness error transformations; (4) combining errors and recomposing negative summaries; (5) filtering by transformation-restriction rules and near-duplicate similarity; (6) positive augmentations via back-translation and paraphrasing.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{LLMs used for injection.} Span selection and rewriting use OpenAI GPT and Google Gemini models (GPT-4o in early runs; GPT-4.1 and Gemini~2.5~Pro in the final configuration, from November 2025); in the final configuration, Gemini rewrites the root-pattern, idiom, connective, directional-preposition, and construct-state families and GPT the others.
+
+\paragraph{Diversity filter.}
+To avoid near-duplicate negatives, we measure the surface overlap $o(a,b)$ between two summaries as the larger of their word-unigram and word-bigram Jaccard similarities. We examine the at most 51 recomposed candidates in generation order and maintain a running threshold $\theta$, initialized to $\theta_0=0.85$; before testing candidate $S'$ with error set $E'$, $\theta$ is incremented by $0.0013\,|E'|^{0.75}$, so the allowance grows both with how many families a candidate injects and with how many candidates have already been examined. $S'$ is kept only if $o(S',S)\le\theta$ and $o(S',S'')\le\theta$ for every candidate $S''$ already kept. If no candidate survives this filter, we fall back to keeping all recomposed candidates unfiltered. At most seven negatives are kept per reference summary. Algorithm~\ref{alg:negative} gives the full negative-summary generation and filtering procedure.
+
+\begin{algorithm}[t]
+\caption{Negative summary generation and diversity filtering}
+\label{alg:negative}
+\begin{algorithmic}[1]
+\Require reference summary $S$, source article $A$, corruption rate $\rho$, base threshold $\theta_0$
+\State $c_1,\dots,c_n \gets \textsc{Decompose}(S)$ \Comment{sentence-level claims}
+\State $\mathcal{E} \gets \bigcup_{j=1}^{n} \textsc{ProposeEdits}(c_j, A)$ \Comment{LLM, NER, or rule, per family}
+\State $T \gets |\mathcal{E}|$;\quad $m \gets \max(1, \lfloor \rho\, T \rfloor)$
+\State $\mathcal{A} \gets \textsc{EnumerateAllocations}(\mathcal{E}, m)$ \Comment{$\le\! 20{,}000$; $\le\! 1$ edit/family per claim; no edit with negation on same claim}
+\State $C \gets \langle\rangle$ \Comment{candidate negatives, in generation order}
+\For{each allocation $\alpha \in \mathcal{A}$}
+    \State $S' \gets \textsc{Recompose}(S, \alpha)$
+    \State append $(S', E(\alpha))$ to $C$
+    \If{$|C| > 50$}
+        \State \textbf{break}
+    \EndIf
+\EndFor
+\State $\theta \gets \theta_0$;\quad $K \gets \emptyset$ \Comment{kept negatives}
+\For{each $(S', E') \in C$}
+    \State $\theta \gets \theta + 0.0013\,|E'|^{0.75}$ \Comment{cumulative, not reset per candidate}
+    \If{$o(S',S) \le \theta$ \textbf{and} $o(S',S'') \le \theta\ \forall (S'',\cdot) \in K$}
+        \State $K \gets K \cup \{(S', E')\}$
+    \EndIf
+\EndFor
+\If{$K = \emptyset$}
+    \State $K \gets C$ \Comment{fallback: no candidate survived the filter}
+\EndIf
+\State \Return the first $\min(7, |K|)$ elements of $K$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_model_setups.pdf}
+\caption{The three MorphEvalHeb classifiers, each fine-tuning NeoDictaBERT on sequence pairs. NLI-based detection (the binary verifier) outputs the probability that a summary is faithful, which serves as the MorphEvalHeb score; error-type detection predicts which of the 20 operationalized error families a summary contains; claim-to-claim error typing predicts which family turned an original claim into its corrupted version.}
+\label{fig:setups}
+\end{figure*}
+
+\section{Error Localization by Attribution}
+\label{app:localization}
+The binary verifier is trained only on a pair-level faithfulness label, with no span supervision, unlike FAVA \citep{mishra2024fava}, RAGTruth \citep{niu-etal-2024-ragtruth}, and FineSurE \citep{song-etal-2024-finesure}, which localize errors with span-level supervision in English. We test whether it nonetheless localizes errors as a byproduct of training: for 171 Injected negatives with a matching gold summary, we attribute its contradiction-minus-entailment logit margin to each hypothesis token via gradient-times-input and aggregate to word level, then diff against the gold summary to find the actual edited words. The word with the largest attribution \emph{magnitude} is an edited word 73.1\% of the time (11.5\% chance; AUC 0.724, 95\% CI [0.710,0.738]), while the signed attribution alone is far weaker (55.0\% top-1, AUC 0.523) -- magnitude, not direction, carries the localization signal. Figure~\ref{fig:attribution_example} shows a real example.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_attribution_example.pdf}
+\caption{A real Injected-part example (four injected edits: an entity swap, two inserted negations, and a noun swap). The verifier's two highest-attribution words by $|\text{gradient}\times\text{input}|$ (boxed, ranked) are both injected edits -- the inserted negations -- even though the model was never trained to localize errors.}
+\label{fig:attribution_example}
+\end{figure*}
+
+\section{Baseline Implementation Details}
+\label{app:baselines}
+\paragraph{N-gram and Surface Metrics.}
+We evaluate \textbf{ROUGE-1}, \textbf{ROUGE-2}, and \textbf{ROUGE-L} \cite{lin2004rouge}, which measure unigram, bigram, and longest common subsequence overlap between the summary and the source document. We additionally compute \textbf{BLEU} \cite{papineni2002bleu}, \textbf{ChrF} \cite{popovic2015chrf}, and \textbf{Token F1} following the formulation of \citet{honovich2022true}. To quantify abstractiveness, we report the percentage of novel unigrams, bigrams, and trigrams not appearing in the source document \citep{aharoni-etal-2023-multilingual}.
+
+\paragraph{Semantic Similarity.}
+We evaluate \textbf{BERTScore} \cite{zhang2020bertscore}, which measures semantic similarity using contextual embeddings. To assess the effect of encoder choice, we report results using three Hebrew language models: \texttt{avichr/heBERT}, \texttt{onlplab/alephbert-base} \citep{seker-etal-2022-alephbert}, and \texttt{dicta-il/neodictabert} \citep{shmidman2023dictabert}.
+
+\paragraph{NLI-Based Factuality.}
+We implement \textbf{SummaC-ZS} \cite{DBLP:journals/corr/abs-2111-09525}, replacing the original English-only NLI backbone with the multilingual model \texttt{MoritzLaurer/mDeBERTa-v3-base-mnli-xnli} \cite{laurer-etal-2022-deberta}. Consistency scores are computed using sentence-level entailment aggregation as proposed by the original framework.
+
+% TODO (QAFactEval, required before submission): not yet scored on the benchmark -- the author will give
+%   instructions. Run summary_augmentation/pages/metrics/qa_facteval.py PipelineFactory.hybrid(client,
+%   openai_model="gpt-4o-mini") on all 4,024 pairs (factory default is gpt-3.5-turbo -- pass the model
+%   explicitly). Needs: OPENAI_API_KEY (rotated), dicta-il/dictabert-syntax, deepset/xlm-roberta-large-squad2.
+%   Est. ~55k questions, ~$3-5 (hybrid) / ~$15-25 (fully generative). Then fill its row in Table 1
+%   (tab:main_results) and Table 4 (tab:full_results).
+\paragraph{QA-Based Factuality.}
+We implement a Hebrew adaptation of \textbf{QAFactEval} \cite{fabbri-etal-2022-qafacteval}. Since the original pipeline relies on English-only components, we evaluate two Hebrew-capable configurations. The \emph{hybrid} configuration combines DictaBERT dependency parsing \cite{shmidman2023dictabert}, \texttt{GPT-4o-mini} question generation, and \texttt{deepset/xlm-roberta-large-squad2} extractive question answering. The \emph{fully generative} configuration uses \texttt{GPT-4o-mini} for question generation, answer extraction, and answer comparison. Final scores are computed by averaging answer-level consistency scores across generated questions.
+
+\paragraph{LLM-as-Judge Metrics.}
+We evaluate \textbf{G-EVAL} \cite{liu-etal-2023-g}, which uses chain-of-thought prompting to score factuality, and a \textbf{vanilla zero-shot LLM judge} that directly assesses factual consistency without structured evaluation criteria. Both methods employ \texttt{GPT-4o-mini} with deterministic decoding.
+
+\paragraph{Entity Hallucination.}
+\textbf{ENFS} \citep{cao-etal-2022-hallucinated} is the share of named entities in the summary, detected with DictaBERT-NER \citep{shmidman2023dictabert}, that do not appear among the source's entities; we negate it so that higher means more faithful.
+
+\paragraph{Trained Fact Checker.}
+\textbf{FactCG} \citep{lei-etal-2025-factcg} is a DeBERTa-v3-large fact checker trained on graph-based multi-hop synthetic data, among the strongest small checkers on English grounding benchmarks. We apply the released English model to Hebrew as a cross-lingual baseline, following its reference inference: the source is split into sentence-aligned chunks of up to 550 tokens, and the score is the probability that the summary is supported, maximized over chunks. Its SentencePiece tokenizer has no Hebrew-specific vocabulary but, unlike a word-piece tokenizer with a fixed vocabulary, falls back to small Unicode-level pieces rather than failing outright, so it still runs on Hebrew text (0.001\% unknown-token rate on a 300-document sample) but fragments it heavily: 4.30 subword tokens per word, versus 1.00--1.24 for our NeoDictaBERT-based verifier (Appendix~\ref{app:enfs}). Appendix~\ref{app:translation} tests the natural alternative to this cross-lingual transfer problem: translating to English before checking.
+
+\paragraph{Trained Hebrew Classifier.}
+\textbf{mFACT-He} follows the mFACT recipe \citep{qiu2023detecting}: NeoDictaBERT, the same encoder as ours, fine-tuned only on the Hebrew translation of the mFACT training data. It therefore isolates the effect of our training data. MorphEvalHeb's binary verifier is trained on the training splits of both the Injected and Natural parts.
+
+\paragraph{Generation Probability Metrics.}
+We evaluate \textbf{BARTScore} \cite{yuan2021bartscore}, which measures the conditional likelihood of a summary given its source document under a pre-trained sequence-to-sequence model; we use \texttt{facebook/bart-large-cnn}, an English model, so BARTScore serves only as a reference point for Hebrew.
 
 \section{Representation Geometry of Error Families}
 \label{app:repr_geometry}
@@ -645,7 +632,7 @@ GPT-5.6-Luna & \textit{pronoun\_\allowbreak reference\_\allowbreak errors} & \<m
 DictaLM 3.0 1.7B-Instruct & \textit{morphological\_\allowbreak connective\_\allowbreak confusion} & \<zwkw 'rb`h yhwdym mhymyn Shw'Smw bhsth>\newline ``...\underline{who had been accused} of incitement were acquitted'' & \<zwkw 'rb`h yhwdym mhymyn whw'Smw bhsth>\newline ``...were acquitted \underline{and} accused of incitement'' (clitic \textit{she-}$\to$\textit{ve-} reverses chronology) \\
 \bottomrule
 \end{tabular}
-\caption{One manually verified factual error for 13 of the 14 models evaluated in this project (9 labs, 2023--2026; GPT-3.5-Turbo omitted as the oldest and least representative), each from a different source article -- full version of Table~\ref{tab:cross_model_examples}. Hebrew is given alongside an English translation; underlines mark the specific span that changed; error types are taxonomy families from Section~\ref{sec:taxonomy}. Verification protocol above; complete 503-finding catalog released as \texttt{all\_models\_all\_findings\_master.json}.}
+\caption{One manually verified factual error for 13 of the 14 models evaluated in this project (9 labs, 2023--2026; GPT-3.5-Turbo omitted as the oldest and least representative), each from a different source article. Hebrew is given alongside an English translation; underlines mark the specific span that changed; error types are taxonomy families from Section~\ref{sec:taxonomy}. Verification protocol above; complete 503-finding catalog released as \texttt{all\_models\_all\_findings\_master.json}.}
 \label{tab:cross_model_examples_full}
 \end{table*}
 

@@ -81,6 +81,7 @@ The closest models for our paper are **SummaC, TRUE and AlignScore** (metric met
 - #P047 Vector PDF, Type 42 fonts, reproducible chart scripts
 - #P048 Method diagrams: numbered left-to-right stages with one running example
 - #P049 Hebrew in figures
+- #P050 The main results table fits one column and stays in the body
 
 Checklist at the end.
 
@@ -592,7 +593,13 @@ The ACL main body is limited to 8 pages, which does not count Limitations, Ethic
 2. Move secondary material to the appendix: full tables, extra analyses, prompts and hyperparameters (#P029).
 3. Keep in the body only what the abstract claims (#P038).
 
-**Draft:** about 5 pages over the limit.
+4. Check the compiled PDF, not the source: the body ends where the Conclusion ends. A float that does not fit its column silently moves to the end of the document and leaves the body short but incomplete (#P050).
+
+**Draft (2026-12-08):** the body now ends on page 8. To get there:
+- the intro sample table was removed (the full version is Table 4, App. J) and the contributions became a list;
+- details moved to the appendix: baseline implementation (App. G), diversity filter with Algorithm 1, pipeline figure and classifier-setups figure (App. E), error localization with its attribution figure (App. F), translate-then-check (App. D), and the LLM error-examples figure (App. A);
+- the AUC dot plot moved next to the full table (App. B), because the new Table 1 carries the same numbers;
+- prose that repeated table numbers was cut.
 
 ## #P040 Figure 1 is the overview of the whole paper, at the top of page 1
 
@@ -657,6 +664,16 @@ TikZ figures: XeLaTeX with a font that has Hebrew (FreeSerif, as in `figures_src
 
 ---
 
+## #P050 The main results table fits one column and stays in the body
+
+The reader's first question is "how does it compare?", and Table 1 answers it. It must therefore print in the Results section, not float to the appendix.
+- **Primary statistics first.** Lead with ROC AUC overall and per benchmark part, plus balanced accuracy (#P013). Kendall's τ, CIs and pending rows go to the full appendix table.
+- **One line per metric.** Use family subheaders (#P019), put the best value in each column in bold, and do not stack CIs inside cells or stretch the rows. Then 14 metrics fit a 7.7 cm column.
+- **Do not duplicate a figure.** If a figure shows the same numbers, keep the one with more information in the body. Here the table has per-part AUCs, so the CI dot plot moves to the appendix.
+- **Check the PDF.** After every build, confirm on which page "Table 1:" appears.
+
+**Draft (2026-12-08):** the old τ-first Table 1 (stacked CIs, `\arraystretch` 1.35) floated to page 19. It was replaced by a compact AUC/BAcc table that prints on page 7.
+
 ## Pre-submission checklist
 
 - [ ] Title has a descriptive subtitle (#P001)
@@ -690,3 +707,4 @@ TikZ figures: XeLaTeX with a font that has Hebrew (FreeSerif, as in `figures_src
 - [ ] Okabe–Ito palette, same color and marker per metric in every figure, readable in grayscale (#P044)
 - [ ] Charts built at 3.03 in / 6.30 in and included at that width; text ≥ 7 pt (#P046)
 - [ ] All figure PDFs vector with embedded Type 42 fonts; aclpubcheck passes (#P047)
+- [ ] Table 1 prints in the Results section of the compiled PDF, AUC/BAcc first, one line per metric (#P050)
