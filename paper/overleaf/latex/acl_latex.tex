@@ -195,6 +195,15 @@ HeSum \citep{paz-argaman-etal-2024-hesum} showed that Hebrew summaries are subst
 
 \begin{figure*}[t]
 \centering
+\includegraphics[width=\textwidth]{fig_method_workflow.pdf}
+\caption{Overview of the MorphEvalHeb workflow. Top: a Hebrew linguist defines a taxonomy of 26 Hebrew-specific error families (1); we confirm that LLMs make these errors in practice, with 503 verified errors from 14 models (2); and existing metrics fail to detect them (3). Bottom: the augmentation pipeline injects the 20 operationalized families into real MAFAT reference summaries to build faithful and corrupted examples (4), on which NeoDictaBERT is fully fine-tuned, with all encoder layers updated, as three classifiers: NLI-based detection, whose $P(\text{faithful})$ is the MorphEvalHeb score, error-type detection, and claim-to-claim error typing (5).}
+\label{fig:workflow}
+\end{figure*}
+
+Figure~\ref{fig:workflow} gives an overview of the full workflow.
+
+\begin{figure*}[t]
+\centering
 \includegraphics[width=\textwidth]{llm_error_analysis_hebrew.png}
 \caption{Initial empirical analysis of factual errors in LLM-generated Hebrew summaries. Each row describes an error type, the Hebrew-specific features that give rise to it, evidence from the source article and the generated summary, and the LLM that produced it.}
 \label{fig:llm_error_analysis}

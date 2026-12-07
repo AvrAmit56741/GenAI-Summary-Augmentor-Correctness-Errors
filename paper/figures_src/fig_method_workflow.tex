@@ -1,0 +1,157 @@
+% Figure: MorphEvalHeb development workflow (visual, minimal text), for figure* at \textwidth (16cm).
+% Facts: paper Sections 3-6; all_models_all_findings_master.json (503 findings, 14 models, 9 labs);
+% models_finetune/ (full fine-tuning: no frozen layers).
+\documentclass[10pt,border=3pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX \usepackage{times} \else \usepackage{fontspec}\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf] \fi
+\usepackage{amsmath,amssymb,pifont}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,shadows,decorations.pathreplacing,backgrounds,fit}
+\definecolor{blu}{HTML}{6C8EBF} \definecolor{bluL}{HTML}{DAE8FC}
+\definecolor{pur}{HTML}{9673A6} \definecolor{purL}{HTML}{E1D5E7}
+\definecolor{red}{HTML}{B85450} \definecolor{redL}{HTML}{F8CECC}
+\definecolor{org}{HTML}{D79B00} \definecolor{orgL}{HTML}{FFE6CC}
+\definecolor{grn}{HTML}{82B366} \definecolor{grnL}{HTML}{D5E8D4}
+\definecolor{yel}{HTML}{D6B656} \definecolor{yelL}{HTML}{FFF2CC}
+\definecolor{gry}{HTML}{666666} \definecolor{gryL}{HTML}{F5F5F5}
+\newcommand{\cmark}{\textcolor{grn!80!black}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{red}{\ding{55}}}
+% document icon with folded corner and text lines: \docicon{x}{y}{color}
+\newcommand{\docicon}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[#3!12, drop shadow={opacity=0.15, shadow xshift=0.5pt, shadow yshift=-0.7pt}] (0,0) -- (0.42,0) -- (0.55,-0.13) -- (0.55,-0.72) -- (0,-0.72) -- cycle;
+    \draw[#3, line width=0.6pt] (0,0) -- (0.42,0) -- (0.55,-0.13) -- (0.55,-0.72) -- (0,-0.72) -- cycle;
+    \draw[#3, line width=0.6pt] (0.42,0) -- (0.42,-0.13) -- (0.55,-0.13);
+    \foreach \y in {-0.25,-0.37,-0.49,-0.61} \draw[#3!70, line width=0.5pt] (0.08,\y) -- (0.47,\y);
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=2mm]},
+  arr/.style={->, draw=black!70, line width=0.9pt},
+  darr/.style={->, draw=black!45, line width=0.7pt, dashed},
+  num/.style={circle, fill=#1, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=4.2mm},
+  lab/.style={font=\scriptsize, text=black!70, align=center},
+  sh/.style={drop shadow={opacity=0.15, shadow xshift=0.5pt, shadow yshift=-0.7pt}},
+  lane/.style={draw=#1, fill=#1!5, line width=0.5pt, rounded corners=5pt}]
+
+% ================= LANE 1: define and validate =================
+% (1) linguist -> taxonomy
+\node[num=blu] at (0.15,0.2) {1};
+\begin{scope}[shift={(0.9,-0.75)}]
+  \fill[blu!25, draw=blu, line width=0.7pt] (0,0.38) circle (0.2);
+  \fill[blu!25, draw=blu, line width=0.7pt] (-0.36,-0.36) .. controls (-0.36,0.12) and (0.36,0.12) .. (0.36,-0.36) -- cycle;
+\end{scope}
+\node[lab] at (0.9,-1.45) {Hebrew\\linguist};
+\draw[arr] (1.45,-0.7) -- (2.05,-0.7);
+\foreach \d/\c in {0.16/bluL!60, 0.08/bluL!80, 0/bluL} {
+  \draw[blu, fill=\c, line width=0.6pt, rounded corners=1.5pt, sh] (2.25+\d,-0.2+\d) rectangle (3.55+\d,-1.2+\d);}
+\node[font=\large\bfseries, text=blu!80!black] at (2.9,-0.58) {26};
+\node[font=\scriptsize, text=black!75] at (2.9,-0.95) {families};
+\node[lab] at (2.95,-1.55) {Hebrew-specific taxonomy};
+
+% (2) in the wild: 14 LLMs -> verified errors
+\node[num=pur] at (4.35,0.2) {2};
+\draw[arr] (3.85,-0.7) -- (4.45,-0.7);
+\foreach \i in {0,...,13} {
+  \pgfmathsetmacro{\xx}{4.65+mod(\i,7)*0.33}
+  \pgfmathsetmacro{\yy}{-0.38-floor(\i/7)*0.36}
+  \pgfmathtruncatemacro{\shade}{25+mod(\i*37,50)}
+  \draw[pur, fill=pur!\shade, line width=0.5pt, rounded corners=1pt] (\xx,\yy) rectangle ++(0.26,-0.26);}
+\node[lab] at (5.78,-1.35) {14 LLMs $\cdot$ 9 labs\\[-1pt]{\tiny open/closed $\cdot$ dense/MoE $\cdot$ 1.7B+}};
+\draw[arr] (7.05,-0.7) -- (7.6,-0.7);
+\docicon{7.75}{-0.34}{gry}
+\draw[red, line width=1.1pt] (7.83,-0.71) -- (8.18,-0.71);
+\draw[pur, line width=1.2pt] (8.38,-0.6) circle (0.2); \draw[pur, line width=1.6pt] (8.52,-0.75) -- (8.72,-0.95);
+\node[lab] at (8.25,-1.42) {\textbf{503} verified\\errors};
+
+% (3) existing metrics fail
+\node[num=red] at (9.55,0.2) {3};
+\draw[arr] (9.0,-0.7) -- (9.6,-0.7);
+\foreach \t/\y in {Overlap (ROUGE{,} BERTScore)/-0.25, English NLI and fact checkers/-0.7, Translate then check/-1.15} {
+  \node[draw=red, fill=redL, rounded corners=2pt, minimum width=36mm, minimum height=3.6mm, inner sep=1pt, font=\scriptsize, anchor=west, sh] at (9.75,\y) {\xmark\ \t};}
+\node[lab, text=red!85!black] at (11.55,-1.6) {\textbf{gap:} no Hebrew-aware metric};
+\draw[arr] (13.45,-0.7) -- (14.0,-0.7);
+\node[draw=blu, fill=bluL, rounded corners=3pt, font=\footnotesize\bfseries, align=center, minimum width=17mm, minimum height=10mm, sh] (goal) at (14.85,-0.7) {Hebrew-native\\metric};
+
+% ================= LANE 2: build the metric =================
+\def\yb{-3.55}
+\draw[org, dashed, rounded corners=4pt, line width=0.6pt, fill=orgL!35] (1.85,\yb+1.0) rectangle (8.1,\yb-1.3);
+\node[cylinder, shape border rotate=90, aspect=0.25, draw=gry, fill=gryL, line width=0.7pt, minimum width=12mm, minimum height=13mm, sh] (mafat) at (0.9,\yb) {};
+\node[font=\scriptsize\bfseries] at (0.9,\yb-0.1) {MAFAT};
+\node[lab] at (0.9,\yb-1.05) {long articles +\\real summaries};
+
+% (4) augmentation
+\node[num=org] at (1.95,\yb+1.05) {4};
+\draw[arr] (1.6,\yb) -- (2.1,\yb);
+\docicon{2.2}{\yb+0.36}{gry}
+\node[lab] at (2.47,\yb-0.68) {summary};
+\draw[arr] (2.85,\yb) -- (3.3,\yb);
+\foreach \k in {0,1,2} \draw[org, fill=orgL, line width=0.5pt, rounded corners=1pt] (3.4,\yb+0.32-\k*0.3) rectangle ++(0.9,-0.22);
+\node[lab] at (3.85,\yb-0.68) {claims};
+\draw[arr] (4.4,\yb) -- (4.85,\yb);
+\node[draw=org, fill=org!80, text=white, font=\scriptsize\bfseries, rounded corners=2pt, align=center, minimum width=15mm, minimum height=9mm, sh] (inj) at (5.6,\yb) {inject\\20 families};
+\node[lab] at (5.6,\yb-0.78) {\tiny LLM rewrite $\cdot$ NER swap $\cdot$ rule};
+\draw[arr] (6.4,\yb+0.15) -- (6.95,\yb+0.55);
+\draw[arr] (6.4,\yb-0.15) -- (6.95,\yb-0.55);
+\docicon{7.0}{\yb+0.95}{red} \docicon{7.12}{\yb+0.83}{red}
+\node[font=\scriptsize] at (7.9,\yb+0.55) {\xmark};
+\docicon{7.0}{\yb-0.2}{grn}
+\node[font=\scriptsize] at (7.9,\yb-0.55) {\cmark};
+\node[lab] at (7.35,\yb+1.12) {\tiny negatives};
+\node[lab] at (7.35,\yb-1.08) {\tiny positives};
+
+
+% (5) full fine-tuning
+\node[num=blu] at (8.55,\yb+1.12) {5};
+\draw[arr] (8.1,\yb-1.0) -- (8.97,\yb-1.0);
+\node[draw=gry, fill=gryL, font=\tiny, minimum width=6.5mm, minimum height=3.4mm, inner sep=0pt] (pa) at (9.38,\yb-1.0) {article};
+\node[draw=gry, fill=gryL, font=\tiny, minimum width=6.5mm, minimum height=3.4mm, inner sep=0pt] (pb) at (10.16,\yb-1.0) {summary};
+\foreach \k in {0,...,5} {
+  \pgfmathsetmacro{\yy}{\yb-0.62+\k*0.26}
+  \pgfmathtruncatemacro{\tt}{30+\k*8}
+  \draw[blu, fill=blu!\tt, line width=0.5pt, rounded corners=1pt, sh] (8.95,\yy) rectangle ++(1.62,0.2);}
+\node[font=\scriptsize\bfseries, text=blu!70!black, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt, rounded corners=1pt] at (9.76,\yb+0.16) {NeoDictaBERT};
+\draw[->, draw=black!60, line width=0.6pt] (pa.north) -- ++(0,0.18);
+\draw[->, draw=black!60, line width=0.6pt] (pb.north) -- ++(0,0.18);
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, red, line width=0.7pt] (8.85,\yb+0.92) -- (8.85,\yb-0.62);
+\node[font=\tiny\bfseries, text=red, rotate=90, anchor=south] at (8.73,\yb+0.15) {all layers trained};
+
+% three heads
+\draw[arr] (10.6,\yb+0.15) -- (11.0,\yb+0.7);
+\draw[arr] (10.6,\yb+0.15) -- (11.0,\yb+0.15);
+\draw[arr] (10.6,\yb+0.15) -- (11.0,\yb-0.4);
+\node[draw=yel, fill=yelL, rounded corners=2pt, minimum width=20mm, minimum height=4.4mm, font=\scriptsize\bfseries, anchor=west, sh] (h1) at (11.05,\yb+0.7) {NLI detection};
+\node[draw=yel, fill=yelL, rounded corners=2pt, minimum width=20mm, minimum height=4.4mm, font=\scriptsize\bfseries, anchor=west, sh] (h2) at (11.05,\yb+0.15) {Error types};
+\node[draw=yel, fill=yelL, rounded corners=2pt, minimum width=20mm, minimum height=4.4mm, font=\scriptsize\bfseries, anchor=west, sh] (h3) at (11.05,\yb-0.4) {Claim $\leftrightarrow$ claim};
+\draw[arr] (h1.east) -- ++(0.35,0);
+\draw[arr] (h2.east) -- ++(0.35,0);
+\draw[arr] (h3.east) -- ++(0.35,0);
+% gauge for P(faithful)
+\begin{scope}[shift={(14.0,\yb+0.62)}]
+  \fill[grnL, draw=grn, line width=0.6pt] (0,0) -- (0:0.36) arc (0:180:0.36) -- cycle;
+  \draw[black!80, line width=0.9pt] (0,0) -- (35:0.3);
+  \node[font=\tiny\bfseries, anchor=west] at (0.42,0.12) {P(faithful)};
+  \node[font=\tiny, anchor=west, text=black!65] at (0.42,-0.08) {= MorphEvalHeb};
+\end{scope}
+\foreach \k/\c in {0/org,1/pur,2/blu} \node[draw=\c, fill=\c!20, rounded corners=1.5pt, minimum width=3.4mm, minimum height=2.6mm, inner sep=0pt] at (13.85+\k*0.42,\yb+0.15) {};
+\node[font=\tiny, anchor=west, text=black!65] at (15.0,\yb+0.15) {20 labels};
+\draw[grn, fill=grnL, rounded corners=1pt] (13.68,\yb-0.32) rectangle ++(0.55,-0.18);
+\draw[red, fill=redL, rounded corners=1pt] (14.35,\yb-0.32) rectangle ++(0.55,-0.18);
+\node[font=\tiny, anchor=west, text=black!65] at (15.0,\yb-0.41) {family};
+% backprop loop
+\draw[->, draw=red!80!black, dashed, line width=0.8pt] (h3.south) -- ++(0,-0.55) -| (10.8,\yb-0.4) -- (10.6,\yb-0.4);
+\node[font=\tiny\itshape, text=red!80!black, anchor=north] at (12.1,\yb-1.08) {loss back-propagates into every layer};
+
+% ================= cross-lane links =================
+\draw[darr] (2.9,-1.78) -- (2.9,-2.25) -| (5.6,\yb+0.45);
+\node[font=\tiny\itshape, text=black!55, fill=white, inner sep=1pt] at (4.2,-2.25) {families = injection recipes};
+\draw[darr] (goal.south) -- (14.85,-2.25) -| (9.76,\yb+0.95);
+
+% ================= lanes =================
+\begin{scope}[on background layer]
+  \draw[lane=blu] (-0.15,0.5) rectangle (16.0,-1.95);
+  \draw[lane=org] (-0.15,\yb+1.35) rectangle (16.0,\yb-1.55);
+\end{scope}
+\node[font=\scriptsize\bfseries\itshape, text=black!55, anchor=north east] at (15.95,0.47) {Define and validate the problem};
+\node[font=\scriptsize\bfseries\itshape, text=black!55, anchor=north east] at (15.95,\yb+1.32) {Build the metric};
+\end{tikzpicture}
+\end{document}
