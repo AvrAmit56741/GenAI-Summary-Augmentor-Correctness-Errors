@@ -569,4 +569,30 @@ Jev, the commercial decision model, on the same 140 single-error units: it flags
 
 Raw data: `paper/results/eval/finesure_n1000_raw.jsonl` (append-only cache of every scored pair across all rounds — the name is historical, it now holds all 4,024), `finesure_all.csv` (the current full report, regenerated from the cache), `finesure_n100_raw.jsonl`/`finesure_smoke10.csv` (earlier rounds, superseded). Reproduce the final numbers with `python exp_finesure_report.py` (no API calls, no randomness — reports on whatever is in the cache). Also documented in the project dashboard ("ציר הניסויים"), section on FineSurE.
 
+## 24. Zero-shot LLM judge on GPT-5.4-mini, full benchmark (2026-12-08) — ✅ strongest literature-style baseline, still well below MorphEvalHeb
+
+**Context:** the appendix table listed "Zero-shot judge‡" with only τ = 0.599 from an old GPT-4o-mini run (AUC/BAcc never computed), and §5.2 promised it. Re-run on a current small model, `openai/gpt-5.4-mini` via OpenRouter (temperature 0, reasoning disabled).
+
+**Prompt:** the vanilla prompt from `summary_augmentation/pages/metrics/llm_as_a_judge/vanila_zero_shot.py` (1–5 score, rescaled (s−1)/4), plus three minimal edits (v2), each aimed at a failure seen in a 10-pair smoke test:
+1. "Judge factual consistency only: missing information, style and fluency are NOT errors." (faithful summaries were penalized for omissions);
+2. "Check every name, number, date, negation, and the gender and number of each word, and who did what to whom: a single changed word can contradict the source." (targets our single-word errors);
+3. Score 2 = "At least one detail contradicts or is absent from the source"; 3 = one uncertain detail; 4 = only harmless rewording (unfaithful pairs were getting 3–4).
+
+**Prompt tuning, held out by article:** `dev_split()` picks 8 MAFAT-Aug articles + 25 mFACT-He articles (66 pairs); these are excluded from the reported numbers. On them: v1 AUC 0.890 → v2 0.911. Ablation on the 10-pair smoke test: dropping "or is absent from" fixed one faithful false alarm (uid 339, "Iranian" not in the article) but let two unfaithful pairs back to score 4 (uids 1586, 2050, whose errors are details the article never mentions); AUC 0.84 → 0.72, so it was kept.
+
+**Results (3,958 pairs; same protocol as `analyze.py`):**
+
+| | AUC [95% CI] | BAcc (out-of-fold) | τ_b |
+|---|---|---|---|
+| All | 0.895 [0.883, 0.906] | 0.849 | 0.659 |
+| Injected / MAFAT-Aug (1,848) | 0.943 [0.925, 0.957] | 0.856 | 0.720 |
+| Natural / mFACT-He (2,110) | 0.845 [0.828, 0.861] | 0.828 | 0.608 |
+| MorphEvalHeb, same pairs | 0.992 [0.987, 0.996] | 0.968 | 0.688 |
+
+MorphEvalHeb is better on every split (paired bootstrap, p < 0.001). Score distribution: faithful {1:6, 2:346, 3:86, 4:1077, 5:172}; unfaithful {1:902, 2:1157, 3:45, 4:150, 5:17}. τ_b exceeds MorphEvalHeb's on Injected despite lower AUC: with only five score values the judge has many ties, which τ_b treats differently; lead with AUC.
+
+**Takeaway:** a current small LLM judge is far stronger than the old GPT-4o-mini judges (FineSurE 0.614) and is now the strongest baseline after the commercial Jev (0.963), but still 0.10 AUC (0.15 on Natural) below a 363M encoder. Cost $6.66, 14 min at 8 parallel calls.
+
+**Files:** `paper/results/eval/exp_zeroshot_judge.py` (prompts v1/v2, `smoke10 [v1|v2]`, `ab_dev`, `run v2 8`), `exp_zeroshot_report.py` (no API calls), raw scores with replies `zeroshot_v2_raw.jsonl`, stats `zeroshot_v2_meta_eval.json`, run log `zeroshot_v2_run.log`, tuning data `zeroshot_ab_dev.csv`, smoke tests `zeroshot_smoke10*.csv`. Paper: Table 1 row, Table 2 row (replaces the ‡ τ-only row), §5.2, §7.1, appendix "Zero-shot judge prompt" (`app:zeroshot_prompt`).
+
 ## Proposed, not yet run (awaiting prioritization — do not auto-run when the GPU frees up; wait for an explicit go-ahead)

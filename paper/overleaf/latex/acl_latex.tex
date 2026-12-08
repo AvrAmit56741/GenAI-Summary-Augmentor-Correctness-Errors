@@ -246,7 +246,7 @@ Our benchmark combines two parts that differ in both error provenance and text s
 % CHECK: confirm combined.csv is disjoint from the binary verifier's 18,238 training pairs.
 \subsection{Baseline Metrics}
 \label{sec:baselines}
-We compare against metrics from five families (implementation details in Appendix~\ref{app:baselines}). \textbf{Surface overlap}: ROUGE-1/2/L \citep{lin2004rouge}, BLEU \citep{papineni2002bleu}, chrF \citep{popovic2015chrf}, and Token F1. \textbf{Embedding similarity}: BERTScore \citep{zhang2020bertscore} with three Hebrew encoders. \textbf{NLI and QA}: SummaC-ZS \citep{DBLP:journals/corr/abs-2111-09525} with a multilingual NLI backbone, and a Hebrew adaptation of QAFactEval \citep{fabbri-etal-2022-qafacteval}. \textbf{LLM judges}: G-Eval \citep{liu-etal-2023-g}, a zero-shot judge, and FineSurE \citep{song-etal-2024-finesure}, all on GPT-4o-mini. \textbf{Trained and other}: entity hallucination (ENFS; \citealp{cao-etal-2022-hallucinated}); the English fact checker FactCG \citep{lei-etal-2025-factcg} applied cross-lingually; mFACT-He, our NeoDictaBERT encoder trained only on translated mFACT data \citep{qiu2023detecting}, which isolates the effect of our training data; BARTScore \citep{yuan2021bartscore}; and Jev, an unpublished commercial decision model (Appendix~\ref{app:jev}).
+We compare against metrics from five families (implementation details in Appendix~\ref{app:baselines}). \textbf{Surface overlap}: ROUGE-1/2/L \citep{lin2004rouge}, BLEU \citep{papineni2002bleu}, chrF \citep{popovic2015chrf}, and Token F1. \textbf{Embedding similarity}: BERTScore \citep{zhang2020bertscore} with three Hebrew encoders. \textbf{NLI and QA}: SummaC-ZS \citep{DBLP:journals/corr/abs-2111-09525} with a multilingual NLI backbone, and a Hebrew adaptation of QAFactEval \citep{fabbri-etal-2022-qafacteval}. \textbf{LLM judges}: G-Eval \citep{liu-etal-2023-g} and FineSurE \citep{song-etal-2024-finesure} on GPT-4o-mini, and a zero-shot judge on GPT-5.4-mini (prompt in Appendix~\ref{app:zeroshot_prompt}). \textbf{Trained and other}: entity hallucination (ENFS; \citealp{cao-etal-2022-hallucinated}); the English fact checker FactCG \citep{lei-etal-2025-factcg} applied cross-lingually; mFACT-He, our NeoDictaBERT encoder trained only on translated mFACT data \citep{qiu2023detecting}, which isolates the effect of our training data; BARTScore \citep{yuan2021bartscore}; and Jev, an unpublished commercial decision model (Appendix~\ref{app:jev}).
 
 \subsection{Evaluation Protocol}
 \label{sec:protocol}
@@ -277,6 +277,7 @@ All classifiers fine-tune \texttt{dicta-il/neodictabert} \citep{BenDavid2025neod
 Jev$^{\mathsection}$ & 0.963 & 0.988 & 0.942 & 0.893 \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{Trained, LLM-judge, entity, and NLI}} \\
+Zero-shot judge$^{\ast}$ & 0.895 & 0.943 & 0.845 & 0.849 \\
 ENFS & 0.677 & 0.652 & 0.739 & 0.639 \\
 FineSurE & 0.614 & 0.970 & 0.536 & 0.683 \\
 SummaC-ZS & 0.589 & 0.645 & 0.710 & 0.573 \\
@@ -293,7 +294,7 @@ ROUGE-L & 0.433 & 0.505 & 0.504 & 0.517 \\
 chrF & 0.350 & 0.515 & 0.301 & 0.497 \\
 \bottomrule
 \end{tabular}
-\caption{Meta-evaluation on the Hebrew benchmark: ROC AUC on all pairs ($n{=}4{,}024$), the Injected part ($n{=}1{,}889$), and the Natural part ($n{=}2{,}135$), and balanced accuracy (BAcc) with thresholds tuned on held-out folds (Section~\ref{sec:protocol}); chance is 0.5 for both. Bold marks the best value in each column. MorphEvalHeb outperforms every baseline overall ($p<0.001$, paired bootstrap on AUC, Holm-corrected). Table~\ref{tab:full_results} (Appendix~\ref{app:full_results}) adds 95\% CIs, Kendall's $\tau_b$, and the zero-shot judge, G-EVAL, and mFACT-He, which have only $\tau$ so far. $^{\mathsection}$Unpublished commercial model (Appendix~\ref{app:jev}).}
+\caption{Meta-evaluation on the Hebrew benchmark: ROC AUC on all pairs ($n{=}4{,}024$), the Injected part ($n{=}1{,}889$), and the Natural part ($n{=}2{,}135$), and balanced accuracy (BAcc) with thresholds tuned on held-out folds (Section~\ref{sec:protocol}); chance is 0.5 for both. Bold marks the best value in each column. MorphEvalHeb outperforms every baseline overall ($p<0.001$, paired bootstrap on AUC, Holm-corrected). Table~\ref{tab:full_results} (Appendix~\ref{app:full_results}) adds 95\% CIs, Kendall's $\tau_b$, and the zero-shot judge, G-EVAL, and mFACT-He, which have only $\tau$ so far. $^{\mathsection}$Unpublished commercial model (Appendix~\ref{app:jev}). $^{\ast}$GPT-5.4-mini, on 3,958 pairs (Appendix~\ref{app:zeroshot_prompt}).}
 \label{tab:main_results}
 \end{table}
 
@@ -306,7 +307,7 @@ Table~\ref{tab:main_results} reports AUC overall and per benchmark part, with ba
 
 
 
-MorphEvalHeb reaches an AUC of 0.992 (95\% CI 0.987--0.996) and $\tau_b$ of 0.689, equally strong on both parts (0.995 each). Surface-overlap and embedding metrics are near chance on Injected (AUC 0.50--0.55), since an injected morphological error leaves almost every token in place; several fall below 0.5 overall because faithful rewrites change more tokens than corruptions do. The strongest baseline is Jev$^{\mathsection}$ (AUC 0.963), an unpublished commercial model (Appendix~\ref{app:jev}); among peer-reviewed baselines, ENFS is strongest (0.677), mainly on Natural, whose errors often introduce new entities (Appendix~\ref{app:enfs}); the strongest LLM judge, zero-shot GPT-4o-mini, reaches $\tau=0.599$, below MorphEvalHeb's far smaller 363M-parameter encoder. Two baselines fail on opposite halves of the benchmark. The English checker FactCG reaches AUC 0.893 on Natural but 0.534 on Injected's Hebrew morphological errors; FineSurE, a per-sentence GPT-4o-mini judge, reaches 0.970 on Injected but 0.536 on Natural. It flags nearly every Natural summary, faithful or not, plausibly because short, heavily abstractive summaries (median 16 words) read as unsupported paraphrase to a strict sentence-level prompt (Appendix~\ref{app:baselines}).
+MorphEvalHeb reaches an AUC of 0.992 (95\% CI 0.987--0.996) and $\tau_b$ of 0.689, equally strong on both parts (0.995 each). Surface-overlap and embedding metrics are near chance on Injected (AUC 0.50--0.55), since an injected morphological error leaves almost every token in place; several fall below 0.5 overall because faithful rewrites change more tokens than corruptions do. The strongest baseline is Jev$^{\mathsection}$ (AUC 0.963), an unpublished commercial model (Appendix~\ref{app:jev}), then zero-shot GPT-5.4-mini (0.895); the best non-LLM baseline is ENFS (0.677), mainly on Natural, where errors often add entities (Appendix~\ref{app:enfs}). Two baselines fail on opposite halves of the benchmark. The English checker FactCG reaches AUC 0.893 on Natural but 0.534 on Injected's Hebrew morphological errors; FineSurE, a per-sentence GPT-4o-mini judge, reaches 0.970 on Injected but 0.536 on Natural. It flags nearly every Natural summary, faithful or not, plausibly because short, heavily abstractive summaries (median 16 words) read as unsupported paraphrase to a strict sentence-level prompt (Appendix~\ref{app:baselines}).
 
 \subsection{Binary Faithfulness Verification}
 \label{sec:res_binary}
@@ -417,15 +418,15 @@ mFACT-He$^{\ddagger}$ & -- & -- & 0.529 & -- & -- & -- & -- \\
 FactCG & 0.562\,{\scriptsize[0.54,0.59]} & 0.638 & 0.087 & 0.534 & 0.505 & 0.893 & 0.825 \\
 \multicolumn{8}{l}{\textit{Decision model (TypeSafe Jev, alpha API)}} \\
 Jev$^{\mathsection}$ & 0.963\,{\scriptsize[0.96,0.97]} & 0.893 & 0.660 & 0.988 & 0.946 & 0.942 & 0.868 \\
-\multicolumn{8}{l}{\textit{LLM judge (GPT-4o-mini)}} \\
+\multicolumn{8}{l}{\textit{LLM judge (GPT-4o-mini unless noted)}} \\
 FineSurE (fact-checking task only) & 0.614\,{\scriptsize[0.59,0.63]} & 0.683 & 0.212 & 0.970 & 0.943 & 0.536 & 0.536 \\
-Zero-shot judge$^{\ddagger}$ & -- & -- & 0.599 & -- & -- & -- & -- \\
+Zero-shot judge (GPT-5.4-mini)$^{\ast}$ & 0.895\,{\scriptsize[0.88,0.91]} & 0.849 & 0.659 & 0.943 & 0.856 & 0.845 & 0.828 \\
 G-EVAL$^{\ddagger}$ & -- & -- & 0.242 & -- & -- & -- & -- \\
 \midrule
 \textbf{MorphEvalHeb} (ours) & \textbf{0.992\,{\scriptsize[0.99,1.00]}} & \textbf{0.969} & \textbf{0.689} & \textbf{0.995} & \textbf{0.980} & \textbf{0.995} & \textbf{0.968} \\
 \bottomrule
 \end{tabular}
-\caption{Full meta-evaluation on the Hebrew benchmark. Bold marks our method. AUC and Kendall's $\tau_b$ are threshold-free; balanced accuracy (BAcc) uses a decision threshold tuned on held-out folds (Section~\ref{sec:protocol}). Brackets give 95\% bootstrap confidence intervals over articles. MorphEvalHeb outperforms every recomputed baseline ($p<0.001$ overall, paired bootstrap on AUC, Holm-corrected; $p=0.017$ specifically on MAFAT-Aug for Jev). $^{\ddagger}$Not yet recomputed: $\tau$ from our earlier run; the remaining columns are pending. $^{\mathsection}$Jev (TypeSafe, \texttt{typesafe/jev-1.14}) is an unpublished, non-peer-reviewed commercial calibrated-decision model reached through an alpha API endpoint, not an established metric from the literature; see Appendix~\ref{app:jev} for method and robustness checks. For the weakest overlap baselines (e.g., ROUGE-1, BERTScore), the pooled $\tau_b$ is negative although both correlate positively with faithfulness within each part: the parts differ in overlap level and faithful rate, so pooling flips the sign (Simpson's paradox).}
+\caption{Full meta-evaluation on the Hebrew benchmark. Bold marks our method. AUC and Kendall's $\tau_b$ are threshold-free; balanced accuracy (BAcc) uses a decision threshold tuned on held-out folds (Section~\ref{sec:protocol}). Brackets give 95\% bootstrap confidence intervals over articles. MorphEvalHeb outperforms every recomputed baseline ($p<0.001$ overall, paired bootstrap on AUC, Holm-corrected; $p=0.017$ specifically on MAFAT-Aug for Jev). $^{\ddagger}$Not yet recomputed: $\tau$ from our earlier run; the remaining columns are pending. $^{\mathsection}$Jev (TypeSafe, \texttt{typesafe/jev-1.14}) is an unpublished, non-peer-reviewed commercial calibrated-decision model reached through an alpha API endpoint, not an established metric from the literature; see Appendix~\ref{app:jev} for method and robustness checks. For the weakest overlap baselines (e.g., ROUGE-1, BERTScore), the pooled $\tau_b$ is negative although both correlate positively with faithfulness within each part: the parts differ in overlap level and faithful rate, so pooling flips the sign (Simpson's paradox). $^{\ast}$Zero-shot judge on GPT-5.4-mini; its prompt was refined on 66 pairs from 33 articles and it is scored on the remaining 3,958 (Appendix~\ref{app:zeroshot_prompt}).}
 \label{tab:full_results}
 \end{table*}
 
@@ -547,7 +548,27 @@ We implement \textbf{SummaC-ZS} \cite{DBLP:journals/corr/abs-2111-09525}, replac
 We implement a Hebrew adaptation of \textbf{QAFactEval} \cite{fabbri-etal-2022-qafacteval}. Since the original pipeline relies on English-only components, we evaluate two Hebrew-capable configurations. The \emph{hybrid} configuration combines DictaBERT dependency parsing \cite{shmidman2023dictabert}, \texttt{GPT-4o-mini} question generation, and \texttt{deepset/xlm-roberta-large-squad2} extractive question answering. The \emph{fully generative} configuration uses \texttt{GPT-4o-mini} for question generation, answer extraction, and answer comparison. Final scores are computed by averaging answer-level consistency scores across generated questions.
 
 \paragraph{LLM-as-Judge Metrics.}
-We evaluate \textbf{G-EVAL} \cite{liu-etal-2023-g}, which uses chain-of-thought prompting to score factuality, and a \textbf{vanilla zero-shot LLM judge} that directly assesses factual consistency without structured evaluation criteria. Both methods employ \texttt{GPT-4o-mini} with deterministic decoding.
+We evaluate \textbf{G-EVAL} \cite{liu-etal-2023-g}, which uses chain-of-thought prompting to score factuality, and a \textbf{vanilla zero-shot LLM judge} that directly assesses factual consistency with a single holistic 1--5 score. G-EVAL uses \texttt{GPT-4o-mini}; the zero-shot judge uses \texttt{GPT-5.4-mini} via OpenRouter (temperature 0, reasoning disabled), and is scored on 3,958 pairs, excluding the 66 pairs from 33 articles on which its prompt was refined (Appendix~\ref{app:zeroshot_prompt}).
+
+\paragraph{Zero-shot judge prompt.}
+\label{app:zeroshot_prompt}
+The judge receives the system prompt below and a user message of the form ``Source Document: \{article\} Summary: \{summary\}''; we read the digit after ``Score:'' and rescale it as $(s-1)/4$. The prompt extends the vanilla zero-shot judge with three edits, marked $\triangleright$: omissions are not errors, a checklist of the single-word errors in our taxonomy, and a stricter score~2. Each edit targets a failure seen on a 10-pair smoke test, and together they raise AUC from 0.890 to 0.911 on the 66 tuning pairs.
+\begin{quote}\scriptsize\ttfamily\raggedright
+You are an expert evaluator for text summarization factual consistency.\\[2pt]
+Given a source document and a generated summary, evaluate whether every claim in the summary is supported by the source document.\\
+$\triangleright$ Judge factual consistency only: missing information, style and fluency are NOT errors.\\
+$\triangleright$ Check every name, number, date, negation, and the gender and number of each word, and who did what to whom: a single changed word can contradict the source.\\[2pt]
+Scoring scale:\\
+\ \ 1 -- Major hallucinations or direct contradictions of the source\\
+$\triangleright$ 2 -- At least one detail contradicts or is absent from the source\\
+\ \ 3 -- Mostly consistent; one detail is uncertain\\
+\ \ 4 -- Consistent; only harmless rewording\\
+\ \ 5 -- Fully faithful; every claim is grounded in the source\\[2pt]
+The text may be in Hebrew or English -- evaluate in the language of the source.\\[2pt]
+Respond in exactly this format:\\
+Reasoning: <your 2--3 sentence explanation>\\
+Score: <single digit 1--5>
+\end{quote}
 
 \paragraph{Entity Hallucination.}
 \textbf{ENFS} \citep{cao-etal-2022-hallucinated} is the share of named entities in the summary, detected with DictaBERT-NER \citep{shmidman2023dictabert}, that do not appear among the source's entities; we negate it so that higher means more faithful.
