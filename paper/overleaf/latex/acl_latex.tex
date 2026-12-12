@@ -276,9 +276,10 @@ All classifiers fine-tune \texttt{dicta-il/neodictabert} \citep{BenDavid2025neod
 \textbf{MorphEvalHeb} & \textbf{0.992} & \textbf{0.995} & \textbf{0.995} & \textbf{0.969} \\
 Jev$^{\mathsection}$ & 0.963 & 0.988 & 0.942 & 0.893 \\
 \midrule
-\multicolumn{5}{@{}l}{\textit{Trained, LLM-judge, entity, and NLI}} \\
+\multicolumn{5}{@{}l}{\textit{Trained, LLM-judge, entity, NLI, generation}} \\
 Zero-shot judge$^{\ast}$ & 0.895 & 0.943 & 0.845 & 0.849 \\
 ENFS & 0.677 & 0.652 & 0.739 & 0.639 \\
+BARTScore & 0.670 & 0.551 & 0.762 & 0.622 \\
 FineSurE & 0.614 & 0.970 & 0.536 & 0.683 \\
 SummaC-ZS & 0.589 & 0.645 & 0.710 & 0.573 \\
 FactCG & 0.562 & 0.534 & 0.893 & 0.638 \\
@@ -286,6 +287,7 @@ HebNLI$^{\dagger}$ & 0.556 & 0.659 & 0.645 & 0.548 \\
 HEntailment$^{\dagger}$ & 0.546 & 0.553 & 0.779 & 0.580 \\
 \multicolumn{5}{@{}l}{\textit{Embedding similarity}} \\
 BERTScore (AlephBERT) & 0.491 & 0.547 & 0.678 & 0.551 \\
+BERTScore (NeoDictaBERT) & 0.470 & 0.579 & 0.573 & 0.507 \\
 BERTScore (heBERT) & 0.456 & 0.517 & 0.598 & 0.533 \\
 \multicolumn{5}{@{}l}{\textit{Surface overlap}} \\
 ROUGE-2 & 0.506 & 0.514 & 0.696 & 0.579 \\
@@ -309,7 +311,7 @@ Table~\ref{tab:main_results} reports AUC overall and per benchmark part, with ba
 
 
 
-MorphEvalHeb reaches an AUC of 0.992 (95\% CI 0.987--0.996) and $\tau_b$ of 0.689, equally strong on both parts (0.995 each). Surface-overlap and embedding metrics are near chance on Injected (AUC 0.50--0.55), since an injected morphological error leaves almost every token in place; several fall below 0.5 overall because faithful rewrites change more tokens than corruptions do. The strongest baseline is Jev$^{\mathsection}$ (AUC 0.963), an unpublished commercial model (Appendix~\ref{app:jev}), then zero-shot GPT-5.4-mini (0.895); the best non-LLM baseline is ENFS (0.677), mainly on Natural, where errors often add entities (Appendix~\ref{app:enfs}). Hebrew NLI models on our encoder stay near chance (AUC${\le}0.556$). Two baselines fail on opposite halves of the benchmark. The English checker FactCG reaches AUC 0.893 on Natural but 0.534 on Injected's Hebrew morphological errors; FineSurE, a per-sentence GPT-4o-mini judge, reaches 0.970 on Injected but 0.536 on Natural. It flags nearly every Natural summary, faithful or not (Appendix~\ref{app:baselines}).
+MorphEvalHeb reaches an AUC of 0.992 (95\% CI 0.987--0.996) and $\tau_b$ of 0.689, equally strong on both parts (0.995 each). Surface-overlap and embedding metrics are near chance on Injected (AUC 0.50--0.58), since an injected morphological error leaves almost every token in place; several fall below 0.5 overall because faithful rewrites change more tokens than corruptions do. The strongest baseline is Jev$^{\mathsection}$ (AUC 0.963), an unpublished commercial model (Appendix~\ref{app:jev}), then zero-shot GPT-5.4-mini (0.895); the best non-LLM baseline is ENFS (0.677), mainly on Natural, where errors often add entities (Appendix~\ref{app:enfs}). Hebrew NLI models on our encoder stay near chance (AUC${\le}0.556$). Two baselines fail on opposite halves of the benchmark. The English checker FactCG reaches AUC 0.893 on Natural but 0.534 on Injected's Hebrew morphological errors; FineSurE, a per-sentence GPT-4o-mini judge, reaches 0.970 on Injected but 0.536 on Natural. It flags nearly every Natural summary, faithful or not (Appendix~\ref{app:baselines}).
 
 \subsection{Binary Faithfulness Verification}
 \label{sec:res_binary}
@@ -410,6 +412,9 @@ Token F1 & 0.449\,{\scriptsize[0.43,0.47]} & 0.525 & -0.071 & 0.502 & 0.514 & 0.
 \multicolumn{8}{l}{\textit{Embedding similarity}} \\
 BERTScore (heBERT) & 0.456\,{\scriptsize[0.44,0.48]} & 0.533 & -0.061 & 0.517 & 0.513 & 0.598 & 0.599 \\
 BERTScore (AlephBERT) & 0.491\,{\scriptsize[0.47,0.52]} & 0.551 & -0.013 & 0.547 & 0.541 & 0.678 & 0.631 \\
+BERTScore (NeoDictaBERT) & 0.470\,{\scriptsize[0.45,0.49]} & 0.507 & -0.043 & 0.579 & 0.557 & 0.573 & 0.554 \\
+\multicolumn{8}{l}{\textit{Generation likelihood (English BART)}} \\
+BARTScore (bart-large-cnn) & 0.670\,{\scriptsize[0.65,0.69]} & 0.622 & 0.238 & 0.551 & 0.552 & 0.762 & 0.693 \\
 \multicolumn{8}{l}{\textit{Entity hallucination}} \\
 ENFS (entity overlap) & 0.677\,{\scriptsize[0.65,0.70]} & 0.639 & 0.265 & 0.652 & 0.605 & 0.739 & 0.745 \\
 \multicolumn{8}{l}{\textit{NLI}} \\
@@ -539,7 +544,7 @@ The binary verifier is trained only on a pair-level faithfulness label, with no 
 We evaluate \textbf{ROUGE-1}, \textbf{ROUGE-2}, and \textbf{ROUGE-L} \cite{lin2004rouge}, which measure unigram, bigram, and longest common subsequence overlap between the summary and the source document. We additionally compute \textbf{BLEU} \cite{papineni2002bleu}, \textbf{ChrF} \cite{popovic2015chrf}, and \textbf{Token F1} following the formulation of \citet{honovich2022true}. To quantify abstractiveness, we report the percentage of novel unigrams, bigrams, and trigrams not appearing in the source document \citep{aharoni-etal-2023-multilingual}.
 
 \paragraph{Semantic Similarity.}
-We evaluate \textbf{BERTScore} \cite{zhang2020bertscore}, which measures semantic similarity using contextual embeddings. To assess the effect of encoder choice, we report results using three Hebrew language models: \texttt{avichr/heBERT}, \texttt{onlplab/alephbert-base} \citep{seker-etal-2022-alephbert}, and \texttt{dicta-il/neodictabert} \citep{shmidman2023dictabert}.
+We evaluate \textbf{BERTScore} \cite{zhang2020bertscore}, which measures semantic similarity using contextual embeddings. To assess the effect of encoder choice, we report results using three Hebrew language models: \texttt{avichr/heBERT}, \texttt{onlplab/alephbert-base} \citep{seker-etal-2022-alephbert}, and \texttt{dicta-il/neodictabert} \citep{BenDavid2025neodictabert}. All three use F1 of the summary against the article from the last layer, without IDF weighting or rescaling, with inputs truncated to 500 tokens; because the \texttt{bert\_score} library cannot load NeoDictaBERT's custom architecture, we compute the same greedy-matching formula directly, and this implementation reproduces the library's heBERT scores to within $10^{-7}$.
 
 \paragraph{NLI-Based Factuality.}
 We implement \textbf{SummaC-ZS} \cite{DBLP:journals/corr/abs-2111-09525}, replacing the original English-only NLI backbone with the multilingual model \texttt{MoritzLaurer/mDeBERTa-v3-base-mnli-xnli} \cite{laurer-etal-2022-deberta}. Consistency scores are computed using sentence-level entailment aggregation as proposed by the original framework.
@@ -589,7 +594,7 @@ Score: <single digit 1--5>
 \textbf{mFACT-He} follows the mFACT recipe \citep{qiu2023detecting}: NeoDictaBERT, the same encoder as ours, fine-tuned only on the Hebrew translation of the mFACT training data. It therefore isolates the effect of our training data. MorphEvalHeb's binary verifier is trained on the training splits of both the Injected and Natural parts.
 
 \paragraph{Generation Probability Metrics.}
-We evaluate \textbf{BARTScore} \cite{yuan2021bartscore}, which measures the conditional likelihood of a summary given its source document under a pre-trained sequence-to-sequence model; we use \texttt{facebook/bart-large-cnn}, an English model, so BARTScore serves only as a reference point for Hebrew.
+We evaluate \textbf{BARTScore} \cite{yuan2021bartscore}, which measures the conditional likelihood of a summary given its source document under a pre-trained sequence-to-sequence model; we use \texttt{facebook/bart-large-cnn}, an English model, so BARTScore serves only as a reference point for Hebrew. The score is the mean log-probability per summary token, with the article truncated to 1,024 BART tokens; BART's byte-level tokenizer splits Hebrew into many tokens, so we also allow summaries up to 1,024 tokens rather than the usual 128, which would cut most Injected summaries before their errors. Its signal comes mostly from Natural (AUC 0.762 against 0.551 on Injected).
 
 \section{Representation Geometry of Error Families}
 \label{app:repr_geometry}

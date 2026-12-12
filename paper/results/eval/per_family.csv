@@ -279,3 +279,43 @@ FineSurE,sentence_negation,666,0.9654654654654654
 FineSurE,specificity_shift_errors,568,0.9278169014084507
 FineSurE,verb_gender_swap,334,0.9700598802395209
 FineSurE,verb_tense_swap,492,0.9247967479674797
+BERTScore (NeoDictaBERT),construct_state_confusion,838,0.6431980906921241
+BERTScore (NeoDictaBERT),directional_preposition_swap,45,0.6666666666666666
+BERTScore (NeoDictaBERT),entity_date_swap,345,0.37681159420289856
+BERTScore (NeoDictaBERT),entity_event_swap,322,0.5496894409937888
+BERTScore (NeoDictaBERT),entity_location_swap,415,0.5855421686746988
+BERTScore (NeoDictaBERT),entity_organization_swap,419,0.5775656324582339
+BERTScore (NeoDictaBERT),entity_person_swap,575,0.6591304347826087
+BERTScore (NeoDictaBERT),entity_title_swap,280,0.7178571428571429
+BERTScore (NeoDictaBERT),hebrew_root_pattern_confusion,786,0.6145038167938931
+BERTScore (NeoDictaBERT),homographic_gender_errors,28,0.5
+BERTScore (NeoDictaBERT),idiom_collocation_corruption,415,0.6506024096385542
+BERTScore (NeoDictaBERT),measure_unit_swap,363,0.4820936639118457
+BERTScore (NeoDictaBERT),morphological_connective_confusion,303,0.7293729372937293
+BERTScore (NeoDictaBERT),noun_gender_swap,300,0.5733333333333334
+BERTScore (NeoDictaBERT),number_swap,683,0.45095168374816985
+BERTScore (NeoDictaBERT),pronoun_reference_errors,711,0.6019690576652602
+BERTScore (NeoDictaBERT),sentence_negation,666,0.545045045045045
+BERTScore (NeoDictaBERT),specificity_shift_errors,568,0.6408450704225352
+BERTScore (NeoDictaBERT),verb_gender_swap,334,0.6437125748502994
+BERTScore (NeoDictaBERT),verb_tense_swap,492,0.6117886178861789
+BARTScore,construct_state_confusion,838,0.48568019093078757
+BARTScore,directional_preposition_swap,45,0.5777777777777777
+BARTScore,entity_date_swap,345,0.2898550724637681
+BARTScore,entity_event_swap,322,0.5124223602484472
+BARTScore,entity_location_swap,415,0.5108433734939759
+BARTScore,entity_organization_swap,419,0.5346062052505967
+BARTScore,entity_person_swap,575,0.5147826086956522
+BARTScore,entity_title_swap,280,0.48928571428571427
+BARTScore,hebrew_root_pattern_confusion,786,0.4580152671755725
+BARTScore,homographic_gender_errors,28,0.75
+BARTScore,idiom_collocation_corruption,415,0.5084337349397591
+BARTScore,measure_unit_swap,363,0.371900826446281
+BARTScore,morphological_connective_confusion,303,0.49504950495049505
+BARTScore,noun_gender_swap,300,0.4866666666666667
+BARTScore,number_swap,683,0.4333821376281113
+BARTScore,pronoun_reference_errors,711,0.4289732770745429
+BARTScore,sentence_negation,666,0.43093093093093093
+BARTScore,specificity_shift_errors,568,0.45598591549295775
+BARTScore,verb_gender_swap,334,0.4431137724550898
+BARTScore,verb_tense_swap,492,0.4410569105691057
