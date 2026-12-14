@@ -1,0 +1,220 @@
+[
+ {
+  "finding_id": "147",
+  "skip": true,
+  "reason": "Anaphora/location nuance (stand vs branch) needs restructuring"
+ },
+ {
+  "finding_id": "148",
+  "old": "אופיר גולדפרב",
+  "new": "קמיקו",
+  "family": "entity_organization_swap",
+  "note": "Business attributed to the person instead of his company Kamiko"
+ },
+ {
+  "finding_id": "149",
+  "old": "מחיר לסועד:",
+  "new": "המשביר לצרכן - מחיר לסועד:",
+  "family": "other",
+  "note": "List entry dropped its subject (HaMashbir LaTzarchan)"
+ },
+ {
+  "finding_id": "150",
+  "skip": true,
+  "reason": "Invented prescriptive solutions list; no source counterpart"
+ },
+ {
+  "finding_id": "156",
+  "skip": true,
+  "reason": "Whole-claim trend reversal with unsupported exception clause"
+ },
+ {
+  "finding_id": "157",
+  "skip": true,
+  "reason": "Invented causal explanation; needs rewrite"
+ },
+ {
+  "finding_id": "161",
+  "skip": true,
+  "reason": "Speaker generalization (union chair -> residents); needs rewrite"
+ },
+ {
+  "finding_id": "163",
+  "skip": true,
+  "reason": "Festival name not confirmed by excerpt"
+ },
+ {
+  "finding_id": "165",
+  "old": "וטפיוקה",
+  "new": "וקמח טפיוקה",
+  "family": "construct_state_confusion",
+  "note": "Construct head dropped: tapioca flour, not tapioca"
+ },
+ {
+  "finding_id": "166",
+  "old": "עגבניות שרי",
+  "new": "ויניגרט עגבניות",
+  "family": "construct_state_confusion",
+  "note": "Served with tomato vinaigrette, not raw cherry tomatoes"
+ },
+ {
+  "finding_id": "168",
+  "skip": true,
+  "reason": "Summary-level overgeneralization"
+ },
+ {
+  "finding_id": "169",
+  "old": "נדיבות",
+  "new": "התנדבות",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "Root n-d-b: source says volunteering, not generosity"
+ },
+ {
+  "finding_id": "170",
+  "skip": true,
+  "reason": "Correct date not derivable from excerpt"
+ },
+ {
+  "finding_id": "172",
+  "old": "חלק מהמנות מתומחרות",
+  "new": "אחת המנות מתומחרת",
+  "family": "specificity_shift_errors",
+  "note": "Only one dish (the shrimp) was criticized as overpriced"
+ },
+ {
+  "finding_id": "175",
+  "skip": true,
+  "reason": "Swapping both couples needs >3 word changes"
+ },
+ {
+  "finding_id": "176",
+  "skip": true,
+  "reason": "Recommendation reversal; needs rewrite"
+ },
+ {
+  "finding_id": "177",
+  "skip": true,
+  "reason": "Stance exaggeration; needs rewrite"
+ },
+ {
+  "finding_id": "178",
+  "skip": true,
+  "reason": "Hypothesis stated as fact; needs hedging rewrite"
+ },
+ {
+  "finding_id": "179",
+  "old": "מעל 200",
+  "new": "140",
+  "family": "number_swap",
+  "note": "140 of ~200 registered, not over 200"
+ },
+ {
+  "finding_id": "180",
+  "old": "שלהם",
+  "new": "של הח\"כים",
+  "family": "pronoun_reference_errors",
+  "note": "Improved capability belongs to the MKs, not the advisers"
+ },
+ {
+  "finding_id": "184",
+  "skip": true,
+  "reason": "Generalization over all patisseries"
+ },
+ {
+  "finding_id": "195",
+  "old": "ביופי",
+  "new": "בנראות",
+  "family": "other",
+  "note": "Source speaks of her appearance/look, not beauty"
+ },
+ {
+  "finding_id": "198",
+  "skip": true,
+  "reason": "Quote attributed to wrong person; fix requires replacing a multi-word name/title"
+ },
+ {
+  "finding_id": "201",
+  "skip": true,
+  "reason": "Conclusion attribution needs rewrite"
+ },
+ {
+  "finding_id": "204",
+  "skip": true,
+  "reason": "Entity role misclassification; needs rewrite"
+ },
+ {
+  "finding_id": "208",
+  "skip": true,
+  "reason": "Wrong list membership; needs restructuring"
+ },
+ {
+  "finding_id": "211",
+  "old": "ננטשה",
+  "new": "הגיעה",
+  "family": "entity_event_swap",
+  "note": "Zohar arrived after being run over; no abandonment stated"
+ },
+ {
+  "finding_id": "212",
+  "skip": true,
+  "reason": "Entity split across two list entries; needs merging"
+ },
+ {
+  "finding_id": "214",
+  "old": "הרכוש היהודי",
+  "new": "הרכוש לניצולי השואה",
+  "family": "specificity_shift_errors",
+  "note": "Restitution is to Holocaust survivors (Jews and non-Jews)"
+ },
+ {
+  "finding_id": "215",
+  "old": "שהוחרם על",
+  "new": "שהוחרם מיהודים על",
+  "family": "specificity_shift_errors",
+  "note": "Dropped 'from Jews' qualifier on confiscated property"
+ },
+ {
+  "finding_id": "216",
+  "skip": true,
+  "reason": "Entity framing issue; no clear local fix"
+ },
+ {
+  "finding_id": "219",
+  "old": "מתארגנים",
+  "new": "מאורגנים",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "Binyan swap: landowners are organized by lawyers (pual), not self-organizing (hitpael)"
+ },
+ {
+  "finding_id": "221",
+  "skip": true,
+  "reason": "Attribute transferred to different group; needs rewrite"
+ },
+ {
+  "finding_id": "222",
+  "skip": true,
+  "reason": "Agent change across clause; needs rewrite"
+ },
+ {
+  "finding_id": "225",
+  "skip": true,
+  "reason": "Omitted coordinated element; sentence otherwise faithful"
+ },
+ {
+  "finding_id": "227",
+  "old": "העוגה מוקפאת",
+  "new": "הקרם מוקפא",
+  "family": "other",
+  "note": "Freezing applies to the coffee cream, not the whole cake"
+ },
+ {
+  "finding_id": "229",
+  "skip": true,
+  "reason": "Result inversion needs rewrite"
+ },
+ {
+  "finding_id": "236",
+  "skip": true,
+  "reason": "Conditional feature stated as general; needs rewrite"
+ }
+]

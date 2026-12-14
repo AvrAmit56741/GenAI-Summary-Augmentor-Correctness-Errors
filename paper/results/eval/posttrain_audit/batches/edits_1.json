@@ -1,0 +1,220 @@
+[
+ {
+  "finding_id": "31",
+  "skip": true,
+  "reason": "Film is about the one-child policy; fixing the topic needs rewriting, not a local edit"
+ },
+ {
+  "finding_id": "37",
+  "skip": true,
+  "reason": "Katz is falsely described as tied to the deals (Ben Ari was the advisor); needs a whole-claim rewrite"
+ },
+ {
+  "finding_id": "39",
+  "old": "כחלק מהמשימה",
+  "new": "בעקבות המשימה",
+  "family": "other",
+  "note": "Lectures come after completing the mission, not as part of it"
+ },
+ {
+  "finding_id": "41",
+  "skip": true,
+  "reason": "The hotels chief responded to the data, not asserted it; relation reversal needs rewriting"
+ },
+ {
+  "finding_id": "43",
+  "skip": true,
+  "reason": "Group-level opposition attributed to Smotrich; summary-level generalization"
+ },
+ {
+  "finding_id": "45",
+  "old": "מהפריפריה",
+  "new": "לפריפריה",
+  "family": "directional_preposition_swap",
+  "note": "Mentors are recruited for the periphery, not from it"
+ },
+ {
+  "finding_id": "48",
+  "skip": true,
+  "reason": "Fear of being censored vs fear of revealing; needs rewriting"
+ },
+ {
+  "finding_id": "52",
+  "skip": true,
+  "reason": "Turning state's witness was Nabil B., not Taghi; needs restructuring"
+ },
+ {
+  "finding_id": "53",
+  "skip": true,
+  "reason": "'Moroccan-Dutch rule' is invented content with no source counterpart"
+ },
+ {
+  "finding_id": "54",
+  "old": "נחשף",
+  "new": "התחשף",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "Passive nif'al 'was exposed' vs he exposed himself"
+ },
+ {
+  "finding_id": "58",
+  "skip": true,
+  "reason": "Barak agreed to stay; stance reversal needs rewriting"
+ },
+ {
+  "finding_id": "66",
+  "skip": true,
+  "reason": "Guaranteed results is a whole-claim reversal of a conditional refund"
+ },
+ {
+  "finding_id": "67",
+  "skip": true,
+  "reason": "Price belongs to decorative stones; invented attribution"
+ },
+ {
+  "finding_id": "68",
+  "old": "שתי דירות",
+  "new": "יחידת דיור",
+  "family": "number_swap",
+  "note": "Standard is 0.5 per unit, not 0.5 per two apartments"
+ },
+ {
+  "finding_id": "69",
+  "skip": true,
+  "reason": "Source excerpt does not name the correct layer component"
+ },
+ {
+  "finding_id": "73",
+  "old": "המו\"ל",
+  "new": "העורך",
+  "family": "entity_title_swap",
+  "note": "Pesach is an editor/translator/critic, not a publisher"
+ },
+ {
+  "finding_id": "78",
+  "skip": true,
+  "reason": "Outlander wrongly listed; removal needs list restructuring"
+ },
+ {
+  "finding_id": "81",
+  "skip": true,
+  "reason": "'Works flawlessly' is invented content contradicting the source"
+ },
+ {
+  "finding_id": "82",
+  "skip": true,
+  "reason": "Unclear which element is wrong; excerpt does not give the correct form"
+ },
+ {
+  "finding_id": "91",
+  "old": "והבנק המרכזי",
+  "new": "והפד האמריקאי",
+  "family": "entity_organization_swap",
+  "note": "Rate cut to 0% was by the US Fed, not a generic/Israeli central bank"
+ },
+ {
+  "finding_id": "93",
+  "old": "דווח",
+  "new": "נטען",
+  "family": "specificity_shift_errors",
+  "note": "Relapse was a claim by others, not a report"
+ },
+ {
+  "finding_id": "94",
+  "skip": true,
+  "reason": "Past quote turned into present optimism; whole-claim rewrite"
+ },
+ {
+  "finding_id": "95",
+  "old": "גברים \"רגילים\"",
+  "new": "גברים",
+  "family": "specificity_shift_errors",
+  "note": "Inserted qualifier 'regular' not in source"
+ },
+ {
+  "finding_id": "96",
+  "old": "מערביות רגילים",
+  "new": "מערביות",
+  "family": "specificity_shift_errors",
+  "note": "Inserted qualifier 'regular' not in source"
+ },
+ {
+  "finding_id": "100",
+  "skip": true,
+  "reason": "Statement came from the info center report, not the CEO; needs >3 words"
+ },
+ {
+  "finding_id": "103",
+  "skip": true,
+  "reason": "Strike vs accompanying Teva protest; needs restructuring"
+ },
+ {
+  "finding_id": "105",
+  "skip": true,
+  "reason": "Games wrongly included in list; needs restructuring"
+ },
+ {
+  "finding_id": "107",
+  "skip": true,
+  "reason": "Thanking vs acceding to request; needs rewriting"
+ },
+ {
+  "finding_id": "108",
+  "skip": true,
+  "reason": "Thanking for the request vs acceding to it; needs rewriting"
+ },
+ {
+  "finding_id": "109",
+  "old": "יוקדשו",
+  "new": "הוקדשו",
+  "family": "verb_tense_swap",
+  "note": "Source states proceeds were dedicated (past)"
+ },
+ {
+  "finding_id": "119",
+  "old": "47%",
+  "new": "42%",
+  "family": "number_swap",
+  "note": "42% agreed he was censored; 47% did not know him"
+ },
+ {
+  "finding_id": "126",
+  "skip": true,
+  "reason": "Two restaurants conflated; needs rewriting"
+ },
+ {
+  "finding_id": "127",
+  "skip": true,
+  "reason": "Fact presented as hope; needs rewriting"
+ },
+ {
+  "finding_id": "130",
+  "skip": true,
+  "reason": "Single restaurant's kids-meal offer generalized; summary-level generalization"
+ },
+ {
+  "finding_id": "131",
+  "old": "הממשלה שואפת",
+  "new": "המעסיקים שואפים",
+  "family": "entity_organization_swap",
+  "note": "Gradual raise to 5,000 is the chambers of commerce (employers) position"
+ },
+ {
+  "finding_id": "132",
+  "old": "הממשלה וההסתדרות",
+  "new": "ההסתדרות והמעסיקים",
+  "family": "entity_organization_swap",
+  "note": "Private-sector agreement was between Histadrut and business organizations"
+ },
+ {
+  "finding_id": "138",
+  "old": "חתולה",
+  "new": "גורה",
+  "family": "other",
+  "note": "Sabrina is a puppy, not a cat"
+ },
+ {
+  "finding_id": "143",
+  "skip": true,
+  "reason": "Reciprocal conflict vs one-sided rift; needs rewriting"
+ }
+]

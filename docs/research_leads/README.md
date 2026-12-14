@@ -1281,5 +1281,6 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Representation geometry pilot | `representation_geometry_pilot/` | §1.5 — error-family directions in activation space |
 | Activation steering pilot | `activation_steering_pilot/` | §2.1 — causal steerability of the gender-error direction |
 | Jev judge pilot | `jev_judge_pilot/` | §Part 3 — evaluation-metrics strand, not causal/repair |
+| Post-training audit | `posttrain_audit/` (data in `paper/results/eval/posttrain_audit/`) | Does instruction tuning, reasoning training or 8/4-bit quantization create the errors? Minimal-pair margins on 90 real errors, Qwen3/DictaLM-3.0 1.7B (no effect; errors already in base models) |
 | Current-model check | `current_model_check/` | §Part 3 — confirms the error pattern still holds on newer models |
 | Parsed papers | `../parsed_papers/{pdf,docling}/` | §Part 4 — 68 full papers read and summarized |

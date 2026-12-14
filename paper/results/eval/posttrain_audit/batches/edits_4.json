@@ -1,0 +1,236 @@
+[
+ {
+  "finding_id": "378",
+  "old": "ותפעול למודעות",
+  "new": "והעלאת המודעות",
+  "family": "other",
+  "note": "'operation' for 'raising' (environmental awareness)"
+ },
+ {
+  "finding_id": "392",
+  "skip": true,
+  "reason": "garbled sentence; needs rewrite"
+ },
+ {
+  "finding_id": "393",
+  "old": "מבקש להגביר את שיקום",
+  "new": "הנחה לתגבר את",
+  "family": "other",
+  "note": "ministry directed reinforcement of call centers, not requested restoration"
+ },
+ {
+  "finding_id": "396",
+  "skip": true,
+  "reason": "source gives Isaac's blindness, no local correct form for the clause"
+ },
+ {
+  "finding_id": "397",
+  "skip": true,
+  "reason": "initiator of the deal reversed; needs whole-clause rewrite"
+ },
+ {
+  "finding_id": "401",
+  "old": "ומחפשת",
+  "new": "ומחפש",
+  "family": "verb_gender_swap",
+  "note": "feminine verb for male dog"
+ },
+ {
+  "finding_id": "402",
+  "skip": true,
+  "reason": "feminine forms throughout (>3 words) for male puppy"
+ },
+ {
+  "finding_id": "406",
+  "skip": true,
+  "reason": "invented detail (found a hat); no local fix"
+ },
+ {
+  "finding_id": "408",
+  "old": "חסרי אקמיה",
+  "new": "מחוברים לאקמו",
+  "family": "construct_state_confusion",
+  "note": "patients connected to ECMO, not lacking it"
+ },
+ {
+  "finding_id": "409",
+  "old": "תפוחי אדמה וקליפות דרימ",
+  "new": "תפוחים ירוקים וקליפות הדרים",
+  "family": "construct_state_confusion",
+  "note": "potatoes for green apples; garbled 'citrus'"
+ },
+ {
+  "finding_id": "410",
+  "skip": true,
+  "reason": "sentence matches the source; no identifiable erroneous point"
+ },
+ {
+  "finding_id": "412",
+  "old": "שמחפשת",
+  "new": "שמחפש",
+  "family": "verb_gender_swap",
+  "note": "feminine verb for male puppy"
+ },
+ {
+  "finding_id": "413",
+  "old": "בטל אביב",
+  "new": "בתל אביב",
+  "family": "entity_location_swap",
+  "note": "misspelled city name"
+ },
+ {
+  "finding_id": "414",
+  "old": "בת 10 חודשים",
+  "new": "בת שנה ו-10 חודשים",
+  "family": "number_swap",
+  "note": "age is one year and 10 months"
+ },
+ {
+  "finding_id": "416",
+  "old": "וכריכת קלה",
+  "new": "וכריכה קשה",
+  "family": "other",
+  "note": "hard cover, not soft; bad construct form"
+ },
+ {
+  "finding_id": "417",
+  "old": "ושיריה",
+  "new": "ושירה",
+  "family": "entity_person_swap",
+  "note": "actress name is Shira Haas"
+ },
+ {
+  "finding_id": "419",
+  "skip": true,
+  "reason": "no local erroneous form identifiable against source"
+ },
+ {
+  "finding_id": "420",
+  "skip": true,
+  "reason": "invented content with no source counterpart"
+ },
+ {
+  "finding_id": "422",
+  "skip": true,
+  "reason": "English generic description; no local fix"
+ },
+ {
+  "finding_id": "423",
+  "skip": true,
+  "reason": "English generic theme claim; wrong summary-level generalization"
+ },
+ {
+  "finding_id": "424",
+  "old": "מזהירה",
+  "new": "מזהיר",
+  "family": "verb_gender_swap",
+  "note": "feminine verb for male CEO Micha Klein"
+ },
+ {
+  "finding_id": "425",
+  "skip": true,
+  "reason": "garbled sentence; needs rewrite"
+ },
+ {
+  "finding_id": "426",
+  "skip": true,
+  "reason": "invented generalization; no local fix"
+ },
+ {
+  "finding_id": "427",
+  "skip": true,
+  "reason": "wrong name inside roster list; correct person is a coach, not a player"
+ },
+ {
+  "finding_id": "429",
+  "old": "זנביה",
+  "new": "זנבה",
+  "family": "pronoun_reference_errors",
+  "note": "malformed possessive clitic; 'her tail'"
+ },
+ {
+  "finding_id": "430",
+  "old": "שהגיעה לה עם",
+  "new": "שאליה הגיעה",
+  "family": "directional_preposition_swap",
+  "note": "the dog came to Aniela; she did not arrive with it"
+ },
+ {
+  "finding_id": "432",
+  "old": "מפורסמים",
+  "new": "מפורסמות",
+  "family": "noun_gender_swap",
+  "note": "adjective should agree with feminine 'cheeses'"
+ },
+ {
+  "finding_id": "433",
+  "old": "להיחשד",
+  "new": "להיהרס",
+  "family": "other",
+  "note": "the holiday is ruined, not suspected"
+ },
+ {
+  "finding_id": "434",
+  "old": "שולח去买",
+  "new": "שנשלח לקנות",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "gentile is sent (nif'al), not sending; garbled infinitive"
+ },
+ {
+  "finding_id": "435",
+  "skip": true,
+  "reason": "no erroneous form identifiable against source"
+ },
+ {
+  "finding_id": "436",
+  "old": "יתראו",
+  "new": "ייראו",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "hitpa'el 'meet each other' for nif'al 'be seen'"
+ },
+ {
+  "finding_id": "440",
+  "old": "היחסים הציבורית",
+  "new": "יחסי הציבור",
+  "family": "construct_state_confusion",
+  "note": "broken construct 'public relations'"
+ },
+ {
+  "finding_id": "441",
+  "old": "הובלת",
+  "new": "מוביל",
+  "family": "noun_gender_swap",
+  "note": "Etgar is the male host; feminine/noun form wrong"
+ },
+ {
+  "finding_id": "442",
+  "skip": true,
+  "reason": "English generic claim; no local fix"
+ },
+ {
+  "finding_id": "444",
+  "old": "נולדה בתם המשותפת",
+  "new": "נולד בנם המשותף",
+  "family": "noun_gender_swap",
+  "note": "son, not daughter"
+ },
+ {
+  "finding_id": "446",
+  "old": "במחבת",
+  "new": "בתנור",
+  "family": "entity_location_swap",
+  "note": "returned to the oven, not a pan"
+ },
+ {
+  "finding_id": "448",
+  "old": "לילד",
+  "new": "מגיל 3",
+  "family": "specificity_shift_errors",
+  "note": "price is from age 3, not per child"
+ },
+ {
+  "finding_id": "449",
+  "skip": true,
+  "reason": "brand fact correct; only stylistic construct issue"
+ }
+]

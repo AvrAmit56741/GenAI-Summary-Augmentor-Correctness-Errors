@@ -1,0 +1,234 @@
+[
+ {
+  "finding_id": "239",
+  "skip": true,
+  "reason": "ingredient-list omission/insertion; summary-level, no local fix"
+ },
+ {
+  "finding_id": "245",
+  "old": "שרת התקשורת אף הצהיר",
+  "new": "השרה רגב אף הצהירה",
+  "family": "entity_person_swap",
+  "note": "Quote was by Minister Regev, not the communications minister"
+ },
+ {
+  "finding_id": "249",
+  "old": "שיוזם",
+  "new": "שיזם",
+  "family": "verb_tense_swap",
+  "note": "Kahlon initiated it in the past"
+ },
+ {
+  "finding_id": "250",
+  "old": "יפן פרסמה",
+  "new": "דרום קוריאה פרסמה",
+  "family": "entity_location_swap",
+  "note": "Income/corporate tax relief was South Korea's, not Japan's"
+ },
+ {
+  "finding_id": "251",
+  "skip": true,
+  "reason": "dropped condition (businesses at risk of bankruptcy) needs >3 words"
+ },
+ {
+  "finding_id": "253",
+  "old": "עולמית",
+  "new": "מערבית",
+  "family": "specificity_shift_errors",
+  "note": "Review covered Western countries only, not a global trend"
+ },
+ {
+  "finding_id": "258",
+  "skip": true,
+  "reason": "Joker 2019 does not feature Heath Ledger; requires rewrite"
+ },
+ {
+  "finding_id": "259",
+  "skip": true,
+  "reason": "source excerpt does not settle Vigodman's title; imperative content otherwise conveyed"
+ },
+ {
+  "finding_id": "260",
+  "old": "ואנשי ההסתדרות",
+  "new": "ויו\"ר ההסתדרות",
+  "family": "entity_title_swap",
+  "note": "Meeting is with the chairman (Yoav Simchi) of the National Histadrut, not its people"
+ },
+ {
+  "finding_id": "262",
+  "skip": true,
+  "reason": "invented claim about stone-throwing skill; rewrite needed"
+ },
+ {
+  "finding_id": "263",
+  "skip": true,
+  "reason": "invented olive-oil content with no source counterpart"
+ },
+ {
+  "finding_id": "268",
+  "skip": true,
+  "reason": "record holder confusion (Asquith vs De Pecol) requires rewriting the clause"
+ },
+ {
+  "finding_id": "269",
+  "old": "ומתנגדת על ידי",
+  "new": "ומרתיחה את",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "Popularity infuriates the hotels association (active), not 'is opposed by'"
+ },
+ {
+  "finding_id": "280",
+  "old": "נרצח אחיו, עורך דינו,",
+  "new": "נרצחו אחיו ועורך דינו,",
+  "family": "morphological_connective_confusion",
+  "note": "Brother and lawyer are two victims, not an apposition"
+ },
+ {
+  "finding_id": "281",
+  "old": "מעריך את שיתוף",
+  "new": "חשוד בשיתוף",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "It is the authorities who estimate; Taghi is suspected of cooperating"
+ },
+ {
+  "finding_id": "283",
+  "old": "לחרימה",
+  "new": "להחרמתה",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "She boycotted the ceremony; restore agent via possessive verbal noun"
+ },
+ {
+  "finding_id": "285",
+  "old": "מקמח מצה, ביצים",
+  "new": "מקמח מצה, נתחי עוף, ביצים",
+  "family": "other",
+  "note": "Omitted chicken pieces from the dumplings"
+ },
+ {
+  "finding_id": "287",
+  "old": "שהחלו בהן",
+  "new": "שהחל בהן",
+  "family": "other",
+  "note": "Baretz himself started the tasks (singular), not unspecified others"
+ },
+ {
+  "finding_id": "289",
+  "skip": true,
+  "reason": "invented book-sales booth; source describes meetings with authors"
+ },
+ {
+  "finding_id": "293",
+  "skip": true,
+  "reason": "agent reversal (Gantz demanded, Edelstein mocked) needs rewrite"
+ },
+ {
+  "finding_id": "303",
+  "old": "קודמות של",
+  "new": "קודמיו של",
+  "family": "construct_state_confusion",
+  "note": "Hope that Trump won't follow his predecessors' ways, not Trump's own earlier ways"
+ },
+ {
+  "finding_id": "305",
+  "skip": true,
+  "reason": "venue name 'Havat Shalem' garbled into a phrase; fix needs >3 words"
+ },
+ {
+  "finding_id": "306",
+  "skip": true,
+  "reason": "invented adaptation plan details"
+ },
+ {
+  "finding_id": "311",
+  "skip": true,
+  "reason": "fragmentary invented characterization; no local fix"
+ },
+ {
+  "finding_id": "314",
+  "old": "הסביר את הצדדים",
+  "new": "הסביר לצדדים",
+  "family": "directional_preposition_swap",
+  "note": "Poland explained to the parties (indirect object), not explained the parties"
+ },
+ {
+  "finding_id": "321",
+  "old": "ליד וחמזה",
+  "new": "וליד וחמזה",
+  "family": "morphological_connective_confusion",
+  "note": "Name is Walid; initial vav was misparsed as conjunction"
+ },
+ {
+  "finding_id": "323",
+  "skip": true,
+  "reason": "'first post' invented; source has no such claim"
+ },
+ {
+  "finding_id": "333",
+  "old": "קיבל את מלך",
+  "new": "התקבל אצל המלך",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "Trump was received (nif'al/hitpa'el), he did not receive the king"
+ },
+ {
+  "finding_id": "338",
+  "skip": true,
+  "reason": "who promised to publish whose manuscript needs rewrite"
+ },
+ {
+  "finding_id": "344",
+  "skip": true,
+  "reason": "infiltrator in antisemitic group rendered as Jewish antisemitic group; rewrite"
+ },
+ {
+  "finding_id": "345",
+  "old": "והבנייה המתפוררת",
+  "new": "והבניינים המתפוררים",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "Concrete crumbling buildings, not abstract 'construction'"
+ },
+ {
+  "finding_id": "349",
+  "skip": true,
+  "reason": "hypothetical comparison turned into fact; needs rewrite"
+ },
+ {
+  "finding_id": "352",
+  "old": "והתווכח עם",
+  "new": "וצעק לעבר",
+  "family": "other",
+  "note": "He shouted at the figure to stop, not argued with them"
+ },
+ {
+  "finding_id": "353",
+  "old": "להכנת קציצות",
+  "new": "להכנת מנות צמחוניות וקציצות",
+  "family": "other",
+  "note": "Omitted that veggie dishes are grilled on the same equipment as meat"
+ },
+ {
+  "finding_id": "368",
+  "skip": true,
+  "reason": "source does not show the recipient is wrong (narrator identity unclear)"
+ },
+ {
+  "finding_id": "372",
+  "old": "בן חודש",
+  "new": "בן חודשיים",
+  "family": "number_swap",
+  "note": "Cheese is two months old, not one"
+ },
+ {
+  "finding_id": "373",
+  "old": "מנוסה,",
+  "new": "לבעלים מנוסים,",
+  "family": "other",
+  "note": "'Experienced' describes suitable owners, not the dog"
+ },
+ {
+  "finding_id": "376",
+  "old": "להיעשות",
+  "new": "להפעיל",
+  "family": "hebrew_root_pattern_confusion",
+  "note": "Israel is the formal sovereign failing to exercise authority"
+ }
+]
