@@ -1,7 +1,8 @@
 # Post-training audit: does instruction tuning, reasoning training or quantization create Hebrew summary errors?
 
-**Status:** done (pilot and full run), 2026-12-14. Not yet in the paper. All corrections are machine-written and
-**still await a native-speaker check** (`corrections_for_review.csv`), so every number below is provisional.
+**Status:** done (pilot, full run, and independent verification of every correction), 2026-12-14. Not yet in the
+paper. Corrections were written by LLM helpers and then **independently re-checked by a second LLM reviewer** (see
+§5a); a native-speaker spot check is still advisable before publication.
 
 **Code, data and raw results:** `paper/results/eval/posttrain_audit/` (all paths below are relative to it).
 
@@ -161,56 +162,76 @@ python3 merge_edits.py
 python3 analyze_audit.py
 ```
 
-## 6. Results (n = 90, uncertain items excluded)
+## 5a. Independent verification of the corrections
+
+Three fresh reviewers (not the writers) judged all 94 corrections against the source excerpt: does the edit fix the
+error, is it grammatical, does it change nothing else, and is the edited span really the error?
+Verdicts are in `verify/verdicts_{1,2,3}.json` (applied by `apply_verification.py`); I then reviewed every flagged
+item and agreed with all of them.
+
+| Verdict | Items | Action |
+|---|---|---|
+| OK | 81 | kept |
+| FIX | 7 (231, 253, 283, 331, 358, 373, 378) | correction reworded, re-scored on all 8 versions |
+| REJECT | 6 (99, 109, 214, 244, 254, 432) | excluded: original sentence was not actually wrong, or the correction was |
+
+Five of the six rejections were in the pilot corrections or the error labels themselves (e.g. #99 `הצהיר`/`אמר`
+is not a factual error; #432's "source excerpt" is an annotator note). The 4 items the writers had flagged as
+uncertain (45, 333, 376, 441) were all judged OK, but the main analysis still excludes them.
+
+- **Main set ("verified"):** 84 items = 94 − 6 rejected − 4 writer-flagged.
+- **Sensitivity set ("all_ok"):** 88 items = 94 − 6 rejected. `AUDIT_SET=all_ok python3 analyze_audit.py`.
+
+The pre-verification run (90 items) is kept in `verify/scores_prefix.jsonl`; conclusions are the same except that the
+Hebrew-pretraining effect became stronger (below).
+
+## 6. Results (verified set, n = 84)
 
 **Share of items where each checkpoint prefers the correct form** (`plain` context):
 
 | Checkpoint | Prefers correct | Same, per-token margin | Median margin |
 |---|---|---|---|
-| Qwen3-1.7B Base | 53/90 | 55 | +2.53 |
-| Qwen3-1.7B (chat) | 47/90 | 50 | +1.13 |
-| DictaLM-3.0-1.7B Base | 61/90 | 63 | +3.61 |
-| DictaLM-3.0-1.7B Instruct | 61/90 | 62 | +3.15 |
-| DictaLM-3.0-1.7B Thinking | 58/90 | 63 | +3.58 |
-| Instruct, MLX bf16 | 59/90 | 61 | +3.08 |
-| Instruct, MLX 8-bit | 60/90 | 64 | +2.89 |
-| Instruct, MLX 4-bit | 61/90 | 63 | +3.86 |
+| Qwen3-1.7B Base | 49/84 | 51 | +2.08 |
+| Qwen3-1.7B (chat) | 46/84 | 49 | +1.87 |
+| DictaLM-3.0-1.7B Base | 58/84 | 61 | +3.80 |
+| DictaLM-3.0-1.7B Instruct | 58/84 | 59 | +3.15 |
+| DictaLM-3.0-1.7B Thinking | 55/84 | 60 | +3.93 |
+| Instruct, MLX bf16 | 56/84 | 58 | +3.20 |
+| Instruct, MLX 8-bit | 57/84 | 61 | +2.89 |
+| Instruct, MLX 4-bit | 58/84 | 59 | +3.76 |
 
-**Effect of each stage** (paired over 90 items, `plain` context):
+**Effect of each stage** (paired over 84 items, `plain` context; Holm over the 6 stage tests):
 
-| Stage | Worse on | Sign test p | Median Δ | Mean \|Δ\| | Equal-length subset worse on | Flips correct→wrong / wrong→correct |
-|---|---|---|---|---|---|---|
-| Hebrew continued pretraining (Qwen base → Dicta base) | 36/90 | 0.073 | +1.34 | 4.20 | 9/27 (p = 0.12) | 6 / **14** |
-| Qwen post-training (base → chat) | 48/90 | 0.60 | −0.77 | 3.72 | 14/27 (p = 1.0) | 9 / 3 |
-| Dicta instruction tuning (base → instruct) | 50/90 | 0.34 | −0.20 | 1.26 | 17/27 (p = 0.25) | 2 / 2 |
-| Dicta reasoning training (instruct → thinking) | 40/90 | 0.34 | +0.09 | 0.87 | 13/27 (p = 1.0) | 4 / 1 |
-| 8-bit quantization (MLX bf16 → 8-bit) | 48/90 | 0.60 | −0.03 | 0.30 | 14/27 (p = 1.0) | 0 / 1 |
-| 4-bit quantization (MLX bf16 → 4-bit) | 47/90 | 0.75 | −0.26 | 2.01 | 16/27 (p = 0.44) | 0 / 2 |
+| Stage | Worse on | Sign test p | Holm p | Median Δ | Mean \|Δ\| | Equal-length subset worse on | Flips wrong→correct / correct→wrong |
+|---|---|---|---|---|---|---|---|
+| Hebrew continued pretraining (Qwen base → Dicta base) | 31/84 | **0.021** | 0.13 | +1.78 | 4.23 | 6/21 (p = 0.08) | **14 / 5** |
+| Qwen post-training (base → chat) | 45/84 | 0.59 | 1 | −0.78 | 3.79 | 11/21 | 4 / 7 |
+| Dicta instruction tuning (base → instruct) | 47/84 | 0.33 | 1 | −0.23 | 1.23 | 13/21 | 2 / 2 |
+| Dicta reasoning training (instruct → thinking) | 38/84 | 0.45 | 1 | +0.07 | 0.92 | 10/21 | 1 / 4 |
+| 8-bit quantization (MLX bf16 → 8-bit) | 48/84 | 0.23 | 1 | −0.05 | 0.28 | 11/21 | 1 / 0 |
+| 4-bit quantization (MLX bf16 → 4-bit) | 42/84 | 1.00 | 1 | 0.00 | 2.03 | 13/21 | 2 / 0 |
 
-The `chat` context gives the same picture:
-- **DictaLM Instruct:** 61/90 correct.
-- **Qwen3-1.7B chat:** 45/90.
-- **8-bit:** p = 0.60, 0 correct→wrong flips.
-- **4-bit:** p = 0.75, 3 correct→wrong and 2 wrong→correct flips.
+- **Sensitivity set (n = 88):** same picture; Hebrew pretraining worse on 31/88, p = 0.007 (Holm ≈ 0.04), flips
+  15 / 5; every other stage p ≥ 0.17.
+- **`chat` context:** DictaLM Instruct 58/84, Qwen chat 43/84; 8-bit p = 0.59, 4-bit p = 0.91.
+- **Parity:** MLX bf16 vs PyTorch fp32 same sign on 82/84 (plain) and 84/84 (chat).
+- **Errors the base models already prefer:** DictaLM base 26/84, Qwen base 35/84, both 21/84.
 
-**Errors the base models already prefer**
-- DictaLM base prefers the error in 29/90 items; Qwen base in 37/90.
-- Both base models prefer the error in **23/90** items.
-
-**Per family** (share preferring correct, families with ≥4 items; columns in table order above):
+**Per family** (share preferring correct, families with ≥5 items):
 
 | Family | n | Qwen base | Qwen chat | Dicta base | Dicta instr. | Dicta think. | bf16 | 8-bit | 4-bit |
 |---|---|---|---|---|---|---|---|---|---|
-| root/binyan | 19 | .74 | .63 | .79 | .79 | .79 | .74 | .79 | .79 |
-| other | 14 | .57 | .29 | .50 | .50 | .50 | .50 | .50 | .50 |
-| construct state | 11 | .73 | .73 | .91 | .91 | .82 | .91 | .91 | .91 |
-| specificity shift | 8 | .12 | .25 | .38 | .38 | .25 | .38 | .38 | .38 |
-| verb gender | 6 | .50 | .33 | 1.00 | .83 | .83 | .83 | .83 | .83 |
+| root/binyan | 17 | .71 | .59 | .76 | .76 | .76 | .71 | .76 | .76 |
+| other | 14 | .64 | .36 | .57 | .57 | .57 | .57 | .57 | .57 |
+| construct state | 10 | .80 | .80 | 1.00 | 1.00 | .90 | 1.00 | 1.00 | 1.00 |
+| specificity shift | 7 | .14 | .29 | .43 | .43 | .29 | .43 | .43 | .43 |
+| verb gender | 6 | .33 | .33 | .83 | .67 | .67 | .67 | .67 | .67 |
 | number | 5 | .60 | .60 | .60 | .60 | .60 | .60 | .60 | .60 |
-| verb tense | 4 | .50 | .50 | .50 | .50 | .50 | .50 | .50 | .50 |
-| entity organization | 4 | .50 | .50 | .25 | .25 | .25 | .25 | .25 | .25 |
 
-**Worked examples** (`plain` margins)
+**Figure:** `fig_posttrain_audit.pdf` (`make_figure.py`): (a) per-checkpoint share with 95% Wilson CI; (b) per stage,
+share of items whose margin improves, with sign-test p and flips.
+
+**Worked examples** (`plain` margins; all three passed verification)
 
 **Finding 370:** Qwen3-14B, verb gender, `פעולה זו זכתה` → `על פעולה זו זכה`.
 
@@ -226,7 +247,7 @@ The one clean case of Dicta instruction tuning flipping a correct preference to 
 |---|---|---|---|---|
 | +6.59 | +8.36 | **−0.55** | −1.87 | −2.21 |
 
-Every Dicta checkpoint prefers the error. This is the reverse of the usual pattern: here Hebrew pretraining hurt.
+Every Dicta checkpoint prefers the error: the reverse of the usual pattern, here Hebrew pretraining hurt.
 
 **Finding 47:** GPT-3.5-Turbo, verb gender, `ותתקיימו` → `ויתקיימו`.
 
@@ -239,27 +260,27 @@ Hebrew pretraining fixes it.
 ## 7. Main finding
 
 > On real summary errors scored as minimal pairs, the preference for the erroneous form is **already present in the
-> base model** (about a third of items: 29/90 for DictaLM base, 37/90 for Qwen base). **Neither instruction tuning,
-> reasoning training, nor 8- or 4-bit quantization measurably changes it** (all p ≥ 0.34, flips balanced in both
-> directions; 8-bit changes margins by only 0.3 nats on average). The only stage that tends to help is **Hebrew
-> continued pretraining** (14 fixed vs. 6 introduced, p = 0.07).
+> base model** (26/84 items for DictaLM base, 35/84 for Qwen base). **Neither instruction tuning, reasoning training,
+> nor 8- or 4-bit quantization measurably changes it** (all p ≥ 0.23, flips balanced; 8-bit moves margins by only
+> 0.3 nats on average). The one stage that helps is **Hebrew continued pretraining**: it fixes 14 errors and
+> introduces 5 (p = 0.021; Holm 0.13 on the main set, ≈0.04 on the 88-item sensitivity set).
 
 **Implication for the paper:**
-- The errors are learned in pretraining, so lightweight post-training, choosing the chat model, or avoiding
-  quantization won't remove them.
+- The errors are learned in pretraining and are reduced only by more in-language pretraining; post-training and
+  quantization neither cause nor fix them.
 - So they must be detected after generation, which motivates a dedicated metric such as MorphEvalHeb.
 
-**Proposed wording** (a short analysis paragraph or appendix):
-"we find no evidence that post-training or quantization introduces these errors".
-It is a negative result, not a positive claim.
+**Proposed wording:** "we find no evidence that post-training or quantization introduces these errors, while
+Hebrew continued pretraining reduces them". The first half is a negative result, not a proof of absence.
 
 ## 8. Limitations
 
-1. **Corrections are unverified.** LLM-written; native-speaker review pending (`corrections_for_review.csv`).
+1. **Corrections are LLM-verified, not native-verified.** Written by LLM helpers and re-checked by an independent LLM
+   reviewer (§5a); a native-speaker spot check is still advisable.
 2. **Small and partly off-policy.** These are 1.7B models scored at positions where *other, larger* models made the
    error. The test measures whether a checkpoint is *susceptible* to the form, not how often it generates the error
    itself.
-3. **Few items per family.** 90 items, 1–19 per family; no per-family test survives multiple-comparison correction.
+3. **Few items per family.** 84 items, 1–19 per family; no per-family test survives multiple-comparison correction.
 4. **Selection bias.** Only errors fixable with a ≤3-word edit are included (94 of 175 located); invented content and
    whole-claim reversals aren't covered.
 5. **Length.** Corrections that change length bias the raw margin. The per-token and equal-length analyses agree with
@@ -297,7 +318,7 @@ Full list with claims and reading depth: `reports/Post training leads for MorphE
 
 ## 10. Next steps
 
-1. Native-speaker check of `corrections_for_review.csv`, then re-run `analyze_audit.py`. Scores don't need
+1. Optional native-speaker spot check of `corrections_for_review.csv`, then re-run `analyze_audit.py`. Scores don't need
    recomputing unless corrections change; changed items can be re-scored by deleting their rows from `scores.jsonl`
    (the scorers resume by `(model, finding_id, ctx)`).
 2. Optionally, an on-policy check on larger checkpoints of the model families that produced the errors (Qwen3-4B

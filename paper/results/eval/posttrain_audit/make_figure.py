@@ -6,7 +6,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42, "ps.fonttype": 42,
                      "axes.spines.top": False, "axes.spines.right": False})
-unc = {i["finding_id"] for i in json.load(open("items.json")) if i["uncertain"]}
+import os
+_SET = os.environ.get("AUDIT_SET", "verified")      # verified: drop REJECT and writer-flagged; all_ok: drop REJECT only
+unc = {i["finding_id"] for i in json.load(open("items.json"))
+       if i.get("verdict") == "REJECT" or (_SET == "verified" and i["uncertain"])}
 R = collections.defaultdict(dict)
 for l in open("scores.jsonl"):
     r = json.loads(l)

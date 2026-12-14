@@ -2,7 +2,10 @@
 stage, paired change in margin (sign test), flips; equal-length pairs and per-token margin as length controls;
 MLX bf16 vs torch parity. Items flagged uncertain are excluded. No severity anywhere."""
 import json, math, statistics as st, collections
-unc = {i["finding_id"] for i in json.load(open("items.json")) if i["uncertain"]}
+import os
+_SET = os.environ.get("AUDIT_SET", "verified")      # verified: drop REJECT and writer-flagged; all_ok: drop REJECT only
+unc = {i["finding_id"] for i in json.load(open("items.json"))
+       if i.get("verdict") == "REJECT" or (_SET == "verified" and i["uncertain"])}
 R = collections.defaultdict(dict)
 for l in open("scores.jsonl"):
     r = json.loads(l)

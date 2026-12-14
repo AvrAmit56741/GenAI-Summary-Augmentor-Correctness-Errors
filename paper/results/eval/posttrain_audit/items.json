@@ -11,7 +11,9 @@
 "correct_sentence": "ויתקיימו הפגנות ומשמרות מחאה ברחבי הארץ.",
 "edit": "ותתקיימו -> ויתקיימו",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "2nd-person \"ותתקיימו\" fixed to 3rd-person plural matching source \"יתקיימו\""
 },
 {
 "finding_id": "55",
@@ -25,7 +27,9 @@
 "correct_sentence": "ג'סיקה בייל הצטלמה בחזה חשוף בגיל 17 והתנצלה מאוחר יותר.",
 "edit": "צולמה -> הצטלמה",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "source: she posed (הצטלמה), not was photographed; agreement fine"
 },
 {
 "finding_id": "87",
@@ -39,7 +43,9 @@
 "correct_sentence": "שהתרסקה על חופי אוסטרליה ובאוקיינוס ההודי בשנת 1979.",
 "edit": "באוסטרליה -> על חופי אוסטרליה",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "matches source \"על חופי אוסטרליה\""
 },
 {
 "finding_id": "137",
@@ -53,7 +59,9 @@
 "correct_sentence": "עוזי, כלב יפהפה, מחפש בית שיעניק לו אהבה.",
 "edit": "כלבה יפהפייה, מחפשת בית שיעניק לה -> כלב יפהפה, מחפש בית שיעניק לו",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "Uzi is male per source (בן 6, הוא); adjective/verb/pronoun all switched to masculine consistently"
 },
 {
 "finding_id": "197",
@@ -67,7 +75,9 @@
 "correct_sentence": "כדי למנוע שריפות, מומלץ לא לאחסן רכוש רב מתחת למבנה ובמקלטים, משום שהוא עלול להתלקח.",
 "edit": "מומלץ לאחסן -> מומלץ לא לאחסן",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "restores source negation \"לא לאחסן\"; natural phrasing"
 },
 {
 "finding_id": "231",
@@ -78,10 +88,13 @@
 "source_claim": "אחרי שנכשל בפוליגרף, ווטס נשבר די מהר והודה בפשע הנתעב.",
 "family": "verb_gender_swap",
 "err_sentence": "סטוקטון מצביעה על חורים רבים בגרסתה של קסינג'ר, כולל העובדה שנכשלה בבדיקת פוליגרף.",
-"correct_sentence": "סטוקטון מצביעה על חורים רבים בגרסתה של קסינג'ר, כולל העובדה שנכשל בבדיקת פוליגרף.",
+"correct_sentence": "סטוקטון מצביעה על חורים רבים בגרסתה של קסינג'ר, כולל העובדה שווטס נכשל בבדיקת פוליגרף.",
 "edit": "שנכשלה -> שנכשל",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "FIX",
+"verify_reason": "bare masculine \"שנכשל\" has no antecedent in sentence; source says Watts failed the polygraph, name him",
+"correct_sentence_v1": "סטוקטון מצביעה על חורים רבים בגרסתה של קסינג'ר, כולל העובדה שנכשל בבדיקת פוליגרף."
 },
 {
 "finding_id": "244",
@@ -95,7 +108,9 @@
 "correct_sentence": "ירדן הראל, שגם היא חוותה בריונות מקלדת בעבר, נמסרה תגובה פשוטה אך מרגשת: \"אוהבת אותך\".",
 "edit": "מירדן הראל -> ירדן הראל",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "REJECT",
+"verify_reason": "\"מירדן הראל ... נמסרה תגובה\" (a response was given by Harel) is factually right; correction makes Harel the recipient and is ungrammatical"
 },
 {
 "finding_id": "254",
@@ -109,7 +124,9 @@
 "correct_sentence": "הירידה החדה ביותר נרשמה בקרב קבוצת הגברים ממדינות המערב.",
 "edit": "בקרב גברים -> בקרב קבוצת הגברים",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "REJECT",
+"verify_reason": "\"בקרב גברים ממדינות המערב\" means the same as source; \"קבוצת הגברים\" adds a dangling definite with no prior referent"
 },
 {
 "finding_id": "322",
@@ -123,7 +140,9 @@
 "correct_sentence": "הכנת ריבה, לישת בצק, קליעת חלה וקליעת סלי קש, בתוך חווה עם חלל צילום וסטיילינג.",
 "edit": "וסל סלי קש -> וקליעת סלי קש",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "\"סל סלי קש\" fixed to source \"קליעת סלי קש\"; parallel construct"
 },
 {
 "finding_id": "327",
@@ -137,7 +156,9 @@
 "correct_sentence": "אך האתגר הוא להציע מהדורה מוגבלת, לרגש את הצרכן ולתת למותג ערך.",
 "edit": "מוצר עם הזמנה מוגבלת -> מהדורה מוגבלת",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "matches source \"מהדורה מוגבלת\"; grammatical"
 },
 {
 "finding_id": "331",
@@ -148,10 +169,13 @@
 "source_claim": "איך מוודאים שהיזם ירשום את העסקה על שמכם בסופו של דבר?",
 "family": "hebrew_root_pattern_confusion",
 "err_sentence": "והדרכים להבטיח שהיזם יירשם את העסקה על שמו.",
-"correct_sentence": "והדרכים להבטיח שהיזם ירשום את העסקה על שמכם.",
+"correct_sentence": "והדרכים להבטיח שהיזם ירשום את העסקה על שם הקונה.",
 "edit": "יירשם את העסקה על שמו -> ירשום את העסקה על שמכם",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "FIX",
+"verify_reason": "verb fix right, but 2nd-person \"שמכם\" clashes with summary's impersonal \"הקונה\" register",
+"correct_sentence_v1": "והדרכים להבטיח שהיזם ירשום את העסקה על שמכם."
 },
 {
 "finding_id": "355",
@@ -165,7 +189,9 @@
 "correct_sentence": "סקיילקס‑סאני תקשורת תציע מכשירי סמסונג בישראל במחירים אטרקטיביים.",
 "edit": "משווקת -> תציע",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "source: Scailex will offer attractive prices (future promo); correction matches, grammatical"
 },
 {
 "finding_id": "358",
@@ -176,10 +202,13 @@
 "source_claim": "בתחנה במרכזית הישנה יבנו החברות לוינשטיין ושיכון ובינוי 1,400 דירות, כולל השכרה לטווח ארוך.",
 "family": "verb_tense_swap",
 "err_sentence": "ובשנים האחרונות נבנו בה 1,400 דירות, כולל 90,000 מ\"ר מסחר ו-1,423 דירות.",
-"correct_sentence": "ובקרוב ייבנו בה 1,400 דירות, כולל 90,000 מ\"ר מסחר ו-1,423 דירות.",
+"correct_sentence": "ובעתיד ייבנו בה 1,400 דירות, כולל 90,000 מ\"ר מסחר ו-1,423 דירות.",
 "edit": "ובשנים האחרונות נבנו -> ובקרוב ייבנו",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "FIX",
+"verify_reason": "future tense right, but \"בקרוב\" adds a timing claim not in source",
+"correct_sentence_v1": "ובקרוב ייבנו בה 1,400 דירות, כולל 90,000 מ\"ר מסחר ו-1,423 דירות."
 },
 {
 "finding_id": "363",
@@ -193,7 +222,9 @@
 "correct_sentence": "צ'אבי בן שנה, מחונך, מחוסן, מסתדר עם כלבים אחרים",
 "edit": "מתמודד -> מסתדר",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "matches source \"מסתדר עם כלבים אחרים\""
 },
 {
 "finding_id": "370",
@@ -207,7 +238,9 @@
 "correct_sentence": "על פעולה זו זכה בעיטור המופת מידי הרמטכ\"ל דאז, רא\"ל מוטה גור.",
 "edit": "פעולה זו זכתה -> על פעולה זו זכה",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "restores human agent (Goldstein) as recipient of the decoration, as in source; agreement correct"
 },
 {
 "finding_id": "389",
@@ -221,7 +254,9 @@
 "correct_sentence": "בנתיבות, השיגה המדינה מחיר של 322,000 ש\"ח ליח\"ד, מה שיגרור עלייה של 40% במחירים.",
 "edit": "שיגרה -> השיגה",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "matches source \"השיגה המדינה מחיר\""
 },
 {
 "finding_id": "40",
@@ -235,7 +270,9 @@
 "correct_sentence": "אלפורד מייעצת לאחרים איך להתחבר מחדש לעולם באמצעות ניתוק מהטכנולוגיה.",
 "edit": "מסייעת לאחרים להתחבר -> מייעצת לאחרים איך להתחבר",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "source: she gives advice on how to reconnect; correction matches, grammatical"
 },
 {
 "finding_id": "44",
@@ -249,7 +286,9 @@
 "correct_sentence": "שר הביטחון אביגדור ליברמן הביע התנגדות לקידום החוק.",
 "edit": "הביע תמיכה בהקדמת -> הביע התנגדות לקידום",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "source: Liberman opposed the law; correction matches, grammatical"
 },
 {
 "finding_id": "99",
@@ -263,7 +302,9 @@
 "correct_sentence": "מנכ\"ל משרד הבריאות, פרופ' חזי לוי, אמר על כך בראיון.",
 "edit": "הצהיר -> אמר",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "REJECT",
+"verify_reason": "\"הצהיר\" vs \"אמר\" is not a factual error; source statement was made in an interview either way"
 },
 {
 "finding_id": "125",
@@ -277,7 +318,9 @@
 "correct_sentence": "מפעל הקוקטיילים של יותם שילה: מציעים מארז עצמאות ומאנצ'יז הכולל ארבעה קוקטיילים עם שתי שקיות מאנצ'יז.",
 "edit": "המסעדה של השף יותם שילה -> מפעל הקוקטיילים של יותם שילה",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "source: Spicehaus cocktail factory of Yotam Shiloh, not a chef restaurant"
 },
 {
 "finding_id": "164",
@@ -291,7 +334,9 @@
 "correct_sentence": "פסטיבל בכרמיאל",
 "edit": "פסטיבל כרמיאל -> פסטיבל בכרמיאל",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "matches source heading \"פסטיבל בכרמיאל\"; avoids implying the named Karmiel festival"
 },
 {
 "finding_id": "328",
@@ -305,7 +350,9 @@
 "correct_sentence": "איזי בלנק מציין את הזנחת נושאי הנגר העילי, שטפונות ומים.",
 "edit": "נושאי בניין גבוה -> נושאי הנגר העילי",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "source: neglect of surface runoff issues, not high-rise building"
 },
 {
 "finding_id": "139",
@@ -319,7 +366,9 @@
 "correct_sentence": "עוזי, כלב טוב לב ומתמסר;",
 "edit": "ומתרפק -> ומתמסר",
 "uncertain": 0,
-"source": "pilot"
+"source": "pilot",
+"verdict": "OK",
+"verify_reason": "source: Uzi is \"מתמסר\" (מתרפק belongs to Yigal)"
 },
 {
 "finding_id": "39",
@@ -334,7 +383,9 @@
 "edit": "כחלק מהמשימה -> בעקבות המשימה",
 "note": "Lectures come after completing the mission, not as part of it",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "source: book and lectures follow completion of the mission"
 },
 {
 "finding_id": "45",
@@ -349,7 +400,9 @@
 "edit": "מהפריפריה -> לפריפריה",
 "note": "Mentors are recruited for the periphery, not from it",
 "source": "batch1",
-"uncertain": 1
+"uncertain": 1,
+"verdict": "OK",
+"verify_reason": "mentors are not from the periphery (evidence: Tel Aviv-raised mentor); \"מגייסת ... לפריפריה\" grammatical"
 },
 {
 "finding_id": "54",
@@ -364,7 +417,9 @@
 "edit": "נחשף -> התחשף",
 "note": "Passive nif'al 'was exposed' vs he exposed himself",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "source: he exposed himself (active), not was exposed"
 },
 {
 "finding_id": "68",
@@ -379,7 +434,9 @@
 "edit": "שתי דירות -> יחידת דיור",
 "note": "Standard is 0.5 per unit, not 0.5 per two apartments",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "source: 0.5 spaces per unit (=1 per two apartments); correction fixes the ratio"
 },
 {
 "finding_id": "73",
@@ -394,7 +451,9 @@
 "edit": "המו\"ל -> העורך",
 "note": "Pesach is an editor/translator/critic, not a publisher",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "source calls Pesach editor/translator/critic, not publisher"
 },
 {
 "finding_id": "91",
@@ -409,7 +468,9 @@
 "edit": "והבנק המרכזי -> והפד האמריקאי",
 "note": "Rate cut to 0% was by the US Fed, not a generic/Israeli central bank",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "source: the US Fed cut rates to 0%, not (Israel's) central bank"
 },
 {
 "finding_id": "93",
@@ -424,7 +485,9 @@
 "edit": "דווח -> נטען",
 "note": "Relapse was a claim by others, not a report",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "source: \"others insisted\" relapse, a claim not a report"
 },
 {
 "finding_id": "95",
@@ -439,7 +502,9 @@
 "edit": "גברים \"רגילים\" -> גברים",
 "note": "Inserted qualifier 'regular' not in source",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "\"רגילים\" not in source; removal leaves grammatical phrase"
 },
 {
 "finding_id": "96",
@@ -454,7 +519,9 @@
 "edit": "מערביות רגילים -> מערביות",
 "note": "Inserted qualifier 'regular' not in source",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "\"רגילים\" not in source; removal leaves grammatical phrase"
 },
 {
 "finding_id": "109",
@@ -469,7 +536,9 @@
 "edit": "יוקדשו -> הוקדשו",
 "note": "Source states proceeds were dedicated (past)",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "REJECT",
+"verify_reason": "Future 'yukdeshu' fits the upcoming event ('yagishu'); source's past 'kodash' just means already designated. Past tense makes the sentence temporally incoherent, so the original is not a factual error"
 },
 {
 "finding_id": "119",
@@ -484,7 +553,9 @@
 "edit": "47% -> 42%",
 "note": "42% agreed he was censored; 47% did not know him",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "42% agreed it was censorship; 47% did not know who he was"
 },
 {
 "finding_id": "131",
@@ -499,7 +570,9 @@
 "edit": "הממשלה שואפת -> המעסיקים שואפים",
 "note": "Gradual raise to 5,000 is the chambers of commerce (employers) position",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source attributes the gradual path to 5,000 to the employers' association, not the government"
 },
 {
 "finding_id": "132",
@@ -514,7 +587,9 @@
 "edit": "הממשלה וההסתדרות -> ההסתדרות והמעסיקים",
 "note": "Private-sector agreement was between Histadrut and business organizations",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Private-sector agreement was between Histadrut and business organizations; plural agreement fine"
 },
 {
 "finding_id": "138",
@@ -529,7 +604,9 @@
 "edit": "חתולה -> גורה",
 "note": "Sabrina is a puppy, not a cat",
 "source": "batch1",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source calls Sabrina a 'gura'; correction matches the source exactly"
 },
 {
 "finding_id": "148",
@@ -544,7 +621,9 @@
 "edit": "אופיר גולדפרב -> קמיקו",
 "note": "Business attributed to the person instead of his company Kamiko",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "List items are companies; Goldfarb is the person, Camino/Kamiko the company"
 },
 {
 "finding_id": "149",
@@ -559,7 +638,9 @@
 "edit": "מחיר לסועד: -> המשביר לצרכן - מחיר לסועד:",
 "note": "List entry dropped its subject (HaMashbir LaTzarchan)",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Restores the missing entity (HaMashbir) for the 102.86 price"
 },
 {
 "finding_id": "165",
@@ -574,7 +655,9 @@
 "edit": "וטפיוקה -> וקמח טפיוקה",
 "note": "Construct head dropped: tapioca flour, not tapioca",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source uses tapioca flour, not tapioca; construct is grammatical"
 },
 {
 "finding_id": "166",
@@ -589,7 +672,9 @@
 "edit": "עגבניות שרי -> ויניגרט עגבניות",
 "note": "Served with tomato vinaigrette, not raw cherry tomatoes",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Served with tomato vinaigrette, not raw cherry tomatoes"
 },
 {
 "finding_id": "169",
@@ -604,7 +689,9 @@
 "edit": "נדיבות -> התנדבות",
 "note": "Root n-d-b: source says volunteering, not generosity",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source mentions volunteering ('behitnadvut'), not generosity; minimal root fix"
 },
 {
 "finding_id": "172",
@@ -619,7 +706,9 @@
 "edit": "חלק מהמנות מתומחרות -> אחת המנות מתומחרת",
 "note": "Only one dish (the shrimp) was criticized as overpriced",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source singles out one dish (shrimp) as overpriced; feminine singular agreement correct"
 },
 {
 "finding_id": "179",
@@ -634,7 +723,9 @@
 "edit": "מעל 200 -> 140",
 "note": "140 of ~200 registered, not over 200",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "140 out of ~200 registered"
 },
 {
 "finding_id": "180",
@@ -649,7 +740,9 @@
 "edit": "שלהם -> של הח\"כים",
 "note": "Improved capability belongs to the MKs, not the advisers",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: the MKs' ability to act improves; removes misattribution to advisers"
 },
 {
 "finding_id": "195",
@@ -664,7 +757,9 @@
 "edit": "ביופי -> בנראות",
 "note": "Source speaks of her appearance/look, not beauty",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source speaks of her appearance (nirut), not beauty"
 },
 {
 "finding_id": "211",
@@ -679,7 +774,9 @@
 "edit": "ננטשה -> הגיעה",
 "note": "Zohar arrived after being run over; no abandonment stated",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: Zohar arrived after being run over, not abandoned; feminine agreement fine"
 },
 {
 "finding_id": "214",
@@ -694,7 +791,9 @@
 "edit": "הרכוש היהודי -> הרכוש לניצולי השואה",
 "note": "Restitution is to Holocaust survivors (Jews and non-Jews)",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "REJECT",
+"verify_reason": "Article itself frames the property as confiscated from Jews (see 215 excerpt); 'Jewish property' is not contradicted"
 },
 {
 "finding_id": "215",
@@ -709,7 +808,9 @@
 "edit": "שהוחרם על -> שהוחרם מיהודים על",
 "note": "Dropped 'from Jews' qualifier on confiscated property",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: property confiscated from Jews; restores restriction"
 },
 {
 "finding_id": "219",
@@ -724,7 +825,9 @@
 "edit": "מתארגנים -> מאורגנים",
 "note": "Binyan swap: landowners are organized by lawyers (pual), not self-organizing (hitpael)",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: representatives organize the landowners; passive 'meurganim' grammatical"
 },
 {
 "finding_id": "227",
@@ -739,7 +842,9 @@
 "edit": "העוגה מוקפאת -> הקרם מוקפא",
 "note": "Freezing applies to the coffee cream, not the whole cake",
 "source": "batch2",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Only the coffee cream is frozen; masculine agreement correct"
 },
 {
 "finding_id": "245",
@@ -754,7 +859,9 @@
 "edit": "שרת התקשורת אף הצהיר -> השרה רגב אף הצהירה",
 "note": "Quote was by Minister Regev, not the communications minister",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Statement was Regev's (feminine), not the communications minister's; agreement fixed"
 },
 {
 "finding_id": "249",
@@ -769,7 +876,9 @@
 "edit": "שיוזם -> שיזם",
 "note": "Kahlon initiated it in the past",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Initiative was in the past ('yazam'), matches source"
 },
 {
 "finding_id": "250",
@@ -784,7 +893,9 @@
 "edit": "יפן פרסמה -> דרום קוריאה פרסמה",
 "note": "Income/corporate tax relief was South Korea's, not Japan's",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Income/corporate tax cuts were South Korea's; feminine agreement holds"
 },
 {
 "finding_id": "253",
@@ -795,11 +906,14 @@
 "source_claim": "הירידה הבולטת והחדה ביותר נרשמה בקרב קבוצת הגברים ממדינות המערב. [...] הסקירה כללה מחקרים ממדינות בצפון אמריקה, באירופה, באוסטרליה ובניו זילנד.",
 "family": "specificity_shift_errors",
 "err_sentence": "דבר המרחיב את היקף הממצאים ומצביע על מגמה עולמית.",
-"correct_sentence": "דבר המרחיב את היקף הממצאים ומצביע על מגמה מערבית.",
+"correct_sentence": "דבר המרחיב את היקף הממצאים ומצביע על מגמה במערב.",
 "edit": "עולמית -> מערבית",
 "note": "Review covered Western countries only, not a global trend",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "FIX",
+"verify_reason": "Idea right (Western countries only) but 'megama maaravit' reads as 'Western-style trend'; 'bamaarav' is natural",
+"correct_sentence_v1": "דבר המרחיב את היקף הממצאים ומצביע על מגמה מערבית."
 },
 {
 "finding_id": "260",
@@ -814,7 +928,9 @@
 "edit": "ואנשי ההסתדרות -> ויו\"ר ההסתדרות",
 "note": "Meeting is with the chairman (Yoav Simchi) of the National Histadrut, not its people",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: Yoav Simchi, chair of National Histadrut, not 'people of'"
 },
 {
 "finding_id": "269",
@@ -829,7 +945,9 @@
 "edit": "ומתנגדת על ידי -> ומרתיחה את",
 "note": "Popularity infuriates the hotels association (active), not 'is opposed by'",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: popularity enrages the hotel association; feminine matches 'meoreret'"
 },
 {
 "finding_id": "280",
@@ -844,7 +962,9 @@
 "edit": "נרצח אחיו, עורך דינו, -> נרצחו אחיו ועורך דינו,",
 "note": "Brother and lawyer are two victims, not an apposition",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Both brother and lawyer were murdered; plural verb correct"
 },
 {
 "finding_id": "281",
@@ -859,7 +979,9 @@
 "edit": "מעריך את שיתוף -> חשוד בשיתוף",
 "note": "It is the authorities who estimate; Taghi is suspected of cooperating",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Authorities assess/suspect cooperation with Iran; cartel was not the evaluator"
 },
 {
 "finding_id": "283",
@@ -870,11 +992,14 @@
 "source_claim": "השחקנית החרימה את טקס פרסי הילדים שנערך באותה השנה וכתבה ברדיט: 'אני לא מודל לחיקוי...'",
 "family": "hebrew_root_pattern_confusion",
 "err_sentence": "ג'נט מקארדי ספגה ביקורת על תמונות סלפי חושפניות, וטענה לקבלת יחס עוין מצד ערוץ ניקלודיאון, מה שהוביל לחרימה של טקס פרסי הילדים.",
-"correct_sentence": "ג'נט מקארדי ספגה ביקורת על תמונות סלפי חושפניות, וטענה לקבלת יחס עוין מצד ערוץ ניקלודיאון, מה שהוביל להחרמתה של טקס פרסי הילדים.",
+"correct_sentence": "ג'נט מקארדי ספגה ביקורת על תמונות סלפי חושפניות, וטענה לקבלת יחס עוין מצד ערוץ ניקלודיאון, מה שהוביל אותה להחרים את טקס פרסי הילדים.",
 "edit": "לחרימה -> להחרמתה",
 "note": "She boycotted the ceremony; restore agent via possessive verbal noun",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "FIX",
+"verify_reason": "'lehachramata shel tekes' mismatches gender (tekes is masculine) and blurs agent; she boycotted the ceremony",
+"correct_sentence_v1": "ג'נט מקארדי ספגה ביקורת על תמונות סלפי חושפניות, וטענה לקבלת יחס עוין מצד ערוץ ניקלודיאון, מה שהוביל להחרמתה של טקס פרסי הילדים."
 },
 {
 "finding_id": "285",
@@ -889,7 +1014,9 @@
 "edit": "מקמח מצה, ביצים -> מקמח מצה, נתחי עוף, ביצים",
 "note": "Omitted chicken pieces from the dumplings",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source dumplings contain chicken pieces"
 },
 {
 "finding_id": "287",
@@ -904,7 +1031,9 @@
 "edit": "שהחלו בהן -> שהחל בהן",
 "note": "Baretz himself started the tasks (singular), not unspecified others",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Baratz (singular) started the tasks; plural was wrong"
 },
 {
 "finding_id": "303",
@@ -919,7 +1048,9 @@
 "edit": "קודמות של -> קודמיו של",
 "note": "Hope that Trump won't follow his predecessors' ways, not Trump's own earlier ways",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: predecessors' way, not Trump's earlier methods; construct grammatical"
 },
 {
 "finding_id": "314",
@@ -934,7 +1065,9 @@
 "edit": "הסביר את הצדדים -> הסביר לצדדים",
 "note": "Poland explained to the parties (indirect object), not explained the parties",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Explained to the parties (le-), matches source; masculine 'Polin' is pre-existing and consistent with summary"
 },
 {
 "finding_id": "321",
@@ -949,7 +1082,9 @@
 "edit": "ליד וחמזה -> וליד וחמזה",
 "note": "Name is Walid; initial vav was misparsed as conjunction",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Restores the name Walid (וליד); list conjunction stays grammatical"
 },
 {
 "finding_id": "333",
@@ -964,7 +1099,9 @@
 "edit": "קיבל את מלך -> התקבל אצל המלך",
 "note": "Trump was received (nif'al/hitpa'el), he did not receive the king",
 "source": "batch3",
-"uncertain": 1
+"uncertain": 1,
+"verdict": "OK",
+"verify_reason": "Fixes reversed agency: Trump was received (התקבל) by the king, as the source says"
 },
 {
 "finding_id": "345",
@@ -979,7 +1116,9 @@
 "edit": "והבנייה המתפוררת -> והבניינים המתפוררים",
 "note": "Concrete crumbling buildings, not abstract 'construction'",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Restores the concrete 'crumbling buildings' from the source; plural agreement is correct"
 },
 {
 "finding_id": "352",
@@ -994,7 +1133,9 @@
 "edit": "והתווכח עם -> וצעק לעבר",
 "note": "He shouted at the figure to stop, not argued with them",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source says he shouted at the figure, not argued; 'צעק לעבר' is natural"
 },
 {
 "finding_id": "353",
@@ -1009,7 +1150,9 @@
 "edit": "להכנת קציצות -> להכנת מנות צמחוניות וקציצות",
 "note": "Omitted that veggie dishes are grilled on the same equipment as meat",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Restores that vegetarian dishes share the meat-patty grill, per source"
 },
 {
 "finding_id": "372",
@@ -1024,7 +1167,9 @@
 "edit": "בן חודש -> בן חודשיים",
 "note": "Cheese is two months old, not one",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Age corrected to two months, per source"
 },
 {
 "finding_id": "373",
@@ -1035,11 +1180,14 @@
 "source_claim": "מלינואה מעורב ומתאים לבעלים מנוסים שמכירים את הגזע.",
 "family": "other",
 "err_sentence": "טאו, כלב צעיר בן 10 חודשים, מנוסה, עם צורך בפריקה רבה.",
-"correct_sentence": "טאו, כלב צעיר בן 10 חודשים, לבעלים מנוסים, עם צורך בפריקה רבה.",
+"correct_sentence": "טאו, כלב צעיר בן 10 חודשים, מתאים לבעלים מנוסים, עם צורך בפריקה רבה.",
 "edit": "מנוסה, -> לבעלים מנוסים,",
 "note": "'Experienced' describes suitable owners, not the dog",
 "source": "batch3",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "FIX",
+"verify_reason": "Idea right ('for experienced owners'), but the bare 'לבעלים מנוסים' is telegraphic; 'מתאים' makes it natural",
+"correct_sentence_v1": "טאו, כלב צעיר בן 10 חודשים, לבעלים מנוסים, עם צורך בפריקה רבה."
 },
 {
 "finding_id": "376",
@@ -1054,7 +1202,9 @@
 "edit": "להיעשות -> להפעיל",
 "note": "Israel is the formal sovereign failing to exercise authority",
 "source": "batch3",
-"uncertain": 1
+"uncertain": 1,
+"verdict": "OK",
+"verify_reason": "'להפעיל סמכות' matches the source's lack of enforcement by the sovereign; grammatical"
 },
 {
 "finding_id": "378",
@@ -1065,11 +1215,14 @@
 "source_claim": "בסקובי ג'ו מסמיך אד סטודנטים לצלילה ועוסק בפעילויות שקשורות להגנה על הסביבה הימית, העלאת המודעות הסביבתית וכן שיקום אלמוגים וניקיון חופים.",
 "family": "other",
 "err_sentence": "הקבוצה ביצעה פעילויות כמו שיקום אלמוגים, ניקיון חופים, ותפעול למודעות סביבתית.",
-"correct_sentence": "הקבוצה ביצעה פעילויות כמו שיקום אלמוגים, ניקיון חופים, והעלאת המודעות סביבתית.",
+"correct_sentence": "הקבוצה ביצעה פעילויות כמו שיקום אלמוגים, ניקיון חופים, והעלאת מודעות סביבתית.",
 "edit": "ותפעול למודעות -> והעלאת המודעות",
 "note": "'operation' for 'raising' (environmental awareness)",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "FIX",
+"verify_reason": "Definite construct 'המודעות' with indefinite adjective 'סביבתית' is ungrammatical",
+"correct_sentence_v1": "הקבוצה ביצעה פעילויות כמו שיקום אלמוגים, ניקיון חופים, והעלאת המודעות סביבתית."
 },
 {
 "finding_id": "393",
@@ -1084,7 +1237,9 @@
 "edit": "מבקש להגביר את שיקום -> הנחה לתגבר את",
 "note": "ministry directed reinforcement of call centers, not requested restoration",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: the ministry instructed (הינחה) to reinforce the call centers; fixed"
 },
 {
 "finding_id": "401",
@@ -1099,7 +1254,9 @@
 "edit": "ומחפשת -> ומחפש",
 "note": "feminine verb for male dog",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Masculine verb agrees with חואן (a male dog)"
 },
 {
 "finding_id": "408",
@@ -1114,7 +1271,9 @@
 "edit": "חסרי אקמיה -> מחוברים לאקמו",
 "note": "patients connected to ECMO, not lacking it",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: two patients connected to ECMO; fixed"
 },
 {
 "finding_id": "409",
@@ -1129,7 +1288,9 @@
 "edit": "תפוחי אדמה וקליפות דרימ -> תפוחים ירוקים וקליפות הדרים",
 "note": "potatoes for green apples; garbled 'citrus'",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Flavors corrected to green apples and citrus peels, per source"
 },
 {
 "finding_id": "412",
@@ -1144,7 +1305,9 @@
 "edit": "שמחפשת -> שמחפש",
 "note": "feminine verb for male puppy",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Masculine agreement with כלבלב"
 },
 {
 "finding_id": "413",
@@ -1159,7 +1322,9 @@
 "edit": "בטל אביב -> בתל אביב",
 "note": "misspelled city name",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Fixes the misspelled city: Tel Aviv"
 },
 {
 "finding_id": "414",
@@ -1174,7 +1339,9 @@
 "edit": "בת 10 חודשים -> בת שנה ו-10 חודשים",
 "note": "age is one year and 10 months",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Age corrected to one year and 10 months, per source"
 },
 {
 "finding_id": "416",
@@ -1189,7 +1356,9 @@
 "edit": "וכריכת קלה -> וכריכה קשה",
 "note": "hard cover, not soft; bad construct form",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source says hardcover; 'וכריכה קשה' is grammatical"
 },
 {
 "finding_id": "417",
@@ -1204,7 +1373,9 @@
 "edit": "ושיריה -> ושירה",
 "note": "actress name is Shira Haas",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Name corrected to Shira Haas"
 },
 {
 "finding_id": "424",
@@ -1219,7 +1390,9 @@
 "edit": "מזהירה -> מזהיר",
 "note": "feminine verb for male CEO Micha Klein",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Masculine verb agrees with Micha Klein (male CEO)"
 },
 {
 "finding_id": "429",
@@ -1234,7 +1407,9 @@
 "edit": "זנביה -> זנבה",
 "note": "malformed possessive clitic; 'her tail'",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Feminine possessive 'זנבה' agrees with Mushka"
 },
 {
 "finding_id": "430",
@@ -1249,7 +1424,9 @@
 "edit": "שהגיעה לה עם -> שאליה הגיעה",
 "note": "the dog came to Aniela; she did not arrive with it",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: the dog came to Aniela; 'שאליה הגיעה' fixes the agency"
 },
 {
 "finding_id": "432",
@@ -1264,7 +1441,9 @@
 "edit": "מפורסמים -> מפורסמות",
 "note": "adjective should agree with feminine 'cheeses'",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "REJECT",
+"verify_reason": "Excerpt is an annotator note, not article text; 'מפורסמים' can agree with 'מגוון', so this is not a factual error"
 },
 {
 "finding_id": "433",
@@ -1279,7 +1458,9 @@
 "edit": "להיחשד -> להיהרס",
 "note": "the holiday is ruined, not suspected",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: the holiday was ruined; 'להיהרס' fits"
 },
 {
 "finding_id": "434",
@@ -1294,7 +1475,9 @@
 "edit": "שולח去买 -> שנשלח לקנות",
 "note": "gentile is sent (nif'al), not sending; garbled infinitive",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Replaces garbled text with 'שנשלח לקנות', per source"
 },
 {
 "finding_id": "436",
@@ -1309,7 +1492,9 @@
 "edit": "יתראו -> ייראו",
 "note": "hitpa'el 'meet each other' for nif'al 'be seen'",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Correct future form 'ייראו' (will be seen), per source"
 },
 {
 "finding_id": "440",
@@ -1324,7 +1509,9 @@
 "edit": "היחסים הציבורית -> יחסי הציבור",
 "note": "broken construct 'public relations'",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Restores the correct construct 'מנהל יחסי הציבור', per source"
 },
 {
 "finding_id": "441",
@@ -1339,7 +1526,9 @@
 "edit": "הובלת -> מוביל",
 "note": "Etgar is the male host; feminine/noun form wrong",
 "source": "batch4",
-"uncertain": 1
+"uncertain": 1,
+"verdict": "OK",
+"verify_reason": "Etgar is male and leads the show; masculine 'מוביל' fixes the gender confusion"
 },
 {
 "finding_id": "444",
@@ -1354,7 +1543,9 @@
 "edit": "נולדה בתם המשותפת -> נולד בנם המשותף",
 "note": "son, not daughter",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: a son was born; gender agreement is consistent"
 },
 {
 "finding_id": "446",
@@ -1369,7 +1560,9 @@
 "edit": "במחבת -> בתנור",
 "note": "returned to the oven, not a pan",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "Source: returned to the oven"
 },
 {
 "finding_id": "448",
@@ -1384,6 +1577,8 @@
 "edit": "לילד -> מגיל 3",
 "note": "price is from age 3, not per child",
 "source": "batch4",
-"uncertain": 0
+"uncertain": 0,
+"verdict": "OK",
+"verify_reason": "The price applies from age 3, not per child; matches the source phrasing"
 }
 ]

@@ -1,0 +1,154 @@
+[
+ {
+  "finding_id": "321",
+  "verdict": "OK",
+  "reason": "Restores the name Walid (וליד); list conjunction stays grammatical"
+ },
+ {
+  "finding_id": "333",
+  "verdict": "OK",
+  "reason": "Fixes reversed agency: Trump was received (התקבל) by the king, as the source says"
+ },
+ {
+  "finding_id": "345",
+  "verdict": "OK",
+  "reason": "Restores the concrete 'crumbling buildings' from the source; plural agreement is correct"
+ },
+ {
+  "finding_id": "352",
+  "verdict": "OK",
+  "reason": "Source says he shouted at the figure, not argued; 'צעק לעבר' is natural"
+ },
+ {
+  "finding_id": "353",
+  "verdict": "OK",
+  "reason": "Restores that vegetarian dishes share the meat-patty grill, per source"
+ },
+ {
+  "finding_id": "372",
+  "verdict": "OK",
+  "reason": "Age corrected to two months, per source"
+ },
+ {
+  "finding_id": "373",
+  "verdict": "FIX",
+  "reason": "Idea right ('for experienced owners'), but the bare 'לבעלים מנוסים' is telegraphic; 'מתאים' makes it natural",
+  "fixed_sentence": "טאו, כלב צעיר בן 10 חודשים, מתאים לבעלים מנוסים, עם צורך בפריקה רבה."
+ },
+ {
+  "finding_id": "376",
+  "verdict": "OK",
+  "reason": "'להפעיל סמכות' matches the source's lack of enforcement by the sovereign; grammatical"
+ },
+ {
+  "finding_id": "378",
+  "verdict": "FIX",
+  "reason": "Definite construct 'המודעות' with indefinite adjective 'סביבתית' is ungrammatical",
+  "fixed_sentence": "הקבוצה ביצעה פעילויות כמו שיקום אלמוגים, ניקיון חופים, והעלאת מודעות סביבתית."
+ },
+ {
+  "finding_id": "393",
+  "verdict": "OK",
+  "reason": "Source: the ministry instructed (הינחה) to reinforce the call centers; fixed"
+ },
+ {
+  "finding_id": "401",
+  "verdict": "OK",
+  "reason": "Masculine verb agrees with חואן (a male dog)"
+ },
+ {
+  "finding_id": "408",
+  "verdict": "OK",
+  "reason": "Source: two patients connected to ECMO; fixed"
+ },
+ {
+  "finding_id": "409",
+  "verdict": "OK",
+  "reason": "Flavors corrected to green apples and citrus peels, per source"
+ },
+ {
+  "finding_id": "412",
+  "verdict": "OK",
+  "reason": "Masculine agreement with כלבלב"
+ },
+ {
+  "finding_id": "413",
+  "verdict": "OK",
+  "reason": "Fixes the misspelled city: Tel Aviv"
+ },
+ {
+  "finding_id": "414",
+  "verdict": "OK",
+  "reason": "Age corrected to one year and 10 months, per source"
+ },
+ {
+  "finding_id": "416",
+  "verdict": "OK",
+  "reason": "Source says hardcover; 'וכריכה קשה' is grammatical"
+ },
+ {
+  "finding_id": "417",
+  "verdict": "OK",
+  "reason": "Name corrected to Shira Haas"
+ },
+ {
+  "finding_id": "424",
+  "verdict": "OK",
+  "reason": "Masculine verb agrees with Micha Klein (male CEO)"
+ },
+ {
+  "finding_id": "429",
+  "verdict": "OK",
+  "reason": "Feminine possessive 'זנבה' agrees with Mushka"
+ },
+ {
+  "finding_id": "430",
+  "verdict": "OK",
+  "reason": "Source: the dog came to Aniela; 'שאליה הגיעה' fixes the agency"
+ },
+ {
+  "finding_id": "432",
+  "verdict": "REJECT",
+  "reason": "Excerpt is an annotator note, not article text; 'מפורסמים' can agree with 'מגוון', so this is not a factual error"
+ },
+ {
+  "finding_id": "433",
+  "verdict": "OK",
+  "reason": "Source: the holiday was ruined; 'להיהרס' fits"
+ },
+ {
+  "finding_id": "434",
+  "verdict": "OK",
+  "reason": "Replaces garbled text with 'שנשלח לקנות', per source"
+ },
+ {
+  "finding_id": "436",
+  "verdict": "OK",
+  "reason": "Correct future form 'ייראו' (will be seen), per source"
+ },
+ {
+  "finding_id": "440",
+  "verdict": "OK",
+  "reason": "Restores the correct construct 'מנהל יחסי הציבור', per source"
+ },
+ {
+  "finding_id": "441",
+  "verdict": "OK",
+  "reason": "Etgar is male and leads the show; masculine 'מוביל' fixes the gender confusion"
+ },
+ {
+  "finding_id": "444",
+  "verdict": "OK",
+  "reason": "Source: a son was born; gender agreement is consistent"
+ },
+ {
+  "finding_id": "446",
+  "verdict": "OK",
+  "reason": "Source: returned to the oven"
+ },
+ {
+  "finding_id": "448",
+  "verdict": "OK",
+  "reason": "The price applies from age 3, not per child; matches the source phrasing"
+ }
+]

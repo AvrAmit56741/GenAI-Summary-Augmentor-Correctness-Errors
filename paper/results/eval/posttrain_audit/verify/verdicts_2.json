@@ -1,0 +1,164 @@
+[
+ {
+  "finding_id": "109",
+  "verdict": "REJECT",
+  "reason": "Future 'yukdeshu' fits the upcoming event ('yagishu'); source's past 'kodash' just means already designated. Past tense makes the sentence temporally incoherent, so the original is not a factual error"
+ },
+ {
+  "finding_id": "119",
+  "verdict": "OK",
+  "reason": "42% agreed it was censorship; 47% did not know who he was"
+ },
+ {
+  "finding_id": "131",
+  "verdict": "OK",
+  "reason": "Source attributes the gradual path to 5,000 to the employers' association, not the government"
+ },
+ {
+  "finding_id": "132",
+  "verdict": "OK",
+  "reason": "Private-sector agreement was between Histadrut and business organizations; plural agreement fine"
+ },
+ {
+  "finding_id": "138",
+  "verdict": "OK",
+  "reason": "Source calls Sabrina a 'gura'; correction matches the source exactly"
+ },
+ {
+  "finding_id": "148",
+  "verdict": "OK",
+  "reason": "List items are companies; Goldfarb is the person, Camino/Kamiko the company"
+ },
+ {
+  "finding_id": "149",
+  "verdict": "OK",
+  "reason": "Restores the missing entity (HaMashbir) for the 102.86 price"
+ },
+ {
+  "finding_id": "165",
+  "verdict": "OK",
+  "reason": "Source uses tapioca flour, not tapioca; construct is grammatical"
+ },
+ {
+  "finding_id": "166",
+  "verdict": "OK",
+  "reason": "Served with tomato vinaigrette, not raw cherry tomatoes"
+ },
+ {
+  "finding_id": "169",
+  "verdict": "OK",
+  "reason": "Source mentions volunteering ('behitnadvut'), not generosity; minimal root fix"
+ },
+ {
+  "finding_id": "172",
+  "verdict": "OK",
+  "reason": "Source singles out one dish (shrimp) as overpriced; feminine singular agreement correct"
+ },
+ {
+  "finding_id": "179",
+  "verdict": "OK",
+  "reason": "140 out of ~200 registered"
+ },
+ {
+  "finding_id": "180",
+  "verdict": "OK",
+  "reason": "Source: the MKs' ability to act improves; removes misattribution to advisers"
+ },
+ {
+  "finding_id": "195",
+  "verdict": "OK",
+  "reason": "Source speaks of her appearance (nirut), not beauty"
+ },
+ {
+  "finding_id": "211",
+  "verdict": "OK",
+  "reason": "Source: Zohar arrived after being run over, not abandoned; feminine agreement fine"
+ },
+ {
+  "finding_id": "214",
+  "verdict": "REJECT",
+  "reason": "Article itself frames the property as confiscated from Jews (see 215 excerpt); 'Jewish property' is not contradicted"
+ },
+ {
+  "finding_id": "215",
+  "verdict": "OK",
+  "reason": "Source: property confiscated from Jews; restores restriction"
+ },
+ {
+  "finding_id": "219",
+  "verdict": "OK",
+  "reason": "Source: representatives organize the landowners; passive 'meurganim' grammatical"
+ },
+ {
+  "finding_id": "227",
+  "verdict": "OK",
+  "reason": "Only the coffee cream is frozen; masculine agreement correct"
+ },
+ {
+  "finding_id": "245",
+  "verdict": "OK",
+  "reason": "Statement was Regev's (feminine), not the communications minister's; agreement fixed"
+ },
+ {
+  "finding_id": "249",
+  "verdict": "OK",
+  "reason": "Initiative was in the past ('yazam'), matches source"
+ },
+ {
+  "finding_id": "250",
+  "verdict": "OK",
+  "reason": "Income/corporate tax cuts were South Korea's; feminine agreement holds"
+ },
+ {
+  "finding_id": "253",
+  "verdict": "FIX",
+  "reason": "Idea right (Western countries only) but 'megama maaravit' reads as 'Western-style trend'; 'bamaarav' is natural",
+  "fixed_sentence": "דבר המרחיב את היקף הממצאים ומצביע על מגמה במערב."
+ },
+ {
+  "finding_id": "260",
+  "verdict": "OK",
+  "reason": "Source: Yoav Simchi, chair of National Histadrut, not 'people of'"
+ },
+ {
+  "finding_id": "269",
+  "verdict": "OK",
+  "reason": "Source: popularity enrages the hotel association; feminine matches 'meoreret'"
+ },
+ {
+  "finding_id": "280",
+  "verdict": "OK",
+  "reason": "Both brother and lawyer were murdered; plural verb correct"
+ },
+ {
+  "finding_id": "281",
+  "verdict": "OK",
+  "reason": "Authorities assess/suspect cooperation with Iran; cartel was not the evaluator"
+ },
+ {
+  "finding_id": "283",
+  "verdict": "FIX",
+  "reason": "'lehachramata shel tekes' mismatches gender (tekes is masculine) and blurs agent; she boycotted the ceremony",
+  "fixed_sentence": "ג'נט מקארדי ספגה ביקורת על תמונות סלפי חושפניות, וטענה לקבלת יחס עוין מצד ערוץ ניקלודיאון, מה שהוביל אותה להחרים את טקס פרסי הילדים."
+ },
+ {
+  "finding_id": "285",
+  "verdict": "OK",
+  "reason": "Source dumplings contain chicken pieces"
+ },
+ {
+  "finding_id": "287",
+  "verdict": "OK",
+  "reason": "Baratz (singular) started the tasks; plural was wrong"
+ },
+ {
+  "finding_id": "303",
+  "verdict": "OK",
+  "reason": "Source: predecessors' way, not Trump's earlier methods; construct grammatical"
+ },
+ {
+  "finding_id": "314",
+  "verdict": "OK",
+  "reason": "Explained to the parties (le-), matches source; masculine 'Polin' is pre-existing and consistent with summary"
+ }
+]

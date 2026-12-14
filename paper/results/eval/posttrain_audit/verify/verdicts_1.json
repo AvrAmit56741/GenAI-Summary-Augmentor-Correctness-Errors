@@ -1,0 +1,165 @@
+[
+ {
+  "finding_id": "47",
+  "verdict": "OK",
+  "reason": "2nd-person \"ותתקיימו\" fixed to 3rd-person plural matching source \"יתקיימו\""
+ },
+ {
+  "finding_id": "55",
+  "verdict": "OK",
+  "reason": "source: she posed (הצטלמה), not was photographed; agreement fine"
+ },
+ {
+  "finding_id": "87",
+  "verdict": "OK",
+  "reason": "matches source \"על חופי אוסטרליה\""
+ },
+ {
+  "finding_id": "137",
+  "verdict": "OK",
+  "reason": "Uzi is male per source (בן 6, הוא); adjective/verb/pronoun all switched to masculine consistently"
+ },
+ {
+  "finding_id": "197",
+  "verdict": "OK",
+  "reason": "restores source negation \"לא לאחסן\"; natural phrasing"
+ },
+ {
+  "finding_id": "231",
+  "verdict": "FIX",
+  "reason": "bare masculine \"שנכשל\" has no antecedent in sentence; source says Watts failed the polygraph, name him",
+  "fixed_sentence": "סטוקטון מצביעה על חורים רבים בגרסתה של קסינג'ר, כולל העובדה שווטס נכשל בבדיקת פוליגרף."
+ },
+ {
+  "finding_id": "244",
+  "verdict": "REJECT",
+  "reason": "\"מירדן הראל ... נמסרה תגובה\" (a response was given by Harel) is factually right; correction makes Harel the recipient and is ungrammatical"
+ },
+ {
+  "finding_id": "254",
+  "verdict": "REJECT",
+  "reason": "\"בקרב גברים ממדינות המערב\" means the same as source; \"קבוצת הגברים\" adds a dangling definite with no prior referent"
+ },
+ {
+  "finding_id": "322",
+  "verdict": "OK",
+  "reason": "\"סל סלי קש\" fixed to source \"קליעת סלי קש\"; parallel construct"
+ },
+ {
+  "finding_id": "327",
+  "verdict": "OK",
+  "reason": "matches source \"מהדורה מוגבלת\"; grammatical"
+ },
+ {
+  "finding_id": "331",
+  "verdict": "FIX",
+  "reason": "verb fix right, but 2nd-person \"שמכם\" clashes with summary's impersonal \"הקונה\" register",
+  "fixed_sentence": "והדרכים להבטיח שהיזם ירשום את העסקה על שם הקונה."
+ },
+ {
+  "finding_id": "355",
+  "verdict": "OK",
+  "reason": "source: Scailex will offer attractive prices (future promo); correction matches, grammatical"
+ },
+ {
+  "finding_id": "358",
+  "verdict": "FIX",
+  "reason": "future tense right, but \"בקרוב\" adds a timing claim not in source",
+  "fixed_sentence": "ובעתיד ייבנו בה 1,400 דירות, כולל 90,000 מ\"ר מסחר ו-1,423 דירות."
+ },
+ {
+  "finding_id": "363",
+  "verdict": "OK",
+  "reason": "matches source \"מסתדר עם כלבים אחרים\""
+ },
+ {
+  "finding_id": "370",
+  "verdict": "OK",
+  "reason": "restores human agent (Goldstein) as recipient of the decoration, as in source; agreement correct"
+ },
+ {
+  "finding_id": "389",
+  "verdict": "OK",
+  "reason": "matches source \"השיגה המדינה מחיר\""
+ },
+ {
+  "finding_id": "40",
+  "verdict": "OK",
+  "reason": "source: she gives advice on how to reconnect; correction matches, grammatical"
+ },
+ {
+  "finding_id": "44",
+  "verdict": "OK",
+  "reason": "source: Liberman opposed the law; correction matches, grammatical"
+ },
+ {
+  "finding_id": "99",
+  "verdict": "REJECT",
+  "reason": "\"הצהיר\" vs \"אמר\" is not a factual error; source statement was made in an interview either way"
+ },
+ {
+  "finding_id": "125",
+  "verdict": "OK",
+  "reason": "source: Spicehaus cocktail factory of Yotam Shiloh, not a chef restaurant"
+ },
+ {
+  "finding_id": "164",
+  "verdict": "OK",
+  "reason": "matches source heading \"פסטיבל בכרמיאל\"; avoids implying the named Karmiel festival"
+ },
+ {
+  "finding_id": "328",
+  "verdict": "OK",
+  "reason": "source: neglect of surface runoff issues, not high-rise building"
+ },
+ {
+  "finding_id": "139",
+  "verdict": "OK",
+  "reason": "source: Uzi is \"מתמסר\" (מתרפק belongs to Yigal)"
+ },
+ {
+  "finding_id": "39",
+  "verdict": "OK",
+  "reason": "source: book and lectures follow completion of the mission"
+ },
+ {
+  "finding_id": "45",
+  "verdict": "OK",
+  "reason": "mentors are not from the periphery (evidence: Tel Aviv-raised mentor); \"מגייסת ... לפריפריה\" grammatical"
+ },
+ {
+  "finding_id": "54",
+  "verdict": "OK",
+  "reason": "source: he exposed himself (active), not was exposed"
+ },
+ {
+  "finding_id": "68",
+  "verdict": "OK",
+  "reason": "source: 0.5 spaces per unit (=1 per two apartments); correction fixes the ratio"
+ },
+ {
+  "finding_id": "73",
+  "verdict": "OK",
+  "reason": "source calls Pesach editor/translator/critic, not publisher"
+ },
+ {
+  "finding_id": "91",
+  "verdict": "OK",
+  "reason": "source: the US Fed cut rates to 0%, not (Israel's) central bank"
+ },
+ {
+  "finding_id": "93",
+  "verdict": "OK",
+  "reason": "source: \"others insisted\" relapse, a claim not a report"
+ },
+ {
+  "finding_id": "95",
+  "verdict": "OK",
+  "reason": "\"רגילים\" not in source; removal leaves grammatical phrase"
+ },
+ {
+  "finding_id": "96",
+  "verdict": "OK",
+  "reason": "\"רגילים\" not in source; removal leaves grammatical phrase"
+ }
+]
