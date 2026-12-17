@@ -1,7 +1,8 @@
 # Post-training audit: does instruction tuning, reasoning training or quantization create Hebrew summary errors?
 
-**Status:** done (pilot, full run, and independent verification of every correction), 2026-12-14. Not yet in the
-paper. Corrections were written by LLM helpers and then **independently re-checked by a second LLM reviewer** (see
+**Status:** done (pilot, full run, and independent verification of every correction), 2026-12-14. **In the paper** since 2026-12-17: Analysis paragraph "Origin of real errors",
+Appendix "Do Post-Training or Quantization Cause the Errors?" (figures `fig_posttrain_explainer`, `fig_posttrain_audit`,
+from `paper/figures_src/charts/make_posttrain_audit.py`) and a Limitations entry. Corrections were written by LLM helpers and then **independently re-checked by a second LLM reviewer** (see
 §5a); a native-speaker spot check is still advisable before publication.
 
 **Code, data and raw results:** `paper/results/eval/posttrain_audit/` (all paths below are relative to it).

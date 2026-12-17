@@ -1,0 +1,75 @@
+% Figure 6: two more real examples of gradient-attribution error localization, one per family,
+% drawn from the full 20-family set described in Appendix "One example per family".
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig6_attribution_more_families.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=2953 (number_swap) and uid=3147 (entity_person_swap).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A clean case: \textit{number\_swap} (uid 2953)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+בכתבה \g{מ-2010} מוסבר מהו היקום הנראה [...] גיל היקום בערך \g{13.7} מיליארד שנה [...] קצה היקום הנראה עתה ממוקם במרחק בערך \g{46.5} מיליארד שנות אור.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (5 injected edits, all the same underlying date/age corruption)}
+{\footnotesize\setRTL\raggedright
+בכתבה \topattr{1}{מ-4020} מוסבר מהו היקום הנראה [...] גיל היקום בערך \e{27.4} מיליארד שנה [...] קצה היקום הנראה עתה ממוקם במרחק בערך \e{93.0} מיליארד שנות אור.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``from 2010''$\to$\topattr{1}{``from 4020''}; ``13.7'' (billion years, 3 occurrences)$\to$\e{``27.4''}; ``46.5'' (billion light-years)$\to$\e{``93.0''}.
+\\[2pt]
+\textbf{Attribution:} of all 309 hypothesis words, the single highest by $|\mathrm{gradient}\times\mathrm{input}|$ is the corrupted year itself (score $0.605$), more than $3.5\times$ the next-highest word ($0.164$, not an edit) -- the sharpest top-1 margin of all 20 families. \textbf{Caveat:} the verifier's own binary call on this pair was \emph{faithful} (margin $-2.06$) -- a classification miss, even though the attribution signal still lands squarely on the right word. Localization and classification are not the same thing.
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A masked case: \textit{entity\_person\_swap} + \textit{sentence\_negation} (uid 3147)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+שבוע הספר \g{מעלה} את השאלה [...] \g{דני עמית}, פסיכולוג ומטפל, מדגיש [...] המעבר לספרים דיגיטליים \g{מאפשר} ליותר סופרים חדשים להישאר רלוונטיים [...] אבי \g{שומר}, מנכ"ל ``צומת ספרים'', מציין\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (6 injected edits: 2 negations, 4 entity-name tokens; model correctly flags \emph{unfaithful}, margin $+8.3$)}
+{\footnotesize\setRTL\raggedright
+שבוע הספר \topattr{1}{לא מעלה} את השאלה [...] \e{רוני שוורץ}, פסיכולוג ומטפל, מדגיש [...] המעבר לספרים דיגיטליים \topattr{2}{לא מאפשר} ליותר סופרים חדשים להישאר רלוונטיים [...] אבי \e{ביאליק}, מנכ"ל ``צומת ספרים'', מציין\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``raises''$\to$\topattr{1}{``does \emph{not} raise''} (the question); ``Dani Amit'' (a psychologist)$\to$\e{``Roni Schwartz''}; ``allows''$\to$\topattr{2}{``does \emph{not} allow''}; ``Avi Shomer'' (a CEO)$\to$\e{``Avi Bialik''}.
+\\[2pt]
+\textbf{Attribution:} of all 203 hypothesis words, the \textbf{two} highest by $|\mathrm{gradient}\times\mathrm{input}|$ (boxed, ranked) are both injected edits -- but both are the inserted negations. None of the four person-name-swap tokens reach the top 5: whenever a negation is co-injected with another family, it is what the model attends to, not the other family's own edit.
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

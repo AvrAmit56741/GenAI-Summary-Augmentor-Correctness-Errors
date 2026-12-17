@@ -246,6 +246,253 @@ Bootstrap 95% CIs (2,000 resamples): `abs_auc` [0.710, 0.738], `abs_top1_hit` [0
 
 **Recommendation:** worth adding to the paper as an analysis paragraph (as originally scoped in `docs/tasks.md` lead #1), citing n=171, the `abs` method's 73.1% top-1 hit rate / 0.724 AUC, and the CI. Also directly feeds lead #11(A) (morphology-aware correction agent), which needs attributed spans as its feedback signal. A qualitative figure with highlighted Hebrew examples (as originally scoped) is a separate, small follow-up — not done here.
 
+### 12a. Three more qualitative gradient×input examples (2026-12-08) — honest, includes two localization-succeeds-but-decision-fails cases
+
+Picked from the existing `attribution.csv` (n=171), re-run through `exp_attribution_example.py` for fresh, verified transcripts (not hand-written): `uid=2925` (number_swap, single edit "3%→6%" milk-fat figure, top-1 hit, **AUC=1.0**, the cleanest single-word case found), `uid=2953` (number_swap, article year corrupted to the impossible "4020," top-1 score 0.605 vs. #2's 0.164 — by far the largest margin of any example checked), and `uid=3090` (5 scattered injected negations, `abs` method misses top-1 but the signed `gxi` ranks 3 of the 5 negations in its top-4 — a contrasting partial-success case).
+
+**Honest finding, not previously surfaced**: in 2 of these 3 new examples (`2925`, `2953`), attribution correctly localizes the exact injected word — yet the classifier's own final decision is still **wrong** (`pred_unfaithful=False`, a false negative; both are `number_swap` cases). This means correct gradient localization and a correct final verdict are *not* the same thing — the model's internal representation can "notice" the right word without that signal being decisive enough to flip the verdict. Only n=3 new cases (plus the original published example), too few to claim `number_swap` specifically is weaker, but worth flagging as a pattern to check against the full benchmark's per-error-type recall before claiming more.
+
+**Recommendation:** add `uid=2953` (the absurd-year case, cleanest single-word signal) as a second paper figure; add the `uid=2925` localize-but-misclassify pair as a short honest caveat in the same section, rather than only showing successes.
+
+### 12b. Porting more advanced methods from a sibling project's token-attribution toolkit (2026-12-08)
+
+A sibling internal project (unrelated employer codebase, not reused here — only the published,
+general-purpose *algorithms* it implements were reimplemented fresh, from scratch, for this
+project's own model and task) has a richer explainability toolkit: last-layer AttCAT (Qiang et al.
+2022, attention-received × grad-dot-activation) and a "causal walk" (ablation-based: which other
+words a target's representation is routed through, at which layer, direct vs. relayed). Checked
+both against `NLI-hebrew-binary-correctness-metric` (NeoBERT architecture, 28 layers, CLS pooling).
+
+**AttCAT does not transfer — and the reason is a general, citable architectural fact, not a bug.**
+NeoBERT pools via the CLS token only (`hidden_states[:, 0, :]`); every non-CLS position, at every
+layer, reaches the pooled representation *only* through a chain of RMSNorm (scale-invariant) gates.
+Scale-invariance forces the activation-aligned component of the gradient to vanish (a standard
+calculus identity for any scale-invariant function), so `grad_x(margin) · x` is provably ≈0 for
+every non-CLS position — confirmed empirically (`exp_attcat.py`, n=5 smoke test before stopping:
+exact 0.000 top-1 hit rate, exact 0.500 AUC; raw gradient was non-zero, but the dot-product with
+the activation collapsed to ~1e-9, not just "small"). **This generalizes beyond our model**: any
+CLS-pooled, pre-norm (RMSNorm or pre-LayerNorm) encoder should show the same degeneracy for
+activation×gradient attribution — worth stating as a limitation/warning for anyone porting
+Grad-CAM-style methods to modern pre-norm transformers, since it is not obvious in advance and the
+failure is silent (no error, just a score of exactly zero everywhere but the CLS token).
+
+**Causal walk, adapted gradient-free (attention-received instead of AttCAT's score, since the
+latter is degenerate here) — `exp_causal_walk.py`, 3 example targets in `uid=3135`:**
+- `target='לא'` (idx 18, in "וחוק אלן **לא** מנסים להסביר את התופעה" — "and Allen's law does **not**
+  try to explain the phenomenon"): the walk recovers real syntax with no hand-holding. Both
+  identified sources (`להסביר`, `התופעה:`) are the negated verb's complement, and the strongest
+  relay token for both is `מנסים` ("trying") — **the verb the negation actually scopes over**. A
+  genuinely legible, linguistically-correct causal story, recovered purely by attention-ablation.
+- `target='לא'` (idx 56, second negation in the same sentence): noisier — the same `להסביר` surfaces
+  as top source (suggesting it may be a generally attention-grabbing token, not specifically tied to
+  *this* target), relay shares are small (0.02–0.03), a much weaker story.
+- `target='זוחלים'` (construct_state_confusion case, "mammals"→"reptiles"): **no source cleared the
+  threshold at all** — a clean miss, reported as such.
+
+**Caveats, not smoothed over**: (1) this walks attention-flow *to* the target, not a
+gradient-verified causal chain to the actual decision — the AttCAT-degeneracy finding above means no
+gradient-grounded alternative was available within scope; (2) "share of effect" can exceed 1.0
+(seen: 1.20) since ablations are not a strict linear partition — a known property of this kind of
+non-linear, intervention-based decomposition, not a computation bug; (3) only 3 example targets
+checked, 1 clean success / 1 noisy / 1 miss — not a benchmarked method, a worked qualitative example.
+Script and method notes: `paper/results/eval/exp_attcat.py`, `paper/results/eval/exp_causal_walk.py`.
+
+**Recommendation:** add the `uid=3135` idx=18 negation-scope walk as a new qualitative figure (a
+genuinely different, deeper kind of evidence than gradient attribution — it explains *routing*, not
+just *location*); add the AttCAT-degeneracy finding to the paper's methodology/limitations section,
+since it is a real, independently-useful negative result about pre-norm encoder interpretability,
+not specific to this benchmark.
+
+### 12c. One gradient×input example per error type, all 20 types (2026-12-08) — headline finding: `sentence_negation` systematically masks co-occurring types
+
+> **Correction (2026-12-17), checked against `type_examples_results.json`:** `entity_location_swap` (uid 3122) is a **miss**, not a hit. Its top-1 word "הרמדאן" is the co-injected `entity_event_swap` edit, and its own location words ("המפרץ הפרסי") are not in the top 5. The corrected tally is 4 clean top-1 hits (number, negation, organization, verb gender) + 1 weak (`entity_event_swap`, rank 3), 4 ambiguous, and 10 misses (7 masked by negation, 1 by the co-injected event swap, 2 unrelated). `entity_title_swap` shares its example with the organization swap. The paper's Table 4 and its Analysis sentence were fixed to match.
+
+Requested: a worked localization example for each of the 20 error types in the taxonomy, not just
+the handful already shown. The benchmark has almost no clean singletons — of 20 types, only
+`number_swap` (`uid=2953`) and `sentence_negation` (`uid=3360`) occur alone anywhere in the full
+benchmark; every other type only ever appears bundled with 1–5 co-injected types in the same
+negative. For each type, picked the real negative (from the full benchmark, not just the n=171
+sample) with that type present and the *fewest* total co-injected types, then ran the same gxi/abs
+attribution as `exp_attribution.py` (script: `exp_type_examples.py`, raw output `type_examples_results.json`).
+Judging "found" required checking, by hand, which specific edited word plausibly belongs to the
+*target* type (no per-edit type tags exist in the data) — not just whether *some* edited word made
+top-5.
+
+**Result — 6 clean hits, 4 ambiguous, 9 misses, with a clear pattern in the misses:**
+
+| Verdict | Types | Note |
+|---|---|---|
+| ✅ clean (rank 1, target type's own word) | `number_swap` (singleton, score 0.605, dominant), `sentence_negation` (singleton, all top-5 are the injected negations), `entity_organization_swap` (score **1.73** — by far the highest seen anywhere in this project), `verb_gender_swap` (score 0.094) | strong, usable as-is |
+| ✅ clean but weak signal | `entity_event_swap` (singleton, but rank 3, score 0.0009 — tiny) | clean type attribution, low confidence |
+| ~ ambiguous (a co-occurring word is in top-5, can't cleanly attribute to *this* type specifically without per-edit tags) | `entity_title_swap` (shares `uid=3343` with organization-swap), `morphological_connective_confusion`, `specificity_shift_errors`, `homographic_gender_errors`, `directional_preposition_swap` | honest "can't isolate" rather than a forced claim |
+| ❌ miss — **`sentence_negation` co-occurs and dominates**, target type's own word never reaches top-5 | `construct_state_confusion`, `entity_date_swap`, `entity_person_swap`, `hebrew_root_pattern_confusion`, `measure_unit_swap`, `noun_gender_swap`, `verb_tense_swap` | **7 of 9 misses**, same pattern every time |
+| ❌ miss — unrelated to negation, no edited word anywhere in top-5 | `idiom_collocation_corruption`, `pronoun_reference_errors` | clean failures, reported as such |
+| (misattributed, worth flagging separately) | `entity_location_swap`: the rank-1 hit is real but is "הרמדאן" (Ramadan) — the co-occurring `entity_event_swap` word, not the location words ("המפרץ הפרסי") the type actually names | looks like a hit in the raw top-5 table, isn't one for *this* type |
+
+**The actual headline finding**: `sentence_negation` is injected alongside another type in most
+of this sample, and in **7 of the 9 outright misses, the top-ranked words are literally the
+injected negations** ("לא"/"אין"), crowding out the other co-injected type's own edited word
+entirely — even when that other word is also in the hypothesis. This is a real, consistent,
+unsurprising-in-hindsight pattern (negation is a short, high-salience function word the classifier
+is evidently very sensitive to) and a genuinely new, generalizable observation this exercise
+surfaced — stronger material than any individual "look, it found the word" figure.
+
+**Recommendation for the paper**: do **not** add 20 figures. Add the summary table above (6✅/4~/9❌,
+compact) plus the one-sentence negation-dominance finding, and *one* figure — either the
+`entity_organization_swap` score=1.73 extreme-confidence case, or `uid=3131` (`construct_state_confusion`
+vs. `sentence_negation`) as a direct illustration of the masking pattern (two "לא"s outrank the real
+construct-state edit). The table carries far more information per word than scattered figures would.
+
+Script: `paper/results/eval/exp_type_examples.py`. Raw per-type output: `paper/results/eval/type_examples_results.json`.
+
+### 12d. Trying the same attribution on REAL (not injected) errors — asked to eliminate misses by using real data; it got worse, not better (2026-12-08)
+
+Hypothesis going in: the §12c misses are an artifact of the *synthetic* benchmark's co-injection
+(`sentence_negation` masking everything else) — so running the same gxi/abs attribution on real
+errors the Gemini error-finder caught in actual model summaries (not synthetic edits, so no
+co-injection confound) should do *better*, maybe even "no misses." Tested directly on all 26 real
+error findings currently in the catalog (`finder_*multimodel_gemini_openrouter_finder.csv`, 7
+generating models, severity 3–5): `(premise, generative_summary)` → same classifier, same gxi/abs,
+word-aggregated over the summary; "found" = the judge's own quoted `evidence_from_summary` span's
+words reach the top-5 attributed words. Script: `exp_real_errors_attribution.py`, raw output
+`real_errors_attribution.csv`.
+
+**Result: worse on both axes, not better — the hypothesis was wrong.**
+- **The classifier barely detects these errors at all**: predicted-unfaithful on only **1 of 26
+  (3.8%)**, far below its behavior on the synthetic benchmark. These are real morphological/gender/
+  agreement/clitic-segmentation errors (e.g. a feminine verb form implying the wrong speaker's
+  gender, a possessive-suffix swap reversing who drug-trafficked whom) — subtler than the synthetic
+  benchmark's lexical/numeric substitutions, and the classifier mostly just doesn't notice them.
+- **Localization is also markedly worse**: restricting to the 17 rows with an exact-substring
+  evidence match (the reliable subset — 9 rows needed a fuzzy word-overlap fallback that can
+  spuriously "hit" via common stopwords, e.g. "על"/"כי", and should not be counted), only **2 of 17
+  (12%)** reach top-5 — vs. 73.1% on the synthetic n=171 benchmark. Most exact-match ranks are deep:
+  24, 33, 37, 53, 56, 58, 65, 90, 109, 110, 142, **238**.
+- **The 2 genuine hits are informative**: row 0 (gender-flip of a quoted professor via a feminine
+  verb) — top-1 is `'דן'` (the professor's surname, the actual referent whose implied gender is
+  wrong) — margin −6.11, still predicted *faithful* despite perfect top-1 localization, the same
+  "localizes but misclassifies" pattern as §12a. Row 13 (a possessive-pronoun agency reversal in
+  reported speech) — rank 3, also predicted faithful.
+
+**Why this makes sense, not just "attribution is bad"**: gxi/abs assigns credit to whole surface
+words. The synthetic benchmark's errors are mostly exactly that — a wrong number, name, or date is
+one word's content replaced by another. Most of these real errors are not: a gender flip lives in a
+*verb's inflectional suffix* or a *possessive clitic* that may already be the "correct" word
+lexically — the error is a relationship between that word's morphology and a distant referent's
+actual gender, not the word's identity. There is no single token whose own content *is* the error;
+attribution has nothing localized to find.
+
+**Recommendation: do not spend more credits running another error-finder batch to chase "no misses"
+on this axis.** More real errors of the same kind, caught by the same pipeline, will very likely
+reproduce the same ~12% localization rate and ~4% detection rate — the bottleneck is the mismatch
+between what gxi/abs can represent (one word's own content) and what these errors structurally are
+(a morphological agreement feature), not insufficient sample size. If localizing this error class is
+wanted, the next step is a different question entirely: attribute toward *agreement* (a pair of
+positions whose morphological features should match) rather than toward a single word's content —
+out of scope for a quick follow-up, flagged here as an open problem rather than attempted.
+
+### 12e/f. Agreement-pair attribution — scoped, implemented, and run; it did not beat gxi/abs (2026-12-08)
+
+**Scope (before implementing).** Checked first whether a gradient-based pair-interaction score
+(e.g. Integrated-Hessians-style `x_A^T H_AB x_B`) could work here, since that would've been cheap to
+add to the existing gxi machinery. It can't, for the *same* reason AttCAT failed (§12b), one level
+up: `g_A(x)·x_A ≡ 0` identically *as a function of x* (not just at the observed point — it holds for
+every value of the other inputs too, since each position's own RMSNorm scale-invariance doesn't
+depend on anything else). Differentiating that identity w.r.t. `x_B` gives `x_A^T H_AB ≡ 0` for every
+`x_B` — so no gradient-based interaction term involving a non-CLS position's own activation can be
+anything but exactly zero, at any order. Any pair method here has to be ablation-based.
+
+Designed: (1) candidate agreement pairs from `dicta-il/dictabert-joint`'s own dependency parse
+(`nsubj`, `amod`, `nmod:poss`, `obj`, etc.) plus a proximity heuristic for pronoun/clitic words
+crossing sentence boundaries the parser can't reach; (2) score each candidate with the discrete
+pairwise interaction `(margin_full − margin_noA) − (margin_noB − margin_noAB)` (4 masked forward
+passes, no gradient, immune to the degeneracy above); (3) validate against a hand-identified true
+pair per row from `why_its_factual_error`, tracking candidate recall separately from ranking.
+
+**Implemented and run** (`exp_agreement_pairs.py` → `agreement_pairs_results.csv`) on all 17 real
+errors from §12d with an exact evidence match, capped at 40 candidates/doc.
+
+**Result: 1 of 17 clean hits, and it is not a new win.** Row 0 (the professor gender-flip) is a
+perfect top-1 hit — `('פרופ'', 'מציינת')`, interaction −6.93, by far the largest-magnitude score seen
+in this whole exercise — but **that is the exact same row gxi/abs already solved** in §12d (its
+top-1 word there was `'דן'`, the same referent). The method adds zero newly-solved cases.
+
+Manually classified the other 16: **8 are not pairwise-agreement-shaped errors at all** — a single
+word's binyan/voice/root choice (`לתקן`/`לקנות`, `מתגלה`/`יוגלה`, `נגנבה`), a segmentation merge
+(`מרגיזים` = "מרגי" + "ים"), or a discourse-level misattribution of a whole clause/quote to the wrong
+speaker — there is no second word whose own feature should "agree," so no pair method (gradient or
+ablation) can represent the error as a relationship. **Of the remaining 8 genuine agreement-shaped
+cases, 0 were found** — and spot-checking the full 40-candidate list (not just top-3) for 4 of them
+(rows 4, 5, 10, 23) shows the true pair was **never even proposed as a candidate** in any of the 4 —
+a candidate-*recall* failure, not a ranking failure. Reasons seen: a pro-dropped subject with no
+lexical token for `nsubj` to attach to (row 5, "הבנו" has no explicit "אנחנו" to pair against); a
+possessive clitic the heuristic should have caught but didn't fire on (row 4, "לילדיה"); genuine
+long-range, cross-sentence coreference the sentence-level parser structurally cannot reach (rows 10,
+23 — these also span unrelated topics within one long multi-article summary, which is a different,
+compounding problem). One miss (row 23) surfaced an unrelated candidate at interaction=+1.11 — a
+reminder that this method can be confidently wrong, not just silently empty.
+
+**Conclusion: do not keep iterating attribution methods for this error class.** Two different method
+families (gxi/abs word attribution, ablation-based pair attribution) both land at roughly the same
+~12% hit rate on real errors, and the one case either method solves is the *same* case both times —
+not complementary coverage, the same easy outlier (a gender-marked proper noun immediately adjacent
+to its agreeing verb — the one case where the "agreement pair" is also just one salient word).
+Half the real catalog isn't agreement-shaped to begin with, and the method's actual bottleneck for
+the half that is turns out to be candidate generation (recall), not scoring — a different, harder
+problem (a real coreference/pro-drop-aware parser, not a better attribution formula) that is out of
+scope here and not recommended as a next quick iteration.
+
+Script: `paper/results/eval/exp_agreement_pairs.py`. Raw output: `paper/results/eval/agreement_pairs_results.csv`.
+
+### 12g. Integrated Gradients at full scale (n=171) — ⚠️ negative, IG does not beat the published `abs` method (2026-12-17)
+
+**Idea:** `exp_attribution.py` has supported Integrated Gradients (`ig`, 16 steps, zero baseline) since it was written, as a third, more axiomomatically well-founded attribution method alongside `gxi`/`abs`, but it had never actually been run. Requested explicitly: run it on the identical n=171 sample as the published result, for a direct comparison.
+
+**Method:** `python exp_attribution.py 171 ig`, same sample (`random_state=7`), same word-aggregation, same two metrics (top-1 hit, AUC) as the published `gxi`/`abs` numbers — raw output `paper/results/eval/attribution_ig.csv`.
+
+**Environment note (caught before trusting any number): the wrong Python interpreter silently produced NaN logits.** The first attempts used `url-classification/bin/python3` (an unrelated project's venv, picked up by default in this session) rather than this repo's pinned `~/.cache/morphevalheb_env` (transformers 4.53.3). Under the wrong environment (transformers 5.13.1), the exact same uid/premise/hypothesis that scores correctly under the right environment returns `[nan, nan]` logits — confirmed directly, same code, same input, two different interpreters. This also explains most of the extreme slowness seen before the fix (25–38+ minutes for an N=5 smoke test with the wrong interpreter vs. ~95 seconds with the right one). Anyone rerunning any of this project's attribution scripts should invoke `~/.cache/morphevalheb_env/bin/python3` explicitly, not a bare `python3`.
+
+**Result (n=171, correct environment, reproduces the published `gxi`/`abs` numbers exactly as a sanity check):**
+| Method | Top-1 hit | Chance | AUC |
+|---|---|---|---|
+| gxi (signed) | 55.0% | 11.5% | 0.523 |
+| **abs (published)** | **73.1%** | 11.5% | **0.724** |
+| ig (16-step, zero baseline) | 51.5% | 11.5% | 0.597 |
+
+**Conclusion:** IG does not beat `abs` on either metric, and is even slightly worse than the much cheaper `gxi` on top-1 hit rate (51.5% vs. 55.0%), though its AUC (0.597) is better than `gxi`'s (0.523). A more theoretically-grounded attribution method (path integral, satisfies completeness) does not translate into a better localization signal here, at ~16x the compute cost of `gxi`/`abs` (one backward pass vs. 16 forward+backward passes per example). This is a clean negative result, not a bug: the same sample, same code path, reproduces the published `gxi`/`abs` numbers exactly, so the comparison is apples-to-apples.
+
+**Recommendation:** not worth adding to the paper as a positive finding, but could be cited as a one-sentence pre-emptive answer to "did you try a more principled attribution method" — yes, IG, it does not help, `abs` remains the best of the three tested. Not worth the added compute for routine use.
+
+Script: `paper/results/eval/exp_attribution.py` (`ig` flag). Raw output: `paper/results/eval/attribution_ig.csv`.
+
+### 12h. Multi-token (agreement-pair) attribution redone on the SYNTHETIC benchmark, n=121 — ⚠️ negative, but cleanly diagnostic: recall is solved, ranking is not (2026-12-17)
+
+**Idea:** §12e/f's agreement-pair attribution was capped at n=17 real errors with hand-labeled ground truth, and was bottlenecked by candidate-recall failures (the true pair often never even proposed, due to pro-drop/cross-sentence coreference the dependency parser can't reach). The synthetic MAFAT-Aug benchmark has no such sample-size ceiling and has EXACT ground truth from the gold-vs-hypothesis word diff instead of hand labels — the chance to run the same method at real scale with zero labeling noise, to see whether the real-data bottleneck was recall specifically, or the scoring method more generally.
+
+**Method (fully structural, no reliance on the free-text `error_types` column):** for each MAFAT-Aug negative with a matching gold summary, parse the GOLD text with `dicta-il/dictabert-joint` for every dependency relation in `{nsubj, amod, nmod:poss, obj, iobj, nsubj:pass, csubj, compound:smixut}` as an undirected word pair. A word-level diff (gold vs. hypothesis) then checks, for every such GOLD pair, whether exactly one side was edited (a single-word substitution) while the other side is unchanged — a structurally-verified, agreement-pair-shaped edit, with no hand labels involved. Candidates are then generated and scored on the HYPOTHESIS text exactly as `exp_agreement_pairs.py` does (ablation-based pairwise interaction `(margin_full − margin_noA) − (margin_noB − margin_noAB)`, no gradient, same reason as before: gradient-based pair scores are provably degenerate on this CLS-pooled, pre-norm encoder).
+
+**Bug found and fixed before trusting any number: `compound:smixut` was missing from `exp_agreement_pairs.py`'s `AGREEMENT_DEPS` candidate-generation set.** That set uses `nmod:poss` for construct-state, but `dicta-il/dictabert-joint` actually tags Hebrew construct-state (smixut) as `compound:smixut` — confirmed directly against the live parser (`מחיר המוצר` → `dep_func: compound:smixut`). This means the original real-data agreement-pair study (§12e/f, 1/17 hits) could never have proposed a construct-state candidate pair even where one existed, independent of any compute or coreference issue. Patched here (`AP.AGREEMENT_DEPS.add("compound:smixut")`) before reusing that module's candidate generator, so this run's candidate proposals (and any future rerun of the real-data script) benefit from the fix.
+
+**Also fixed: an apparent `margin_full` bug that turned out to be the same wrong-environment issue as §12g.** An early run showed every single instance sharing the identical `margin_full` value across clearly different articles — investigated and ruled out a caching/indexing bug in the script itself (the code recomputes `margin_full` fresh per document, no stale variable found on review); re-running with the correct interpreter (`~/.cache/morphevalheb_env/bin/python3`) immediately produced distinct, document-specific values (8.71, 8.58, 8.04, ... confirmed on 3+ documents before scaling up), confirming no separate bug existed beyond the interpreter mismatch already identified in §12g.
+
+**Result (n=121 structurally-detected instances from 39 documents, full run ~10.6 minutes):**
+| Statistic | Value |
+|---|---|
+| Candidate recall (true pair proposed at all) | **95.9%** (116/121) |
+| Mean candidates per document | 36.6 |
+| Implied chance top-1 rate (1/mean candidates) | 2.7% |
+| Top-1 hit, unconditional | 3.3% (4/121) |
+| Top-1 hit, given recalled | 3.4% (4/116) |
+| Mean rank given recalled (0 = top) | 14.1 / ~36 (std 10.4) |
+
+By dependency type: nsubj (n=48, 4.2% top-1), compound:smixut (n=40, 2.5%), nmod:poss (n=12, 0%), obj (n=11, 0%), amod (n=9, 11.1%), csubj (n=1, 0%) — no dep type stands out from the others; all are consistent with chance given their small per-type n.
+
+**Conclusion: the real-data study's bottleneck (candidate recall) is fully solved on synthetic data (95.9% vs. near-total failure on real errors), but the ranking/scoring step is not — it is statistically indistinguishable from uniform-random guessing among the proposed candidates** (observed 3.3–3.4% vs. an implied chance rate of 2.7% at ~36.6 candidates/document). This cleanly isolates which half of the method is broken: it is not that the true pair is hard to generate as a candidate (that is essentially solved here), it is that the ablation-based pairwise interaction score carries no information that distinguishes the true agreement pair from ~35 other candidate pairs in the same document. Combined with §12e/f's real-data finding (bottlenecked by recall, not scoring, there), the two studies together say the agreement-pair approach fails for different reasons on real vs. synthetic data, but fails outright on both — there is no sample or setting found so far where it actually works at a usable rate.
+
+**Recommendation: not worth citing in the paper as a positive result — a second, cleanly-diagnosed negative result for pairwise/multi-token attribution on this model**, complementing §12b/e/f's finding that gradient-based pair methods are mathematically degenerate here (RMSNorm scale-invariance) and now showing that even a gradient-free, ablation-based alternative with excellent candidate recall still fails to rank correctly. Worth a one-line mention alongside the AttCAT finding in Limitations if the author wants to pre-empt "did you try localizing multi-word relationship errors" — the honest answer is yes, by two structurally different methods (real-error candidate generation and synthetic-benchmark candidate generation + ranking), and neither produces a usable signal. Not recommended as a further iteration target without a fundamentally different scoring approach (the bottleneck is now clearly the score, not the candidates).
+
+Script: `paper/results/eval/exp_agreement_pairs_synthetic.py`. Raw output: `paper/results/eval/agreement_pairs_synthetic_results.csv`.
+
 ---
 
 ## 13. Detection vs. edit size, with a faithful-rewrite control — ✅ positive, added to the paper (run by a peer session, independently verified)
@@ -306,6 +553,8 @@ This is the same general phenomenon already noted separately for FactCG (§8): a
 ---
 
 ## 15. Translation erasure (lead #2) — ✅ positive, run by a peer session, independently verified
+
+> **Note (2026-12-17):** the 11.8% / 19.8% for `sentence_negation` below is the share of edited sentences whose English translation is *identical* (or near-identical) to the faithful one, over 1,192 negatives. The paper's "negation lost in 37% [31, 44]" is a different measure: whether the negation itself survives, on the 260-pair subset with sentence-by-sentence TranslateGemma (n=212 negation edits; `translation_experiments_summary.csv`, 0.373 [0.31, 0.44]). Both are correct; they are not in conflict.
 
 **Question:** if a Hebrew MAFAT-Aug negative is machine-translated to English, does the injected error survive, or does translation erase the very signal the paper argues is Hebrew-specific? Answers the paper's own rhetorical "why not translate and use an English checker" question with a number instead of an assertion, and directly extends the FactCG cross-lingual-transfer finding (§8–9).
 
@@ -489,6 +738,8 @@ Error-finding: 10 parallel subagents (25 rows each) applying the mandatory-gate 
 
 ## 20. Where are error types represented inside MorphEvalHeb, and which directions does it use? (representation learning + activation engineering, 2026-11-21) — ✅ positive, partial (4 of 20 types labeled)
 
+> **Paper status (2026-12-17):** probing, erasure and patching (§20–21) are now Appendix "What Does the Verifier Use Internally?" (`app:internals`), with figures `fig_internals_probe_patching.pdf` and `fig_internals_erasure.pdf` redrawn in the paper style by `paper/figures_src/charts/make_internals.py`. The Limitations single-error item points to it.
+
 **Literature / novelty:** `paper/research/drl_steering_representation_literature.md` (~30 papers, 9 ranked leads). Gap: error-type probing exists only for decoder LLMs/judges (Orgad et al. 2410.02707; "Inside the Unfair Judge" 2607.11871); no layer-wise probing or concept erasure of a fine-tuned faithfulness cross-encoder, and no Hebrew-encoder morphology probing.
 
 **Data:** 740 sentence-level (faithful, corrupted) pairs from `multisource_units.csv` (Injected part), stratified by listed error type (≤40 per type, ≤2 per article per type) → `paper/results/eval/layers_sample.csv`. Error type per sentence = rule-based `edit_kind()` (exp_translation.py): negation 95, number 141, agreement_suffix 57, definiteness 16, other 410, mixed 21. **LLM labeling into all 20 types is coded (`exp_layers.py label`) but blocked: Bedrock token expired.**
@@ -568,6 +819,45 @@ Jev, the commercial decision model, on the same 140 single-error units: it flags
 **Caveats:** only Task 1 (faithfulness) was implemented, not the paper's full three-dimensional framework. Single backbone (GPT-4o-mini) and single run (temperature 0, no repeats). One pair (`uid=1919`) had a JSON malformation none of the three repair stages recovered (a missing closing quote the model itself emitted deterministically — retrying at temperature 0 reproduced the identical broken output); hand-reconstructed from the clearly-legible raw content rather than discarded, since the category/reason were unambiguous.
 
 Raw data: `paper/results/eval/finesure_n1000_raw.jsonl` (append-only cache of every scored pair across all rounds — the name is historical, it now holds all 4,024), `finesure_all.csv` (the current full report, regenerated from the cache), `finesure_n100_raw.jsonl`/`finesure_smoke10.csv` (earlier rounds, superseded). Reproduce the final numbers with `python exp_finesure_report.py` (no API calls, no randomness — reports on whatever is in the cache). Also documented in the project dashboard ("ציר הניסויים"), section on FineSurE.
+
+## 23. Gemini-via-OpenRouter as a correctness-error finder, batch 1 (2026-12-05–07) — ⚠️ mixed: real findings, one data-quality trap
+
+**Context:** test whether Gemini can serve as a correctness-error-finding judge (`summary_augmentation/correctness_errors_finder.py`, `model="gemini_openrouter"`, `google/gemini-4-carbon` via OpenRouter) the same way Claude/GPT-5-mini already do in the production pipeline. Blocked initially by a `RetryWithErrorOutputParser` shim (added in an earlier langchain-version-compatibility fix) missing `get_format_instructions()` — fixed with a one-line delegating method in `correctness_errors_llm_helper_functions.py`. 2-sample smoke test passed (0 findings, clean JSON) before scaling up.
+
+**Run 1:** `sample_across_models(n_total=50, seed=42)` — 50 pairs stratified across the 8 `current_model_summaries_*_targeted.csv` models → `finder_20261205_193024_multimodel_gemini_openrouter_finder.{json,csv}`. **Real completion was 47/50, not 50/50** — the last 3 hit OpenRouter `402 Payment Required` (account ran out of credits), which `correctness_error_finder()`'s broad `except Exception` swallows into an indistinguishable "0 findings" (see `correctness_errors_llm_helper_functions.py:615-617`) — only visible by grepping the run log for `Error:` lines, not from the output file alone. **6 findings** surfaced, from qwen3-32b (2), ministral-3-14b (2), glm-4.7-flash (1), claude-haiku-4.5 (1); no findings at all from kimi-k3, deepseek, or gpt-5.6-luna.
+
+**Manual verification (user-requested skeptical check: "are these really factual Hebrew errors?").** Method: (1) check each finding's `evidence_from_summary`/`evidence_from_source_article` quoted strings for verbatim containment in the real `generative_summary`/`premise` columns; (2) for every non-trivial mismatch, read the full generation and quantify non-Hebrew contamination (CJK/Arabic char count) rather than trusting the judge's framing.
+
+- **5 of 6 hold up as genuine findings** (ministral-3-14b ×2 — יוגלה→מתגלה root/binyan drift, אליאב gender flip; glm-4.7-flash — לילדים→לילדיה possessive-suffix insertion; claude-haiku-4.5 — הבנו/הבינו person agreement; qwen3-32b — תחלואה→מחולות root confusion). Two of these (אליאב, תחלואה→מחולות) initially looked like evidence-mismatches but were just markdown `**bold**` markers the judge's quote stripped — not fabrication.
+- **1 of 6 is a trap, not thrown out but flagged:** the qwen3-32b "Prof. Dahan gender flip" finding (doc_id=business-7969774) quotes a real sentence, but the underlying `generative_summary` is **65% Mandarin Chinese by character count** (1,289/1,971 chars) — the model's generation collapsed into a different language, and Gemini cherry-picked one grammatically-describable Hebrew fragment out of a wholesale generation failure, writing a fully-formed morphology analysis around it as if it were a clean, mostly-correct summary. Counting this as a "subtle Hebrew-morphology-specific error" would overstate how narrow the error category is. The other qwen3-32b finding (תחלואה→מחולות) also had minor contamination (7 stray Arabic-script chars in 5,172) but the finding itself is independently real.
+- **Not checked:** the 44 "clean" (0-finding) samples were never manually audited — this verification covers precision on the positive set only, zero signal on recall/false-negatives.
+
+**Verdict on using Gemini as a 4th production judge:** promising on precision (5/6 real) but not ready to trust unfiltered — it has no sanity-check for "is this even coherent Hebrew" before hunting for morphology nitpicks, a blind spot that would also bite Claude/GPT judges on the same degenerate qwen3-32b/ministral-3-14b outputs (project history already flags qwen3-32b/ministral-3-14b multi-script contamination as a known, un-fixed generation-quality issue, not new here). Recommendation before adopting it further: add a Hebrew-fraction/degeneracy pre-filter (same family as `qc_checks` in `exp_current_model_summaries_openrouter_targeted.py`) ahead of any judge call, then re-run with a larger, recall-checked sample.
+
+**Batch 2 (2026-12-07, same day) — ✅ cleaner than batch 1, all 10 findings confirmed real.** A second, disjoint 50-pair sample (same 8-model pool, exclusion-checked against batch 1's exact `(doc_id, model)` pairs via `sample_across_models(seed=42)` reconstruction) → `finder_20261207_102512_batch2_multimodel_gemini_openrouter_finder.{json,csv}`. Real completion was **41/50, not 50/50**: 9 silent failures (7 `Empty response from Gemini via OpenRouter`, 2 un-repaired JSON parse errors) swallowed the same way as batch 1's `402`s. One of the two JSON failures (doc_id=business-232919, Claude Haiku 4.5) is confirmed to be a genuinely truncated model response — the raw text itself cuts off mid-word before any `evidence_from_*` field was ever generated (verified by reading the raw log line directly, not a logging artifact) — so that candidate finding is unrecoverable, not just unparsed.
+
+10 findings surfaced, clustered on only 4 distinct articles (3 models independently flagging the same dog-adoption article, 3 independently flagging the same Celcom/Golan-Telecom merger article). **All 10 manually verified as grounded in real text** — every evidence-string "mismatch" against the raw CSV columns turned out to be markdown `**bold**`/line-break formatting stripped by the judge, not fabrication, once read in full context. **Zero CJK/Arabic contamination** (0 stray characters across all 10 generations, checked the same way as batch 1) — a markedly cleaner batch than batch 1's qwen3-32b degenerate case. Notable cross-model agreement: a dog named "קירה" (Kira — phonetically/culturally female-coded, but consistently gendered male in the source via גור/כלב/שיגדל) gets independently re-gendered female (גורה/כלבה/שתגדל) by gpt-5.6-luna, qwen3.8-flash, AND kimi-k3 — three unrelated models making the identical morphological error on the identical name; and a real binyan-confusion case (source's active-voice פעל "בוגדים בלקוחות" attributed to a quoted customer, meaning "[the company is] betraying customers" — summarized as "הלקוחות... מרגישים בוגדים" literally "customers feel [like they are] betraying," reversing agent/patient) independently caught by ministral-3-14b.
+
+All 10 added to `all_models_all_findings_master.json` (507→517 confirmed findings; none were duplicates of pre-existing catalog entries, checked by canonical-model-name + article_id).
+
+**Batch 3 (2026-12-07, same day) — ⚠️ OpenRouter credits ran dry mid-run; 8 new findings + 2 independent re-confirmations.** A third, disjoint 50-pair sample (same 8-model pool, excluded against the exact union of batch 1 + batch 2 `(doc_id, model)` pairs, reconstructed deterministically from their seeds). **Real completion was only 26/50** — worse than either prior batch: items 36–50 (15 in a row) failed with `402 Payment Required` once OpenRouter credits ran out partway through and never recovered for the rest of the run, plus 7 more `Empty response` and 2 more JSON-parse failures scattered through items 1–35. **This confirms OpenRouter credit exhaustion is a recurring, not one-off, constraint on this judge pipeline** — worth topping up the account (or adding a balance pre-check / early-abort) before running further batches, rather than re-launching blind.
+
+10 findings surfaced from the 26 real judgments. **All 10 verified grounded in real text** (every apparent evidence-string mismatch was markdown `**bold**`/numbered-heading formatting stripped by the judge — confirmed by locating the exact sentence elsewhere in the full generation, same pattern as batches 1–2). One qwen3-32b finding (business-11034696) has minor scattered Arabic-script contamination elsewhere in the summary (2 words, "الحديثة"/"ورسائل" — not at batch 1's 65%-collapse scale) but the finding itself sits in an unrelated, clean part of the text.
+
+**2 of the 10 are exact duplicates of pre-existing catalog entries** (finding_id 484: qwen3-32b, magazine-13224346, תפקידי/תפקידו→תפקידה possessive-gender-flip; finding_id 485: same article, same model, תקנו/ת.ק.נ root-pattern collision) — independently re-discovered by this run, a nice confirmation signal, but not double-counted. **8 genuinely new findings added** to `all_models_all_findings_master.json` (517→525).
+
+**Running total across all 3 batches (150/400 pool pairs sampled so far, 114 actually judged):**
+
+| Batch | Raw findings | New (added to catalog) | Duplicates (re-confirmed existing) | Discarded (borderline) |
+|---|---|---|---|---|
+| 1 | 6 | 4 | 1 (#461) | 1 (qwen3-32b, 65% Chinese collapse) |
+| 2 | 10 | 10 | 0 | 0 |
+| 3 | 10 | 8 | 2 (#484, #485) | 0 |
+| **Total** | **26** | **22** | **3** | **1** |
+
+Net effect on `all_models_all_findings_master.json`: 503 → 525 confirmed findings (+22), 1 → 2 documented-borderline entries. 250/400 pool pairs remain unsampled; OpenRouter credit exhaustion (not sampling) is the limiting factor for continuing (batch 3's real-judgment rate fell to 52%, down from 94%/82% in batches 1-2).
+
+**Root-cause follow-up (2026-12-08):** 6 word pairs from these 22 new findings were run through the same real-tokenizer causal check as the original 14-pair test in `docs/research_leads/cross_model_root_cause/README.md` (§"2a-verify-causal, extended"). Doesn't overturn that section's existing hedged conclusion ("contributing factor, not sufficient cause") but adds a genuinely new, stronger piece of evidence: for the Ministral נבגדים→בוגדים (betrayed→betraying) case, the *correct* word tokenizes into unreadable raw byte fragments while the model's *wrong* word tokenizes cleanly — a vocabulary-coverage mechanism distinct from the token-boundary-fusion pattern in the original 14 pairs.
 
 ## 24. Zero-shot LLM judge on GPT-5.4-mini, full benchmark (2026-12-08) — ✅ strongest literature-style baseline, still well below MorphEvalHeb
 
