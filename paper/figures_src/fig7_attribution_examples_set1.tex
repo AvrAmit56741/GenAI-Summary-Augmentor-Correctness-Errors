@@ -1,0 +1,75 @@
+% Figure: two more real examples of gradient-attribution error localization -- the cleanest
+% hit and the only total miss in the full 20-family set (see Appendix "One example per family").
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig7_attribution_examples_set1.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=3360 (sentence_negation) and uid=3001 (idiom_collocation_corruption).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{The cleanest case: \textit{sentence\_negation} alone (uid 3360)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+המאמר \g{עוסק} בשפה העברית [...] המאמר \g{דן} גם במילה ``מתווה'' [...] הכותב \g{מתייחס} לשימוש הגובר [...] המאמר \g{מציג} גם את המיזם [...] הכותב \g{מביא} דוגמאות למונחים [...] המאמר \g{עוסק} במקור המילה ``ג'וינט'' [...] הכותב \g{מסביר} כי שתי המילים נובעות מאותו שורש.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (7 injected negations, no other family; model correctly flags \emph{unfaithful}, margin $+8.0$)}
+{\footnotesize\setRTL\raggedright
+המאמר \topattr{3}{לא עוסק} בשפה העברית [...] המאמר \topattr{2}{לא דן} גם במילה ``מתווה'' [...] הכותב \topattr{4}{לא מתייחס} לשימוש הגובר [...] המאמר \topattr{1}{לא מציג} גם את המיזם [...] הכותב \e{לא מביא} דוגמאות למונחים [...] המאמר \topattr{5}{לא עוסק} במקור המילה ``ג'וינט'' [...] הכותב \e{לא מסביר} כי שתי המילים נובעות מאותו שורש.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``discusses''$\to$\topattr{3}{``does \emph{not} discuss''} ($\times2$, ranks 3 and 5); ``deals with''$\to$\topattr{2}{``does \emph{not} deal with''}; ``addresses''$\to$\topattr{4}{``does \emph{not} address''}; ``presents''$\to$\topattr{1}{``does \emph{not} present''}; ``brings'' / ``explains''$\to$negated (not in top 5).
+\\[2pt]
+\textbf{Attribution:} of all 111 hypothesis words, \textbf{all five} top-ranked words by $|\mathrm{gradient}\times\mathrm{input}|$ are injected negations -- the cleanest result in the whole 20-family set, every top-5 slot a true positive. This example injects negation alone, with no co-occurring confound, and shows why: whenever negation is co-injected with anything else (as in most other panels in this appendix), it is this signal that wins the competition for attribution, not the other family's own edit.
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{The only total miss: \textit{idiom\_collocation\_corruption} (uid 3001)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+אתרי אינטרנט של עסקים יהיו קלים לשימוש, \g{מעוצבים} ומעודכנים. כך למשל, מצב בו אתר \g{נטען} לאט [...] עשוי להביא \g{לנטישת} גולשים \g{את האתר} [...] על בעל \g{העסק} לבצע שינויי עיצוב [...] מראה \g{המשקפת} את רצינות העסק. לכן כל נסיון ``לחפף'' באתר \g{משפיע} על אופן [...] אתר בעיצוב אישי \g{נותן} מענה מיטבי [...] השקעה באתר \g{הינה} השקעה בעסק [...] תפריט \g{ניווט} פשוט.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (10 injected edits across 4 confounded families; model correctly flags \emph{unfaithful}, margin $+5.1$)}
+{\footnotesize\setRTL\raggedright
+אתרי אינטרנט של עסקים יהיו קלים לשימוש, \e{מעוכבים} ומעודכנים. כך למשל, מצב בו אתר \e{נשען} לאט [...] עשוי להביא \e{לכניסת} גולשים \e{לאתר} [...] על בעל \e{הבית} לבצע שינויי עיצוב [...] מראה \e{המסתירה} את רצינות העסק. לכן כל נסיון ``לחפף'' באתר \e{השפיע} על אופן [...] אתר בעיצוב אישי \e{נתן} מענה מיטבי [...] השקעה באתר \e{הייתה} השקעה בעסק [...] תפריט \e{פרסומות} פשוט.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``well-designed''$\to$\e{``delayed''}; ``loads''$\to$\e{``leans''} (nonsense root); ``abandoning''$\to$\e{``entering''} (meaning reversed); ``the site''$\to$\e{``to-the-site''}; ``the business owner''$\to$\e{``the homeowner''}; ``reflects''$\to$\e{``hides''}; ``influences''$\to$\e{``influenced''} (tense); ``gives''$\to$\e{``gave''} (tense); ``investment \emph{is}''$\to$\e{``investment \emph{was}''} (tense); ``navigation menu''$\to$\e{``ads menu''}.
+\\[2pt]
+\textbf{Attribution:} of all 123 hypothesis words, \textbf{none} of the top 5 by $|\mathrm{gradient}\times\mathrm{input}|$ are among these 10 edits -- the model instead attends to nearby function words (``or'', ``to'', ``of''), never the edits themselves. \textbf{Caveat:} the verifier still correctly classifies the pair as unfaithful (margin $+5.06$) -- correct classification with zero correct localization, the sharpest dissociation between the two capabilities in this appendix.
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

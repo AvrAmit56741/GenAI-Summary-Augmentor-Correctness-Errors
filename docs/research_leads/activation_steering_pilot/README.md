@@ -154,3 +154,61 @@ scale — a smaller echo of the vectors' known training-data imbalance.
   error-inducing test's own finding above.
 
 Raw per-sentence transcripts: `steer_repair_results.jsonl`. Summary table: `steer_repair_summary.csv`.
+
+## Discourse side-effect audit of the repair test (2026-12-08, `discourse_side_effect_audit.py`)
+
+Prompted by two papers found in the literature pass (`../cross_model_root_cause/README.md` §3):
+*Understanding (Un)Reliability of Steering Vectors* and *When Steering Shifts Discourse* — both
+report that activation steering can silently change properties of the output unrelated to the
+targeted behavior, even when the targeted fix looks clean. The repair test above only ever scored
+whether the *target word* was repaired and how many words changed in total (`n_changed`) — it never
+asked *what kind* of extra word changed, or whether content was added/dropped outright. This script
+re-reads the existing `steer_repair_results.jsonl` (no new generation, no retraining) and classifies
+every word-level change per condition into: the target repair itself, a gender-congruent re-marking
+of the same referent (already documented above as expected), or an "other" change unrelated to
+gender — the actual discourse-side-effect signal — plus whole-word insertions/deletions.
+
+**Results** (fraction of held-out sentences with ≥1 unrelated word change; full table in
+`discourse_side_effect_audit.csv`):
+
+| Condition | any unrelated change | mean # unrelated words changed |
+|---|---|---|
+| baseline | 0.05 | 0.05 |
+| repair(f2m) x4 / x8 / x12 | 0.20 / 0.40 / 0.70 | 0.30 / 1.10 / 1.90 |
+| repair(m2f) x4 / x8 / x12 | 0.40 / 0.80 / 0.90 | 0.90 / 2.00 / 5.30 |
+| random x4 / x8 / x12 | 0.15 / 0.40 / 0.80 | 0.25 / 0.55 / 6.00 |
+
+**Finding: discourse side effects are real and scale with steering magnitude, same shape as the
+random control — not a clean, side-effect-free fix even at the "clean regime" x4 scale claimed
+above.** Baseline (5%) is far below every steered condition. Matched per-direction Fisher tests
+(repair vector vs. its own random control, same direction, same scale, `discourse_side_effect_fisher.csv`)
+show a **consistent but not statistically significant** excess for the `m2f` vector (built from 84
+training examples, repairs fem→masc errors): 4/10 vs 2/10 at x4 (p=0.628), 8/10 vs 5/10 at x8
+(p=0.350), 9/10 vs 8/10 at x12 (p=1.0) — trending higher than random at every scale, never reaching
+significance at this n. The `f2m` vector (built from only 44 examples, repairs masc→fem errors) shows
+**no excess over its own random control at any scale** (2/10 vs 1/10, 4/10 vs 3/10, 7/10 vs 8/10) —
+indistinguishable from random-perturbation noise.
+
+**What the "other" changes actually look like** (spot-checked, not just counted): mostly benign —
+definite-article insertion ("כתבה"→"הכתבה"), near-synonym swaps ("תועד"→"תוארה", "פעולה"→"פעולה"/
+"פעילות"), agreement cascading to a second word the target vector didn't intend (e.g. "סוקר"→"סוקרת"
+on top of the actual target fix). A minority are severe degenerate repeats (e.g. `hh hh hh hh...`,
+`dddd...`) — but those occur in random x12 too, consistent with the already-documented fluency
+breakdown at x12 for any large perturbation, not specific to the repair vector.
+
+**Revises the earlier "x4–x8 is the clean regime" claim**: that was true for *fluency* (no
+degenerate repeats) but not for *content* — even at x4, the `m2f` repair vector changes an unrelated
+word in 40% of sentences, well above baseline. The honest statement is: the repair vector's effect on
+the target word is real and attributable (established above), but it is not a surgical, side-effect-free
+edit — some fraction of its apparent "fix" comes bundled with unrelated wording changes, at a rate this
+pilot's n=10 cannot cleanly separate from ordinary random-perturbation noise for the `f2m` direction,
+and cannot rule out as a real excess for the `m2f` direction.
+
+**Caveats**: n=10 per direction per scale — same pilot-scale limitation as every test here; all six
+Fisher tests are underpowered (none reaches significance, including the directionally-suggestive `m2f`
+trend); classification of "gender-congruent vs. other" is itself a simple suffix-pattern heuristic
+(reused verbatim from `steer_eval.py`'s `gpair()`), not a full morphological parse, so some borderline
+cases may be mis-bucketed.
+
+Script: `discourse_side_effect_audit.py`. Full per-condition table: `discourse_side_effect_audit.csv`.
+Per-direction significance tests: `discourse_side_effect_fisher.csv`.

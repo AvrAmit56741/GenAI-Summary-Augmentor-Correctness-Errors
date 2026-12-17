@@ -349,14 +349,40 @@ def main():
     df = pd.read_csv(in_path)
     print(f"judging {len(df)} summaries from {os.path.basename(in_path)} with {JUDGE_MODEL} ...", flush=True)
 
+    out_path = in_path.replace(".csv", "_errors_found.csv")
+    jsonl_path = out_path.replace(".csv", "_raw.jsonl")
+    done = {}
+    if os.path.exists(jsonl_path):
+        with open(jsonl_path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    rec = json.loads(line)
+                    done[rec["doc_id"]] = rec["findings"]
+        print(f"Resuming: {len(done)} docs already judged in {jsonl_path}", flush=True)
+
+    n_with_errors = sum(1 for v in done.values() if v)
+    with open(jsonl_path, "a", encoding="utf-8") as jf:
+        for i, r in enumerate(df.itertuples()):
+            if r.doc_id in done:
+                print(f"  [{i + 1}/{len(df)}] {r.doc_id} (already judged, skipping)", flush=True)
+                continue
+            t0 = time.time()
+            findings = judge_one(key, r.premise, r.generative_summary)
+            dt = time.time() - t0
+            if findings:
+                n_with_errors += 1
+            done[r.doc_id] = findings
+            jf.write(json.dumps({"doc_id": r.doc_id, "findings": findings}, ensure_ascii=False) + "\n")
+            jf.flush()
+            print(f"  [{i + 1}/{len(df)}] {r.doc_id} -> {len(findings)} finding(s) ({dt:.1f}s)", flush=True)
+
+    meta = {r.doc_id: r for r in df.itertuples()}
     out_rows = []
-    n_with_errors = 0
-    for i, r in enumerate(df.itertuples()):
-        t0 = time.time()
-        findings = judge_one(key, r.premise, r.generative_summary)
-        dt = time.time() - t0
-        if findings:
-            n_with_errors += 1
+    for doc_id, findings in done.items():
+        r = meta.get(doc_id)
+        if r is None:
+            continue
         for f in findings:
             out_rows.append({
                 "doc_id": r.doc_id, "source": r.source, "model": r.model,
@@ -369,9 +395,6 @@ def main():
                 "evidence_from_source_article": f.get("evidence_from_source_article"),
                 "severity": f.get("severity"),
             })
-        print(f"  [{i + 1}/{len(df)}] {r.doc_id} -> {len(findings)} finding(s) ({dt:.1f}s)", flush=True)
-
-    out_path = in_path.replace(".csv", "_errors_found.csv")
     pd.DataFrame(out_rows).to_csv(out_path, index=False)
     print(f"\nsaved {len(out_rows)} findings from {n_with_errors}/{len(df)} summaries -> {out_path}")
 

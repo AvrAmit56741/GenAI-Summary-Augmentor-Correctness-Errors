@@ -1,0 +1,7 @@
+direction,scale,repair_other,repair_n,random_other,random_n,fisher_p
+m2f,4,2,10,1,10,1.0
+m2f,8,4,10,3,10,1.0
+m2f,12,7,10,8,10,1.0
+f2m,4,4,10,2,10,0.628
+f2m,8,8,10,5,10,0.35
+f2m,12,9,10,8,10,1.0

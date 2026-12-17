@@ -1,0 +1,169 @@
+[
+  {
+    "correct": "גור",
+    "error": "גורה",
+    "gloss": "puppy (masc.) -> puppy (fem., Kira case)",
+    "by_tokenizer": {
+      "o200k_base": {
+        "correct_pieces": [
+          "גור"
+        ],
+        "correct_n": 1,
+        "error_pieces": [
+          "ג",
+          "ורה"
+        ],
+        "error_n": 2
+      },
+      "Qwen/Qwen3-32B": {
+        "correct_pieces": [
+          "גור"
+        ],
+        "correct_n": 1,
+        "error_pieces": [
+          "ג",
+          "ורה"
+        ],
+        "error_n": 2
+      },
+      "moonshotai/Kimi-K2-Instruct": {
+        "error": "AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'"
+      }
+    }
+  },
+  {
+    "correct": "כלב",
+    "error": "כלבה",
+    "gloss": "dog (masc.) -> dog (fem., Kira case)",
+    "by_tokenizer": {
+      "o200k_base": {
+        "correct_pieces": [
+          "כל",
+          "ב"
+        ],
+        "correct_n": 2,
+        "error_pieces": [
+          "כל",
+          "בה"
+        ],
+        "error_n": 2
+      },
+      "Qwen/Qwen3-32B": {
+        "correct_pieces": [
+          "כל",
+          "ב"
+        ],
+        "correct_n": 2,
+        "error_pieces": [
+          "כל",
+          "בה"
+        ],
+        "error_n": 2
+      },
+      "moonshotai/Kimi-K2-Instruct": {
+        "error": "AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'"
+      }
+    }
+  },
+  {
+    "correct": "שיגדל",
+    "error": "שתגדל",
+    "gloss": "he will grow -> she will grow (Kira case)",
+    "by_tokenizer": {
+      "o200k_base": {
+        "correct_pieces": [
+          "ש",
+          "יג",
+          "דל"
+        ],
+        "correct_n": 3,
+        "error_pieces": [
+          "שת",
+          "גד",
+          "ל"
+        ],
+        "error_n": 3
+      },
+      "Qwen/Qwen3-32B": {
+        "correct_pieces": [
+          "ש",
+          "יג",
+          "דל"
+        ],
+        "correct_n": 3,
+        "error_pieces": [
+          "שת",
+          "גדל"
+        ],
+        "error_n": 2
+      },
+      "moonshotai/Kimi-K2-Instruct": {
+        "error": "AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'"
+      }
+    }
+  },
+  {
+    "correct": "יוגלה",
+    "error": "מתגלה",
+    "gloss": "will be banished (hufal) -> is revealed (hitpael), same root ג-ל-ה (Ministral vase case)",
+    "by_tokenizer": {
+      "mistralai/Ministral-8B-Instruct-2410": {
+        "correct_pieces": [
+          "י",
+          "וג",
+          "לה"
+        ],
+        "correct_n": 3,
+        "error_pieces": [
+          "מת",
+          "ג",
+          "לה"
+        ],
+        "error_n": 3
+      }
+    }
+  },
+  {
+    "correct": "תאומים",
+    "error": "תאום",
+    "gloss": "twins (pl./idiom 'I was twins') -> a twin (sg.), Reuveni autobiography case",
+    "by_tokenizer": {
+      "Qwen/Qwen3-32B": {
+        "correct_pieces": [
+          "ת",
+          "א",
+          "ומים"
+        ],
+        "correct_n": 3,
+        "error_pieces": [
+          "ת",
+          "א",
+          "ום"
+        ],
+        "error_n": 3
+      }
+    }
+  },
+  {
+    "correct": "נבגדים",
+    "error": "בוגדים",
+    "gloss": "those betrayed (nifal, passive) -> those betraying (paal, active), Golan Telecom case",
+    "by_tokenizer": {
+      "mistralai/Ministral-8B-Instruct-2410": {
+        "correct_pieces": [
+          "נ",
+          "ב�",
+          "�",
+          "דים"
+        ],
+        "correct_n": 4,
+        "error_pieces": [
+          "ב",
+          "וג",
+          "דים"
+        ],
+        "error_n": 3
+      }
+    }
+  }
+]

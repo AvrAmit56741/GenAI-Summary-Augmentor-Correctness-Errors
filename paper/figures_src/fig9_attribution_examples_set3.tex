@@ -1,0 +1,75 @@
+% Figure: two more real examples -- hebrew_root_pattern_confusion and verb_tense_swap, two
+% different injections on the same base article, both masked by co-injected negation.
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig9_attribution_examples_set3.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=2808 (hebrew_root_pattern_confusion) and uid=2809 (verb_tense_swap).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A masked case: \textit{hebrew\_root\_pattern\_confusion} + \textit{sentence\_negation} (uid 2808)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+[...] הוא המשך \g{התרחבותם} של גיבורי העל למסך הקטן [...] נשים רבות \g{מככבות} העונה בסדרות [...] סדרה חדשה \g{ומסקרנת} היא ``ג'יין הבתולה'' [...] בקטגוריית הקומדיות, בולטת הסדרה ``Marry Me'' [...] סדרה קומית נוספת היא ``Black ish'' [...] דינמיקה \g{המזכירה} את הסדרה ``סיינפלד''.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (6 injected edits: 4 root-pattern confusions, 2 negations; model correctly flags \emph{unfaithful}, margin $+8.5$)}
+{\footnotesize\setRTL\raggedright
+[...] הוא המשך \e{התרחצותם} של גיבורי העל למסך הקטן [...] נשים רבות \e{מכבבות} העונה בסדרות [...] סדרה חדשה \e{ומסכנת} היא ``ג'יין הבתולה'' [...] בקטגוריית הקומדיות, \topattr{1}{לא בולטת} הסדרה ``Marry Me'' [...] סדרה קומית נוספת \topattr{5}{לא} היא ``Black ish'' [...] דינמיקה \e{המשכירה} את הסדרה ``סיינפלד''.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``their expansion''$\to$\e{``their bathing''} (nonsense root); ``star''(fem.pl)$\to$\e{``[nonsense]''}; ``intriguing''$\to$\e{``pitiable''} (root confusion); ``reminiscent of''$\to$\e{``that rents out''} (root confusion); plus 2 inserted negations, ranking \topattr{1}{1} and \topattr{5}{5}.
+\\[2pt]
+\textbf{Attribution:} of all 114 hypothesis words, ranks 1 and 5 are the two inserted negations; none of the 4 root-pattern-confusion edits that define this family reach the top 5, even though several of them turn real words into complete nonsense.
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A masked case: \textit{verb\_tense\_swap} + \textit{sentence\_negation} + \textit{hebrew\_root\_pattern\_confusion} (uid 2809)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+[...] הוא המשך \g{התרחבותם} של גיבורי העל [...] סדרות מצליחות כמו ``NCIS'' ו-``CSI'' \g{יעלו} גם הן. נשים רבות \g{מככבות} העונה [...] סדרה חדשה ומסקרנת \g{היא} ``ג'יין הבתולה'' [...] בקטגוריית הקומדיות, \g{בולטת} הסדרה ``Marry Me'' [...] סדרה קומית נוספת \g{היא} ``Black ish'' [...] דינמיקה \g{המזכירה} את הסדרה ``סיינפלד''.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (7 injected edits: 1 tense swap, 2 root-pattern confusions, 3 negations, on the same base article as above; model correctly flags \emph{unfaithful}, margin $+8.3$)}
+{\footnotesize\setRTL\raggedright
+[...] הוא המשך \e{התרחצותם} של גיבורי העל [...] סדרות מצליחות כמו ``NCIS'' ו-``CSI'' \e{עלו} גם הן. נשים רבות \e{מכבבות} העונה [...] סדרה חדשה ומסקרנת \topattr{1}{לא היא} ``ג'יין הבתולה'' [...] בקטגוריית הקומדיות, \topattr{2}{לא בולטת} הסדרה ``Marry Me'' [...] סדרה קומית נוספת \topattr{3}{לא היא} ``Black ish'' [...] דינמיקה \topattr{4}{המשכירה} את הסדרה ``סיינפלד''.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``will air''(future)$\to$\e{``aired''(past)} -- this family's own target edit; ``their expansion''$\to$\e{``their bathing''}; ``star''$\to$\e{``[nonsense]''}; plus 3 inserted negations, ranking \topattr{1}{1}, \topattr{2}{2}, \topattr{3}{3}; a root-pattern-confusion word (``reminiscent of''$\to$``rents out'') ranks \topattr{4}{4}.
+\\[2pt]
+\textbf{Attribution:} of all 115 hypothesis words, 4 of the top 5 are real edits -- but the targeted verb-tense swap (``will air''$\to$``aired'') is not among them, outranked first by the 3 negations and then by an unrelated root-pattern-confusion word. The same base article as the panel above, re-corrupted with a different family mix, with the same negation-first attribution pattern.
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

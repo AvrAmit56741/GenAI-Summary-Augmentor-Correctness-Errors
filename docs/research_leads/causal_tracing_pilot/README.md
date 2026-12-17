@@ -617,6 +617,97 @@ log-prob point of each other — about as close to a coin flip as any measuremen
 has found. This sits closest to case 4's "a real, generalizing mechanism" bucket, but with direct
 confirmation on the erring model itself rather than a plausibility argument on a proxy.
 
+## CPT pilot, case 8: a Qwen3/DictaLM-3.0 port of Causal Path Tracing
+
+Following up on the "Causal Path Tracing" (CPT) paper (Jo et al., NeurIPS 2026,
+`github.com/Jo-won/CausalPathTracing`) surfaced mid-project as a possibly-relevant method: a
+path-level causal-tracing algorithm with a formal necessity/sufficiency/minimality definition
+(their Definition 7) and a near-1.0 "hit rate" on GPT2-xs/Pythia/ViT/DeiT, versus 0-0.74 for prior
+node/edge/path-patching baselines. Script: `exp48_cpt_case8_dictalm.py`.
+
+**The released code only supports GPT2 and GPT-NeoX/Pythia internals** (hardcoded module names:
+`c_attn`/`c_proj`/GELU/LayerNorm for GPT2, `query_key_value`/`dense`/parallel-residual for NeoX).
+DictaLM-3.0-1.7B-Instruct (case 8's real, confirmed-erring model) is architecturally Qwen3: RMSNorm
+(not LayerNorm+bias), SwiGLU MLP with two parallel linear branches (not one GELU MLP), GQA (16 query
+/ 8 KV heads) with per-head q/k RMSNorm. None of that matches either supported family, so this pilot
+is a from-scratch port of CPT's additive-path-decomposition math to this architecture, not a reuse
+of the released code (which was used only as a structural reference).
+
+**The port's math, verified exact (not approximate) up to floating point:**
+- RMSNorm(x) = x · (weight / rms(x)) has no bias and no mean-centering, so freezing the real,
+  per-token rms(x) as a constant scale distributes exactly over any additive decomposition of x —
+  this is an algebraic identity, not a linearization approximation.
+- SwiGLU: MLP(x) = down_proj(silu(gate_proj(ln2(x))) · up_proj(ln2(x))). Freezing
+  g = silu(gate_proj(ln2(x_real))) as a constant elementwise gate — exactly analogous to CPT's own
+  frozen `D_a = gelu(z)/z` trick for GPT2's GELU MLP — makes `down_proj(g · up_proj(ln2(C)))` exactly
+  linear in any additive component C of x, for the same reason (g and the RMSNorm scale are both
+  frozen constants from the real forward).
+- GQA and the per-head q_norm/k_norm only affect the attention *weights* (the softmax gate), treated
+  as a frozen gate exactly like CPT treats softmax itself — no separate unfolding needed, since only
+  the attention *output* (post-softmax, pre-o_proj) is decomposed here.
+
+Numerically confirmed: the custom layer-by-layer reimplementation matches HuggingFace's own forward
+to within 1e-4 max logit difference, and the additive decomposition's `comp_err` (divided sum minus
+real block output) tops out at **1.7e-2 absolute**, against hidden-state magnitudes reaching ~1.3e4
+(an outlier/"attention sink" dimension) and a typical mean-abs of 1-60 per block — i.e. floating-point
+noise, not a derivation bug.
+
+**Four deliberate deviations from the paper, all compute/time-driven, documented in the script's own
+docstring:**
+1. **Coarse 4-node granularity per block** (residual-only, attention-all-16-heads-combined,
+   MLP-only, attention+MLP), not the paper's per-head 2H+2=34 nodes/block. This resolves whether
+   attention-as-a-whole vs. MLP-as-a-whole drives a block, not which individual head.
+2. **No cross-block causal referencing** (the paper's Algorithm 2 / Theorem 2 union-based chaining).
+   Each of the 28 blocks was tested independently, holding every other block at its true real
+   computation. This is exactly the "backward chaining, no causal referencing" baseline the paper
+   itself (Table 1, Remark 1) shows is feasible but not reliability-guaranteed — so block-level
+   results below are per-block necessity/sufficiency signals, not a certified end-to-end path.
+3. **Short context**: REAL_PREFIX alone ("בעקבות פסק דין ג'בארין זוכו ארבעה יהודים מהימין"), fed
+   raw (no chat template, no full ~1500-token article), to keep 28 layers of corrupted-run tracing
+   tractable. This is *not* exp35's H1b context.
+4. **5 token-resamples** (not the paper's 100) for the corrupted baseline; subset search capped at
+   size ≤3 (same tractability compromise the paper's own authors used for GPT2-small's IOI
+   comparison, Appendix G.8 — this model's 4-node/block space made exhaustive search over all 15
+   non-empty subsets/block trivial, so the cap barely bound in practice).
+
+**Results.** With the short context, DictaLM-3.0 prefers correct (" שהוא") by **+2.365** logit
+points — a much larger margin than H1b's full-context +0.29 near-coin-flip, confirming deviation 3
+materially changes the decision's difficulty, not just its context length. The per-block search
+found a minimal necessary-and-sufficient node set (≤3 nodes) in 18 of 28 blocks; in the other 10
+(blocks 0, 4, 12, 19, 21-26) no small coarse combination satisfied both conditions. Of the 18 blocks
+with a result, 9 (blocks 6, 7, 9, 11, 13, 14, 15, 17, 27) resolved to "residual alone" — i.e. that
+block does no causally-necessary new work, it only passes forward what earlier blocks already
+established. The remaining 9 (blocks 1, 2, 3, 5, 8, 10, 16, 18, 20) show MLP and/or attention
+contributing real, necessary computation — spread across early-to-mid blocks (1-10) and a few
+middle-late blocks (16, 18, 20), with block 18 the only one where attention alone (not MLP) is part
+of a minimal set.
+
+**This does not corroborate exp35's H3 logit-lens finding** that correct pulls ahead specifically
+from layer ~17 onward — if anything, this pilot's per-block signal is concentrated earlier (blocks
+1-10) with the back third of the network (19, 21-26) showing no individual-block causal signal at
+all at this coarse, non-chained granularity. Two readings are both plausible and not distinguished by
+this pilot: (a) H3 and this result are tracing genuinely different computations, because the short,
+easy-decision context here (margin +2.365) may be resolved by different circuitry than H1b's
+near-coin-flip full-context decision that H3 traced; or (b) the coarse 4-node granularity and the
+lack of cross-block referencing are masking a real late-layer effect that per-head, causally-chained
+tracing would catch. Not resolved here — flagged honestly rather than claimed either way.
+
+**Hit-rate sanity check: PASS.** Pruning the model to keep only each block's identified minimal
+causal node set (corrupting everything else, rebuilt block-by-block from the actual running hidden
+state rather than the original cached real/corrupted terms, so downstream effects of upstream pruning
+propagate correctly) still produces the correct decision: logit(correct)=19.581 vs
+logit(error)=16.738, margin +2.842 — even slightly *wider* than the original +2.365, consistent with
+corrupting the mostly-passthrough "no result found" blocks not hurting the decision.
+
+**Net assessment**: the Qwen3/SwiGLU/RMSNorm port itself is on solid footing (comp_err verified,
+HF-forward-matched) — the risk flagged before starting this pilot (novel, unverified derivation) did
+not materialize as a correctness bug. The scope reductions (coarse granularity, no cross-block
+referencing, short context, capped resampling) are real and substantial, though — this is a
+tractability-driven pilot of the CPT *idea* ported to this architecture, not the validated paper
+algorithm at its intended per-head, cross-block-referenced, full-context fidelity. It neither
+confirms nor refutes H3's late-layer story; a full per-head, cross-block-chained re-run on the actual
+H1b context would be needed to settle that, at a cost this pilot did not attempt to pay.
+
 ## Tokenizer-level checks directly on the real erring models (not proxies) — cases 3, 4, 5, 6, 7
 
 Cases 3, 4, 5, 6, and 7 all share one real limitation: the diagnosis was established by testing

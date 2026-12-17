@@ -1,0 +1,13 @@
+device: mps
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:01<09:36,  1.87s/it]Loading weights:  65%|██████▍   | 201/310 [00:01<00:00, 139.92it/s]Loading weights:  95%|█████████▍| 293/310 [00:03<00:00, 108.23it/s]Loading weights: 100%|██████████| 310/310 [00:03<00:00, 94.10it/s] 
+model loaded
+full H1b-matching context: 2073 tokens
+divergence tokens: correct=' שהוא' id=128770  error=' והוא' id=130958
+
+[FULL-CONTEXT DECISION] decision=correct  logit(correct)=27.952  logit(error)=27.661  margin=+0.291  (exp35 H1b reference: +0.29)
+[CORRECTNESS CHECK] max |comp_err| across all 28 blocks, per-head, real run: 4.785156e-02
+  corrupted resample 0: comp_err=6.542969e-02
+  corrupted resample 1: comp_err=2.575684e-02
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-94007-0yzqszjt'}
+  warnings.warn(

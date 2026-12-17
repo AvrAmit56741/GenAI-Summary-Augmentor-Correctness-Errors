@@ -1,0 +1,76 @@
+% Figure: two more real examples -- directional_preposition_swap (the messiest example in the
+% appendix; its own target edit could not be cleanly isolated from the word-level diff) and
+% pronoun_reference_errors (a second total miss).
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig14_attribution_examples_set8.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=3843 (directional_preposition_swap) and uid=3553 (pronoun_reference_errors).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A gap we are flagging honestly: \textit{directional\_preposition\_swap} + 5 co-injected families (uid 3843)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+אניון \g{הוא} אטום בעל מטען חשמלי שלילי \g{שנוצר} עקב כך שיש יותר אלקטרונים מפרוטונים. מצב הפוך נקרא קטיון והוא \g{קורה} בעקבות אובדן [...] אליה \g{יזרמו הקטיונים} ואלקטרודה שלילית, אליה \g{יזרמו האנינים}. בחומרים שהם תרכובות יוניות, כמו \g{מלח} בישול, נוצר קשר יוני בין \g{אניון} לקטיון.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (8 injected edits across 6 labeled families: gender agreement, tense, pronoun, root confusion; model \emph{fails} to flag unfaithful, margin $-5.0$)}
+{\footnotesize\setRTL\raggedright
+אניון \e{היא} אטום בעל מטען חשמלי שלילי \e{שנוצרה} עקב כך שיש יותר אלקטרונים מפרוטונים. מצב הפוך נקרא קטיון והוא \e{קרה} בעקבות אובדן [...] אליה \e{זרמו הקאנום} ואלקטרודה שלילית, אליה \topattr{5}{זרמו האנקטיום}. בחומרים שהם תרכובות יוניות, כמו בישול, נוצר קשר יוני בין \topattr{2}{אניונה} לקטיון.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``he [is]''$\to$\e{``she [is]''} (gender); ``was-created''(masc.\ agreement)$\to$\e{``was-created''}(fem.\ agreement); ``happens''(present)$\to$\e{``happened''}(past); ``cations''$\to$\e{``[nonsense]''}; ``anions''$\to$\topattr{5}{``[nonsense]''}; ``salt'' dropped from ``table salt''; ``anion''$\to$\topattr{2}{``anion''+suffix}(nonsense).
+\\[2pt]
+\textbf{Caveat / data gap:} this is the messiest example in the appendix (6 co-injected labeled families on one short chemistry paragraph), and we could not cleanly isolate a directional-preposition edit (e.g.\ ``to''$\leftrightarrow$``from'') in the visible word-level diff -- the benchmark's injection for this family may coincide with one of the other edits shown, or be too subtle to localize from this instance alone. We report this gap rather than force a reading we are not confident in. What IS visible: ranks 2 and 5 are two root-pattern-confusion edits; the model also misses classification entirely here (margin $-4.98$).
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A second total miss: \textit{pronoun\_reference\_errors} + \textit{specificity\_shift\_errors} + \textit{construct\_state\_confusion} + \textit{hebrew\_root\_pattern\_confusion} (uid 3553)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+\g{המאמר} מסביר מדוע פירות משנים את צבעם כאשר הם מבשילים. שינוי \g{הצבע} מיועד \g{לאותת} לבעלי חיים [...] הצמח זקוק לבעלי החיים כדי \g{להפיץ} את זרעיו [...] ומביא כדוגמה את שיני \g{השום} שמשנות את \g{צבען} כתוצאה משינוי בחומציות.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (6 injected edits across 4 families; model correctly flags \emph{unfaithful}, margin $+0.9$, a near-chance margin)}
+{\footnotesize\setRTL\raggedright
+\e{מאמר} מסביר מדוע פירות משנים את צבעם כאשר הם מבשילים. שינוי \e{הטעם} מיועד \e{לאיים} לבעלי חיים [...] הצמח זקוק לבעלי החיים כדי \e{להפיק} את זרעיו [...] ומביא כדוגמה את שיני \e{התינוק} שמשנות את \e{צבעו} כתוצאה משינוי בחומציות.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``the [definite] article''$\to$\e{``an article''}; ``the color''$\to$\e{``the taste''}; ``to signal''$\to$\e{``to threaten''} (root confusion); ``to disperse''$\to$\e{``to produce''} (root confusion); ``garlic cloves''$\to$\e{``the baby's teeth''} (entity swap); ``their''(fem.\ plural, agreeing with garlic cloves)$\to$\e{``its''}(masc.\ singular, agreeing with baby) -- the pronoun-agreement edit that gives this family its name.
+\\[2pt]
+\textbf{Attribution:} of all 72 hypothesis words, \textbf{none} of these 6 edits reach the top 5 -- the second complete miss in this appendix (with \textit{idiom\_collocation\_corruption}, shown earlier). The model attends entirely to unrelated words (``ripen'', ``alluring'', ``them'', ``animals'', ``it''). \textbf{Caveat:} the margin here ($+0.88$) is also the closest-to-chance correct classification in the 20-family set -- weak signal on both fronts at once.
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

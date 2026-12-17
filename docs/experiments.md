@@ -493,6 +493,49 @@ By dependency type: nsubj (n=48, 4.2% top-1), compound:smixut (n=40, 2.5%), nmod
 
 Script: `paper/results/eval/exp_agreement_pairs_synthetic.py`. Raw output: `paper/results/eval/agreement_pairs_synthetic_results.csv`.
 
+### 12i. Per-category attribution on the MULTILABEL detector (each family's own logit) — ~ neutral: localizes as well as binary, not better; explains away §12c's negation masking (2026-12-17)
+
+**Question:** §12–12h attribute only the binary verifier's contradiction margin and group by injected type post hoc. Does attributing each error family's *own* logit in `hebrew-multilabel-correctness-error-detection` (Setup 2 as served: article + one claim/sentence) point at that family's own edit?
+
+**Method:** `paper/results/eval/exp_attribution_per_type.py`. Same MAFAT-Aug negatives as `attribution.csv` (word diff vs. gold → edited words), split into sentences. Per sentence with ≥1 edited word: |gradient×input| per word for (a) every injected family's head, (b) 2 random non-injected heads (control), (c) the binary verifier on the same (article, sentence) pair. Ran on **95 of the planned 171 summaries (807 sentences, 8,671 rows)** — the run was SIGTERM'd twice externally (likely the endpoint-security agent; see memory note on CrowdStrike); stopped there because the key contrast was already tight (bootstrap 95% CI below). Raw: `attribution_per_type.csv`; `python exp_attribution_per_type.py report`.
+
+**Results (sentence level, top-1 = highest-|gxi| word is an edited word):**
+
+| Attribution target | n | top-1 | chance | AUC |
+|---|---|---|---|---|
+| Binary verifier | 807 | 0.414 | 0.135 | 0.743 |
+| Injected family head, all | 6,250 | 0.365 | 0.143 | 0.718 |
+| Control (non-injected) head, all | 1,614 | 0.371 | 0.134 | 0.731 |
+| Injected head **firing (p>0.5)** | 1,326 | **0.449** | 0.164 | 0.731 |
+| Binary on the same sentences | 1,326 | 0.442 | 0.164 | 0.734 |
+
+1. **Below p=0.5, a family head's attribution is not category-specific** — non-injected control heads point at the edit as often as injected heads (0.371 vs 0.365). Only firing heads are interpretable.
+2. **Firing heads localize as well as binary, not better**: difference +0.007, 95% bootstrap CI over summaries [−0.037, +0.050].
+3. **But they use different words**: firing head's top word = binary's top word in only 31% of cases; when ≥2 heads fire on one sentence (350 sentences) they share one top word in only 31%.
+4. **§12c's negation masking is a whole-summary artifact**: only 3 / 807 edited sentences contain both an injected negation and another edit. At sentence granularity (how Setup 2 runs in production) the masking structurally disappears.
+5. Per family (firing heads; head vs binary top-1): better — `sentence_negation` 0.79 vs 0.65, `entity_date_swap` 0.62 vs 0.48, `morphological_connective_confusion` 0.60 vs 0.40 (n=15), `pronoun_reference_errors` 0.47 vs 0.33; worse — `specificity_shift_errors` 0.13 vs 0.30, `measure_unit_swap` 0.38 vs 0.57, `construct_state_confusion` 0.30 vs 0.38, `noun_gender_swap` 0.33 vs 0.50 (n=12). Others within ±0.05.
+
+**§12c's 20 examples redone per head** (`exp_attribution_per_type.py examples` → `attribution_per_type_examples.json`; sentence with the highest p(target) per type; rank of the edited word in top-5, head vs binary). For single-edit sentences the edited word is the target type's own edit, checked by hand.
+
+| Target head p>0.5 (14 types) | Head rank | Binary rank |
+|---|---|---|
+| `entity_person_swap` | **1** | 4 |
+| `morphological_connective_confusion` (מכיוון) | **1** | miss |
+| `noun_gender_swap` (יזמת) | **4** | miss |
+| `verb_gender_swap`, `sentence_negation` | 1 | 1 |
+| `entity_event_swap`, `entity_organization_swap` | 2 | 2 |
+| `construct_state_confusion`, `entity_location_swap`, `measure_unit_swap`, `specificity_shift_errors` | 3 / 3 / 2 / 4 | 1 |
+| `entity_date_swap`, `hebrew_root_pattern_confusion` | 4 / 5 | 2 |
+| `number_swap` (27.4, p=0.995) | **miss** | 1 |
+
+Head top-1 on its own edit: 4/14; binary top-1: 7/14; in top-5: head 13/14, binary 12/14. The other 6 types (`directional_preposition_swap`, `entity_title_swap`, `homographic_gender_errors`, `idiom_collocation_corruption`, `pronoun_reference_errors`, `verb_tense_swap`) do not fire on their example (p ≤ 0.25), so their head attribution is not meaningful (rule 1). Of §12c's 7 negation-masked misses, 6 now have the edit in the binary top-5 at sentence level — confirming finding 4.
+
+**Notable oddity:** `number_swap` fires at p=0.995 yet its attribution never touches "27.4" — the decision is driven from elsewhere (context words "האור", "אור,"), a reminder that gradient attribution and a correct verdict can diverge (cf. §12 "honest finding").
+
+**Conclusion / paper:** not a headline result. Worth at most one sentence in the Error Localization appendix: *"Attributing each family's own logit in the multilabel detector localizes edits as well as, but not better than, the binary verifier (top-1 0.45 vs 0.44 when the family fires, n=1,326 sentences), using largely different words; the negation dominance seen when attributing whole summaries disappears at sentence granularity."* Caveat if cited: 95/171 summaries; no per-edit type tags, so per-family "own edit" is checked only on the 14 hand-read single-edit examples.
+
+Script: `paper/results/eval/exp_attribution_per_type.py`. Raw: `paper/results/eval/attribution_per_type.csv`, `paper/results/eval/attribution_per_type_examples.json`.
+
 ---
 
 ## 13. Detection vs. edit size, with a faithful-rewrite control — ✅ positive, added to the paper (run by a peer session, independently verified)

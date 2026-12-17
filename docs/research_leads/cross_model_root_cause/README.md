@@ -622,3 +622,117 @@ reliably prevent the error, indicating at least one additional mechanism (e.g. f
 imperfect use of an available structural signal during generation) must also contribute."* Do not
 state finding 4 as "the cause" — the evidence base here does not support that claim, and a reviewer
 checking Section 2a-verify-causal's own table would find the counter-examples immediately.
+
+## 2a-verify-causal, extended (2026-12-08): 6 more pairs from the Gemini-finder's 22 new findings
+
+Same method as the original 14-pair check (Section 2a-verify-causal), applied to word pairs drawn
+from the 22 new confirmed findings added via the Gemini-via-OpenRouter finder (see `docs/experiments.md`
+§23, batches 1–3). Real tokenizer for each originating model (`tokenizer_probe_new_findings.py`, raw
+output in `tokenizer_probe_new_findings_results.json`). **This does not change the verdict above** — it
+adds data points to the same 57%-fused/43%-isolated pattern, plus one genuinely new and stronger piece
+of evidence for the "additional mechanism" side of finding 4.
+
+| Model/tokenizer | Correct ← model's word | Correct split | Error split | Verdict |
+|---|---|---|---|---|
+| gpt-5.6-luna / qwen3.8-flash (o200k_base, Qwen3) | גור ← גורה (puppy) | גור (1 tok) | ג/ורה (2) | ❌ fused |
+| o200k_base / Qwen3 | כלב ← כלבה (dog) | כל/ב (2) | כל/בה (2) | ❌ fused |
+| o200k_base / Qwen3 | שיגדל ← שתגדל (will grow) | ש/יג/דל (3) | שת/גד(ל) (2–3) | ❌ fused |
+| Ministral (Tekken) | יוגלה ← מתגלה (same root ג-ל-ה, binyan swap) | י/וג/לה (3) | מת/ג/לה (3) | — multi-letter binyan-prefix swap, doesn't fit the single-letter-affix frame cleanly |
+| Qwen3 | תאומים ← תאום (twins→twin) | ת/א/ומים (3) | ת/א/ום (3) | — multi-letter suffix change, same caveat |
+| **Ministral (Tekken)** | **נבגדים ← בוגדים (betrayed→betraying)** | נ/ב�/�/דים (4, raw byte fragments) | ב/וג/דים (3, clean) | ✅ **standout** |
+
+**The standout**: for the Golan-Telecom "betrayed→betraying" finding, Ministral's own tokenizer splits
+the grammatically-*correct* word (נבגדים, nifal) into **unreadable raw byte fragments** (2 of its 4
+pieces don't even decode to valid UTF-8 on their own), while the word the model actually produced
+(בוגדים, paal) splits cleanly into 3 proper Hebrew pieces. This is a stronger, more direct piece of
+evidence than anything in the original 14-pair table: it's not just a boundary-alignment question
+(is the changed letter isolated or fused) but a **vocabulary-coverage gap** — the correct inflected
+form may be so poorly represented in the tokenizer's vocabulary that the model is pushed toward a
+cleanly-tokenized (and plausibly higher-frequency) alternative, independent of token-boundary alignment
+at all. This strengthens, but does not replace, the existing finding-4 hedge: it's a second, independent
+*mechanism* by which tokenization could contribute (vocabulary/frequency bias, not just boundary
+fusion) — still "a contributing ingredient," not a demonstrated sufficient cause.
+
+**Also confirmed as a true negative case**: the Claude Haiku 4.5 "הבנו/הבינו" finding (1st-person vs.
+3rd-person plural, unniqqud) involves **the identical written string either way** — this is a ktiv-chaser
+vocalization ambiguity, not a tokenizer-boundary issue at all. Useful as an explicit boundary case: not
+every error in the catalog is even a *candidate* for this root-cause framework, let alone evidence for
+or against it.
+
+**Caveat carried over unchanged**: Kimi-K2-Instruct's tokenizer still fails to load via `transformers`
+(a `custom_code`/`PreTrainedConfig` compatibility error, unrelated to Hebrew) — the Kimi K3 "Kira" case
+could not be checked against its own real tokenizer, same limitation as the original "7 of 9" survey.
+
+## 3. External literature check (2026-12-08): what's out there on root cause + fixes
+
+A fresh web search for work published since the original literature pass, specifically on (a) whether
+tokenizer fragmentation causally explains morphology errors in other languages, and (b) whether
+activation steering (or another intervention) has been used to *fix* agreement/morphology errors
+during generation, not just truthfulness in general.
+
+**Tokenization as root cause — independent corroboration of our own hedge, plus a reframing:**
+- [EXTERNAL] Alakeel, Qwaider, Aldarmaki, Alqahtani, *Morphemes Without Borders: Evaluating Root-Pattern
+  Morphology in Arabic Tokenizers and LLMs* (LREC 2026, arXiv 2603.15773) — tests the identical question
+  we ask, for Arabic's root-pattern (non-concatenative, same family as Hebrew) morphology across 7 LLMs,
+  and reaches the same conclusion independently: tokenizer–morphology alignment is **"neither necessary
+  nor sufficient"** for correct generation. A second Semitic language, same calibrated verdict — this is
+  the strongest corroboration we have found for not overclaiming finding 4 above.
+- [EXTERNAL] *The Token Tax: Systematic Bias in Multilingual Tokenization* (arXiv 2509.05486) — fragmentation
+  (fertility) correlates with lower downstream accuracy for morphologically complex, low-resource languages,
+  but the authors explicitly caveat this as correlational, not causal — same limitation Section 2a-verify-causal
+  already carries.
+  https://arxiv.org/pdf/2509.05486
+- [EXTERNAL] *Causal Estimation of Tokenisation Bias* (Lacuna) — uses a regression-discontinuity design at
+  the tokenizer's vocabulary-size cutoff to get an actual causal estimate (words just below the cutoff are
+  assigned systematically lower probability / higher uncertainty than words just above it, independent of
+  data scarcity). This is methodologically stronger than our own paired-word comparison (Section 2a-verify-causal)
+  and is a candidate upgrade if this line of work continues.
+  https://lacuna.tiptreesystems.com/work/causal-estimation-of-tokenisation-bias/wrk_e0b01825bc878492720a5199995f968b
+- [EXTERNAL] Rumbelow & Watkins; Land & Bartolo, *Fishing for Magikarp: Automatically Detecting Under-trained
+  Tokens* (arXiv 2405.05417) — **directly reframes our strongest new finding** (the Ministral נבגדים→בוגדים
+  case in Section 2a-verify-causal, extended, where the correct word tokenizes into raw byte fragments).
+  Under-trained/"glitch" tokens arise from rare words or heavily fragmented vocabulary receiving too little
+  gradient signal during training, and are known to produce erratic or wrong output. This gives that one
+  finding a named, citable mechanism (vocabulary/frequency undertraining) rather than an ad hoc observation,
+  and suggests re-describing it as "an under-trained-token effect" rather than only "byte-fragment fusion."
+  https://arxiv.org/pdf/2405.05417v1
+
+**Activation steering as a fix — no prior work targets agreement/morphology specifically; real gap, with caveats to carry over:**
+- [EXTERNAL] Wang et al., *Adaptive Activation Steering (ACT)* (WWW 2025, arXiv 2406.00034) and *CASAL:
+  Contrastive Activation Steering For Amortized Learning* (arXiv 2510.02324) — both steer for general
+  "truthfulness"/hallucination categories, not grammatical agreement. No prior activation-steering paper
+  found targets morphological agreement correctness specifically — supports describing our repair-direction
+  test as the first of its kind, scoped honestly (Section "Repair-direction test" above).
+  https://arxiv.org/pdf/2406.00034 · https://arxiv.org/pdf/2510.02324
+- [EXTERNAL] *Improving Low-resource Grammatical Error Correction via Automatic Linguistic Neurons Probing
+  and Optimizing* (EMNLP Findings 2026) — the closest peer work: rescales internal activations (not a
+  diff-of-means steering vector) to improve low-resource GEC, with gains on four benchmarks. Same spirit
+  as our repair test, different mechanism — the natural related-work citation for that section.
+  https://aclanthology.org/2026.findings-emnlp.909/
+- [EXTERNAL] *Understanding (Un)Reliability of Steering Vectors in Language Models* (arXiv 2505.22637, ICLR
+  2025 workshop) and *When Steering Shifts Discourse* (arXiv 2610.41661) — steering vectors are documented
+  to generalize unreliably across inputs, and can silently shift unrelated discourse-level properties of the
+  output even when the targeted behavior looks fixed.
+  **[DATASET] Checked (2026-12-08):** `../activation_steering_pilot/discourse_side_effect_audit.py` re-scored
+  the repair test's own transcripts for unrelated word changes. Confirmed real: even at the previously-claimed
+  "clean regime" (x4), the `m2f` repair vector changes an unrelated word in 40% of sentences (vs. 15% for its
+  matched random control; 5% baseline) — a consistent but not statistically significant excess at this n
+  (Fisher p=0.35–0.63 across scales; the `f2m` vector shows no excess over its own random control at any
+  scale). See `../activation_steering_pilot/README.md` §"Discourse side-effect audit" for the full table —
+  this revises "x4–x8 is the clean regime" to apply to fluency only, not content.
+  https://arxiv.org/pdf/2505.22637 · https://arxiv.org/pdf/2610.41661
+
+**An alternative fix direction not yet tried here**: grammar/morphology-constrained decoding
+([GRAMMAR-LLM](https://aclanthology.org/2025.findings-acl.177/), [GrammarRL](https://arxiv.org/pdf/2609.39869))
+— using a Hebrew morphological analyzer (e.g. the Dicta parser already used for scoring in this project) as a
+hard decode-time constraint on gender/number agreement, rather than a soft steering nudge. No paper found
+tests this for natural-language morphology specifically (existing work is on structured/formal-language
+output) — genuinely open, and plausibly more reliable for a production fix than steering, worth contrasting
+against the steering results rather than treating steering as the only candidate fix.
+
+**Net effect on this document's open questions**: does not change the standing verdict (tokenization:
+contributing, not sufficient; steering: real but narrow and now independently flagged for reliability
+caveats) — adds two citable external corroborations (Arabic root-pattern study, Token Tax), one stronger
+causal method to consider adopting (regression discontinuity), one named mechanism for the Ministral
+byte-fragment case (under-trained tokens), one concrete cheap next check (discourse-side-effect audit of the
+repair vector), and one alternative fix direction (constrained decoding) not yet attempted.

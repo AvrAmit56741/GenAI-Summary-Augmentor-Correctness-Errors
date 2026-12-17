@@ -1,0 +1,3 @@
+uid,error_types,n_words,n_edited,pred_unfaithful,chance_top1,vz_top1_hit,vz_auc
+3181,"entity_date_swap,entity_person_swap,entity_organization_swap,specificity_shift_errors,entity_event_swap,verb_tense_swap",127,17,False,0.13385826771653545,True,0.6647058823529411
+2872,"number_swap,sentence_negation",148,6,True,0.04054054054054054,True,0.9166666666666667

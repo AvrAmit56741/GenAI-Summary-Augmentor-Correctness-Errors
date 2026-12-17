@@ -1,7 +1,31 @@
 ﻿# Define the main data structure
 from langchain_core.output_parsers import JsonOutputParser
-from langchain.output_parsers.retry import RetryWithErrorOutputParser
-from langchain.prompts import ChatPromptTemplate
+try:
+    # Legacy API (langchain <1.0). Still used on some contributors' machines.
+    from langchain.output_parsers.retry import RetryWithErrorOutputParser
+except ImportError:
+    # langchain >=1.0 dropped this module entirely. Minimal shim with the same call shape
+    # (.from_llm(...).parse_with_prompt(completion, prompt_value)) used throughout this file,
+    # just without the LLM-assisted retry-on-malformed-JSON behavior -- callers already fall
+    # back to output_object.model_validate_json(...) on any parser failure, so this only
+    # removes one (rarely-hit) repair path, not core functionality.
+    class RetryWithErrorOutputParser:
+        def __init__(self, parser):
+            self._parser = parser
+
+        @classmethod
+        def from_llm(cls, llm, parser, max_retries=7):
+            return cls(parser)
+
+        def parse_with_prompt(self, completion, prompt_value):
+            return self._parser.parse(completion)
+
+        def get_format_instructions(self):
+            return self._parser.get_format_instructions()
+try:
+    from langchain.prompts import ChatPromptTemplate
+except ImportError:
+    from langchain_core.prompts import ChatPromptTemplate
 from typing import List, Tuple
 from typing import List, Dict
 import logging
@@ -137,7 +161,13 @@ client = OpenAI(api_key=OPENAI_API_KEY)
 import re
 from typing import Type
 from pydantic import BaseModel
-from langchain.prompts import ChatPromptTemplate  # ✅ added
+# ChatPromptTemplate already imported defensively near the top of this file (langchain <1.0
+# vs >=1.0 location); re-imported here is unnecessary but harmless to leave as a no-op import
+# guarded the same way, in case this block is ever moved above the top-level import.
+try:
+    from langchain.prompts import ChatPromptTemplate  # ✅ added
+except ImportError:
+    from langchain_core.prompts import ChatPromptTemplate
 
 def _strip_json_fences(s: str) -> str:
     """
@@ -273,6 +303,100 @@ def llm_query_to_gemini(system_message, user_message, output_object: Type[BaseMo
 
     except Exception as e:
         print(f"Exception during gemini LLM query or parsing: {e}")
+        return None
+
+
+# Most capable Gemini tier currently served on OpenRouter (checked 2026-12-04 via
+# GET https://openrouter.ai/api/v1/models, filtered to google/gemini*, sorted by prompt price
+# descending -- "carbon" is the highest-priced, most-recently-added "Gemini 4" codename tier,
+# which is the project's own proxy for "most advanced" since OpenRouter doesn't label tiers
+# as Pro/Flash for this generation).
+OPENROUTER_GEMINI_MODEL = "google/gemini-4-carbon"
+
+
+def _extract_json_object(text):
+    """Best-effort JSON extraction, mirroring paper/results/eval/exp_error_finder_openrouter.py's
+    extract_json(): try a straight parse, then the first {...} span, since judge models
+    occasionally wrap JSON in prose or code fences despite being told not to."""
+    try:
+        return json.loads(text)
+    except Exception:
+        pass
+    import re as _re
+    m = _re.search(r"\{.*\}", text, _re.S)
+    if m:
+        return json.loads(m.group(0))
+    raise ValueError(f"could not parse JSON from: {text[:300]!r}")
+
+
+def llm_query_to_gemini_openrouter(system_message, user_message, output_object: Type[BaseModel],
+                                    parser=None, openrouter_model=OPENROUTER_GEMINI_MODEL):
+    """
+    Query Gemini via OpenRouter rather than Google's direct API (google.generativeai), so the
+    project can test whichever Gemini tier OpenRouter currently serves as its most capable one,
+    using the same OPENROUTER_API_KEY already used elsewhere in this project, without needing a
+    separate Google API key.
+    """
+    logger.info(f"Starting Gemini-via-OpenRouter API call with model: {openrouter_model}")
+    logger.debug(f"System message length: {len(system_message)} chars")
+    logger.debug(f"User message length: {len(user_message)} chars")
+    import requests
+    from summary_augmentation.api_keys import OPENROUTER_API_KEY
+    if not OPENROUTER_API_KEY:
+        raise RuntimeError("OPENROUTER_API_KEY not found in environment / .env")
+
+    enhanced_user_message = f"{user_message}\n\nPlease respond with valid JSON only."
+    request_data = f"prompt: {system_message}\n {enhanced_user_message}"
+    api_logger.info(f"REQUEST: {json.dumps(request_data, ensure_ascii=False)}")
+
+    try:
+        resp = requests.post(
+            "https://openrouter.ai/api/v1/chat/completions",
+            headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"},
+            json={
+                "model": openrouter_model,
+                "messages": [
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": enhanced_user_message},
+                ],
+                "temperature": 0.1,
+                "max_tokens": 8000,
+            },
+            timeout=180,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        raw = (data["choices"][0]["message"]["content"] or "").strip()
+        print("Raw response from Gemini (OpenRouter):\n", raw)
+        if not raw:
+            raise ValueError("Empty response from Gemini via OpenRouter.")
+
+        clean_json = _strip_json_fences(raw)
+        print("Cleaned JSON to parse:\n", clean_json)
+        request_data_res = f"RESPONSE: {clean_json}"
+        api_logger.info(f"RESPONSE: {json.dumps(request_data_res, ensure_ascii=False)}")
+
+        if parser:
+            chat_prompt = ChatPromptTemplate.from_messages([
+                ("system", "{system}"),
+                ("user", "{user}"),
+            ])
+            prompt_value = chat_prompt.format_prompt(system=system_message, user=enhanced_user_message)
+            try:
+                return parser.parse_with_prompt(clean_json, prompt_value)
+            except Exception as retry_err:
+                print(f"Retry parser failed: {retry_err}")
+        # Fallback (also the default path with no parser): robust extraction + direct validation,
+        # since the strict LangChain retry parser has been observed to choke on a judge model's
+        # occasional stray unescaped quote inside a string value.
+        try:
+            return output_object.model_validate_json(clean_json)
+        except Exception:
+            repaired = _extract_json_object(clean_json)
+            return output_object.model_validate(repaired)
+
+    except Exception as e:
+        print(f"Exception during Gemini-via-OpenRouter LLM query or parsing: {e}")
         return None
 
 
@@ -450,7 +574,13 @@ def back_translation_and_paraphrasing(faithfulness_summary):
     except Exception as e:
         print(f"Error: {e}")
 
-def correctness_error_finder(source_article, summary):
+def correctness_error_finder(source_article, summary, model="claude"):
+    """
+    model: which judge LLM to use -- "claude" (production default, claude-sonnet-4-20250514
+    via Anthropic directly), "gemini" (gemini-2.5-pro via Google's direct API), "openai"
+    (gpt-5-mini), or "gemini_openrouter" (the current most-capable Gemini tier on OpenRouter,
+    OPENROUTER_GEMINI_MODEL -- added to test Gemini as a judge without a separate Google key).
+    """
     class CorrectnessError(BaseModel):
         correctness_error_name: str = Field(description="HEBREW unique MRL error name")
         correctness_error_reasoning: str = Field(description="Reasoning step by step explanation of the unique Hebrew morphology of this error, the HEBREW factuality inconsistency between the source article and summary")
@@ -470,9 +600,16 @@ def correctness_error_finder(source_article, summary):
 
     try:
         system, user = correctness_errors_finder_prompt(source_article=source_article, claims_decomposition_list=summary,  output_instructions_parser=retry_parser)
-        #result = llm_query_to_gemini(system_message=system, user_message=user, output_object=TotalCorrectnessErrors)
-        result = llm_query_to_claude(system_message=system, user_message=user, output_object=TotalCorrectnessErrors)
-        #result = llm_query_to_openai(system_message=system, user_message=user, output_object=TotalCorrectnessErrors, parser=None, openai_model="gpt-5-mini")
+        if model == "claude":
+            result = llm_query_to_claude(system_message=system, user_message=user, output_object=TotalCorrectnessErrors)
+        elif model == "gemini":
+            result = llm_query_to_gemini(system_message=system, user_message=user, output_object=TotalCorrectnessErrors)
+        elif model == "gemini_openrouter":
+            result = llm_query_to_gemini_openrouter(system_message=system, user_message=user, output_object=TotalCorrectnessErrors)
+        elif model == "openai":
+            result = llm_query_to_openai(system_message=system, user_message=user, output_object=TotalCorrectnessErrors, parser=None, openai_model="gpt-5-mini")
+        else:
+            raise ValueError(f"unknown correctness_error_finder model: {model!r}")
         return result
 
     except Exception as e:

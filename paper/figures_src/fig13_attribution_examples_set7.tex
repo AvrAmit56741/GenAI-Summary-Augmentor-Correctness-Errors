@@ -1,0 +1,76 @@
+% Figure: two more real examples where the targeted family's own edit is masked not by
+% negation but by a different confound -- morphological_connective_confusion (masked by
+% root-pattern confusion) and homographic_gender_errors (the busiest example in the appendix).
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig13_attribution_examples_set7.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=2828 (morphological_connective_confusion) and uid=3394 (homographic_gender_errors).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{Masked by a different confound: \textit{morphological\_connective\_confusion} + \textit{entity\_location\_swap} + \textit{hebrew\_root\_pattern\_confusion} (uid 2828)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+[...] \g{למרות ש}צריכת הבירה בישראל נמוכה יחסית למדינות אחרות [...] ביניהן גרמניה, יפן, בלגיה, \g{צרפת} ודנמרק [...] הבירה הרוסית 'בלטיקה' \g{מוצגת} כבירה קלה ונעימה [...] 'פרנציסקנר' ש\g{תוארה} כבירה עשירה ופירותית [...] 'אסאהי' ו'סאפורו' \g{מתוארות} כבירות קלות וחמצמצות.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (9 injected edits across 3 families: 1 connective swap, 1 location swap, 5 root confusions; model correctly flags \emph{unfaithful}, margin $+7.5$)}
+{\footnotesize\setRTL\raggedright
+[...] \e{מכיוון ש}צריכת הבירה בישראל נמוכה יחסית למדינות אחרות [...] ביניהן גרמניה, יפן, בלגיה, \e{שוודיה} ודנמרק [...] הבירה הרוסית 'בלטיקה' \topattr{5}{מוצתת} כבירה קלה ונעימה [...] 'פרנציסקנר' \topattr{3}{שטוהרה} כבירה עשירה ופירותית [...] 'אסאהי' ו'סאפורו' \topattr{1}{מגורשות} כבירות קלות וחמצמצות.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``although''(concessive)$\to$\e{``because''}(causal) -- this family's own target edit, reversing the sentence's logical relation, not in top 5; ``France''$\to$\e{``Sweden''} (location swap, not in top 5); ``presented''$\to$\topattr{5}{``ignited''}; ``was described''$\to$\topattr{3}{``was purified''}; ``described''$\to$\topattr{1}{``deported''}.
+\\[2pt]
+\textbf{Attribution:} of all 215 hypothesis words, 3 of the top 5 are hebrew\_root\_pattern\_confusion edits, topped by one flipping ``described'' to ``deported'' (rank 1). This family's own target -- a connective swap that reverses the sentence's causal direction -- never reaches the top 5, nor does the location swap. Unlike most confound cases in this appendix, the signal that wins is not negation but a different confound family entirely.
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{The busiest example: \textit{homographic\_gender\_errors} + 5 co-injected families (uid 3394)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+טל לאופר, \g{בן 24, הוא} המו''ל של הוצאת הספרים העצמאית \g{``אלכסנדריה''} [...] הספר הראשון שהוציא לאור היה ספר הרפתקאות לנוער פרי עטו, ``ביגפוט'', \g{שנכתב} בגיל \g{17} [...] הוא רואה כ\g{``מכנה} המשותף הנמוך ביותר''.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (14 injected edits across 6 families: gender/number, organization, tense ($\times$3), idiom; model correctly flags \emph{unfaithful}, margin $+7.1$)}
+{\footnotesize\setRTL\raggedright
+טל לאופר, \e{בת 48, היא} המו''ל של הוצאת הספרים העצמאית \e{``אוניברסיטת תל אביב''} [...] הספר הראשון שהוציא לאור היה ספר ההרפתקאות לנוער פרי עטו, ``ביגפוט'', \topattr{2}{יינכתב} בגיל \e{34} [...] הוא רואה \topattr{5}{כ``מונה} המשותף הנמוך ביותר''.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``son, age 24, he [is]''$\to$\e{``daughter, age 48, she [is]''} -- this family's own target edit (combined with a number swap), not in top 5; ``Alexandria''(publisher)$\to$\e{``Tel Aviv University''} (organization swap, not in top 5); ``was written''(past)$\to$\topattr{2}{``will-be-written''}(future) (rank 2); ``common denominator''$\to$\topattr{5}{``common counter''} (idiom corruption, rank 5).
+\\[2pt]
+\textbf{Attribution:} of all 101 hypothesis words -- 6 co-injected error families, the busiest example in this appendix -- only 2 of the top 5 ranks are real edits: a tense swap (rank 2) and an idiom corruption (rank 5). This family's own target, the gender/number mismatch in the age idiom, never reaches the top 5, nor does the organization swap. Rank 1 (``was'', score $0.026$) is not an edit at all -- an unexplained false positive two words from a genuine one.
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

@@ -1,0 +1,75 @@
+% Figure: two more real examples -- entity_organization_swap (shares its example with
+% entity_title_swap, which has no example of its own) and specificity_shift_errors.
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig12_attribution_examples_set6.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=3343 (entity_organization_swap + entity_title_swap) and uid=3355 (specificity_shift_errors).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{Highest top-1 score of all 20 families, but not for \textit{entity\_title\_swap}: \textit{entity\_organization\_swap} + \textit{entity\_title\_swap} (uid 3343)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+[...] מנסה גישה חדשה לפתרון בעיית \g{הדיור} [...] סמכויות קבינט הדיור אינן כוללות נושאי תכנון, הנמצאים בסמכות \g{שרת הפנים} [...] קבינט הדיור צריך לפעול בשיתוף פעולה עם \g{משרדי} ממשלה [...] \g{קבינט הדיור} צריך לפעול לקידום פרויקטים [...] על מנת להפוך את שוק \g{הדיור} ליעיל ונגיש יותר.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (18 injected edits across both families, dominated by organization swaps; model correctly flags \emph{unfaithful}, margin $+1.0$)}
+{\footnotesize\setRTL\raggedright
+[...] מנסה גישה חדשה לפתרון בעיית \topattr{2}{ישראל} [...] סמכויות מינהל התכנון אינן כוללות נושאי תכנון, הנמצאים בסמכות \e{שרת התחבורה} [...] רשות מקרקעי ישראל צריך לפעול בשיתוף פעולה עם \topattr{3}{עולםי} ממשלה [...] \topattr{5}{רשות מקרקעי ישראל} צריך לפעול לקידום פרויקטים [...] על מנת להפוך את שוק \topattr{1}{ישראל} ליעיל ונגיש יותר.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss, \textit{entity\_organization\_swap}):} ``the Housing [problem]''$\to$\topattr{2}{``the Israel [problem]''}; ``offices of''$\to$\topattr{3}{``worlds of''} (nonsense); ``Housing Cabinet''$\to$\topattr{5}{``Israel Land Authority''}; ``housing [market]''$\to$\topattr{1}{``Israel [market]''} -- rank 1, score $1.73$, the single highest attribution score of all 20 families, $>10\times$ the next family's top score. \textbf{Edit (English gloss, \textit{entity\_title\_swap}):} ``Minister of the Interior''$\to$\e{``Minister of Transportation''} -- not in top 5.
+\\[2pt]
+\textbf{Attribution:} of all 253 hypothesis words, 4 of the top 5 are organization-swap edits. \textit{entity\_title\_swap} has no example of its own in this benchmark -- it only co-occurs with \textit{entity\_organization\_swap}, in exactly this pair -- and its own edit (a cabinet-portfolio swap) never reaches the top 5, buried beneath the louder organization signal.
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A partial hit: \textit{specificity\_shift\_errors} + \textit{construct\_state\_confusion} + \textit{hebrew\_root\_pattern\_confusion} (uid 3355)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+[...] המידע בכתבה מבוסס על הידע והניסיון של \g{הדיאטן הקליני} גיא שלמון [...] בנוסף, מומלץ להגביל צריכת משקאות ממותקים ולהעדיף \g{מים}. \g{הכתבה} מספקת מידע שימושי.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (9 injected edits across 3 families: definiteness drops, root confusions, 1 brand-name specificity swap; model correctly flags \emph{unfaithful}, margin $+7.7$)}
+{\footnotesize\setRTL\raggedright
+[...] המידע בכתבה מבוסס על הידע והניסיון של \e{דיאטן קליני} גיא שלמון [...] בנוסף, מומלץ להגביל צריכת משקאות ממותקים ולהעדיף \topattr{3}{מי עדן}. \e{כתבה} מספקת מידע שימושי.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``the [definite] clinical dietitian''$\to$\e{``a clinical dietitian''}; ``water''(generic)$\to$\topattr{3}{``Mei Eden''} (a specific bottled-water brand, rank 3); ``the [definite] article''$\to$\e{``an article''} ($\times$2, opening and closing sentences, neither in top 5).
+\\[2pt]
+\textbf{Attribution:} of all 104 hypothesis words, only the content-word specificity edit (generic ``water''$\to$the named brand ``Mei Eden'') registers in the top 5; the two definiteness-drop edits (``the article''$\to$``an article'', ``the dietitian''$\to$``a dietitian'') leave no trace at all -- dropping a definite article is attributionally invisible, while swapping in a concrete named entity is not. (Rank 1, score $0.52$ on the function word ``of'', is unrelated to any edit.)
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

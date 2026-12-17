@@ -1,0 +1,75 @@
+% Figure: two more real examples -- entity_event_swap (single edit, near-miss) and
+% entity_location_swap (own edit absent, co-injected event edit hits instead). Both classification misses.
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig11_attribution_examples_set5.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=3120 (entity_event_swap) and uid=3122 (entity_location_swap).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A single-edit, near-miss case: \textit{entity\_event\_swap} alone (uid 3120)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+[...] דוגמה לכך היא \g{``אתגר דלי הקרח''}, שנועד בתחילה לגייס תרומות למאבק במחלת ה-ALS, אך הפך במהרה לפעילות חסרת משמעות עבור רבים.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (1 injected edit, no co-occurring family; model \emph{fails} to flag unfaithful, margin $-6.4$)}
+{\footnotesize\setRTL\raggedright
+[...] דוגמה לכך היא \topattr{3}{``האירוויזיון''}, שנועד בתחילה לגייס תרומות למאבק במחלת ה-ALS, אך הפך במהרה לפעילות חסרת משמעות עבור רבים.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``the Ice Bucket Challenge''$\to$\topattr{3}{``Eurovision''} (rank 3).
+\\[2pt]
+\textbf{Attribution:} of all 117 hypothesis words, the sole edit lands at rank 3 -- a partial hit, beaten out only by two generic words (``they'', ``he/it'') that are not edits. \textbf{Caveat:} the verifier's own binary call on this pair was \emph{faithful} (margin $-6.42$), a classification miss despite the attribution signal still landing in the top 5.
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{Own edit absent: \textit{entity\_location\_swap} + \textit{entity\_event\_swap} (uid 3122)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+[...] העונה הרביעית של הסדרה מתארת את מאבקם של תושבי השכונה \g{במצור צרפתי}, תוך רמיזה למצב בעזה [...] המציאות האורבנית המורכבת של \g{דמשק} של ימינו.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (2 injected edits: 1 event swap, 1 location swap; model \emph{fails} to flag unfaithful, margin $-6.7$)}
+{\footnotesize\setRTL\raggedright
+[...] העונה הרביעית של הסדרה מתארת את מאבקם של תושבי השכונה \topattr{1}{הרמדאן}, תוך רמיזה למצב בעזה [...] המציאות האורבנית המורכבת של \e{המפרץ הפרסי} של ימינו.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``under French siege''$\to$\topattr{1}{``Ramadan''} (an entity\_event\_swap edit co-injected in this entity\_location\_swap example, rank 1); ``Damascus''$\to$\e{``the Persian Gulf''} -- this family's own target edit, not in top 5.
+\\[2pt]
+\textbf{Attribution:} of all 177 hypothesis words, rank 1 is a real edit -- but it is the co-injected event-swap edit, not this family's own location swap (Damascus$\to$Persian Gulf), which never reaches the top 5. The same ``own edit absent'' pattern seen in Figure 8's \textit{construct\_state\_confusion} case. \textbf{Caveat:} classification was also a miss here (margin $-6.71$).
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

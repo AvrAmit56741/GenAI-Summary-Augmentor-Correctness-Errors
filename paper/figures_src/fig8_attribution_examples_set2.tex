@@ -1,0 +1,75 @@
+% Figure: two more real examples -- entity_date_swap and measure_unit_swap, both co-injected
+% with sentence_negation, both masked by it (see Appendix "One example per family").
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig8_attribution_examples_set2.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=2774 (entity_date_swap) and uid=3151 (measure_unit_swap).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A masked case: \textit{entity\_date\_swap} + \textit{sentence\_negation} (uid 2774)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+המאמר \g{מציג} מדריך לקניית מזרן [...] במידה והוא לא עונה על הציפיות. כדאי לשים לב לנושא האוורור [...] מרבית המחירים מתייחסים למידה סטנדרטית. \g{מומלץ} לבדוק את עלות המשלוח [...] זמן האספקה המוצהר על ידי החברה. סדרת מזרני Element מוצגת כאופציה אטרקטיבית. הסדרה \g{מציעה} מגוון דגמים [...] מזרני הסדרה \g{עשויים} מחומרים איכותיים [...] ד''ר גב מציעה \g{90} ימי ניסיון [...] החברה מעניקה \g{10} שנות אחריות.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (16 injected edits: 5 dates/numbers, 6 negations; model correctly flags \emph{unfaithful}, margin $+8.6$)}
+{\footnotesize\setRTL\raggedright
+המאמר \topattr{3}{לא מציג} מדריך לקניית מזרן [...] במידה והוא לא עונה על הציפיות \e{לאחר 2025}. \e{לא} כדאי לשים לב לנושא האוורור [...] מרבית המחירים מתייחסים למידה סטנדרטית. \topattr{2}{לא מומלץ} לבדוק את עלות המשלוח [...] זמן האספקה המוצהר על ידי החברה \e{לשנת 2026}. סדרת מזרני Element \e{לא} מוצגת כאופציה אטרקטיבית. הסדרה \topattr{1}{לא מציעה} מגוון דגמים [...] מזרני הסדרה \topattr{4}{לא עשויים} מחומרים איכותיים [...] ד''ר גב מציעה \e{120} ימי ניסיון [...] החברה מעניקה \e{8} שנות אחריות.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``for a long time''$\to$\e{``until 2035''}; ``by the company''$\to$\e{``by 2026''}; ``90 days''$\to$\e{``120 days''}; ``10 years''$\to$\e{``8 years''}; ``meets expectations''$\to$add \e{``after 2025''} (none of these 5 date/number edits reach the top 5); plus 6 inserted negations, 4 of which rank \topattr{1}{1} (``does \emph{not} offer''), \topattr{2}{2} (``is \emph{not} recommended''), \topattr{3}{3} (``does \emph{not} present''), \topattr{4}{4} (``are \emph{not} made of''), and 2 more (``is \emph{not} shown'', ``does \emph{not} answer'') outside the top 5.
+\\[2pt]
+\textbf{Attribution:} of all 259 hypothesis words, the top 4 of 5 ranks by $|\mathrm{gradient}\times\mathrm{input}|$ are negations; none of the five date/number edits that define this family reach the top 5 -- the same masking pattern as Figure 8's \textit{construct\_state\_confusion} case, here for a numeric-entity family.
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A masked case: \textit{measure\_unit\_swap} + \textit{sentence\_negation} (uid 3151)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+[...] ההוצאה הממוצעת לתלמיד מגיעה בקלות לאלפי \g{שקלים} [...] יש מגוון חלופות זולות ונגישות יותר [...] הוצאות מופרזות אלה כלל \g{אינן} אפשריות.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (6 injected edits: 1 unit swap, 4 negations added, 1 negation removed; model correctly flags \emph{unfaithful}, margin $+8.5$)}
+{\footnotesize\setRTL\raggedright
+[...] ההוצאה הממוצעת לתלמיד מגיעה בקלות לאלפי \e{דולרים} [...] \topattr{1}{אין} מגוון חלופות זולות ונגישות יותר [...] הוצאות מופרזות אלה כלל אפשריות.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``thousands of shekels''$\to$\e{``thousands of dollars''} (the measure-unit edit, not in top 5); ``there \emph{is} a variety''$\to$\topattr{1}{``there is \emph{no} variety''} (rank 1); plus 3 more inserted negations, 2 of which land at ranks 2 and 4, and one negation \emph{removed} from ``are \emph{not} possible'' $\to$ ``are possible'', reversing the meaning without inserting the word ``not''.
+\\[2pt]
+\textbf{Attribution:} of all 133 hypothesis words, 3 of the top 5 ranks are negation-family edits; the measure-unit swap itself (shekels$\to$dollars) never reaches the top 5, masked by the louder negation signal once again.
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

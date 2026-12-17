@@ -1,0 +1,75 @@
+% Figure: two more real examples -- noun_gender_swap (masked by negation) and verb_gender_swap
+% (a short, mostly-clean example where a related pronoun-agreement edit outranks the gender swap itself).
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX) or `tectonic fig10_attribution_examples_set4.tex`.
+% Natural width = 16cm (ACL \textwidth): include with \includegraphics[width=\textwidth]{...pdf}.
+% Data: paper/results/eval/type_examples_results.json, uid=3977 (noun_gender_swap) and uid=3365 (verb_gender_swap).
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fontspec}
+\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{FreeSerif.otf}[Script=Hebrew,BoldFont=FreeSerifBold.otf]
+\definecolor{errc}{HTML}{D55E00}
+\definecolor{frame}{HTML}{6B6B6B}
+\definecolor{titlebg}{HTML}{EDEDED}
+\definecolor{goldc}{HTML}{0072B2}
+\newcommand{\e}[1]{\textbf{\textcolor{errc}{#1}}}
+\newcommand{\g}[1]{\textbf{\textcolor{goldc}{#1}}}
+\newcommand{\topattr}[2]{\textbf{\textcolor{errc}{\tcbox[on line,boxrule=0.6pt,colframe=errc,colback=errc!8,
+  arc=1pt,left=1pt,right=1pt,top=0.5pt,bottom=0.5pt,boxsep=0pt]{#2}}}\textsuperscript{\textcolor{errc}{(#1)}}}
+\newcommand{\lab}[2]{{\scriptsize\textbf{\textcolor{#1}{#2}}}\par}
+\begin{document}
+\begin{minipage}{16cm}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A masked case: \textit{noun\_gender\_swap} + \textit{sentence\_negation} + \textit{specificity\_shift\_errors} (uid 3977)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+המהפכה הדיגיטלית \g{משפיעה} על הקניונים המסורתיים [...] אלעד הדר, \g{יזם} ואיש עסקים [...] הוא \g{מקים} קניון עסקי ראשון מסוגו [...] נטוורקינג ושיתוף פעולה בין \g{בעלי} העסקים. \g{הקניון} יכלול גם אפליקציה ייחודית [...] \g{הקניון} מיועד לכל סוגי העסקים.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (6 injected edits: 1 gender swap, 1 construct-state drop, 1 definiteness drop, 3 negations; model correctly flags \emph{unfaithful}, margin $+8.4$)}
+{\footnotesize\setRTL\raggedright
+המהפכה הדיגיטלית \topattr{3}{לא משפיעה} על הקניונים המסורתיים [...] אלעד הדר, \e{יזמת} ואיש עסקים [...] הוא \topattr{2}{לא מקים} קניון עסקי ראשון מסוגו [...] נטוורקינג ושיתוף פעולה בין העסקים. הקניון \topattr{1}{לא יכלול} גם אפליקציה ייחודית [...] קניון מיועד לכל סוגי העסקים.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``entrepreneur''(masc.)$\to$\e{``entrepreneur''(fem.)} -- this family's own target edit, not in top 5; ``the business owners''$\to$\e{``the businesses''} (construct-state head noun dropped); ``the mall''(def.)$\to$\e{``a mall''}(indef.); plus 3 inserted negations, ranking \topattr{1}{1}, \topattr{2}{2}, \topattr{3}{3}.
+\\[2pt]
+\textbf{Attribution:} of all 96 hypothesis words, the top 3 ranks are all negations; the targeted gender-agreement edit (``entrepreneur'', masc.\ $\to$ fem.) never reaches the top 5 -- again, negation first.
+\par}
+\end{tcolorbox}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,width=16cm,arc=1.5pt,boxrule=0.5pt,colframe=frame,colback=white,
+  colbacktitle=titlebg,coltitle=black,
+  title={\footnotesize\textbf{A short, mostly-clean case: \textit{verb\_gender\_swap} + \textit{pronoun\_reference\_errors} + \textit{verb\_tense\_swap} (uid 3365)}},
+  left=5pt,right=5pt,top=3pt,bottom=3pt,toptitle=1.5pt,bottomtitle=1.5pt]
+
+\lab{goldc}{Gold (faithful) summary}
+{\footnotesize\setRTL\raggedright
+כוכב חמה \g{הוא} הכוכב הקרוב ביותר אל השמש (כשליש ממרחק \g{כדור} הארץ אל השמש). ככל שגוף המקיף את השמש קרוב יותר אליה, כך \g{מהירותו} גדולה יותר [...] כיוון שככל שגוף קרוב יותר לשמש, כך כוח \g{הכבידה} \g{הפועל} עליו חזק יותר.\par}
+
+\vspace{4pt}
+\lab{errc}{Corrupted summary (4 injected edits: 1 gender swap, 1 construct-state drop, 1 pronoun-agreement swap, 1 tense swap; model correctly flags \emph{unfaithful}, margin $+3.0$)}
+{\footnotesize\setRTL\raggedright
+כוכב חמה \e{היא} הכוכב הקרוב ביותר אל השמש (כשליש ממרחק הארץ אל השמש). ככל שגוף המקיף את השמש קרוב יותר אליה, כך \topattr{1}{מהירותה} גדולה יותר [...] כיוון שככל שגוף קרוב יותר לשמש, כך כוח \e{החיכוך} \topattr{5}{פעל} עליו חזק יותר.\par}
+
+\vspace{5pt}
+{\scriptsize\raggedright\color{black!70}
+\textbf{Edits (English gloss):} ``Mercury \emph{he} is''$\to$\e{``Mercury \emph{she} is''} -- this family's own target edit, not in top 5; ``the ball of the Earth''$\to$\e{``the Earth''} (construct-state head noun dropped); ``its speed''(masc.\ suffix)$\to$\topattr{1}{``its speed''(fem.\ suffix)} (rank 1, agreeing with the new ``she''); ``gravity''$\to$\e{``friction''}; ``acting''(participle)$\to$\topattr{5}{``acted''}(past) (rank 5).
+\\[2pt]
+\textbf{Attribution:} of all 41 hypothesis words -- the shortest example in this appendix -- 2 of the top 5 are real edits (ranks 1 and 5), but the targeted \textit{verb\_gender\_swap} edit itself (``he''$\to$``she'') is outranked by the downstream pronoun-agreement edit it forces (``its''\,masc.\,$\to$\,fem.), the same ``own edit absent'' pattern as Figure 8's \textit{construct\_state\_confusion} case.
+\par}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}

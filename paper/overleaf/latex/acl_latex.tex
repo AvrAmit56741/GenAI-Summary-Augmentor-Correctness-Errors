@@ -588,6 +588,8 @@ The binary verifier is trained only on a pair-level faithfulness label, with no 
 \label{fig:per_family_examples}
 \end{figure*}
 
+\paragraph{Attributing each family's own logit.} The analysis above attributes the binary verifier's single margin over the whole summary. We repeat it on the multilabel detector as served (Setup~2: article and one summary sentence), attributing each injected family's own logit by $|\text{gradient}\times\text{input}|$, on 807 edited sentences from 95 of the 171 summaries. When the family's head fires ($p{>}0.5$, $n{=}1{,}326$), its top word is an edited word 44.9\% of the time (16.4\% chance), on par with the binary verifier on the same sentences (44.2\%; difference 95\% CI $[-3.7, +5.0]$ points), although the two pick the same top word in only 31\% of cases. Heads that do not fire are not family-specific: heads of non-injected families point at the edit as often as injected ones (37.1\% vs.\ 36.5\%). On the 14 examples of Table~\ref{tab:per_family_attribution} whose head fires, the family's own edit is top-1 in 4 and top-5 in 13. The negation masking above is a whole-summary effect: only 3 of the 807 sentences contain both an injected negation and another edit, so at sentence level 6 of the 7 masked edits re-enter the binary verifier's top 5.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_internals_probe_patching.pdf}
