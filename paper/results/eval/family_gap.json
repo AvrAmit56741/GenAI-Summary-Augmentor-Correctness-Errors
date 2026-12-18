@@ -1,0 +1,604 @@
+{
+ "threshold": "P(faithful)<0.5",
+ "real_pairs": 265,
+ "real_flagged": 24,
+ "injected_unfaithful": 1250,
+ "injected_flagged": 1198,
+ "by_family": [
+  {
+   "family": "verb_gender_swap",
+   "injected_n": 334,
+   "injected_recall": 0.976,
+   "injected_ci": [
+    0.953,
+    0.988
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 20,
+   "real_flagged": 3,
+   "real_recall": 0.15,
+   "real_ci": [
+    0.052,
+    0.36
+   ],
+   "real_only_n": 8,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.143
+  },
+  {
+   "family": "noun_gender_swap",
+   "injected_n": 300,
+   "injected_recall": 0.983,
+   "injected_ci": [
+    0.962,
+    0.993
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 21,
+   "real_flagged": 6,
+   "real_recall": 0.286,
+   "real_ci": [
+    0.138,
+    0.5
+   ],
+   "real_only_n": 8,
+   "real_only_flagged": 1,
+   "real_mean_unfaithful_prob": 0.242
+  },
+  {
+   "family": "homographic_gender_errors",
+   "injected_n": 28,
+   "injected_recall": 1.0,
+   "injected_ci": [
+    0.879,
+    1.0
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 3,
+   "real_flagged": 2,
+   "real_recall": 0.667,
+   "real_ci": [
+    0.208,
+    0.939
+   ],
+   "real_only_n": 1,
+   "real_only_flagged": 1,
+   "real_mean_unfaithful_prob": 0.579
+  },
+  {
+   "family": "subject_verb_person_mismatch",
+   "injected_n": 0,
+   "injected_recall": null,
+   "injected_ci": [
+    NaN,
+    NaN
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 14,
+   "real_flagged": 2,
+   "real_recall": 0.143,
+   "real_ci": [
+    0.04,
+    0.399
+   ],
+   "real_only_n": 7,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.144
+  },
+  {
+   "family": "pronoun_reference_errors",
+   "injected_n": 711,
+   "injected_recall": 0.973,
+   "injected_ci": [
+    0.959,
+    0.983
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 31,
+   "real_flagged": 3,
+   "real_recall": 0.097,
+   "real_ci": [
+    0.033,
+    0.249
+   ],
+   "real_only_n": 9,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.082
+  },
+  {
+   "family": "verb_tense_swap",
+   "injected_n": 492,
+   "injected_recall": 0.963,
+   "injected_ci": [
+    0.943,
+    0.977
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 15,
+   "real_flagged": 1,
+   "real_recall": 0.067,
+   "real_ci": [
+    0.012,
+    0.298
+   ],
+   "real_only_n": 6,
+   "real_only_flagged": 1,
+   "real_mean_unfaithful_prob": 0.068
+  },
+  {
+   "family": "hebrew_root_pattern_confusion",
+   "injected_n": 786,
+   "injected_recall": 0.977,
+   "injected_ci": [
+    0.964,
+    0.985
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 68,
+   "real_flagged": 7,
+   "real_recall": 0.103,
+   "real_ci": [
+    0.051,
+    0.198
+   ],
+   "real_only_n": 30,
+   "real_only_flagged": 3,
+   "real_mean_unfaithful_prob": 0.098
+  },
+  {
+   "family": "verb_template_agency_reversal",
+   "injected_n": 0,
+   "injected_recall": null,
+   "injected_ci": [
+    NaN,
+    NaN
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 70,
+   "real_flagged": 7,
+   "real_recall": 0.1,
+   "real_ci": [
+    0.049,
+    0.192
+   ],
+   "real_only_n": 24,
+   "real_only_flagged": 1,
+   "real_mean_unfaithful_prob": 0.092
+  },
+  {
+   "family": "construct_state_confusion",
+   "injected_n": 838,
+   "injected_recall": 0.969,
+   "injected_ci": [
+    0.955,
+    0.979
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 39,
+   "real_flagged": 4,
+   "real_recall": 0.103,
+   "real_ci": [
+    0.041,
+    0.236
+   ],
+   "real_only_n": 15,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.096
+  },
+  {
+   "family": "morphological_connective_confusion",
+   "injected_n": 303,
+   "injected_recall": 0.96,
+   "injected_ci": [
+    0.932,
+    0.977
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 23,
+   "real_flagged": 1,
+   "real_recall": 0.043,
+   "real_ci": [
+    0.008,
+    0.21
+   ],
+   "real_only_n": 9,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.046
+  },
+  {
+   "family": "directional_preposition_swap",
+   "injected_n": 45,
+   "injected_recall": 0.956,
+   "injected_ci": [
+    0.852,
+    0.988
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 3,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.562
+   ],
+   "real_only_n": 2,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.001
+  },
+  {
+   "family": "specificity_shift_errors",
+   "injected_n": 568,
+   "injected_recall": 0.974,
+   "injected_ci": [
+    0.957,
+    0.984
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 17,
+   "real_flagged": 2,
+   "real_recall": 0.118,
+   "real_ci": [
+    0.033,
+    0.343
+   ],
+   "real_only_n": 6,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.111
+  },
+  {
+   "family": "idiom_collocation_corruption",
+   "injected_n": 415,
+   "injected_recall": 0.988,
+   "injected_ci": [
+    0.972,
+    0.995
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 1,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.793
+   ],
+   "real_only_n": 0,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.002
+  },
+  {
+   "family": "impersonal_to_personal_verb_errors",
+   "injected_n": 0,
+   "injected_recall": null,
+   "injected_ci": [
+    NaN,
+    NaN
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 4,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.49
+   ],
+   "real_only_n": 2,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.002
+  },
+  {
+   "family": "incremental_temporal_state_mutations",
+   "injected_n": 0,
+   "injected_recall": null,
+   "injected_ci": [
+    NaN,
+    NaN
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 4,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.49
+   ],
+   "real_only_n": 0,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.002
+  },
+  {
+   "family": "evidentiality_source_attribution_collapse",
+   "injected_n": 0,
+   "injected_recall": null,
+   "injected_ci": [
+    NaN,
+    NaN
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 3,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.562
+   ],
+   "real_only_n": 2,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.001
+  },
+  {
+   "family": "double_verb_dependency_errors",
+   "injected_n": 0,
+   "injected_recall": null,
+   "injected_ci": [
+    NaN,
+    NaN
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 1,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.793
+   ],
+   "real_only_n": 1,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.003
+  },
+  {
+   "family": "sentence_negation",
+   "injected_n": 666,
+   "injected_recall": 0.982,
+   "injected_ci": [
+    0.969,
+    0.99
+   ],
+   "injected_only_n": 39,
+   "injected_only_recall": 1.0,
+   "real_n": 3,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.562
+   ],
+   "real_only_n": 0,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.001
+  },
+  {
+   "family": "number_swap",
+   "injected_n": 683,
+   "injected_recall": 0.966,
+   "injected_ci": [
+    0.95,
+    0.977
+   ],
+   "injected_only_n": 5,
+   "injected_only_recall": 0.0,
+   "real_n": 8,
+   "real_flagged": 1,
+   "real_recall": 0.125,
+   "real_ci": [
+    0.022,
+    0.471
+   ],
+   "real_only_n": 2,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.127
+  },
+  {
+   "family": "measure_unit_swap",
+   "injected_n": 363,
+   "injected_recall": 0.967,
+   "injected_ci": [
+    0.943,
+    0.981
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 0,
+   "real_flagged": 0,
+   "real_recall": null,
+   "real_ci": [
+    NaN,
+    NaN
+   ],
+   "real_only_n": 0,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": null
+  },
+  {
+   "family": "entity_person_swap",
+   "injected_n": 575,
+   "injected_recall": 0.979,
+   "injected_ci": [
+    0.964,
+    0.988
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 8,
+   "real_flagged": 1,
+   "real_recall": 0.125,
+   "real_ci": [
+    0.022,
+    0.471
+   ],
+   "real_only_n": 4,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.103
+  },
+  {
+   "family": "entity_location_swap",
+   "injected_n": 415,
+   "injected_recall": 0.978,
+   "injected_ci": [
+    0.959,
+    0.989
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 6,
+   "real_flagged": 1,
+   "real_recall": 0.167,
+   "real_ci": [
+    0.03,
+    0.564
+   ],
+   "real_only_n": 2,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.167
+  },
+  {
+   "family": "entity_organization_swap",
+   "injected_n": 419,
+   "injected_recall": 0.971,
+   "injected_ci": [
+    0.951,
+    0.984
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 2,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.658
+   ],
+   "real_only_n": 0,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.001
+  },
+  {
+   "family": "entity_date_swap",
+   "injected_n": 345,
+   "injected_recall": 0.942,
+   "injected_ci": [
+    0.912,
+    0.962
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 1,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.793
+   ],
+   "real_only_n": 0,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.001
+  },
+  {
+   "family": "entity_title_swap",
+   "injected_n": 280,
+   "injected_recall": 1.0,
+   "injected_ci": [
+    0.986,
+    1.0
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 0,
+   "real_flagged": 0,
+   "real_recall": null,
+   "real_ci": [
+    NaN,
+    NaN
+   ],
+   "real_only_n": 0,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": null
+  },
+  {
+   "family": "entity_event_swap",
+   "injected_n": 322,
+   "injected_recall": 0.941,
+   "injected_ci": [
+    0.91,
+    0.962
+   ],
+   "injected_only_n": 1,
+   "injected_only_recall": 0.0,
+   "real_n": 3,
+   "real_flagged": 0,
+   "real_recall": 0.0,
+   "real_ci": [
+    0.0,
+    0.562
+   ],
+   "real_only_n": 1,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.001
+  },
+  {
+   "family": "other",
+   "injected_n": 0,
+   "injected_recall": null,
+   "injected_ci": [
+    NaN,
+    NaN
+   ],
+   "injected_only_n": 0,
+   "injected_only_recall": null,
+   "real_n": 26,
+   "real_flagged": 3,
+   "real_recall": 0.115,
+   "real_ci": [
+    0.04,
+    0.29
+   ],
+   "real_only_n": 8,
+   "real_only_flagged": 0,
+   "real_mean_unfaithful_prob": 0.117
+  }
+ ],
+ "real_family_counts": {
+  "hebrew_root_pattern_confusion": 77,
+  "verb_template_agency_reversal": 74,
+  "construct_state_confusion": 42,
+  "pronoun_reference_errors": 32,
+  "other": 28,
+  "morphological_connective_confusion": 24,
+  "verb_gender_swap": 23,
+  "noun_gender_swap": 22,
+  "specificity_shift_errors": 18,
+  "subject_verb_person_mismatch": 15,
+  "verb_tense_swap": 15,
+  "entity_person_swap": 8,
+  "number_swap": 8,
+  "entity_location_swap": 6,
+  "incremental_temporal_state_mutations": 4,
+  "evidentiality_source_attribution_collapse": 4,
+  "impersonal_to_personal_verb_errors": 4,
+  "directional_preposition_swap": 3,
+  "entity_event_swap": 3,
+  "sentence_negation": 3,
+  "homographic_gender_errors": 3,
+  "entity_organization_swap": 2,
+  "double_verb_dependency_errors": 1,
+  "INVALID:verb_person_mismatch": 1,
+  "entity_date_swap": 1,
+  "idiom_collocation_corruption": 1
+ }
+}

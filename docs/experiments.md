@@ -928,4 +928,39 @@ MorphEvalHeb is better on every split (paired bootstrap, p < 0.001). Score distr
 
 **Files:** `paper/results/eval/exp_zeroshot_judge.py` (prompts v1/v2, `smoke10 [v1|v2]`, `ab_dev`, `run v2 8`), `exp_zeroshot_report.py` (no API calls), raw scores with replies `zeroshot_v2_raw.jsonl`, stats `zeroshot_v2_meta_eval.json`, run log `zeroshot_v2_run.log`, tuning data `zeroshot_ab_dev.csv`, smoke tests `zeroshot_smoke10*.csv`. Paper: Table 1 row, Table 2 row (replaces the ‡ τ-only row), §5.2, §7.1, appendix "Zero-shot judge prompt" (`app:zeroshot_prompt`).
 
+## 25. Per-family synthetic-to-real gap (2026-12-18) — ⚠️ the gap is not family-specific; it tracks error count
+
+**Question (novelty round 3, lead 1):** is the 9.1% recall on real errors concentrated in some error families?
+**Method:** `paper/results/eval/exp_family_gap.py`. Each of the 422 Gemini-found real error rows
+(`thesisdatasets/error_finder/*.csv`, 265 summaries, Israel Hayom) was mapped to one taxonomy family by GPT-5.4-mini
+(OpenRouter, temp 0, from the error name, reasoning and both evidence quotes; 1 invalid label; cost ≈ $0.35).
+Verifier scores reused from `severity.csv` (no model run). Injected side: the 1,250 unfaithful MAFAT-Aug pairs in
+`scores.csv`. Same threshold for both: flagged if P(faithful) < 0.5. Outputs: `family_gap_real_labels.jsonl`,
+`family_gap.csv`, `family_gap.json`.
+
+**Result.** Every family shows the same gap. Injected recall is 0.94–1.00 for all 20 injected families; real recall
+is 0.00–0.29 for every family with real examples (Wilson CIs wide; largest cells: root/pattern 7/68 = 10%, binyan
+agency reversal 7/70 = 10%, construct state 4/39 = 10%, pronoun reference 3/31 = 10%, connective 1/23 = 4%,
+noun gender 6/21 = 29%, verb gender 3/20 = 15%; entity swaps 1/8 and 1/6).
+- **No family transfers.** The gap is not concentrated in Hebrew-specific families; entity and number errors are
+  missed too.
+- **About 31% of real error rows fall in families never injected** (verb-template agency reversal 74 rows, the
+  second-largest real family; subject–verb person mismatch 15; evidentiality, temporal-state, impersonal→personal
+  4 each; "other" 28). Their recall (~10%) is the same as for injected families, so this does not explain the gap
+  either, but it is a coverage finding: agency reversal should be operationalized.
+- **The gap tracks the number of errors per summary.** Real summaries have a median of 2 found errors (injected
+  negatives: median 7 families, each possibly on several claims). Real recall rises with the error count: 1 error
+  4.8% (n=125), 2 errors 12.1% (n=124), 3 errors 20% (n=15). This matches the one-wrong-word test (12%, §21).
+  Reading: the real-error gap is mostly the single-error weakness, not a family mismatch.
+
+**Caveats.** Real errors are Gemini-found and not human-verified (≈42% of one model's catalog findings were false
+positives in the post-training audit), which lowers real recall somewhat but cannot explain 9% vs 96%. Family labels
+are one LLM's single-label mapping, not spot-checked by a native speaker yet. Injected "families" and real "errors"
+are different units (one injected family can edit several claims). Per-family real cells are small; present them
+side by side with counts and CIs, never as a ranking.
+
+**Paper implication.** Replace "the injected errors need not match real ones" with the measured statement: the
+miss is uniform across families and grows with fewer errors per summary, so fixing single-error sensitivity
+(round-3 lead 7) is the route to real-error recall; family coverage (agency reversal) is secondary.
+
 ## Proposed, not yet run (awaiting prioritization — do not auto-run when the GPU frees up; wait for an explicit go-ahead)

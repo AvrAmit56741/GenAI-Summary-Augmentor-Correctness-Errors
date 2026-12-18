@@ -207,6 +207,45 @@ before any repair result.
 
 ---
 
+## Part 0 — Next leads for the paper (novelty round 3, 2026-12-18)
+
+Full report: [`reports/Novel research leads for MorphEvalHeb 3.md`](../../reports/Novel%20research%20leads%20for%20MorphEvalHeb%203.md);
+notes in `research_notes/Novel research leads for MorphEvalHeb 3/` (novelty landscape 2025–2026, single-error and
+real-error gap, interpretability and error origin, generalization and applications). Builds on rounds 1–2
+(`reports/Novel research leads for MorphEvalHeb.md`, `... 2.md`); leads already done in the paper are not repeated.
+
+**Main finding.** No 2025–2026 work found that scoops the paper. The defensible claim is "to our knowledge, the first
+automatic, trained, morphology-typed summary-factuality verifier for a Semitic language". The remaining novelty is to
+measure the two admitted weaknesses (12% recall on one wrong word; 9.1% on 265 real errors) **per error family**, then fix
+them, judged on real errors only.
+
+| Rank | Lead | Effort | Status |
+|---|---|---|---|
+| 1 | Per-family synthetic-to-real gap table (injected vs 265 real errors, Wilson CIs) | hours | **done** (`docs/experiments.md` §25): gap is uniform across families and tracks errors per summary (1 error 4.8%, 2 → 12%, 3 → 20%) |
+| 2 | "MorphBUMP": per-family one-wrong-word recall at 5% FPR + faithful-rewrite false alarms, adding the GPT-5.4-mini judge; 1→2→4→8 error curve | 1–3 days, small API cost | not started |
+| 3 | Value Zeroing (94.7% top-1 localization, `docs/experiments.md` §12j) into the paper, checked on real errors | 1 day | run on synthetic only |
+| 4 | Root-cause battery with fair controls (`battery/controls_fair.py`) + a second model | 1–2 days | scaffolded |
+| 5 | Native human real-error set (~250 errors + ~150 jury-cleared faithful sentences, 2 annotators, κ) | 1–2 weeks | not started; start first |
+| 6 | Prior-vs-context Δ white-box detector, fused with the verifier (validate on held-out items/model) | hours–1 day | not started |
+| 7 | Single-error training study: 2×2 {ρ=0.9, mixed ρ} × {CE, CE+margin}, span head, hard single-edit mining, 3 seeds | ~1 GPU-day/arm | not started |
+| 8 | Natural hard negatives (generator runner-up forms; words copied from another article sentence) as arms of 7 | cheap after 6 | not started |
+| 9 | Rigor for the internals appendix: shuffled-label erasure, LEACE, 3 seeds, deletion check | 2–3 days | not started |
+| 10 | TrueTeacher-He: jury-labeled real Hebrew summaries in training | 1–2 weeks | follow-up |
+
+**Follow-up papers (not this one):** MorphEvalAr (XL-Sum Arabic, filter first), morphology-aware HeSum filtering,
+numeral gender-polarity family, localized one-word repair, Hebrew gender-agreement mechanism study.
+
+**Claims to keep out of the paper:** "first minimal-pair benchmark" (BUMP), "first synthetic-negative checker"
+(FactCC…FactCG), "first low-resource faithfulness evaluation" (ParaWeave, AraHalluEval), "small checkers beat LLM
+judges" in general, "errors are context-induced" before the fair-control run, any Δ AUROC on the discovery items,
+"circuit" language, severity rankings.
+
+**Related work to add:** AraHalluEval (2509.04656), Halluscoring 2026 (2609.38355), ParaWeave (2611.35264),
+FaithBench (2410.13210), SummEdits (2305.14540), SummExecEdit (2412.13378), Ramprasad & Wallace (2411.16638),
+BUMP (2212.09955). Several 2026 numbers come from abstracts only; verify against the PDFs before citing.
+
+---
+
 ## Part 1 — Diagnosis: what causes the errors
 
 ### 1.1 The cross-model pattern (correlational starting point)
@@ -1284,3 +1323,5 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Post-training audit | `posttrain_audit/` (data in `paper/results/eval/posttrain_audit/`) | Does instruction tuning, reasoning training or 8/4-bit quantization create the errors? Minimal-pair margins on 90 real errors, Qwen3/DictaLM-3.0 1.7B (no effect; errors already in base models) |
 | Current-model check | `current_model_check/` | §Part 3 — confirms the error pattern still holds on newer models |
 | Parsed papers | `../parsed_papers/{pdf,docling}/` | §Part 4 — 68 full papers read and summarized |
+| Novelty round 3 | `../../reports/Novel research leads for MorphEvalHeb 3.md`, `../../research_notes/Novel research leads for MorphEvalHeb 3/` | Part 0 — ranked leads and run plan for the paper (2026-12-18) |
+| Root-cause battery | `causal_tracing_pilot/battery/` | Pre-registered cause battery on 34 DictaLM 2.0 errors vs 62 controls (`RESULTS_v2_dictalm2.md`) |
