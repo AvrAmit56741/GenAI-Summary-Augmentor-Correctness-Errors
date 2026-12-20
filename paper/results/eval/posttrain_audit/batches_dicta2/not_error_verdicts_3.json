@@ -1,0 +1,202 @@
+[
+ {
+  "finding_id": "90",
+  "verdict": "NOT_ERROR",
+  "reason": "Article frames the deal as the company being sold at a big profit to an existing company"
+ },
+ {
+  "finding_id": "98",
+  "verdict": "NOT_ERROR",
+  "reason": "Article: everyone in the industry recommended an expert visit; dropped attribution is vagueness"
+ },
+ {
+  "finding_id": "104",
+  "verdict": "NOT_ERROR",
+  "reason": "Committees announced the strike/plant closure and protests; 'planning' is compatible"
+ },
+ {
+  "finding_id": "111",
+  "verdict": "NOT_ERROR",
+  "reason": "Loose paraphrase of the ruling that the company is not liable for the allocated area; no contradiction"
+ },
+ {
+  "finding_id": "114",
+  "verdict": "NOT_ERROR",
+  "reason": "Article: the process has results insurance with full refund"
+ },
+ {
+  "finding_id": "117",
+  "verdict": "NOT_ERROR",
+  "reason": "Article: no need to water them (only misting)"
+ },
+ {
+  "finding_id": "121",
+  "verdict": "NOT_ERROR",
+  "reason": "Article does say an ideational alternative is presented (as ridiculous); omission of tone, not a contradiction"
+ },
+ {
+  "finding_id": "124",
+  "verdict": "NOT_ERROR",
+  "reason": "Sea Valley recommended near the western shore of Koh Samui"
+ },
+ {
+  "finding_id": "136",
+  "verdict": "NOT_ERROR",
+  "reason": "Article: Israeli Arabs participate with wide scope and will remain part of the state"
+ },
+ {
+  "finding_id": "152",
+  "verdict": "NOT_ERROR",
+  "reason": "He founded the Golani distillery in Katzrin; 'from' is compatible"
+ },
+ {
+  "finding_id": "171",
+  "verdict": "NOT_ERROR",
+  "reason": "Matches 'valuations of assets and loans' for international companies"
+ },
+ {
+  "finding_id": "181",
+  "verdict": "NOT_ERROR",
+  "reason": "Article presents Unlimited as a fiber infrastructure competitor"
+ },
+ {
+  "finding_id": "185",
+  "verdict": "NOT_ERROR",
+  "reason": "Maple bottle for honey-avoiders is a honey-free option"
+ },
+ {
+  "finding_id": "71",
+  "verdict": "NOT_ERROR",
+  "reason": "Sinwar raised the captives/missing issue and Israel refused his large prisoner-release demands"
+ },
+ {
+  "finding_id": "79",
+  "verdict": "NOT_ERROR",
+  "reason": "Chickpea stew with squash and chard matches the recipe"
+ },
+ {
+  "finding_id": "84",
+  "verdict": "NOT_ERROR",
+  "reason": "Some users said she lied/exaggerated to make headlines"
+ },
+ {
+  "finding_id": "101",
+  "verdict": "NOT_ERROR",
+  "reason": "'Uses' his imaginary friend is a paraphrase of 'is helped by'"
+ },
+ {
+  "finding_id": "115",
+  "verdict": "NOT_ERROR",
+  "reason": "Paraphrase of 'born an original, don't live as a copy'"
+ },
+ {
+  "finding_id": "122",
+  "verdict": "NOT_ERROR",
+  "reason": "Article: he aims at a unified agreed text; process opened; framed as emphasis"
+ },
+ {
+  "finding_id": "134",
+  "verdict": "NOT_ERROR",
+  "reason": "Greece vs the Greeks: same referent"
+ },
+ {
+  "finding_id": "144",
+  "verdict": "NOT_ERROR",
+  "reason": "Paraphrase of the recommendation to help the IDF retain NCOs"
+ },
+ {
+  "finding_id": "153",
+  "verdict": "NOT_ERROR",
+  "reason": "Collective description of the family orchard and liqueur work; not contradicted"
+ },
+ {
+  "finding_id": "162",
+  "verdict": "NOT_ERROR",
+  "reason": "Struggle is about fair employment, wages and equal conditions"
+ },
+ {
+  "finding_id": "173",
+  "verdict": "NOT_ERROR",
+  "reason": "He co-made the film, which won a prize"
+ },
+ {
+  "finding_id": "182",
+  "verdict": "NOT_ERROR",
+  "reason": "Faithful to 'not take from you the character or the beauty you lack'"
+ },
+ {
+  "finding_id": "186",
+  "verdict": "NOT_ERROR",
+  "reason": "Verse interpretation matches the article"
+ },
+ {
+  "finding_id": "206",
+  "verdict": "NOT_ERROR",
+  "reason": "Ben David is the creator; the three are the writers"
+ },
+ {
+  "finding_id": "218",
+  "verdict": "NOT_ERROR",
+  "reason": "Book tells his family story centred on grandmother Tonia"
+ },
+ {
+  "finding_id": "80",
+  "verdict": "CANNOT_TELL",
+  "reason": "Flagged duty-free/capital-shops claim matches Andorra, but the 'Bansko' resort label cannot be checked from the given text"
+ },
+ {
+  "finding_id": "85",
+  "verdict": "NOT_ERROR",
+  "reason": "One user said she lied; many backed him saying she seeks attention"
+ },
+ {
+  "finding_id": "97",
+  "verdict": "NOT_ERROR",
+  "reason": "'Prevent them' refers to the causes, as in the article"
+ },
+ {
+  "finding_id": "102",
+  "verdict": "NOT_ERROR",
+  "reason": "Masculine agrees with 'film'; omitting the directors is an omission"
+ },
+ {
+  "finding_id": "110",
+  "verdict": "NOT_ERROR",
+  "reason": "Ruling amounted to deducting 50% of construction costs; author says the authority still came out ahead"
+ },
+ {
+  "finding_id": "113",
+  "verdict": "NOT_ERROR",
+  "reason": "Hyphenated recipe name is stylistic; kadaif, halva-pistachio and figs are combined in one cassata"
+ },
+ {
+  "finding_id": "141",
+  "verdict": "NOT_ERROR",
+  "reason": "Citrus chocolate cake coated with lemon meringue drops matches"
+ },
+ {
+  "finding_id": "159",
+  "verdict": "NOT_ERROR",
+  "reason": "She says the labor shortage forces them to cut seating"
+ },
+ {
+  "finding_id": "183",
+  "verdict": "NOT_ERROR",
+  "reason": "'Beauty you lack' = lack of beauty"
+ },
+ {
+  "finding_id": "193",
+  "verdict": "NOT_ERROR",
+  "reason": "He was shot by a sniper unit (later eliminated)"
+ },
+ {
+  "finding_id": "199",
+  "verdict": "NOT_ERROR",
+  "reason": "Article lists 'אזורים וי.ח דמרי' as offering a promotion"
+ },
+ {
+  "finding_id": "213",
+  "verdict": "NOT_ERROR",
+  "reason": "Matches 'headline-chasing economic policy' and 'populist decisions'"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "finding_id": "71",
+  "skip": true,
+  "reason": "not an error: Israel did refuse Sinwar's demands for a large prisoner release"
+ },
+ {
+  "finding_id": "75",
+  "old": "ומככב",
+  "new": "ומופיע",
+  "family": "specificity_shift_errors",
+  "note": "article: he is a performer (פרפורמר) at the party line, not its star",
+  "uncertain": false
+ },
+ {
+  "finding_id": "79",
+  "skip": true,
+  "reason": "not an error: חומוס/חומוסים both denote chickpeas"
+ },
+ {
+  "finding_id": "84",
+  "skip": true,
+  "reason": "not an error: she did post claiming illness and some commenters claimed she lied/faked"
+ },
+ {
+  "finding_id": "88",
+  "old": "בשיר ילדים",
+  "new": "בחרוזי שנאה",
+  "family": "other",
+  "note": "article lists 'השמד כל חרד' among old hate rhymes against religious people; the children's-song origin belongs to a different rhyme",
+  "uncertain": true
+ },
+ {
+  "finding_id": "92",
+  "old": "הממשלה",
+  "new": "ממשלת דנמרק",
+  "family": "entity_location_swap",
+  "note": "VAT and national-insurance payment deferral is attributed to Denmark, not Israel",
+  "uncertain": true
+ },
+ {
+  "finding_id": "101",
+  "skip": true,
+  "reason": "not an error: 'משתמש בחברו הדמיוני' is a near-paraphrase of 'נעזר בחברו הדמיוני'"
+ },
+ {
+  "finding_id": "106",
+  "old": "ויין",
+  "new": "וסילאן",
+  "family": "other",
+  "note": "the roast is cooked in red wine and silan, not 'red wine and wine'",
+  "uncertain": false
+ },
+ {
+  "finding_id": "112",
+  "old": "פסיפלורה-מנגו",
+  "new": "פסיפלורה או מנגו",
+  "family": "morphological_connective_confusion",
+  "note": "recipe uses passionfruit OR mango sorbet, not a passionfruit-mango combination",
+  "uncertain": true
+ },
+ {
+  "finding_id": "115",
+  "skip": true,
+  "reason": "not an error: faithful paraphrase of 'נולדת מקור. אל תחייה כהעתק'"
+ },
+ {
+  "finding_id": "118",
+  "skip": true,
+  "reason": "two-place reversal (public chose Golan's album, experts chose Banai's) plus album/song mismatch; needs rewrite"
+ },
+ {
+  "finding_id": "122",
+  "skip": true,
+  "reason": "not an error: framed as an emphasis/aim, consistent with the stated aspiration and opened process"
+ },
+ {
+  "finding_id": "128",
+  "skip": true,
+  "reason": "she supports Zoabi's removal, not a committee decision to discuss; needs rewrite"
+ },
+ {
+  "finding_id": "134",
+  "skip": true,
+  "reason": "not an error: Greece (fem.) vs the Greeks (masc. pl.) is the same referent"
+ },
+ {
+  "finding_id": "140",
+  "skip": true,
+  "reason": "article window does not give a clean local fix; summary frames the cakes as relatively simple while one cake needs investment"
+ },
+ {
+  "finding_id": "144",
+  "skip": true,
+  "reason": "not an error: paraphrase of recommendation to help the IDF retain NCOs"
+ },
+ {
+  "finding_id": "153",
+  "skip": true,
+  "reason": "not an error at family level: collective description of the family's orchard and liqueur work"
+ },
+ {
+  "finding_id": "158",
+  "skip": true,
+  "reason": "stats describe furloughed workers' occupations, not employer shortage areas; needs rewrite"
+ },
+ {
+  "finding_id": "162",
+  "skip": true,
+  "reason": "not an error: struggle is about fair employment, wages and equal conditions"
+ },
+ {
+  "finding_id": "173",
+  "skip": true,
+  "reason": "not an error: he co-made the film that won a prize"
+ },
+ {
+  "finding_id": "182",
+  "skip": true,
+  "reason": "not an error: faithful paraphrase of 'שלא יקחו ממך לא את האופי ולא את היופי שאין בך'"
+ },
+ {
+  "finding_id": "186",
+  "skip": true,
+  "reason": "not an error: verse interpretation matches the article"
+ },
+ {
+  "finding_id": "189",
+  "skip": true,
+  "reason": "article window does not establish whether other venues besides Villa V offer lodging/tours"
+ },
+ {
+  "finding_id": "192",
+  "skip": true,
+  "reason": "'juicy fruit flavors' is invented (juiciness refers to the nose); no local fix"
+ },
+ {
+  "finding_id": "196",
+  "old": "ואנשי עסקים יפים",
+  "new": "ונשות עסקים יפות",
+  "family": "noun_gender_swap",
+  "note": "article: 'אשת עסקים יפה' (businesswoman), not businessmen",
+  "uncertain": false
+ },
+ {
+  "finding_id": "202",
+  "skip": true,
+  "reason": "reversal: Koor bought 41% of Teva shares; needs rewrite"
+ },
+ {
+  "finding_id": "206",
+  "skip": true,
+  "reason": "not an error: Ben David is creator, the three are the writers"
+ },
+ {
+  "finding_id": "210",
+  "skip": true,
+  "reason": "omission of partner company Getter, not a contradiction"
+ },
+ {
+  "finding_id": "218",
+  "skip": true,
+  "reason": "not an error: the book centres on the narrator's grandmother Tonia within his family story"
+ },
+ {
+  "finding_id": "224",
+  "skip": true,
+  "reason": "invented content (smart-wear category with self-adjusting tablets); no local fix"
+ }
+]

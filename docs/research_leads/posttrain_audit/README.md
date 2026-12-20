@@ -105,6 +105,23 @@ The design is a 2×2 plus extra stages. DictaLM-3.0-1.7B is Qwen3-1.7B-Base with
 | Corrections for the remaining 152, written by 4 parallel LLM helpers under fixed rules (≤3 words, change only the error, `old` occurs once, skip if no local fix exists) | `batches/batch_{1..4}.json` → `batches/edits_{1..4}.json` | 71 edits, 81 skips (each with a reason) |
 | Merge, validate, and flag weak edits | `merge_edits.py` | `items.json` (**94** items), `corrections_for_review.csv` |
 
+**Fuzzy locating (2026-12-17, `fuzzy_locate.py`).** Exact matching missed findings whose quote is not verbatim
+(leading/trailing "...", markdown bold, finder commentary around a quoted span, quote vs. gershayim). The fuzzy step scores
+every summary sentence and adjacent-sentence pair by character-4-gram containment of the claim (and of each quoted span
+inside it), accepting ≥ 0.6. DictaLM 2.0: 89 of the 91 previously unlocated findings are now located
+(`fuzzy_candidates_DictaLM_20.json`, median containment 1.0; lowest accepted 0.61, all spot-checked correct). The other 2
+(findings 145, 146) cannot be located because the saved summary is degenerate output (repeated prompt markers):
+**these two catalog findings look invalid** and should be re-checked. **Corrections and verification for the 89 (2026-12-17, `merge_dicta2.py`, `batches_dicta2/`).** 3 writers (≤3-word
+local edits, same rules as wave 1) → 31 edits (9 writer-flagged uncertain), 58 skips; then **3 reviewers each judged every
+edit** (majority vote; wave 1 split the items among reviewers): 24 OK, 7 REJECT, 0 FIX; 26 of 31 unanimous. Verified set
+(not rejected, not writer-flagged): **18** → `items_dicta2.json`.
+**Catalog precision:** the writers called 40 of the 89 findings "not an error" (the model's sentence is faithful to the
+article); the same 3 reviewers confirmed 37 (NOT_ERROR majority) and found 3 real errors that need more than a local fix
+(80, 121, 153). So **≈ 37 of 89 (42%) of these historical-pool DictaLM 2.0 findings are false positives of the error
+finder.** This includes finding 182 (`האופי` → `אופיו`), which the causal-tracing pilot used as case 10: all 3 reviewers
+judged it NOT_ERROR (the summary's "his character" paraphrases the article's sarcastic "the character [you don't have]"),
+so case 10's "confirmed" label must be withdrawn.
+
 **Important data note.** The master JSON's `summary` field holds the finder's *explanation*, not the model's summary.
 The model summary is the `generative_summary` column of the finder CSV.
 

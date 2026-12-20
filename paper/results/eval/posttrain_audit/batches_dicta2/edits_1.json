@@ -1,0 +1,194 @@
+[
+ {
+  "finding_id": "70",
+  "old": "עלולים להתורגם",
+  "new": "לא יתורגמו",
+  "family": "sentence_negation",
+  "note": "Article: mechanisms will ensure money/means are NOT diverted to tunnels and rockets; summary states they may be.",
+  "uncertain": true
+ },
+ {
+  "finding_id": "74",
+  "old": "וניסיונות התאבדות",
+  "new": "ופגיעה עצמית",
+  "family": "other",
+  "note": "Article: he cut himself and explicitly says he did not want to die; no suicide attempts.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "77",
+  "old": "הצעירים בחילול המסגד",
+  "new": "המארגנת בחילול הדת",
+  "family": "entity_person_swap",
+  "note": "The PA arrested organizer al-Hadi for desecrating religion; it was the youths (shabab) who claimed the dancing desecrated the mosque.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "83",
+  "old": "התמודדו בתוכנית עם",
+  "new": "שחררו אחרי התוכנית",
+  "family": "entity_event_swap",
+  "note": "'Tazis' was released the day after their elimination, not performed in the show.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "86",
+  "old": "תמיכתה בסרט",
+  "new": "התנגדותה לסרט",
+  "family": "other",
+  "note": "Regev publicly boycotted Foxtrot; she never supported it.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "90",
+  "skip": true,
+  "reason": "not an error: article itself frames the deal as the company being sold at a big profit to an existing company; finder's license reading is not what the sentence says"
+ },
+ {
+  "finding_id": "98",
+  "skip": true,
+  "reason": "not an error: dropped attribution to industry experts is vagueness, not a contradiction"
+ },
+ {
+  "finding_id": "104",
+  "skip": true,
+  "reason": "not an error: committees announced the strike/plant closure and protests; 'planning' is compatible"
+ },
+ {
+  "finding_id": "111",
+  "skip": true,
+  "reason": "not an error: vague paraphrase of the ruling, not a contradiction fixable locally"
+ },
+ {
+  "finding_id": "114",
+  "skip": true,
+  "reason": "not an error: article says the process has results insurance with full refund"
+ },
+ {
+  "finding_id": "117",
+  "skip": true,
+  "reason": "not an error: article says 'no need to water them' (only misting)"
+ },
+ {
+  "finding_id": "121",
+  "skip": true,
+  "reason": "not an error literally: article says an ideational alternative is presented in the novel (as ridiculous); tone issue needs rewrite"
+ },
+ {
+  "finding_id": "124",
+  "skip": true,
+  "reason": "not an error: article places Sea Valley near Ko Samui's western shores"
+ },
+ {
+  "finding_id": "133",
+  "old": "הוחלט",
+  "new": "התבקש",
+  "family": "other",
+  "note": "Article: health official only asked the Economy Ministry to make the standard mandatory; no decision was made.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "136",
+  "skip": true,
+  "reason": "not an error: article says Israeli Arabs participate with wide scope and intensity"
+ },
+ {
+  "finding_id": "142",
+  "old": "הישראלי ואיגוד 012 מציעים",
+  "new": "הישראלי מציע",
+  "family": "entity_organization_swap",
+  "note": "Only the Israel Internet Association offers phone guidance; 012 is a separate company, no '012 association'.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "152",
+  "skip": true,
+  "reason": "not an error: he is from (founded) the Golani distillery in Katzrin; 'from' is compatible"
+ },
+ {
+  "finding_id": "155",
+  "old": "דני רובס",
+  "new": "דודי בר דוד",
+  "family": "entity_person_swap",
+  "note": "Article: Dudi Bar David chose 'Hikansi kvar la-oto'.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "160",
+  "old": "ומציעים",
+  "new": "ומציעה",
+  "family": "verb_gender_swap",
+  "note": "Dr. Gav (the Element series) offers the trial/refund, not the mattresses.",
+  "uncertain": true
+ },
+ {
+  "finding_id": "171",
+  "skip": true,
+  "reason": "not an error: 'valuations of assets and loans' matches the article's phrase"
+ },
+ {
+  "finding_id": "181",
+  "skip": true,
+  "reason": "not an error: article presents Unlimited as an infrastructure competitor with fiber"
+ },
+ {
+  "finding_id": "185",
+  "skip": true,
+  "reason": "not an error: maple bottle for honey-avoiders is a honey-free option"
+ },
+ {
+  "finding_id": "188",
+  "old": "ומעודדת",
+  "new": "ורואה",
+  "family": "other",
+  "note": "Article: she holds a conviction that life without books is incomplete; she does not 'encourage' such a life.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "191",
+  "old": "מאוזן ובעל עושר טעמים",
+  "new": "מאוזן",
+  "family": "other",
+  "note": "'Rich in flavors' describes the Hayotzer wine; Segal's is described as juicy, not heavy, balanced.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "194",
+  "old": "לבעלה ולבתם",
+  "new": "לבעלה",
+  "family": "other",
+  "note": "Vera chose her dead husband over her living daughter, who was abandoned; no devotion to the daughter.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "200",
+  "skip": true,
+  "reason": "not clearly an error and no local fix: narrative voice shift attribution needs rewrite"
+ },
+ {
+  "finding_id": "205",
+  "skip": true,
+  "reason": "named entertainers mock the guest, they don't operate puppets; needs rewrite beyond 3 words"
+ },
+ {
+  "finding_id": "209",
+  "old": "ריבלין והשרה רגב גינו",
+  "new": "ריבלין גינה",
+  "family": "other",
+  "note": "Only Rivlin attacked the article; Regev was the addressee of Peleg's appeal.",
+  "uncertain": false
+ },
+ {
+  "finding_id": "217",
+  "skip": true,
+  "reason": "overgeneralization (Sadetzky read nothing during COVID) needs rewrite"
+ },
+ {
+  "finding_id": "223",
+  "old": "שכולל",
+  "new": "ולצידו",
+  "family": "other",
+  "note": "Article lists headphones and tablets separately from the smart-wear trend; they are not smart clothing.",
+  "uncertain": true
+ }
+]

@@ -32,9 +32,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_eval as R  # noqa: E402
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 5
-assert N <= 5, "smoke test only -- do not scale past N=5 without explicit sign-off"
-OUT = os.path.join(R.HERE, f"value_zeroing_smoke_n{N}.csv")
-OUT_WORDS = os.path.join(R.HERE, f"value_zeroing_smoke_n{N}_words.csv")
+OUT = os.path.join(R.HERE, f"value_zeroing_n{N}.csv")
+OUT_WORDS = os.path.join(R.HERE, f"value_zeroing_n{N}_words.csv")
 
 
 def words_with_spans(text):

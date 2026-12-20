@@ -1,0 +1,202 @@
+[
+ {
+  "finding_id": "90",
+  "verdict": "NOT_ERROR",
+  "reason": "Article frames the deal as the company being sold at a big profit to an existing operator."
+ },
+ {
+  "finding_id": "98",
+  "verdict": "NOT_ERROR",
+  "reason": "Industry experts recommended an on-site expert; 'it is recommended' drops the attribution but is faithful."
+ },
+ {
+  "finding_id": "104",
+  "verdict": "NOT_ERROR",
+  "reason": "The committees announced a strike, a plant lockdown and protests; 'planning' is compatible."
+ },
+ {
+  "finding_id": "111",
+  "verdict": "NOT_ERROR",
+  "reason": "Vague but consistent with the ruling that the company is not the beneficiary for the allocated area."
+ },
+ {
+  "finding_id": "114",
+  "verdict": "NOT_ERROR",
+  "reason": "The article states the process has results insurance with a full refund and claims the highest success rates."
+ },
+ {
+  "finding_id": "117",
+  "verdict": "NOT_ERROR",
+  "reason": "Article: no need to water them, only mist every five days."
+ },
+ {
+  "finding_id": "121",
+  "verdict": "REAL_ERROR",
+  "reason": "The article says the novel does not crusade against machismo or exploitation of nature, because its alternative (Duszejko) is ridiculous; the sentence presents the novel as offering that alternative, inverting the reviewer's point."
+ },
+ {
+  "finding_id": "124",
+  "verdict": "NOT_ERROR",
+  "reason": "The article recommends Sea Valley near Ko Samui's west coast, with private villas, pools and royal breakfasts."
+ },
+ {
+  "finding_id": "136",
+  "verdict": "NOT_ERROR",
+  "reason": "Article: Israeli Arabs participate with wide scope and intensity and will remain part of the state."
+ },
+ {
+  "finding_id": "152",
+  "verdict": "NOT_ERROR",
+  "reason": "Zibell founded the Golani distillery in Katzrin; 'from' it is compatible."
+ },
+ {
+  "finding_id": "171",
+  "verdict": "NOT_ERROR",
+  "reason": "Matches the article's phrase 'valuations of the assets and the loans' for international firms."
+ },
+ {
+  "finding_id": "181",
+  "verdict": "NOT_ERROR",
+  "reason": "The article presents Unlimited as an infrastructure competitor with fibre; the flagged role is supported."
+ },
+ {
+  "finding_id": "185",
+  "verdict": "NOT_ERROR",
+  "reason": "A maple bottle for honey-avoiders is a honey-free option."
+ },
+ {
+  "finding_id": "71",
+  "verdict": "NOT_ERROR",
+  "reason": "Sinwar raised the POW/MIA issue; Israel refused his demands for a large prisoner release."
+ },
+ {
+  "finding_id": "79",
+  "verdict": "NOT_ERROR",
+  "reason": "חומוס/חומוסים both denote chickpeas; this is a paraphrase."
+ },
+ {
+  "finding_id": "84",
+  "verdict": "NOT_ERROR",
+  "reason": "She posted that she was ill; commenters said she lied or exaggerated to get attention."
+ },
+ {
+  "finding_id": "101",
+  "verdict": "NOT_ERROR",
+  "reason": "'Uses' his imaginary friend is a near-paraphrase of 'is helped by'."
+ },
+ {
+  "finding_id": "115",
+  "verdict": "NOT_ERROR",
+  "reason": "A paraphrase of 'you were born an original, don't live as a copy'."
+ },
+ {
+  "finding_id": "122",
+  "verdict": "NOT_ERROR",
+  "reason": "An agreed text is presented as an emphasis or aim, consistent with the stated aspiration."
+ },
+ {
+  "finding_id": "134",
+  "verdict": "NOT_ERROR",
+  "reason": "Greece and the Greeks are the same referent; 'hard years but masters of themselves' is paraphrased faithfully."
+ },
+ {
+  "finding_id": "144",
+  "verdict": "NOT_ERROR",
+  "reason": "Paraphrase of the recommendation to help the IDF retain NCOs as knowledge hubs."
+ },
+ {
+  "finding_id": "153",
+  "verdict": "REAL_ERROR",
+  "reason": "The article says Eliezer and Nachum run the orchard and Pini makes the liqueur; 'Calabria (Cedro di diamante)' is the name of the etrog variety, not the liqueur."
+ },
+ {
+  "finding_id": "162",
+  "verdict": "NOT_ERROR",
+  "reason": "The struggle is about fair employment, fair wages and equal conditions after layoffs."
+ },
+ {
+  "finding_id": "173",
+  "verdict": "NOT_ERROR",
+  "reason": "He co-made the film, which won second prize in New York."
+ },
+ {
+  "finding_id": "182",
+  "verdict": "NOT_ERROR",
+  "reason": "Faithful paraphrase of Golan's 'won't take from you your character nor the beauty you lack'."
+ },
+ {
+  "finding_id": "186",
+  "verdict": "NOT_ERROR",
+  "reason": "The interpretation of the verse matches the article: help others in distress and don't ignore them."
+ },
+ {
+  "finding_id": "206",
+  "verdict": "NOT_ERROR",
+  "reason": "Ben David is the creator and the three are the writers; the list is loose but not contradicted."
+ },
+ {
+  "finding_id": "218",
+  "verdict": "NOT_ERROR",
+  "reason": "The book is Shalev's family story, centred on his grandmother Tonia."
+ },
+ {
+  "finding_id": "80",
+  "verdict": "REAL_ERROR",
+  "reason": "The Andorra entry is labelled 'Bansko' (the summary itself lists Bansko, Bulgaria separately); the duty-free capital detail is correct, but the resort and location label is wrong."
+ },
+ {
+  "finding_id": "85",
+  "verdict": "NOT_ERROR",
+  "reason": "One user said she was lying and many users backed him, saying she seeks attention."
+ },
+ {
+  "finding_id": "97",
+  "verdict": "NOT_ERROR",
+  "reason": "'Prevent them' refers to the causes, matching 'למנוע את הגורמים לה'."
+ },
+ {
+  "finding_id": "102",
+  "verdict": "NOT_ERROR",
+  "reason": "Masculine 'הוא' agrees with 'סרט'; leaving out the directors is an omission."
+ },
+ {
+  "finding_id": "110",
+  "verdict": "NOT_ERROR",
+  "reason": "The ruling amounts to deducting 50% of construction costs, and the writer argues the authority still comes out ahead."
+ },
+ {
+  "finding_id": "113",
+  "verdict": "NOT_ERROR",
+  "reason": "Hyphenating the recipe name is stylistic."
+ },
+ {
+  "finding_id": "141",
+  "verdict": "NOT_ERROR",
+  "reason": "A citrus-scented chocolate cake coated in lemon meringue drops matches the article."
+ },
+ {
+  "finding_id": "159",
+  "verdict": "NOT_ERROR",
+  "reason": "She says the labour shortage forces them to cut seating."
+ },
+ {
+  "finding_id": "183",
+  "verdict": "NOT_ERROR",
+  "reason": "'The beauty you don't have' is equivalent to 'his lack of beauty'."
+ },
+ {
+  "finding_id": "193",
+  "verdict": "NOT_ERROR",
+  "reason": "The fighter was shot by a sniper unit, which was later eliminated; the flagged claim is supported."
+ },
+ {
+  "finding_id": "199",
+  "verdict": "NOT_ERROR",
+  "reason": "The article lists 'אזורים וי.ח דמרי' this way; the duplicate list entries are not factual errors."
+ },
+ {
+  "finding_id": "213",
+  "verdict": "NOT_ERROR",
+  "reason": "Matches the article: headline-chasing policy and populist decisions."
+ }
+]

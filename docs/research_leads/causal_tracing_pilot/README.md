@@ -944,6 +944,11 @@ change the verdict entirely.
 
 ## Case 10 — specificity shift (האופי → אופיו, DictaLM 2.0) — a direct, positive confirmation
 
+> **Withdrawn as an error (2026-12-17).** In the 3-reviewer verification of the fuzzy-located DictaLM 2.0 findings
+> (`../posttrain_audit/README.md`), all 3 reviewers judged finding 182 NOT_ERROR: "his character" faithfully paraphrases
+> the article's sarcastic "the character [you don't have]". The causal measurements below still describe the model's
+> preference between the two forms, but they no longer explain a factual error.
+
 The third previously-untraced Hebrew-specific error category to get a causal trace this session
 (after case 9). `specificity_shift_errors` is defined in `summary_augmentation/
 correctness_errors_examples.py` as changing an entity/noun's specificity level (general ↔
@@ -1545,6 +1550,19 @@ goal (no error in the output) this still counts as a win, but mechanistically it
 outcome than the forced-choice score measured — the prompt changed what the model chose to *say*,
 not necessarily its underlying preference between the two specific words. Both are worth knowing;
 only one is what the number above literally measures.
+
+## Population battery v2 on DictaLM 2.0 (2026-12-18)
+
+Moves from single cases to all 46 verified DictaLM 2.0 errors (34 analysed after 12 suspect items were set aside),
+each compared with control words the model wrote correctly. Full write-up: `battery/RESULTS_v2_dictalm2.md`.
+In short: the article rarely leaves the choice unchanged (9%, the same as controls). The prior favours the wrong form
+more often for errors (68% vs 42%, p=0.02; morphological 76%, p=0.015; entity 59%, n.s.). The article moves the
+model toward the error in 59% of errors vs 15% of controls, but that comparison is biased by how controls were chosen.
+Only 28% of resamples repeat the error.
+Update (v2b/v2c): fair controls (the article also contains a competing word) widen the gaps, but every error-vs-control
+gap is partly produced by selection (errors d_full<0, controls d_full>0), so only the per-error breakdown is used as
+evidence. 23/34 errors start from a wrong prior (12/17 morphological). In 16/34 the article pushes toward the wrong
+form, and in 6/34 (5 entity) it is the whole cause.
 
 ## Honest limitations
 

@@ -1,6 +1,6 @@
 % Figure 1: MorphEvalHeb development workflow (overview of the whole paper), for figure* at \textwidth.
 % Facts: paper Sections 3-5 (taxonomy: 17 Hebrew-specific + 3 logical + 6 entity = 26; 20 operationalized);
-% all_models_all_findings_master.json (14 models in the paper text; no finding count shown, per author);
+% all_models_all_findings_master.json (15 models in the paper text; no finding count shown, per author);
 % models_finetune/ (full fine-tuning: no frozen layers).
 % Figure rules (paper guide #P044-#P048, reports/Academic figure design for ML papers.md):
 % - built at 16cm = ACL \textwidth, included at that width; text 8-9pt, nothing smaller;
@@ -97,7 +97,7 @@
   \pgfmathsetmacro{\xx}{5.33+mod(\i,7)*0.27}
   \pgfmathsetmacro{\yy}{-0.3-floor(\i/7)*0.3}
   \filldraw[fill=oiO!15, draw=oiO, line width=0.6pt, rounded corners=1pt] (\xx,\yy) rectangle ++(0.21,-0.21);}
-\node[lab] at (6.22,-1.2) {\small 14 LLMs\\[-1pt] open \& closed};
+\node[lab] at (6.22,-1.2) {\small 15 LLMs\\[-1pt] open \& closed};
 \draw[arr] (7.28,-0.6) -- (7.5,-0.6);
 \docicon{7.55}{-0.22}{ink}{0.5}{0.68}
 \draw[oiV, line width=1.3pt] (7.62,-0.56) -- (7.93,-0.56);

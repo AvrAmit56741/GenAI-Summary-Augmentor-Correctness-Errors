@@ -1,0 +1,202 @@
+[
+ {
+  "finding_id": "90",
+  "verdict": "NOT_ERROR",
+  "reason": "Article frames the deal as Golan being sold at a large profit to an existing company."
+ },
+ {
+  "finding_id": "98",
+  "verdict": "NOT_ERROR",
+  "reason": "Industry experts recommended an expert visit; dropping attribution is vagueness."
+ },
+ {
+  "finding_id": "104",
+  "verdict": "NOT_ERROR",
+  "reason": "Committees announced closing the plant/strike and protests; 'planning' fits."
+ },
+ {
+  "finding_id": "111",
+  "verdict": "NOT_ERROR",
+  "reason": "Faithful paraphrase: company is not the beneficiary for land allotted to the authority."
+ },
+ {
+  "finding_id": "114",
+  "verdict": "NOT_ERROR",
+  "reason": "Article states the process has results insurance with full refund."
+ },
+ {
+  "finding_id": "117",
+  "verdict": "CANNOT_TELL",
+  "reason": "No-watering claim is faithful, but 'can be hung in various ways' is not supported by the given text (sold in glass vessels)."
+ },
+ {
+  "finding_id": "121",
+  "verdict": "REAL_ERROR",
+  "reason": "Article says the novel does not crusade against machismo/exploitation; the alternative it shows is ridiculous. Summary presents it as the novel's purpose."
+ },
+ {
+  "finding_id": "124",
+  "verdict": "NOT_ERROR",
+  "reason": "Article places Sea Valley near Ko Samui's western shores."
+ },
+ {
+  "finding_id": "136",
+  "verdict": "NOT_ERROR",
+  "reason": "Article: Israeli Arabs participate with wide scope and intensity."
+ },
+ {
+  "finding_id": "152",
+  "verdict": "NOT_ERROR",
+  "reason": "He founded the Golani distillery in Katzrin; 'from' is compatible."
+ },
+ {
+  "finding_id": "171",
+  "verdict": "NOT_ERROR",
+  "reason": "Matches 'valuations of assets and loans'."
+ },
+ {
+  "finding_id": "181",
+  "verdict": "NOT_ERROR",
+  "reason": "Article presents Unlimited as fiber infrastructure competitor."
+ },
+ {
+  "finding_id": "185",
+  "verdict": "NOT_ERROR",
+  "reason": "Maple bottle for honey-avoiders is a honey-free option."
+ },
+ {
+  "finding_id": "71",
+  "verdict": "NOT_ERROR",
+  "reason": "Sinwar raised the POW/missing issue; Israel refused his large prisoner-release demands."
+ },
+ {
+  "finding_id": "79",
+  "verdict": "NOT_ERROR",
+  "reason": "חומוס/חומוסים both denote chickpeas."
+ },
+ {
+  "finding_id": "84",
+  "verdict": "NOT_ERROR",
+  "reason": "She posted about being ill; some users claimed she lied for headlines."
+ },
+ {
+  "finding_id": "101",
+  "verdict": "NOT_ERROR",
+  "reason": "'משתמש' is a near-paraphrase of 'נעזר'."
+ },
+ {
+  "finding_id": "115",
+  "verdict": "NOT_ERROR",
+  "reason": "Paraphrase of 'born an original, don't live as a copy'."
+ },
+ {
+  "finding_id": "122",
+  "verdict": "NOT_ERROR",
+  "reason": "Agreed text framed as an aim; article: process opened, aspiration stated."
+ },
+ {
+  "finding_id": "134",
+  "verdict": "NOT_ERROR",
+  "reason": "Greece vs. the Greeks, same referent; hard years but self-mastery."
+ },
+ {
+  "finding_id": "144",
+  "verdict": "NOT_ERROR",
+  "reason": "Paraphrase of recommendation to help IDF retain NCOs."
+ },
+ {
+  "finding_id": "153",
+  "verdict": "REAL_ERROR",
+  "reason": "'קלבריה' (Cedro di diamante) is the name of the etrog variety, not the liqueur."
+ },
+ {
+  "finding_id": "162",
+  "verdict": "NOT_ERROR",
+  "reason": "Struggle is about fair employment, wages and equal conditions."
+ },
+ {
+  "finding_id": "173",
+  "verdict": "NOT_ERROR",
+  "reason": "He co-made the film, which won second prize in NY."
+ },
+ {
+  "finding_id": "182",
+  "verdict": "NOT_ERROR",
+  "reason": "Faithful paraphrase of Golan's post."
+ },
+ {
+  "finding_id": "186",
+  "verdict": "NOT_ERROR",
+  "reason": "Interpretation of the verse matches the article."
+ },
+ {
+  "finding_id": "206",
+  "verdict": "NOT_ERROR",
+  "reason": "Ben David is creator; the three are named as writers."
+ },
+ {
+  "finding_id": "218",
+  "verdict": "NOT_ERROR",
+  "reason": "Book tells his family story centred on grandmother Tonia."
+ },
+ {
+  "finding_id": "80",
+  "verdict": "REAL_ERROR",
+  "reason": "The Andorra resort is labeled 'Bansko'; Bansko is the Bulgarian resort listed separately, the Andorra section does not name it."
+ },
+ {
+  "finding_id": "85",
+  "verdict": "NOT_ERROR",
+  "reason": "Many users backed the 'she lies' tweet and said she seeks attention."
+ },
+ {
+  "finding_id": "97",
+  "verdict": "NOT_ERROR",
+  "reason": "'Prevent them' = prevent the causes, as in the article."
+ },
+ {
+  "finding_id": "102",
+  "verdict": "NOT_ERROR",
+  "reason": "Masculine 'הוא' agrees with 'סרט'; directors' omission is not an error."
+ },
+ {
+  "finding_id": "110",
+  "verdict": "NOT_ERROR",
+  "reason": "Committee's ruling amounts to deducting 50% of construction costs; author says authority still gained."
+ },
+ {
+  "finding_id": "113",
+  "verdict": "NOT_ERROR",
+  "reason": "Hyphenating the recipe name is stylistic."
+ },
+ {
+  "finding_id": "141",
+  "verdict": "NOT_ERROR",
+  "reason": "Citrus-scented chocolate cake coated with lemon meringue drops matches."
+ },
+ {
+  "finding_id": "159",
+  "verdict": "NOT_ERROR",
+  "reason": "She says the labor shortage forces them to cut seating."
+ },
+ {
+  "finding_id": "183",
+  "verdict": "NOT_ERROR",
+  "reason": "'The beauty you don't have' = his lack of beauty."
+ },
+ {
+  "finding_id": "193",
+  "verdict": "NOT_ERROR",
+  "reason": "He was shot by a sniper unit (later eliminated)."
+ },
+ {
+  "finding_id": "199",
+  "verdict": "NOT_ERROR",
+  "reason": "Article lists 'אזורים וי.ח דמרי' with plural verb."
+ },
+ {
+  "finding_id": "213",
+  "verdict": "NOT_ERROR",
+  "reason": "Matches 'headline-chasing policy' and 'populist decisions'."
+ }
+]

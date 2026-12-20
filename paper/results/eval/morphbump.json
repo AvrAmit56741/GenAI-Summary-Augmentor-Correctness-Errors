@@ -1,0 +1,686 @@
+{
+ "summary": [
+  {
+   "metric": "FactCG",
+   "version": "rewrite (benchmark)",
+   "n": 430,
+   "threshold": 0.6952195435762406,
+   "flagged": 0.013953488372093023,
+   "ci_lo": 0.006410194683122395,
+   "ci_hi": 0.03010451483297749,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "FactCG",
+   "version": "original (benchmark)",
+   "n": 209,
+   "threshold": 0.6952195435762406,
+   "flagged": 0.05263157894736842,
+   "ci_lo": 0.029639243082217156,
+   "ci_hi": 0.09177311239716282,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "FactCG",
+   "version": "gold",
+   "n": 64,
+   "threshold": 0.6952195435762406,
+   "flagged": 0.0625,
+   "ci_lo": 0.024570803674792932,
+   "ci_hi": 0.14997696642496888,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "FactCG",
+   "version": "single",
+   "n": 203,
+   "threshold": 0.6952195435762406,
+   "flagged": 0.054187192118226604,
+   "ci_lo": 0.030523050177652687,
+   "ci_hi": 0.09441119902560235,
+   "auc_vs_gold": 0.48772321428571425
+  },
+  {
+   "metric": "FactCG",
+   "version": "k2",
+   "n": 45,
+   "threshold": 0.6952195435762406,
+   "flagged": 0.022222222222222223,
+   "ci_lo": 0.003933497522757505,
+   "ci_hi": 0.11566946388718813,
+   "auc_vs_gold": 0.47118055555555555
+  },
+  {
+   "metric": "FactCG",
+   "version": "k4",
+   "n": 15,
+   "threshold": 0.6952195435762406,
+   "flagged": 0.0,
+   "ci_lo": -1.3877787807814457e-17,
+   "ci_hi": 0.20388926630434784,
+   "auc_vs_gold": 0.41302083333333334
+  },
+  {
+   "metric": "FactCG",
+   "version": "multi",
+   "n": 64,
+   "threshold": 0.6952195435762406,
+   "flagged": 0.125,
+   "ci_lo": 0.064721653926208,
+   "ci_hi": 0.22774786330215924,
+   "auc_vs_gold": 0.5301513671875
+  },
+  {
+   "metric": "Jev",
+   "version": "rewrite (benchmark)",
+   "n": 430,
+   "threshold": 0.1975,
+   "flagged": 0.06046511627906977,
+   "ci_lo": 0.04159348732986945,
+   "ci_hi": 0.0871207715148333,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "Jev",
+   "version": "original (benchmark)",
+   "n": 209,
+   "threshold": 0.1975,
+   "flagged": 0.04784688995215311,
+   "ci_lo": 0.02619385086529363,
+   "ci_hi": 0.08582184531440057,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "Jev",
+   "version": "gold",
+   "n": 56,
+   "threshold": 0.1975,
+   "flagged": 0.05357142857142857,
+   "ci_lo": 0.01838544792866792,
+   "ci_hi": 0.14607539536429218,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "Jev",
+   "version": "single",
+   "n": 125,
+   "threshold": 0.1975,
+   "flagged": 0.216,
+   "ci_lo": 0.15290710972320587,
+   "ci_hi": 0.2960286377372417,
+   "auc_vs_gold": 0.6381428571428572
+  },
+  {
+   "metric": "Jev",
+   "version": "multi",
+   "n": 56,
+   "threshold": 0.1975,
+   "flagged": 0.875,
+   "ci_lo": 0.763742793023606,
+   "ci_hi": 0.9381100986103075,
+   "auc_vs_gold": 0.9826211734693878
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "version": "rewrite (benchmark)",
+   "n": 430,
+   "threshold": 0.9922520846128464,
+   "flagged": 0.004651162790697674,
+   "ci_lo": 0.0012764179322508895,
+   "ci_hi": 0.01679838171812842,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "version": "original (benchmark)",
+   "n": 209,
+   "threshold": 0.9922520846128464,
+   "flagged": 0.05741626794258373,
+   "ci_lo": 0.03314581959582555,
+   "ci_hi": 0.09766319518324021,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "version": "gold",
+   "n": 64,
+   "threshold": 0.9922520846128464,
+   "flagged": 0.0625,
+   "ci_lo": 0.024570803674792932,
+   "ci_hi": 0.14997696642496888,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "version": "single",
+   "n": 203,
+   "threshold": 0.9922520846128464,
+   "flagged": 0.1330049261083744,
+   "ci_lo": 0.09304324371032659,
+   "ci_hi": 0.1865987625398668,
+   "auc_vs_gold": 0.562192118226601
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "version": "k2",
+   "n": 45,
+   "threshold": 0.9922520846128464,
+   "flagged": 0.15555555555555556,
+   "ci_lo": 0.07745325311328677,
+   "ci_hi": 0.28784190511248803,
+   "auc_vs_gold": 0.5989583333333334
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "version": "k4",
+   "n": 15,
+   "threshold": 0.9922520846128464,
+   "flagged": 0.4666666666666667,
+   "ci_lo": 0.24809225259746442,
+   "ci_hi": 0.6988336984894921,
+   "auc_vs_gold": 0.734375
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "version": "multi",
+   "n": 64,
+   "threshold": 0.9922520846128464,
+   "flagged": 0.953125,
+   "ci_lo": 0.8710013921145747,
+   "ci_hi": 0.9839312745678148,
+   "auc_vs_gold": 0.9912109375
+  },
+  {
+   "metric": "SummaC-ZS",
+   "version": "rewrite (benchmark)",
+   "n": 430,
+   "threshold": 0.2530511865637891,
+   "flagged": 0.08372093023255814,
+   "ci_lo": 0.06108482564529022,
+   "ci_hi": 0.11372920786371399,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "SummaC-ZS",
+   "version": "original (benchmark)",
+   "n": 209,
+   "threshold": 0.2530511865637891,
+   "flagged": 0.0861244019138756,
+   "ci_lo": 0.05517062919799102,
+   "ci_hi": 0.1320183413791894,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "SummaC-ZS",
+   "version": "gold",
+   "n": 64,
+   "threshold": 0.2530511865637891,
+   "flagged": 0.0625,
+   "ci_lo": 0.024570803674792932,
+   "ci_hi": 0.14997696642496888,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "SummaC-ZS",
+   "version": "single",
+   "n": 203,
+   "threshold": 0.2530511865637891,
+   "flagged": 0.06896551724137931,
+   "ci_lo": 0.041522072600001576,
+   "ci_hi": 0.11241988104955442,
+   "auc_vs_gold": 0.5053494458128078
+  },
+  {
+   "metric": "SummaC-ZS",
+   "version": "k2",
+   "n": 45,
+   "threshold": 0.2530511865637891,
+   "flagged": 0.044444444444444446,
+   "ci_lo": 0.012273869040444335,
+   "ci_hi": 0.14827779183880616,
+   "auc_vs_gold": 0.4829861111111111
+  },
+  {
+   "metric": "SummaC-ZS",
+   "version": "k4",
+   "n": 15,
+   "threshold": 0.2530511865637891,
+   "flagged": 0.13333333333333333,
+   "ci_lo": 0.0373604698913593,
+   "ci_hi": 0.3788249920651624,
+   "auc_vs_gold": 0.5947916666666667
+  },
+  {
+   "metric": "SummaC-ZS",
+   "version": "multi",
+   "n": 64,
+   "threshold": 0.2530511865637891,
+   "flagged": 0.125,
+   "ci_lo": 0.064721653926208,
+   "ci_hi": 0.22774786330215924,
+   "auc_vs_gold": 0.64501953125
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "version": "rewrite (benchmark)",
+   "n": 420,
+   "threshold": 0.25,
+   "flagged": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.00906376344370161,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "version": "original (benchmark)",
+   "n": 205,
+   "threshold": 0.25,
+   "flagged": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.018394802568070728,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "version": "gold",
+   "n": 64,
+   "threshold": 0.25,
+   "flagged": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.056626022971156334,
+   "auc_vs_gold": NaN
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "version": "single",
+   "n": 203,
+   "threshold": 0.25,
+   "flagged": 0.0,
+   "ci_lo": 1.734723475976807e-18,
+   "ci_hi": 0.01857266623348494,
+   "auc_vs_gold": 0.6081434729064039
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "version": "k2",
+   "n": 45,
+   "threshold": 0.25,
+   "flagged": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.07865426194064076,
+   "auc_vs_gold": 0.6928819444444445
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "version": "k4",
+   "n": 15,
+   "threshold": 0.25,
+   "flagged": 0.0,
+   "ci_lo": -1.3877787807814457e-17,
+   "ci_hi": 0.20388926630434784,
+   "auc_vs_gold": 0.6635416666666667
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "version": "multi",
+   "n": 64,
+   "threshold": 0.25,
+   "flagged": 0.515625,
+   "ci_lo": 0.3958139224399903,
+   "ci_hi": 0.6336665143421609,
+   "auc_vs_gold": 0.91845703125
+  }
+ ],
+ "by_kind": [
+  {
+   "metric": "FactCG",
+   "kind": "construct",
+   "n": 5,
+   "flagged": 1,
+   "share": 0.2
+  },
+  {
+   "metric": "FactCG",
+   "kind": "definiteness",
+   "n": 25,
+   "flagged": 1,
+   "share": 0.04
+  },
+  {
+   "metric": "FactCG",
+   "kind": "entity",
+   "n": 21,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "FactCG",
+   "kind": "gender",
+   "n": 22,
+   "flagged": 1,
+   "share": 0.045454545454545456
+  },
+  {
+   "metric": "FactCG",
+   "kind": "letter_swap",
+   "n": 23,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "FactCG",
+   "kind": "number_digit",
+   "n": 24,
+   "flagged": 2,
+   "share": 0.08333333333333333
+  },
+  {
+   "metric": "FactCG",
+   "kind": "prefix",
+   "n": 13,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "FactCG",
+   "kind": "pronoun_suffix",
+   "n": 25,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "FactCG",
+   "kind": "root_pattern",
+   "n": 24,
+   "flagged": 4,
+   "share": 0.16666666666666666
+  },
+  {
+   "metric": "FactCG",
+   "kind": "tense",
+   "n": 21,
+   "flagged": 2,
+   "share": 0.09523809523809523
+  },
+  {
+   "metric": "Jev",
+   "kind": "construct",
+   "n": 3,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "Jev",
+   "kind": "definiteness",
+   "n": 10,
+   "flagged": 1,
+   "share": 0.1
+  },
+  {
+   "metric": "Jev",
+   "kind": "entity",
+   "n": 8,
+   "flagged": 4,
+   "share": 0.5
+  },
+  {
+   "metric": "Jev",
+   "kind": "gender",
+   "n": 14,
+   "flagged": 1,
+   "share": 0.07142857142857142
+  },
+  {
+   "metric": "Jev",
+   "kind": "letter_swap",
+   "n": 21,
+   "flagged": 1,
+   "share": 0.047619047619047616
+  },
+  {
+   "metric": "Jev",
+   "kind": "number_digit",
+   "n": 14,
+   "flagged": 12,
+   "share": 0.8571428571428571
+  },
+  {
+   "metric": "Jev",
+   "kind": "prefix",
+   "n": 5,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "Jev",
+   "kind": "pronoun_suffix",
+   "n": 17,
+   "flagged": 2,
+   "share": 0.11764705882352941
+  },
+  {
+   "metric": "Jev",
+   "kind": "root_pattern",
+   "n": 21,
+   "flagged": 4,
+   "share": 0.19047619047619047
+  },
+  {
+   "metric": "Jev",
+   "kind": "tense",
+   "n": 12,
+   "flagged": 2,
+   "share": 0.16666666666666666
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "construct",
+   "n": 5,
+   "flagged": 1,
+   "share": 0.2
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "definiteness",
+   "n": 25,
+   "flagged": 2,
+   "share": 0.08
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "entity",
+   "n": 21,
+   "flagged": 5,
+   "share": 0.23809523809523808
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "gender",
+   "n": 22,
+   "flagged": 1,
+   "share": 0.045454545454545456
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "letter_swap",
+   "n": 23,
+   "flagged": 5,
+   "share": 0.21739130434782608
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "number_digit",
+   "n": 24,
+   "flagged": 3,
+   "share": 0.125
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "prefix",
+   "n": 13,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "pronoun_suffix",
+   "n": 25,
+   "flagged": 3,
+   "share": 0.12
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "root_pattern",
+   "n": 24,
+   "flagged": 6,
+   "share": 0.25
+  },
+  {
+   "metric": "MorphEvalHeb",
+   "kind": "tense",
+   "n": 21,
+   "flagged": 1,
+   "share": 0.047619047619047616
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "construct",
+   "n": 5,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "definiteness",
+   "n": 25,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "entity",
+   "n": 21,
+   "flagged": 5,
+   "share": 0.23809523809523808
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "gender",
+   "n": 22,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "letter_swap",
+   "n": 23,
+   "flagged": 3,
+   "share": 0.13043478260869565
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "number_digit",
+   "n": 24,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "prefix",
+   "n": 13,
+   "flagged": 3,
+   "share": 0.23076923076923078
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "pronoun_suffix",
+   "n": 25,
+   "flagged": 2,
+   "share": 0.08
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "root_pattern",
+   "n": 24,
+   "flagged": 1,
+   "share": 0.041666666666666664
+  },
+  {
+   "metric": "SummaC-ZS",
+   "kind": "tense",
+   "n": 21,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "construct",
+   "n": 5,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "definiteness",
+   "n": 25,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "entity",
+   "n": 21,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "gender",
+   "n": 22,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "letter_swap",
+   "n": 23,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "number_digit",
+   "n": 24,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "prefix",
+   "n": 13,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "pronoun_suffix",
+   "n": 25,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "root_pattern",
+   "n": 24,
+   "flagged": 0,
+   "share": 0.0
+  },
+  {
+   "metric": "ZeroShot-GPT-5.4-mini",
+   "kind": "tense",
+   "n": 21,
+   "flagged": 0,
+   "share": 0.0
+  }
+ ]
+}

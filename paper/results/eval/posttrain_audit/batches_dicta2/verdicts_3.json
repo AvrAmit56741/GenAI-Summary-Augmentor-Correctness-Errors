@@ -1,0 +1,157 @@
+[
+ {
+  "finding_id": "70",
+  "verdict": "REJECT",
+  "reason": "Article says projects will be conditioned on mechanisms ensuring money is NOT diverted, which implies the risk; 'may be diverted' is a faithful hedge, and the fix asserts an outcome the article does not state"
+ },
+ {
+  "finding_id": "74",
+  "verdict": "OK",
+  "reason": "Article: he cut himself and says he did not want to die; 'suicide attempts' contradicts, 'self-harm' fixes"
+ },
+ {
+  "finding_id": "77",
+  "verdict": "OK",
+  "reason": "PA arrested organizer al-Hadi for desecrating religion; the mosque-desecration claim was the Shabab's, not aimed at the youths"
+ },
+ {
+  "finding_id": "83",
+  "verdict": "OK",
+  "reason": "Song 'Tazizi' was released the day after elimination, not performed in the show"
+ },
+ {
+  "finding_id": "86",
+  "verdict": "OK",
+  "reason": "Regev publicly boycotted the film; 'support' contradicts, 'opposition' fixes"
+ },
+ {
+  "finding_id": "133",
+  "verdict": "OK",
+  "reason": "Nothing was decided; the health official only said he would ask the economy ministry; 'was requested' matches"
+ },
+ {
+  "finding_id": "142",
+  "verdict": "OK",
+  "reason": "Only ISOC offers phone guidance; 012 offers a different service"
+ },
+ {
+  "finding_id": "155",
+  "verdict": "OK",
+  "reason": "Article: 'Hikansi kvar la'oto' is Dudi Bar David's pick"
+ },
+ {
+  "finding_id": "160",
+  "verdict": "REJECT",
+  "reason": "Plural 'ומציעים' reads as impersonal/agreement issue; the trial, refund are offered (by Dr. Gav) - no factual contradiction, fix only changes agreement"
+ },
+ {
+  "finding_id": "188",
+  "verdict": "OK",
+  "reason": "'Encourages life without books' inverts her view; article: she believes life without books is incomplete"
+ },
+ {
+  "finding_id": "191",
+  "verdict": "OK",
+  "reason": "'Rich in flavors' body belongs to the HaYotzer wine; Segal wine is described as balanced"
+ },
+ {
+  "finding_id": "194",
+  "verdict": "OK",
+  "reason": "Vera chose the dead husband over the living daughter, who was abandoned; devotion to the daughter contradicts"
+ },
+ {
+  "finding_id": "209",
+  "verdict": "OK",
+  "reason": "Article has Rivlin attacking the article; Regev only appears as the addressee of Peleg's demand"
+ },
+ {
+  "finding_id": "223",
+  "verdict": "OK",
+  "reason": "Article lists headphones, the coffee tablet and smart wear as separate items; earphones/tablets are not part of smart wear"
+ },
+ {
+  "finding_id": "75",
+  "verdict": "REJECT",
+  "reason": "Article: he is a performer in the party line; 'מככב' is a loose paraphrase, not a contradiction"
+ },
+ {
+  "finding_id": "88",
+  "verdict": "OK",
+  "reason": "'Hashmed kol hared' is listed among old hate rhymes against the religious, not a children's song"
+ },
+ {
+  "finding_id": "92",
+  "verdict": "OK",
+  "reason": "In context 'the government' reads as Israel's; the VAT/NI deferral is attributed to Denmark"
+ },
+ {
+  "finding_id": "106",
+  "verdict": "REJECT",
+  "reason": "'Red wine and wine' is redundant/omits silan but states nothing false; no factual contradiction"
+ },
+ {
+  "finding_id": "112",
+  "verdict": "OK",
+  "reason": "Tropical cassata uses passionfruit OR mango sorbet; hyphen implies a combined flavor like the other items"
+ },
+ {
+  "finding_id": "196",
+  "verdict": "REJECT",
+  "reason": "Generic masculine 'אנשי עסקים' is a gender-agreement issue, not a factual error"
+ },
+ {
+  "finding_id": "76",
+  "verdict": "OK",
+  "reason": "The Shabab dispersed the party participants; worshippers came the next day"
+ },
+ {
+  "finding_id": "89",
+  "verdict": "OK",
+  "reason": "Origin of the rhyme is not given; Mira Harel wrote a poem referring to it"
+ },
+ {
+  "finding_id": "120",
+  "verdict": "OK",
+  "reason": "Article reports only a pre-entry poll (52% skeptical), not the outcome; 'not expected to' matches"
+ },
+ {
+  "finding_id": "129",
+  "verdict": "OK",
+  "reason": "The law was already amended; present 'is working' contradicts, past fixes"
+ },
+ {
+  "finding_id": "135",
+  "verdict": "OK",
+  "reason": "Round began with Hamas's decision to portray itself as al-Aqsa defender, not its 'success'"
+ },
+ {
+  "finding_id": "151",
+  "verdict": "OK",
+  "reason": "Transport center and ring road are planned/under construction ('will include'); present tense contradicts"
+ },
+ {
+  "finding_id": "154",
+  "verdict": "OK",
+  "reason": "BBB topping is chili pineapple; roasted pineapple is in the Flavon burger"
+ },
+ {
+  "finding_id": "174",
+  "verdict": "OK",
+  "reason": "The Persian couple is Shani and Dani"
+ },
+ {
+  "finding_id": "187",
+  "verdict": "OK",
+  "reason": "Son stopped Ritalin in Ofra's story (single mother of three); Yamit has two children"
+ },
+ {
+  "finding_id": "203",
+  "verdict": "OK",
+  "reason": "Hurvitz was not the founder; he joined and built the company into an empire"
+ },
+ {
+  "finding_id": "207",
+  "verdict": "REJECT",
+  "reason": "Present 'who joins' vs 'joined' is tense only; he did join the show, no factual contradiction"
+ }
+]

@@ -1,0 +1,157 @@
+[
+ {
+  "finding_id": "70",
+  "verdict": "REJECT",
+  "reason": "Err frames diversion as a risk, which is the article's implied concern (mechanisms are meant to prevent it); not contradicted, and the fix asserts an unconditional guarantee the article does not make."
+ },
+ {
+  "finding_id": "74",
+  "verdict": "OK",
+  "reason": "He says he did not want to die; hospitalisation was for pill overdose and he cut himself. 'Self-harm' is the faithful fix."
+ },
+ {
+  "finding_id": "77",
+  "verdict": "OK",
+  "reason": "The youths (shabab) made the desecration claim; the PA arrested al-Hadi, the organiser, for desecrating religion."
+ },
+ {
+  "finding_id": "83",
+  "verdict": "OK",
+  "reason": "The song was released a day after their elimination, not performed in the show."
+ },
+ {
+  "finding_id": "86",
+  "verdict": "OK",
+  "reason": "Regev boycotted the film; 'support' contradicts this. 'Opposition' fixes it."
+ },
+ {
+  "finding_id": "133",
+  "verdict": "OK",
+  "reason": "Nothing was decided; Grotto only said he would ask the Economy Ministry. 'Was requested' is acceptable."
+ },
+ {
+  "finding_id": "142",
+  "verdict": "OK",
+  "reason": "Only the Israel Internet Association offers phone guidance; 012 offers a separate service. Verb agreement fixed."
+ },
+ {
+  "finding_id": "155",
+  "verdict": "OK",
+  "reason": "Dudi Bar David chose 'היכנסי כבר לאוטו וניסע', not Danny Robas."
+ },
+ {
+  "finding_id": "160",
+  "verdict": "REJECT",
+  "reason": "Plural 'ומציעים' is an impersonal/mattress agreement issue, not a factual contradiction; the trial and refund are offered as the article says."
+ },
+ {
+  "finding_id": "188",
+  "verdict": "OK",
+  "reason": "Article: she is convinced a life without books is incomplete; 'encourages life without books' inverts that. 'Sees' fixes it."
+ },
+ {
+  "finding_id": "191",
+  "verdict": "OK",
+  "reason": "'Rich in flavours' describes the Hayotzer wine; the Segal wine is juicy, not heavy and balanced."
+ },
+ {
+  "finding_id": "194",
+  "verdict": "OK",
+  "reason": "Vera chose her dead husband over her living daughter, abandoning Nina; devotion to the daughter is contradicted."
+ },
+ {
+  "finding_id": "209",
+  "verdict": "OK",
+  "reason": "The article shows Rivlin attacking the article; Regev was only the addressee of Peleg's appeal."
+ },
+ {
+  "finding_id": "223",
+  "verdict": "OK",
+  "reason": "The article treats headphones, tablets and smart clothing as separate categories, so smart clothing does not include them."
+ },
+ {
+  "finding_id": "75",
+  "verdict": "REJECT",
+  "reason": "He is a performer in the party line; 'מככב' is a loose overstatement, not a clear contradiction."
+ },
+ {
+  "finding_id": "88",
+  "verdict": "OK",
+  "reason": "'השמד כל חרד' is listed among old hate rhymes; the children's song is the origin of a different rhyme."
+ },
+ {
+  "finding_id": "92",
+  "verdict": "OK",
+  "reason": "In the summary, 'the government' refers to Israel's; VAT/national-insurance deferral was in Denmark."
+ },
+ {
+  "finding_id": "106",
+  "verdict": "REJECT",
+  "reason": "'Red wine and wine' is redundant/omits silan but states nothing false; wine is in the recipe."
+ },
+ {
+  "finding_id": "112",
+  "verdict": "REJECT",
+  "reason": "Tropical cassata uses passionfruit or mango sorbet and is decorated with mango, so 'passionfruit-mango' is not clearly wrong."
+ },
+ {
+  "finding_id": "196",
+  "verdict": "REJECT",
+  "reason": "Masculine generic 'אנשי עסקים יפים' is a gender-agreement slip, not a factual contradiction."
+ },
+ {
+  "finding_id": "76",
+  "verdict": "OK",
+  "reason": "The shabab clashed with the party participants; the worshippers arrived the next day."
+ },
+ {
+  "finding_id": "89",
+  "verdict": "OK",
+  "reason": "The article only says Mira Harel wrote a poem referring to the rhyme; a children's-song origin is unsupported."
+ },
+ {
+  "finding_id": "120",
+  "verdict": "REJECT",
+  "reason": "The article reports only a pre-entry poll (52% sceptical); whether ratings improved is not given, so the given text cannot decide this."
+ },
+ {
+  "finding_id": "129",
+  "verdict": "OK",
+  "reason": "The law amendment already passed; present 'פועלת' contradicts this, and past 'פעלה' fixes it."
+ },
+ {
+  "finding_id": "135",
+  "verdict": "OK",
+  "reason": "The article: the round began with Hamas's decision to portray itself as defender of al-Aqsa; 'success' is unsupported."
+ },
+ {
+  "finding_id": "151",
+  "verdict": "OK",
+  "reason": "The transport hub is planned ('יכלול'); present 'מציעה' states it exists. Future 'תציע' fixes it."
+ },
+ {
+  "finding_id": "154",
+  "verdict": "OK",
+  "reason": "BBB's toppings list has chili pineapple; roasted pineapple belongs to the Flavon burger."
+ },
+ {
+  "finding_id": "174",
+  "verdict": "OK",
+  "reason": "The Persian couple in the episode is Shani and Dani."
+ },
+ {
+  "finding_id": "187",
+  "verdict": "OK",
+  "reason": "The Ritalin story is Ofra's (three children); Yamit has two children and a different story."
+ },
+ {
+  "finding_id": "203",
+  "verdict": "OK",
+  "reason": "Horowitz is described as the man who built Teva into an empire, not its founder; deleting 'founder' fixes it."
+ },
+ {
+  "finding_id": "207",
+  "verdict": "REJECT",
+  "reason": "Present participle 'שמצטרף' can read as 'who takes part'; not a clear factual contradiction of him having joined."
+ }
+]

@@ -1,0 +1,234 @@
+[
+[
+"90",
+"not an error: article itself frames the deal as the company being sold at a big profit to an existing company; finder's license reading is not what the sentence says"
+],
+[
+"98",
+"not an error: dropped attribution to industry experts is vagueness, not a contradiction"
+],
+[
+"104",
+"not an error: committees announced the strike/plant closure and protests; 'planning' is compatible"
+],
+[
+"111",
+"not an error: vague paraphrase of the ruling, not a contradiction fixable locally"
+],
+[
+"114",
+"not an error: article says the process has results insurance with full refund"
+],
+[
+"117",
+"not an error: article says 'no need to water them' (only misting)"
+],
+[
+"121",
+"not an error literally: article says an ideational alternative is presented in the novel (as ridiculous); tone issue needs rewrite"
+],
+[
+"124",
+"not an error: article places Sea Valley near Ko Samui's western shores"
+],
+[
+"136",
+"not an error: article says Israeli Arabs participate with wide scope and intensity"
+],
+[
+"152",
+"not an error: he is from (founded) the Golani distillery in Katzrin; 'from' is compatible"
+],
+[
+"171",
+"not an error: 'valuations of assets and loans' matches the article's phrase"
+],
+[
+"181",
+"not an error: article presents Unlimited as an infrastructure competitor with fiber"
+],
+[
+"185",
+"not an error: maple bottle for honey-avoiders is a honey-free option"
+],
+[
+"200",
+"not clearly an error and no local fix: narrative voice shift attribution needs rewrite"
+],
+[
+"205",
+"named entertainers mock the guest, they don't operate puppets; needs rewrite beyond 3 words"
+],
+[
+"217",
+"overgeneralization (Sadetzky read nothing during COVID) needs rewrite"
+],
+[
+"71",
+"not an error: Israel did refuse Sinwar's demands for a large prisoner release"
+],
+[
+"79",
+"not an error: חומוס/חומוסים both denote chickpeas"
+],
+[
+"84",
+"not an error: she did post claiming illness and some commenters claimed she lied/faked"
+],
+[
+"101",
+"not an error: 'משתמש בחברו הדמיוני' is a near-paraphrase of 'נעזר בחברו הדמיוני'"
+],
+[
+"115",
+"not an error: faithful paraphrase of 'נולדת מקור. אל תחייה כהעתק'"
+],
+[
+"118",
+"two-place reversal (public chose Golan's album, experts chose Banai's) plus album/song mismatch; needs rewrite"
+],
+[
+"122",
+"not an error: framed as an emphasis/aim, consistent with the stated aspiration and opened process"
+],
+[
+"128",
+"she supports Zoabi's removal, not a committee decision to discuss; needs rewrite"
+],
+[
+"134",
+"not an error: Greece (fem.) vs the Greeks (masc. pl.) is the same referent"
+],
+[
+"140",
+"article window does not give a clean local fix; summary frames the cakes as relatively simple while one cake needs investment"
+],
+[
+"144",
+"not an error: paraphrase of recommendation to help the IDF retain NCOs"
+],
+[
+"153",
+"not an error at family level: collective description of the family's orchard and liqueur work"
+],
+[
+"158",
+"stats describe furloughed workers' occupations, not employer shortage areas; needs rewrite"
+],
+[
+"162",
+"not an error: struggle is about fair employment, wages and equal conditions"
+],
+[
+"173",
+"not an error: he co-made the film that won a prize"
+],
+[
+"182",
+"not an error: faithful paraphrase of 'שלא יקחו ממך לא את האופי ולא את היופי שאין בך'"
+],
+[
+"186",
+"not an error: verse interpretation matches the article"
+],
+[
+"189",
+"article window does not establish whether other venues besides Villa V offer lodging/tours"
+],
+[
+"192",
+"'juicy fruit flavors' is invented (juiciness refers to the nose); no local fix"
+],
+[
+"202",
+"reversal: Koor bought 41% of Teva shares; needs rewrite"
+],
+[
+"206",
+"not an error: Ben David is creator, the three are the writers"
+],
+[
+"210",
+"omission of partner company Getter, not a contradiction"
+],
+[
+"218",
+"not an error: the book centres on the narrator's grandmother Tonia within his family story"
+],
+[
+"224",
+"invented content (smart-wear category with self-adjusting tablets); no local fix"
+],
+[
+"72",
+"Article never says she admitted disliking Watts (the confession in the article is Watts'); invented clause, no <=3-word fix"
+],
+[
+"80",
+"not an error for the flagged claim: Andorra is duty-free and its capital offers many shops (the 'Bansko' label is a separate issue; excerpt does not give the Andorra resort name)"
+],
+[
+"85",
+"not an error: one user said she was lying, and many users backed him and said she seeks attention"
+],
+[
+"97",
+"not an error: 'prevent them' refers to the causes, matching 'למנוע את הגורמים לה'"
+],
+[
+"102",
+"not an error: masculine 'הוא' agrees with 'סרט'; omitting the directors is an omission"
+],
+[
+"110",
+"not an error: the committee's ruling amounts to deducting 50% of construction costs, and the writer argues the authority still comes out ahead"
+],
+[
+"113",
+"not an error: hyphenating the recipe name is a stylistic choice"
+],
+[
+"116",
+"excerpt mentions only Vietnamese coriander imported by Hishtil; cannot verify or correct the 'ornamental plants from SE Asia' item locally"
+],
+[
+"123",
+"Dropping 'the Haggadah of the Holocaust' is vague or an omission, not a contradiction; the museum clause is not in the excerpt"
+],
+[
+"141",
+"not an error: a citrus-scented chocolate cake coated with lemon meringue drops matches the article"
+],
+[
+"159",
+"not an error: she says the labor shortage forces them to cut seating"
+],
+[
+"167",
+"Whole-summary voice and role shift (a chatbot replying instead of summarizing); no local factual fix"
+],
+[
+"183",
+"not an error: 'the beauty you don't have' is equivalent to 'his lack of beauty'"
+],
+[
+"190",
+"Lodging is a contest prize, not something restaurants offer; the excerpt does not cover tours. Fixing it needs a rewrite"
+],
+[
+"193",
+"not an error: he was shot by a sniper unit, which was later eliminated; the head-wound clause is outside the excerpt"
+],
+[
+"199",
+"not an error: the article lists 'אזורים וי.ח דמרי' exactly this way (plural verb)"
+],
+[
+"213",
+"not an error: matches 'מדיניות כלכלית רודפת כותרות' and 'החלטות פופוליסטיות'"
+],
+[
+"220",
+"Dov Hoz airport is Sde Dov listed a second time; removing it needs deleting more than 3 words"
+]
+]

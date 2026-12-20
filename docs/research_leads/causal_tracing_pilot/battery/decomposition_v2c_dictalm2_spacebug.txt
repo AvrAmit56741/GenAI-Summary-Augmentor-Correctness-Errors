@@ -1,0 +1,8 @@
+errors 34 (morphological 17)
+
+class                                                       all  morph  entity  repro(error samples)
+A article-induced: prior right, article flips it to wrong     6      1       5  28/120 (23%)  ids 73,95,149,77,142,76
+B prior wrong, article makes it worse                        10      6       4  75/200 (38%)  ids 137,91,131,165,180,215,219,74,188,151
+C prior wrong, article has no effect                          2      1       1  0/40 (0%)  ids 169,133
+D prior wrong, article helps but not enough                  11      6       5  64/220 (29%)  ids 197,125,164,96,138,166,172,179,211,194,187
+E prior undecided (|d_noart| <= 0.5)                          5      3       2  26/100 (26%)  ids 87,139,195,135,203

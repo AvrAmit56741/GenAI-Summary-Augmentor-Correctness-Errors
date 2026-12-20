@@ -43,15 +43,87 @@ Causes can co-occur; each error gets a primary label plus scores, never a forced
 
 ## 1b. Phase 0.5 (do first, cheapest): the battery on the 84 post-training-audit items
 
+> **Status (2026-12-18):** run on DictaLM 2.0 (46 verified errors, 34 analysed, 62 controls). Results and
+> conclusions: `battery/RESULTS_v2_dictalm2.md`. Next: a fairer control (article contains a competing form).
+
 The audit's 84 verified real errors already have article, prefix and minimal correction. Running the
-§3 battery on them (M1–M6 on DictaLM-3.0-1.7B base/instruct and Qwen3-1.7B base/chat) gives the
+§3 battery on them **on the model that made each error** (77 of the 84 are open-weight: DictaLM 2.0,
+Qwen3-14B, gpt-oss-20B, Gemma-3-12B) gives the
 **first population-level split of causes within days**, before any harvesting. Also measure the
 context effect Δ (M2) at all 8 checkpoints: post-training may shift reliance on the source even
-though it did not change the margin (Context-Parametric Inversion, ICLR 2025). Caveat kept from the
-audit: these are other models' sentences scored by 1.7B models, so this phase is exploratory and
-the organic harvest (Phase 1) is the confirmatory set.
+though it did not change the margin (Context-Parametric Inversion, ICLR 2025). The context-effect comparison across
+checkpoints still uses the 1.7B lineage, the only one with all 8 checkpoints.
 
-## 2. Phase 1: harvest errors on open models (no proxies)
+## 2. Phase 1: use the catalog's open-weight errors on the model that made them
+
+**We already have the errors.** 418 of the 503 catalog findings (committed
+`all_models_all_findings_master.json`) were made by open-weight models, mostly found by the Gemini
+error finder: DictaLM 2.0 157, Qwen3-14B 83, gpt-oss-20B 76, Gemma-3-12B 67, GLM-4.7-Flash 16,
+Ministral-3-14B 11, Qwen3-32B 7, DictaLM-3.0-1.7B 1. Each has the model's full summary and the
+article id, so the diagnosis can run **on the erring model itself**, teacher-forced on its own logged
+summary, with no proxy. Only the 85 closed-model findings (GPT-3.5, Qwen3.8-Flash, DeepSeek, Kimi,
+GPT-5.6, Claude) stay limited to input-level tests (§5).
+
+**Already prepared:** the post-training audit located the article, summary prefix and erroneous
+sentence for 175 findings (158 from open models) and has independently verified minimal
+corrections for 84; **77 of those 84 are from open models** (DictaLM 2.0 28, Qwen3-14B 26,
+gpt-oss-20B 14, Gemma-3-12B 13). These run first (Phase 0.5, now on their own models rather than
+on 1.7B stand-ins).
+
+**Why only 175 were located before, and the fix:** `build_items.py` dropped 275 findings whose
+`false_claim` text was not found verbatim in the summary (the finder paraphrases or trims quotes)
+and 75 with no finder file. Replace exact matching with fuzzy sentence alignment (character
+n-gram / edit distance over summary sentences, then an LLM check of the chosen sentence); most of
+the 275 should be recoverable. Realistic yield after locating, local-fix and verification losses
+(the audit kept 84 of 175 located): roughly 150–250 open-model minimal pairs, to be confirmed by
+running it.
+
+**To extend to all 418:** run the audit's existing pipeline (`posttrain_audit/build_items.py`,
+`merge_edits.py`, `apply_verification.py`) on the remaining open-model findings: locate the
+erroneous sentence in the summary, write a ≤3-word correction, verify with three reviewers and a
+human spot check. Findings with no local fix (invented content, whole-claim reversals) stay out of
+the minimal-pair battery but can still get the input-level tests. Re-verify, because 383 of the 418
+come from the historical pool that predates the strict protocol.
+
+**Running models on this Mac (M5 Pro, 48 GB): HF transformers or MLX only, never Ollama**
+(CrowdStrike kills it; also, the original Ollama runs are only the *source* of the logged summaries).
+Checked `~/.cache/huggingface/hub` on 2026-12-17: full weights present only where a size is given.
+
+| Model | Role | On disk | How to run |
+|---|---|---|---|
+| DictaLM 2.0-Instruct | erring model, 157 catalog errors | 14 GB | HF bf16, full battery incl. lens/patching |
+| Qwen3-14B | erring model, 83 | 28 GB | HF bf16 (tight) or MLX 8-bit |
+| Gemma-3-12B | erring model, 67 | not downloaded (~24 GB) | HF bf16 |
+| gpt-oss-20B | erring model, 76 | config only | MLX 4/8-bit (HF on MPS dequantizes to ~40 GB) |
+| GLM-4.7-Flash | erring model, 16 | config only | MLX 4-bit (~17 GB) |
+| Ministral-3-14B | erring model, 11 | not downloaded | HF bf16 or MLX 8-bit |
+| Qwen3-32B | erring model, 7 | not downloaded | MLX 4-bit (~18 GB) |
+| **Qwen3-4B** | new error source (top-up) + **main model for internals**: circuit-tracer supports this size, full patching is cheap | 7.5 GB | HF bf16 |
+| **Qwen3.5-4B** | new error source; newer generation, compare with Qwen3-4B | config only (~8 GB to download) | HF; check its attention type first: lens and Lookback/ReDeEP need standard attention maps |
+| Qwen3-8B | new error source; pilot proxy | 15 GB | HF bf16 |
+| Qwen3-1.7B (+Base), DictaLM-3.0-1.7B Base/Instruct/Thinking | new error sources; post-training comparison; **training interventions (§6)** | 3–4 GB each | HF bf16 / MLX |
+
+The 77 ready audit items come only from DictaLM 2.0, Qwen3-14B, gpt-oss-20B and Gemma-3-12B because
+the audit's locating step only succeeded for findings with a finder file and a verbatim match, and
+those happened to be from these models; the others (GLM, Ministral, Qwen3-32B) join once locating is
+fixed. Precision differs from the original Ollama runs (quantized), which the audit showed matters
+little (8/4-bit: p ≥ 0.23). Reconstruct each run's exact prompt from the generation scripts;
+log-probs only need the logged summary text. Lens/patching (M7–M8) need HF hooks, so do them on
+HF-run models; MLX-run models get M1–M6.
+
+**Per-type counts:** keyword tagging of the catalog (cross_model_root_cause §1) puts roughly
+70–150 open-model findings in each of gender agreement, possessive clitics, binyan/voice,
+construct state and number agreement, enough for the ~50-per-type target after verification
+losses. Map every finding to a taxonomy family first (the `error_type` field is free text).
+
+## 2b. Top-up harvest (only where the catalog is thin)
+
+New generation is still needed for (a) error types with < 50 verified catalog items (likely negation,
+hedges/evidentiality, directional prepositions, connectives), (b) reproduction rates (the catalog
+logs one summary per article), (c) the small DictaLM-3.0/Qwen3-1.7B models used for training
+interventions. Same rules as below.
+
+### Harvest protocol (for the top-up)
 
 **Models** (all cached locally): DictaLM-3.0-1.7B-Instruct, Qwen3-1.7B, Qwen3-4B (the size
 circuit-tracer supports), Qwen3-8B, DictaLM 2.0-Instruct. Base vs instruct pairs exist for 1.7B,
@@ -82,7 +154,7 @@ full summaries. Report non-reproducing errors as "rate < x% at K", not as spurio
 retries still allows a true rate up to ~63% (95% upper bound), so the pilot's 4 "not reproduced"
 cases need ~30 retries each before they mean anything.
 
-**Gate after a 50-article pilot:** the pilot DictaLM run produced 12 errors in 80 summaries and
+**Gate after a 50-article pilot (top-up only):** the pilot DictaLM run produced 12 errors in 80 summaries and
 *zero* agreement errors. If a type yields < 20 verified errors over the full run, that type moves to
 counterfactual elicitation only (§5), and the paper says so.
 
@@ -205,8 +277,8 @@ audit):
 | Step | Effort | Output |
 |---|---|---|
 | P0 pre-registration + tuned lenses + battery code (M1–M7) on the 11 pilot cases (re-run as a regression test) | 3–4 days | `battery.py`, frozen rules |
-| P1 pilot harvest (50 articles, 2 models) → go/no-go per type | 2 days | error rates per type |
-| P1 full harvest + human verification | 1–2 weeks (verification dominates) | ~300 verified organic errors + matched controls |
+| P1 extend the audit pipeline to all 418 open-model catalog errors (locate, correct, verify) | 1 week | ~150–250 verified minimal pairs on their own models + matched controls |
+| P1b top-up harvest for thin types + reproduction rates | 1 week | ≥50 per type where possible |
 | P2+P3 battery + population model | 1 week | cause distribution per type, predictors table (paper table) |
 | P4 input interventions (open + closed models) | 1 week | intervention effects with CIs (paper figure) |
 | P5b frequency LoRA (Mac) | 1 week | prior-causality test |

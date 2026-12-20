@@ -222,7 +222,7 @@ them, judged on real errors only.
 | Rank | Lead | Effort | Status |
 |---|---|---|---|
 | 1 | Per-family synthetic-to-real gap table (injected vs 265 real errors, Wilson CIs) | hours | **done** (`docs/experiments.md` §25): gap is uniform across families and tracks errors per summary (1 error 4.8%, 2 → 12%, 3 → 20%) |
-| 2 | "MorphBUMP": per-family one-wrong-word recall at 5% FPR + faithful-rewrite false alarms, adding the GPT-5.4-mini judge; 1→2→4→8 error curve | 1–3 days, small API cost | not started |
+| 2 | "MorphBUMP": per-family one-wrong-word recall at 5% FPR + faithful-rewrite false alarms, adding the GPT-5.4-mini judge; 1→2→4→8 error curve | 1–3 days, small API cost | **done** (`docs/experiments.md` §26): at 5% gold false alarms, one wrong word: MorphEvalHeb 13%, Jev 22% (numbers/entities), FactCG/SummaC ≈ chance, judge has no 5% operating point; MorphEvalHeb 13→16→47→95% with edit count and 0.5% false alarms on rewrites |
 | 3 | Value Zeroing (94.7% top-1 localization, `docs/experiments.md` §12j) into the paper, checked on real errors | 1 day | run on synthetic only |
 | 4 | Root-cause battery with fair controls (`battery/controls_fair.py`) + a second model | 1–2 days | scaffolded |
 | 5 | Native human real-error set (~250 errors + ~150 jury-cleared faithful sentences, 2 annotators, κ) | 1–2 weeks | not started; start first |

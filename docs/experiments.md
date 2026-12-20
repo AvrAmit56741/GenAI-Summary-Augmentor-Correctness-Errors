@@ -536,6 +536,97 @@ Head top-1 on its own edit: 4/14; binary top-1: 7/14; in top-5: head 13/14, bina
 
 Script: `paper/results/eval/exp_attribution_per_type.py`. Raw: `paper/results/eval/attribution_per_type.csv`, `paper/results/eval/attribution_per_type_examples.json`.
 
+### 12j. Value Zeroing attribution — ✅ positive, clearly beats the published `abs` method at full scale (n=171, 2026-12-17)
+
+**Motivation:** §12b found AttCAT mathematically degenerate on this architecture (CLS-pooled, pre-norm RMSNorm forces `x·∇f(x) ≡ 0` for every non-CLS position, by Euler's homogeneous-function theorem). That raised the question of whether `gxi`/`abs`'s 73.1%/0.724 (published) is a solid number or just the one method among those tried so far that happens not to hit the same degeneracy. A literature survey (`reports/Transformer explainability methods survey.md` and the companion `reports/Transformer explainability methods technical reference.md`) was commissioned to find methods specifically known to avoid this class of failure. Top-ranked candidate: **Value Zeroing** (Mohebbi, Zuidema, Chrupała & Alishahi, EACL 2023) — a forward-pass-only, ablation-based method (no gradient through the normalizer at all, so it cannot inherit AttCAT's specific zero), with the strongest published faithfulness numbers of any gradient-free method surveyed.
+
+**Method:** for each hypothesis word, zero its value vector in every attention head at every transformer block simultaneously (`v_j^h ← 0 ∀h`, all 28 layers), rerun the forward pass, and score by cosine distance between the ablated and clean CLS representation (`last_hidden_state[:,0,:]`, i.e. exactly what the classification head reads) — a simplification of the original paper's full per-position `C_{i,j}` matrix down to `i = CLS` only, justified because CLS is the sole position this model's classifier consumes. Implemented via a `forward_hook` on each block's packed `qkv` projection, zeroing the value slice at the masked position. Batched in chunks of 8 candidate positions per forward call (an all-at-once batch across all ~20–60 hypothesis subwords was tried first and crashed on memory — premises up to 3072 tokens × that many batch rows spiked MPS wired memory to ~25GB; chunking fixed it, peak ~9.2GB on the n=5 smoke test). Word-level aggregation (max over subwords) matches `exp_attribution.py`'s existing convention. Same sample and same two metrics (top-1 hit, AUC) as the published `gxi`/`abs`/`ig` numbers, for direct comparability.
+
+**Validation before trusting any number:** correct interpreter confirmed (`~/.cache/morphevalheb_env/bin/python3`, transformers 4.53.3; real, finite, distinct logits checked directly). No-ablation control row matches the clean forward pass almost exactly (cosine similarity 1.0000). Two different ablated tokens gave two different, non-degenerate distances (0.0393 vs. 0.0416) — no repeat of §12h's `margin_full`-identical-value bug. On the n=5 smoke test: 612 of 747 word-level scores were unique, spanning ~5 orders of magnitude within a document (not clustered), and the highest-scoring words were real content words (e.g. מעמקי, לא, מסתרת) while the lowest-scoring were function words (של, ביניהם) — directionally sensible.
+
+**Result (n=171, same sample/seed as the published `gxi`/`abs`/`ig` numbers, full run ≈2.3 hours chunked):**
+| Method | n | Top-1 hit | Chance | AUC |
+|---|---|---|---|---|
+| gxi (signed, published) | 171 | 55.0% | 11.5% | 0.523 |
+| **abs (published)** | 171 | 73.1% | 11.5% | 0.724 |
+| ig (16-step, published) | 171 | 51.5% | 11.5% | 0.597 |
+| **Value Zeroing** | **171** | **94.7%** | **11.5%** | **0.824** |
+
+162/171 top-1 hits, 9 misses. AUC distribution: min 0.577, 25th pct 0.760, median 0.835, 75th pct 0.886, max 1.000, std 0.087 — a wide, non-degenerate spread, not a handful of saturated 0/1 scores. No NaN/inf, no repeated-value artifact (the `margin_full`-identical-value failure mode from §12h). Checkpoint history during the run was stable from n≈80 onward (93.9–94.7% top-1, AUC 0.819–0.824), so the final number is not a late-sample fluke.
+
+**This is the strongest attribution result found so far for this task** — +21.6 points top-1 and +0.10 AUC over the published `abs` method, at the cost of no backward pass but many more forward passes (chunked batches of 8 candidate positions per document, ≈48s/document on this hardware vs. a single backward pass for `gxi`/`abs`).
+
+**Operational note:** the run was launched, interrupted, and relaunched twice during this session due to unrelated memory pressure from other concurrently-running processes on the host machine (not related to this script or model) — each time, the process was killed externally and relaunched cleanly from a fresh output file; no partial/corrupted rows made it into the final `value_zeroing_n171.csv` (verified: 171 data rows, no NaN, no duplicate `margin_full`-style artifact).
+
+**Recommendation:** this is the first method in this whole attribution investigation (§12, §12a-i) that meaningfully beats the published baseline rather than tying or losing — worth raising with the paper author as a candidate replacement or addition to the headline attribution number, *pending the standing instruction that nothing goes into `acl_latex.tex` without explicit review first*. Caveats before citing: (1) still single-token only — §12h's multi-token/relational ranking failure is untouched by this result; (2) tested only on the MAFAT-Aug synthetic sample, not real errors (cf. §12d's real-data regression for `gxi`/`abs` — Value Zeroing has not yet been checked for the same real-vs-synthetic gap); (3) no Hebrew-specific subword-aggregation validation has been done (flagged as an open gap in the technical reference report) — word-level aggregation here reuses the existing max-over-subwords convention unmodified.
+
+Script: `paper/results/eval/exp_value_zeroing.py`. Raw output: `paper/results/eval/value_zeroing_n171.csv` (+ `value_zeroing_n171_words.csv`, word-level rows). Research basis: `reports/Transformer explainability methods survey.md`, `reports/Transformer explainability methods technical reference.md`.
+
+### 12k. Value Zeroing on REAL (not injected) errors — ⚠️ negative: the synthetic win does not transfer, ties `gxi`/`abs` instead of beating it (2026-12-19)
+
+**Motivation:** §12j's caveat (2) flagged that Value Zeroing had only been tested on the MAFAT-Aug synthetic sample, and §12d already showed `gxi`/`abs` regresses sharply on real errors (73.1%→12% found-in-top5, 93%+→3.8% detection) because real morphological/agreement errors are not single-word content swaps — the error lives in a word's inflectional suffix or a distant referent's feature, not the word's own identity. Open question: is that bottleneck specific to gradient-based attribution (which Value Zeroing structurally avoids), or does it apply to any word-level single-token attribution method regardless of mechanism?
+
+**Method:** `paper/results/eval/exp_real_errors_value_zeroing.py`, built by combining §12j's hook-based ablation/scoring with §12d's exact data loading and evidence-span matching unchanged — same 26-row Gemini error-finder catalog (`finder_*multimodel_gemini_openrouter_finder.csv`, 7 generating models, severity 3–5), same `find_evidence_words` substring/fallback matching, same `found_in_top5`/`found_in_top10` metrics. Only the attribution mechanism differs (value-zeroing cosine-distance score in place of gradient×input).
+
+**Result (n=26, all usable):**
+| Method | n (exact-match subset) | found_in_top5 | pred_unfaithful (n=26) |
+|---|---|---|---|
+| gxi/abs (published, §12d) | 17 | **12% (2/17)** | 3.8% (1/26) |
+| **Value Zeroing** | 17 | **11.8% (2/17)** | 3.8% (1/26) |
+
+`pred_unfaithful` is identical by construction (same underlying classifier/margin for both methods, only the attribution step differs). `found_in_top5` on the reliable exact-match subset ties `gxi`/`abs` almost exactly (2/17 both ways) — **but it is not the same case solved twice**: both methods hit row 0 (the professor gender-flip, rank 0 for both), but `gxi`/`abs` additionally hit row 13 (a possessive-pronoun reversal, rank 3) which Value Zeroing misses (rank 65), while Value Zeroing additionally hits row 24 (rank 1, a prefix/root-segmentation error) which `gxi`/`abs` missed. Net: same rate, different coverage, no overlap beyond the one easy case both solve.
+
+**Conclusion: the 94.7%/0.824 synthetic win does not transfer to real errors — this is a mechanism-independent bottleneck, not a gradient-specific one.** Value Zeroing is gradient-free and structurally immune to the RMSNorm degeneracy that breaks AttCAT (§12b), yet it regresses on real errors exactly as hard as `gxi`/`abs` does, to the same ~12% rate. This confirms §12d's own diagnosis more strongly than §12d alone could: the bottleneck is that real morphological/agreement errors are not representable as "one word's own content," full stop — no single-word attribution method, gradient-based or ablation-based, can localize a property that lives in a *relationship* between a word's morphology and a distant referent. The right next step for this error class remains what §12e/f/h already concluded: a pair/relational attribution method, not a better single-token scorer — and §12h already showed the one gradient-free pair method tried (ablation-based interaction scoring) fails there too (3.3% top-1, chance level), for a *different*, already-diagnosed reason (candidate generation/ranking, not representability).
+
+**Recommendation:** do not claim Value Zeroing "solves" real-error localization — it does not, and ties (not beats) the existing baseline there. The paper-relevant framing stays as in §12j: Value Zeroing is a genuine, citable win on the synthetic single-token benchmark (pending author review), with the real-error gap now explicitly measured rather than just flagged as an open caveat. Worth one sentence in Limitations alongside §12d's finding if the author wants to pre-empt "does your best attribution method generalize to real errors" — the honest answer, now checked for two structurally different methods, is no, and for a diagnosed structural reason.
+
+Script: `paper/results/eval/exp_real_errors_value_zeroing.py`. Raw output: `paper/results/eval/real_errors_value_zeroing.csv`.
+
+### 12l. GlobEnc cross-check for §12j's Value Zeroing win — ⚠️ negative, implementation verified correct, likely an attention-sink artifact (2026-12-19)
+
+**Motivation:** §12j's 94.7%/0.824 result is the strongest in this whole investigation; worth an independent second gradient-free method before trusting it as more than a quirk of Value Zeroing's own scoring. The technical reference (`reports/Transformer explainability methods technical reference.md` §1.2/1.3) flags GlobEnc/ALTI as a real risk here: both decompose a post-LayerNorm output into per-source-token contributions, written strictly for **post-norm** architectures, and the one concrete pre-norm-RMSNorm data point available (ALTI-Logit ported to Llama) was *negative*. Per the standing instruction to pre-check for degeneracy before trusting any number (same rigor as §12b's AttCAT proof), implemented GlobEnc's own published ablation variant — "norm + residual, **no LN decomposition**" — which the original paper's own table shows retains most of the method's signal (Spearman ρ 0.73/0.75/0.66 vs. the full method's 0.77/0.78/0.72) while needing **no LayerNorm-specific math at all**, sidestepping the flagged risk entirely rather than gambling on an untested re-derivation.
+
+**Method:** read NeoBERT's actual modeling code (`modeling_neobert.py`) to get the architecture exactly right: packed `qkv` projection, separate bias-free `wo` output projection, pre-norm residual (`x = x + attn_output; x = x + ffn(...)`, residual stream never itself normalized), RoPE applied to q/k only (not v). Built an exact (not approximate) per-layer attribution: since `wo` has no bias, concatenation over attention heads commutes with summation over source positions, giving `attn_output_i = Σ_j wo(concat_h(α[h,i,j]·v[j,h,:]))` exactly — each term's L2 norm (computed via an exact per-position head-pair Gram matrix, not a triangle-inequality shortcut) is the edge weight from source j to target i. Added the residual skip's own norm as a same-position edge, row-normalized into a transition matrix per layer, and rolled out backward from the final CLS position across all 28 layers (standard Attention Rollout chain, Abnar & Zuidema 2020). FFN is not attributed at all — not an approximation, since FFN acts per-position and cannot mix information across sequence positions, so it cannot change *which* source tokens contributed to a position's final vector. The model's real hidden states (with every prior layer's true FFN output) are used throughout, so attention patterns at every layer are computed on the correct input.
+
+**Degeneracy pre-check (before trusting any number, per the approved plan):** rollout invariant verified directly — the final attribution vector sums to 1.0 (0.99999934 measured) across all input positions, confirming the row-stochastic chain is implemented correctly. Scores are **not degenerate**: 148/148 and 127/127 unique word-level scores on the first two smoke-test documents (std/mean ≈ 0.3, not collapsed to a single value or to zero) — this rules out the specific AttCAT-style "identically zero" failure mode. However, inspecting the raw token-level scores surfaced a different, well-documented problem: **`[SEP]` tokens score 4–5x higher than any other token** (0.0075/0.0072 vs. ~0.0014–0.0019 for the next-highest), a textbook "attention sink" artifact (separator/boundary tokens absorbing disproportionate attention mass for structural, not semantic, reasons — a known weakness of rollout-style methods). Within the hypothesis span itself (which is all the word-level metric sees, `[SEP]`/`[CLS]` excluded), the top-scoring words were consistently sentence-final/punctuation-adjacent tokens, not clear content words — a less clean sanity pattern than Value Zeroing's own smoke test (§12j: content words clearly outscored function words there).
+
+**Result (n=5):**
+| uid | n_words | n_edited | top1_hit | AUC |
+|---|---|---|---|---|
+| 3181 | 127 | 17 | False | 0.526 |
+| 2872 | 148 | 6 | False | 0.363 |
+| 3453 | 165 | 12 | False | 0.440 |
+| 3011 | 163 | 21 | False | 0.607 |
+| 3509 | 144 | 28 | False | 0.304 |
+
+**0/5 top-1 hits, mean AUC 0.448** — at or below chance (mean chance top-1 rate 0.114 on this sample), consistent across all 5 documents (range 0.304–0.607, no outlier carrying the average).
+
+**Conclusion:** this is a verified-correct implementation producing a consistent negative result, not a bug — the rollout math is internally consistent (sums to 1, no collapse) and the failure mode is a specific, previously-documented phenomenon (attention sinks diluting the signal across a 28-layer rollout), not the specific RMSNorm degeneracy the technical reference worried about. Stopped at n=5 rather than scaling to n=171: a verified-correct method already showing consistent at-or-below-chance performance would not become informative with more samples, only more expensive to confirm what five documents already show clearly.
+
+**Recommendation:** do not take this as evidence against §12j's Value Zeroing result — GlobEnc's simplified rollout variant and Value Zeroing fail for different, independently-diagnosable reasons (attention-sink dilution vs. nothing — Value Zeroing's own validation showed no such artifact). It does mean the cross-check is inconclusive rather than confirmatory: GlobEnc does not corroborate Value Zeroing's synthetic-benchmark win, but it also does not undermine it, since GlobEnc's own failure is attributable to a known, separate weakness of attention-rollout methods specifically (which Value Zeroing, being ablation-based rather than attention-weight-based, does not share). If a genuine independent cross-check is still wanted, AttnLRP remains the one method in the survey with a *positive* RMSNorm data point (an explicit scale-invariance workaround, Proposition 3.4) — at meaningfully higher engineering cost (custom backward relevance-propagation rules across 28 layers, never done on a CLS-pooled encoder). Not recommended as a further iteration without that specific ask, given this result and §12j/§12k already give two methods' worth of evidence either way.
+
+Script: `paper/results/eval/exp_globenc.py`. Raw output: `paper/results/eval/globenc_n5.csv` (+ `globenc_n5_words.csv`, word-level rows). Research basis: `reports/Transformer explainability methods technical reference.md` §1.2–1.3.
+
+### 12m. Agreement-pair attribution, take 3: Value-Zeroing synergy score — ✅ modest positive, first pairwise method to beat chance, still far below single-token's ceiling (2026-12-19)
+
+**Motivation:** §12e/f and §12h both tried pairwise/relational attribution for agreement-shaped errors and both failed — §12e/f on real errors (bottlenecked by candidate *recall*, not scoring), §12h on synthetic data (recall solved at 95.9%, but the margin-based pairwise interaction score, `(margin_full−margin_noA)−(margin_noB−margin_noAB)`, ranked candidates statistically indistinguishably from chance: 3.3% observed vs. 2.7% implied chance at ~36.6 candidates/doc). §12h's own recommendation was explicit: not worth iterating further "without a fundamentally different scoring approach." Separately, §12j found that switching single-token attribution from logit-margin space to CLS-representation-distance space (Value Zeroing) was a large win (94.7% vs. 73.1% top-1) over the margin/gradient-based `gxi`/`abs`. This experiment tests whether the same representation-space signal, used as a pairwise **synergy** score, is that "fundamentally different scoring approach."
+
+**Method:** identical candidate generation and structural ground-truth detection to §12h (same `random_state=11` document order, so this runs on the *same* 121 instances/39 documents, for a true apples-to-apples scoring comparison — only the score changes). For each candidate pair (A, B): zero each word's value vector (all heads, all 28 layers, same hook as §12j) and measure cosine distance from the clean CLS representation, `d(S) = 1 − cos(CLS_ablated(S), CLS_clean)` for S ∈ {A}, {B}, {A,B}; score `synergy(A,B) = d(A,B) − d(A) − d(B)`, ranked by `|synergy|`. Rationale: a genuine agreement pair should shift the representation superadditively when both words are ablated together (they jointly encode one piece of information neither carries alone); unrelated candidate pairs should be close to additive (synergy ≈ 0).
+
+**Result (n=121, same candidates/instances as §12h):**
+| Method | Candidate recall | Top-1 hit (recalled, n=116) | Implied chance |
+|---|---|---|---|
+| Margin-based interaction (§12h) | 95.9% | 3.4% (4/116) | 2.7% |
+| **Value-Zeroing synergy (this)** | 95.9% | **7.8% (9/116)** | 2.9% (per-instance, varies with `n_candidates`) |
+
+Per-instance null (expected hits if ranking were random, using each instance's own `1/n_candidates`, not the dataset mean): expected 3.31 ± 1.79 (sd), observed 9 → **z = 3.17, one-sided p ≈ 0.00075**. This is the first pairwise/relational attribution result in this project to be statistically distinguishable from chance — §12h's margin-based score was not (3.3% vs. 2.7%, well within noise). By dependency type (recalled only): `compound:smixut` 10.8% (4/37), `amod` 11.1% (1/9), `obj` 9.1% (1/11), `nmod:poss` 8.3% (1/12), `nsubj` 4.3% (2/46), `csubj` 0% (0/1) — small per-type n, consistent with the pooled rate, no single type driving it.
+
+**Conclusion:** representation-space synergy *does* carry real pairwise signal where logit-margin interaction did not — confirming §12j's broader pattern (CLS-representation distance is a richer signal than decision margin) extends to the pairwise case. But the absolute rate is still modest: 92% of recalled true pairs are still not ranked first, nowhere near single-token Value Zeroing's 94.7% ceiling on the easier single-token problem. This is a genuine, if small, win for the specific sub-problem of agreement-pair ranking on synthetic data — it does not revisit §12e/f's separate real-data finding that candidate *recall* (not scoring) is the bottleneck there (pro-drop/cross-sentence coreference the parser can't reach), so it would need re-testing on real errors with that caveat in mind before any paper claim.
+
+**Recommendation:** worth a one-line mention as a methodological footnote ("a representation-space synergy score detects agreement-pair interactions significantly above chance, where a margin-based interaction score does not — but at a low absolute rate") rather than a headline result. Not recommended to scale further or chase into real-data validation without an explicit ask, given the modest absolute size of the effect.
+
+Script: `paper/results/eval/exp_agreement_pairs_vz.py`. Raw output: `paper/results/eval/agreement_pairs_vz_results.csv`.
+
 ---
 
 ## 13. Detection vs. edit size, with a faithful-rewrite control — ✅ positive, added to the paper (run by a peer session, independently verified)
@@ -962,5 +1053,52 @@ side by side with counts and CIs, never as a ranking.
 **Paper implication.** Replace "the injected errors need not match real ones" with the measured statement: the
 miss is uniform across families and grows with fewer errors per summary, so fixing single-error sensitivity
 (round-3 lead 7) is the route to real-error recall; family coverage (agency reversal) is secondary.
+
+## 26. MorphBUMP: one-wrong-word recall at a fixed false-alarm rate (2026-12-18) — ⚠️ no metric detects single edits; MorphEvalHeb is the only one that both rises with the error count and stays quiet on rewrites
+
+**Question (novelty round 3, lead 2):** how do the metrics compare on minimal one-word Hebrew edits when each one is
+held to the same false-alarm rate, and how does recall grow with the number of edits (1 → 2 → 4 → all)?
+**Method:** `paper/results/eval/exp_morphbump.py` (`build`, `llm`, `local`, `analyze`). Built from the §21 units
+(64 MAFAT documents): gold summary (64), one wrong word (203), 2 or 4 wrong words from distinct gold sentences
+(45 / 15, seed 0), all edits of the document (multi, 64). The threshold per metric is the 5th percentile of its own
+gold scores (5% false alarms on gold). False-alarm controls: the 430 faithful benchmark rewrites (back-translation,
+paraphrase) and the 209 originals, from `scores.csv`. Metrics: MorphEvalHeb, FactCG, SummaC-ZS (local, MPS),
+zero-shot GPT-5.4-mini judge v2 (OpenRouter, $0.73), Jev (reused from the §21 pilot: 125 singles only, no k2/k4).
+Outputs: `morphbump_summary.csv`, `morphbump_by_kind.csv`, `morphbump.json`; caches under `cache/morphbump_*`.
+
+**Result: share flagged at 5% false alarms on gold** (Wilson 95% CIs in `morphbump_summary.csv`)
+
+| Metric | gold | rewrites (430) | originals (209) | 1 word (203) | 2 words (45) | 4 words (15) | multi (64) | AUC 1 word vs gold |
+|---|---|---|---|---|---|---|---|---|
+| MorphEvalHeb | 6% | **0.5%** | 6% | 13% [9,19] | 16% [8,29] | 47% [25,70] | **95%** | 0.56 |
+| FactCG | 6% | 1% | 5% | 5% | 2% | 0% | 13% | 0.49 |
+| SummaC-ZS | 6% | 8% | 9% | 7% | 4% | 13% | 13% | 0.51 |
+| Jev (125 singles) | 5% | 6% | 5% | 22% [15,30] | – | – | 88% | 0.64 |
+| Zero-shot GPT-5.4-mini, score ≤ 2* | 20% | 25% | 26% | 37% | 51% | 47% | 92% | 0.61 |
+
+\* The judge's 1–5 scale has no 5% operating point: 13 of 64 gold summaries get a 2, and a score of 1 appears only for
+multi. At the pre-registered rule (`< 5th percentile`) it flags 0% everywhere except multi (52%). The ≤ 2 row is the
+nearest operating point, at 20–26% false alarms; compare it by AUC, not by the flagged share.
+
+- **No metric detects one wrong word.** All AUCs for single edits vs gold are 0.49–0.64. FactCG and SummaC-ZS are
+  at chance at every edit count up to 4.
+- **MorphEvalHeb rises with the edit count** (13% → 16% → 47% → 95%; k4 has n=15) and is the only metric whose
+  false alarms on faithful rewrites stay below its gold rate (0.5%). This is the same count dependence as on real
+  errors (§25: 4.8% → 12% → 20%).
+- **Jev's single-edit lead comes from numbers and entities** (number/digit 86%, entity 50%, other kinds 0–19%), which
+  a string-level check catches. Neither Jev nor any other metric catches gender, definiteness, tense, prefix or
+  pronoun-suffix edits above about 12% (MorphEvalHeb: root/pattern 25%, entity 24%, letter swap 22%, construct 20%
+  (n=5); `morphbump_by_kind.csv`).
+- **The judge separates single edits weakly (AUC 0.61) but is harsh on references** (20% of gold and ~25% of
+  faithful benchmark summaries get ≤ 2), so it cannot be run at a low false-alarm rate.
+
+**Caveats.** Same 64 documents and edit units as §21 (not new data); k2/k4 come from only 45 and 15 of these documents,
+and gold n=64 makes the 5% threshold coarse (3 gold items). Edits are the pipeline's own one-word substitutions, not
+human-written. Jev covers 125 of 203 singles. The MorphEvalHeb threshold at 5% gold false alarms is P(faithful) <
+0.992, much stricter than the 0.5 used elsewhere, because gold scores sit near 1.
+
+**Paper implication.** Report single-edit sensitivity as an open limitation shared by every metric tested, with
+MorphEvalHeb's count curve and its near-zero false alarms on rewrites as the distinguishing points. Do not claim
+single-edit detection. The ≤ 2 judge row needs its false-alarm rate next to it.
 
 ## Proposed, not yet run (awaiting prioritization — do not auto-run when the GPU frees up; wait for an explicit go-ahead)

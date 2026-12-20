@@ -1,0 +1,157 @@
+[
+ {
+  "finding_id": "70",
+  "verdict": "REJECT",
+  "reason": "Summary voices a risk that money may go to tunnels; article's premise is that risk (mechanisms to prevent it). Not contradicted; proposed fix with 'אך' reads oddly."
+ },
+ {
+  "finding_id": "74",
+  "verdict": "OK",
+  "reason": "He says he did not want to die; he cut himself and overdosed on psychiatric pills, no suicide attempts stated."
+ },
+ {
+  "finding_id": "77",
+  "verdict": "OK",
+  "reason": "PA arrested al-Hadi for desecrating religion; the mosque-desecration claim was the shabab's. Fix matches."
+ },
+ {
+  "finding_id": "83",
+  "verdict": "OK",
+  "reason": "Song 'תזיז' was released a day after elimination, not performed on the show."
+ },
+ {
+  "finding_id": "86",
+  "verdict": "OK",
+  "reason": "Regev boycotted the film; she did not support it."
+ },
+ {
+  "finding_id": "133",
+  "verdict": "OK",
+  "reason": "Nothing was decided; Grotto only said he would ask the Economy Ministry."
+ },
+ {
+  "finding_id": "142",
+  "verdict": "OK",
+  "reason": "Only the Israel Internet Association offers phone guidance; 012 is a company with a different service."
+ },
+ {
+  "finding_id": "155",
+  "verdict": "OK",
+  "reason": "'היכנסי כבר לאוטו וניסע' was chosen by Dudi Bar David."
+ },
+ {
+  "finding_id": "160",
+  "verdict": "REJECT",
+  "reason": "Plural 'ומציעים' reads as impersonal/agreement with mattresses; offering of trial/refund is not contradicted. Not a factual error."
+ },
+ {
+  "finding_id": "188",
+  "verdict": "OK",
+  "reason": "'מעודדת חיים ללא ספרים' inverts her conviction that life without books is incomplete; 'ורואה' fixes it."
+ },
+ {
+  "finding_id": "191",
+  "verdict": "OK",
+  "reason": "'Rich flavors' body describes the Hayotzer wine, not Segal Syrah (juicy, not heavy, balanced)."
+ },
+ {
+  "finding_id": "194",
+  "verdict": "OK",
+  "reason": "Vera chose dead husband over daughter, who paid for it; devotion to the daughter is contradicted."
+ },
+ {
+  "finding_id": "209",
+  "verdict": "OK",
+  "reason": "Only Rivlin condemned; Regev was addressed by Peleg, she did not condemn."
+ },
+ {
+  "finding_id": "223",
+  "verdict": "OK",
+  "reason": "Headphones and tablets are separate fields, not part of smart wearables."
+ },
+ {
+  "finding_id": "75",
+  "verdict": "REJECT",
+  "reason": "He is a performer in the party line; 'מככב' is a loose paraphrase, not contradicted."
+ },
+ {
+  "finding_id": "88",
+  "verdict": "OK",
+  "reason": "'השמד כל חרד' is listed among old hate rhymes, not a children's song."
+ },
+ {
+  "finding_id": "92",
+  "verdict": "REJECT",
+  "reason": "'הממשלה' is unspecified in a multi-country list, not contradicted; fix would also tie Denmark to the unverifiable 0% central-bank rate claim."
+ },
+ {
+  "finding_id": "106",
+  "verdict": "OK",
+  "reason": "Roast is cooked in red wine and silan."
+ },
+ {
+  "finding_id": "112",
+  "verdict": "REJECT",
+  "reason": "Hyphenated flavor name 'פסיפלורה-מנגו' is a naming style like the other items; not a factual contradiction."
+ },
+ {
+  "finding_id": "196",
+  "verdict": "REJECT",
+  "reason": "Generic masculine 'אנשי עסקים' for women is not a factual error; meaning unchanged."
+ },
+ {
+  "finding_id": "76",
+  "verdict": "OK",
+  "reason": "The shabab clashed with/dispersed the party participants; the believers came the next day."
+ },
+ {
+  "finding_id": "89",
+  "verdict": "OK",
+  "reason": "Article says only that Mira Harel wrote a poem referring to the rhyme; no children's song origin."
+ },
+ {
+  "finding_id": "120",
+  "verdict": "OK",
+  "reason": "52% figure is a pre-entry poll; article does not report the move failed. 'לא צפויה' restores the prediction frame."
+ },
+ {
+  "finding_id": "129",
+  "verdict": "OK",
+  "reason": "The law was already amended; she acted in the past."
+ },
+ {
+  "finding_id": "135",
+  "verdict": "OK",
+  "reason": "Round began with Hamas's decision to portray itself as defender of al-Aqsa, not 'focused on its success'."
+ },
+ {
+  "finding_id": "151",
+  "verdict": "OK",
+  "reason": "Transport hub and parking are planned (יכלול), not existing."
+ },
+ {
+  "finding_id": "154",
+  "verdict": "OK",
+  "reason": "BBB topping list has chili pineapple; roasted pineapple is in the Flavon burger."
+ },
+ {
+  "finding_id": "174",
+  "verdict": "OK",
+  "reason": "The couple is Shani and Dani."
+ },
+ {
+  "finding_id": "187",
+  "verdict": "OK",
+  "reason": "Ritalin story belongs to Ofra, single mother of three; Yamit has two children."
+ },
+ {
+  "finding_id": "203",
+  "verdict": "OK",
+  "reason": "Horowitz was not Teva's founder; he joined and built it via mergers."
+ },
+ {
+  "finding_id": "207",
+  "verdict": "OK",
+  "reason": "Yitzpan joined long ago (early seasons); present 'מצטרף' misstates timing."
+ }
+]
