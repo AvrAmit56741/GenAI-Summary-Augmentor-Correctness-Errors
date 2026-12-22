@@ -10,13 +10,15 @@ No LLM is used. Limits: B is edited by string replacement and may be ungrammatic
 occurrences of g in A may be unrelated to the summary's claim.
 
     ~/.cache/morphevalheb_env/bin/python3 exp_two_sources.py  -> two_sources.jsonl / two_sources_summary.csv / .txt
+
+For a retrained verifier set VERIFIER_MODEL=<model dir> and VERIFIER_TAG=<name>; outputs then get the suffix _<name>.
 """
 import json, os, re, sys
 import numpy as np, pandas as pd, torch
 from sklearn.metrics import roc_auc_score
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import run_eval as R
-OUT = os.path.join(HERE, "two_sources.jsonl")
+OUT = os.path.join(HERE, f"two_sources{R.verifier_suffix()}.jsonl")
 strip = lambda t: re.sub(r"^[^\w]+|[^\w]+$", "", t)
 w = pd.read_csv(os.path.join(HERE, "layers_words_sample.csv")).drop_duplicates("unit_id")
 b = R.load_bench(); m = b[b.part == "MAFAT-Aug"]
@@ -35,7 +37,7 @@ for r in w.itertuples():
                       A=art, B=pat_g.sub(lambda _: cw, art), S_g=gold, S_c=s_c))
 print("usable units", len(items), "| articles", len({i["doc"] for i in items}), pd.Series([i["kind"] for i in items]).value_counts().to_dict(), flush=True)
 done = {json.loads(l)["unit_id"] for l in open(OUT)} if os.path.exists(OUT) else set()
-tok, model = R.load_cls("NLI-hebrew-binary-correctness-metric"); cache = {}
+tok, model = R.load_verifier(); cache = {}
 def p(a, s):
     k = (hash(a), s)
     if k not in cache:
@@ -59,5 +61,5 @@ def rep(x, name):
                 accepted_supported=float(np.mean(np.r_[x.A_Sg, x.B_Sc] >= 0.5)), accepted_contradicted=float(np.mean(np.r_[x.B_Sg, x.A_Sc] >= 0.5)),
                 same_source_gold_summary_higher=float(np.mean(x.A_Sg > x.A_Sc)))
 rows = [rep(d, "all")] + [rep(x, k) for k, x in d.groupby("kind") if len(x) >= 15]
-s = pd.DataFrame(rows); s.to_csv(os.path.join(HERE, "two_sources_summary.csv"), index=False)
-txt = s.round(3).to_string(index=False); open(os.path.join(HERE, "two_sources.txt"), "w").write(txt + "\n"); print(txt)
+s = pd.DataFrame(rows); s.to_csv(os.path.join(HERE, f"two_sources_summary{R.verifier_suffix()}.csv"), index=False)
+txt = s.round(3).to_string(index=False); open(os.path.join(HERE, f"two_sources{R.verifier_suffix()}.txt"), "w").write(txt + "\n"); print(txt)

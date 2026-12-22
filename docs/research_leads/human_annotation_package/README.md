@@ -29,7 +29,8 @@ Annotators do not see the group, the model, or what the judges found.
   articles in one place), so "what the judges missed" is measured on the newer models only.
 - The unflagged group includes Amazon Nova Lite, which is not one of the 15 models of the paper.
 - Flagged summaries are over-represented (126 of 198), so the sample's unfaithful rate is not a prevalence estimate.
-- The verifier score is stored for the flagged groups only; score the unflagged items before computing its AUC.
+- The verifier score is stored for all 198 items (the 72 unflagged ones were scored on 23 Dec with
+  `score_unflagged.py`). Its distribution is nearly the same in the three groups (median 0.9985 in each).
 - Effort: median article about 1,100 words and median summary about 460 words; expect roughly 15 minutes per item,
   about 50 hours per annotator. Run the first 30 items as a pilot and check agreement before continuing.
 

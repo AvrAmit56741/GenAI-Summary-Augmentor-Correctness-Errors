@@ -147,6 +147,21 @@ Fixed before training. Scripts are in `paper/results/eval/`.
 | False alarms on faithful rewrites | 0.5% | at most 5% | `exp_k_sensitivity.py` (gold rows) |
 | One corrupted claim flagged, held-out articles, 5% false alarms | 44% (24% without negation; Hebrew-specific families 21%) | reported per family | `exp_sparse_eval.py` |
 
+**One command** (added 23 Dec): put the model folder (it must contain `all_results.json`) under
+`finetune/outputs/verifier_<run>_seed<seed>/`, then
+
+```
+cd evaluate && PYTHON=<python with torch> ./run_evaluation.sh        # all finished models
+cd evaluate && PYTHON=<python with torch> ./run_evaluation.sh R2     # only R2
+QUICK=1 ./run_evaluation.sh                                          # held-out file only
+```
+
+It runs every test of the table for each model, resumably, and writes `results/acceptance_summary.md` (released
+model beside each run, pass or fail) and `results/retrain_summary.md`. Formats: `results/README.md`.
+The wrong-article test uses the 600 Injected pairs of the paper's mismatch sample (released: 0.960; no article on
+the same pairs: 0.946, against 0.950 on all 1,889). The real-summary test reads
+`paper/results/eval/real_error_summaries.csv` (265 older + 68 newer; not in git, built from repo files by `build_real_error_summaries.py`, which the command runs when the file is missing).
+
 The targets are proposals, not derived from data. R2 is reported as mean and range over its three seeds; a
 difference from the released model counts only if it is larger than the R0 difference.
 
@@ -169,6 +184,10 @@ experiments/verifier_retrain_sparse_errors/
   finetune/hyperparameters.args     shared settings
   finetune/runs.tsv                 run -> train file, validation file, seeds
   finetune/run_finetune.sh          launcher
+  evaluate/run_evaluation.sh        all acceptance tests for every finished model
+  evaluate/collect_results.py       held-out sparse-error tables
+  evaluate/acceptance_table.py      acceptance table
+  results/README.md                 result format
 thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/
   build_sparse_error_dataset.py     data builder
   build_report.txt                  counts and leakage checks

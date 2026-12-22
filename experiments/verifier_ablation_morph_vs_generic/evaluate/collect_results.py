@@ -1,79 +1,98 @@
-"""Build the ablation result tables from the row scores in ../results/scores.
+"""Build the result tables from the row scores in ../results/scores.
 
-Inputs : ../results/scores/sparse_eval_ablation_<run>_seed<seed>.jsonl  (one line per row of the evaluation file: row, p)
+Inputs : ../results/scores/sparse_eval_<PREFIX>_<run>_seed<seed>.jsonl  (one line per row of the evaluation file: row, p)
          eval_sparse_heldout.csv (override with EVAL_CSV)
-Outputs: ../results/ablation_results.csv   one line per run and seed
-         ../results/ablation_summary.md    mean and range over seeds, and the planned comparisons with intervals
+Outputs: ../results/<PREFIX>_results.csv   one line per run and seed
+         ../results/<PREFIX>_summary.md    mean and range over seeds, and the planned comparisons with intervals
 
-Measures, all on summaries with ONE corrupted claim unless stated, at the threshold that gives 5% false alarms on the
-faithful summaries of the same file (set per model):
-  hebrew_specific  flagged rate on the Hebrew-specific families          <- primary
-  generic          flagged rate on the generic families without negation
-  negation         flagged rate on sentence negation
-  k2, k3           two and three corrupted claims
-  auc_single       AUC, faithful vs. one corrupted claim (threshold-free)
-Comparisons: difference of flagged rates between two runs (flags averaged over seeds, then over examples), with a
-95% interval from 2,000 bootstrap resamples of articles.
+Groups (summaries with ONE corrupted claim unless stated): hebrew_specific, hebrew_specific_no_construct, generic
+(without negation), negation, single_all, k2, k3 (two and three corrupted claims).
+Two measures per group, each against the faithful summaries of the same file:
+  auc_<group>   AUC, threshold-free
+  <group>       flagged rate at the threshold that gives 5% false alarms on the faithful summaries (set per model)
+The file has few faithful summaries (118), so the 5% threshold rests on about six of them. Every interval therefore
+comes from 2,000 bootstrap resamples of ARTICLES in which the threshold is set again on the resampled faithful
+summaries, so the interval includes the uncertainty of the threshold. The AUC does not depend on a threshold.
+Comparisons: difference between two runs (measure averaged over seeds), same bootstrap.
 """
 import glob, json, os, re
 import numpy as np, pandas as pd
-from sklearn.metrics import roc_auc_score
+from scipy.stats import rankdata
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "..", "results")
 CSV = os.environ.get("EVAL_CSV", os.path.join(HERE, "..", "..", "..", "thesisdatasets", "finetune_datasets",
                                               "4_verifier_retrain_sparse_errors", "eval_sparse_heldout.csv"))
+PREFIX = "ablation"
+COMPARISONS = [("A2", "A1", "hebrew_specific"), ("A2", "A1", "generic"), ("A3", "A1", "hebrew_specific"), ("A3", "A2", "generic"),
+               ("A3", "A1", "single_all"), ("A2b", "A1b", "hebrew_specific_no_construct")]
 MORPH = {"construct_state_confusion", "hebrew_root_pattern_confusion", "pronoun_reference_errors", "specificity_shift_errors",
          "verb_tense_swap", "verb_gender_swap", "noun_gender_swap", "idiom_collocation_corruption",
          "morphological_connective_confusion", "directional_preposition_swap", "homographic_gender_errors"}
-COMPARISONS = [("A2", "A1", "hebrew_specific"), ("A2", "A1", "generic"), ("A3", "A1", "hebrew_specific"), ("A3", "A2", "generic"),
-               ("A3", "A1", "single_all"), ("A2b", "A1b", "hebrew_specific_no_construct")]
+NBOOT = int(os.environ.get("NBOOT", 2000))
 
 d = pd.read_csv(CSV).reset_index(names="row")
-single = d.neg_type == "single"
-G = {"hebrew_specific": single & d.error_types.isin(MORPH),
-     "hebrew_specific_no_construct": single & d.error_types.isin(MORPH - {"construct_state_confusion"}),
-     "generic": single & ~d.error_types.isin(MORPH | {"sentence_negation"}),
-     "negation": single & (d.error_types == "sentence_negation"),
-     "single_all": single, "k2": d.neg_type == "k2", "k3": d.neg_type == "k3"}
-faithful = d.label == "entailment"
+single = (d.neg_type == "single").values
+G = {"hebrew_specific": single & d.error_types.isin(MORPH).values,
+     "hebrew_specific_no_construct": single & d.error_types.isin(MORPH - {"construct_state_confusion"}).values,
+     "generic": single & ~d.error_types.isin(MORPH | {"sentence_negation"}).values,
+     "negation": single & (d.error_types == "sentence_negation").values,
+     "single_all": single, "k2": (d.neg_type == "k2").values, "k3": (d.neg_type == "k3").values}
+faithful = (d.label == "entailment").values
 
-rows, flags = [], {}
-for f in sorted(glob.glob(os.path.join(RES, "scores", "sparse_eval_ablation_*.jsonl"))):
-    m = re.search(r"ablation_(.+)_seed(\d+)\.jsonl$", f)
+def auc(pos, neg):
+    """P(score of a faithful summary > score of an unfaithful one), ties count half."""
+    if not len(pos) or not len(neg): return np.nan
+    r = rankdata(np.r_[pos, neg]); return (r[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))
+def measure(p, ii, sel, kind):
+    f = ii[faithful[ii]]; g = ii[sel[ii]]
+    if not len(f) or not len(g): return np.nan
+    return auc(p[f], p[g]) if kind == "auc" else float((p[g] < np.quantile(p[f], 0.05)).mean())
+docs = d.doc_id.astype(str).values; uniq = np.unique(docs); idx = {u: np.where(docs == u)[0] for u in uniq}
+rng = np.random.default_rng(13); BOOT = [np.concatenate([idx[u] for u in rng.choice(uniq, len(uniq))]) for _ in range(NBOOT)]
+ALL = np.arange(len(d))
+def over_seeds(ps, ii, sel, kind): return float(np.mean([measure(p, ii, sel, kind) for p in ps]))
+def interval(fn):
+    v = np.array([fn(ii) for ii in BOOT]); v = v[~np.isnan(v)]; return np.percentile(v, [2.5, 97.5])
+
+rows, P = [], {}
+for f in sorted(glob.glob(os.path.join(RES, "scores", f"sparse_eval_{PREFIX}_*.jsonl"))):
+    m = re.search(PREFIX + r"_(.+)_seed(\d+)\.jsonl$", f)
     run, seed = m.group(1), int(m.group(2))
     p = d.row.map({r["row"]: r["p"] for r in map(json.loads, open(f))})
     if p.isna().any():
         print(f"skipping {os.path.basename(f)}: {int(p.isna().sum())} rows not scored"); continue
-    thr = float(np.quantile(p[faithful], 0.05))
-    flag = (p < thr).astype(float)
-    flags.setdefault(run, []).append(flag.values)
-    r = dict(run=run, seed=seed, threshold=thr, n_faithful=int(faithful.sum()))
+    p = p.values; P.setdefault(run, []).append(p)
+    r = dict(run=run, seed=seed, threshold=float(np.quantile(p[faithful], 0.05)), n_faithful=int(faithful.sum()))
     for k, sel in G.items():
-        r[k] = float(flag[sel].mean()); r[f"n_{k}"] = int(sel.sum())
-    r["auc_single"] = float(roc_auc_score(np.r_[np.ones(faithful.sum()), np.zeros(single.sum())], np.r_[p[faithful], p[single]]))
+        r[k] = measure(p, ALL, sel, "rate"); r[f"auc_{k}"] = measure(p, ALL, sel, "auc"); r[f"n_{k}"] = int(sel.sum())
     r["flagged_at_0.5_single"] = float((p[single] < 0.5).mean())
     rows.append(r)
 if not rows:
     raise SystemExit("no score files in results/scores yet")
-t = pd.DataFrame(rows).sort_values(["run", "seed"]); t.to_csv(os.path.join(RES, "ablation_results.csv"), index=False)
+t = pd.DataFrame(rows).sort_values(["run", "seed"]); t.to_csv(os.path.join(RES, f"{PREFIX}_results.csv"), index=False)
 
-keys = list(G) + ["auc_single"]
-out = ["# Ablation results", "", f"Evaluation file: `{os.path.basename(CSV)}` ({int(faithful.sum())} faithful summaries; "
-       + ", ".join(f"{k} n={int(s.sum())}" for k, s in G.items()) + ").", "",
-       "## Mean over seeds (lowest to highest seed in brackets)", "", "| run | seeds | " + " | ".join(keys) + " |", "|---|---|" + "---|" * len(keys)]
-for run, g in t.groupby("run"):
-    out.append(f"| {run} | {len(g)} | " + " | ".join(f"{g[k].mean():.3f} [{g[k].min():.3f}, {g[k].max():.3f}]" for k in keys) + " |")
-out += ["", "## Planned comparisons (difference of flagged rates, 95% interval over articles)", "",
-        "| comparison | measure | difference | 95% interval | seeds |", "|---|---|---|---|---|"]
-rng = np.random.default_rng(13); docs = d.doc_id.astype(str).values; uniq = np.unique(docs)
-idx = {u: np.where(docs == u)[0] for u in uniq}
+out = [f"# {PREFIX.capitalize()} results", "", f"Evaluation file: `{os.path.basename(CSV)}` ({int(faithful.sum())} faithful summaries; "
+       + ", ".join(f"{k} n={int(s.sum())}" for k, s in G.items()) + ").",
+       "Intervals: 95%, bootstrap over articles; for flagged rates the 5% threshold is set again in every resample.", ""]
+for kind, title, pre in [("auc", "AUC against the faithful summaries (threshold-free)", "auc_"), ("rate", "Flagged rate at 5% false alarms", "")]:
+    out += [f"## {title}", "", "Mean over seeds, 95% interval in brackets, range over seeds in parentheses when there is more than one.", "",
+            "| run | seeds | " + " | ".join(G) + " |", "|---|---|" + "---|" * len(G)]
+    for run, g in t.groupby("run"):
+        cells = []
+        for k, sel in G.items():
+            lo, hi = interval(lambda ii: over_seeds(P[run], ii, sel, kind))
+            c = f"{g[pre + k].mean():.3f} [{lo:.3f}, {hi:.3f}]"
+            if len(g) > 1: c += f" ({g[pre + k].min():.3f}-{g[pre + k].max():.3f})"
+            cells.append(c)
+        out.append(f"| {run} | {len(g)} | " + " | ".join(cells) + " |")
+    out.append("")
+out += ["## Planned comparisons (difference between two runs)", "",
+        "| comparison | group | AUC difference | 95% interval | flagged-rate difference | 95% interval | seeds |", "|---|---|---|---|---|---|---|"]
 for a, b, k in COMPARISONS:
-    if a not in flags or b not in flags: continue
-    diff = np.mean(flags[a], 0) - np.mean(flags[b], 0); sel = G[k].values
-    boot = []
-    for _ in range(2000):
-        ii = np.concatenate([idx[u] for u in rng.choice(uniq, len(uniq))]); ii = ii[sel[ii]]
-        if len(ii): boot.append(diff[ii].mean())
-    lo, hi = np.percentile(boot, [2.5, 97.5])
-    out.append(f"| {a} minus {b} | {k} | {diff[sel].mean():+.3f} | [{lo:+.3f}, {hi:+.3f}] | {len(flags[a])} vs {len(flags[b])} |")
-open(os.path.join(RES, "ablation_summary.md"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
+    if a not in P or b not in P: continue
+    cell = []
+    for kind in ("auc", "rate"):
+        fn = lambda ii: over_seeds(P[a], ii, G[k], kind) - over_seeds(P[b], ii, G[k], kind)
+        lo, hi = interval(fn); cell += [f"{fn(ALL):+.3f}", f"[{lo:+.3f}, {hi:+.3f}]"]
+    out.append(f"| {a} minus {b} | {k} | " + " | ".join(cell) + f" | {len(P[a])} vs {len(P[b])} |")
+open(os.path.join(RES, f"{PREFIX}_summary.md"), "w").write("\n".join(out) + "\n"); print("\n".join(out))

@@ -8,3 +8,6 @@ __pycache__/
 # per-layer embedding caches (>100MB, regenerate with exp_layers.py / exp_layers_words.py embed)
 paper/results/eval/cache/layers_emb_*.npz
 paper/results/eval/cache/layers_words_*.npz
+
+# rebuilt from repo files by paper/results/eval/build_real_error_summaries.py (article texts)
+paper/results/eval/real_error_summaries.csv

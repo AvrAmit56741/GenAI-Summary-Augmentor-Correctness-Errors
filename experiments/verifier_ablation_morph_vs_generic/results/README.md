@@ -20,10 +20,15 @@ Nothing here yet: no model has been trained. `../evaluate/run_evaluation.sh` wri
 | `negation` | flagged rate, one corrupted claim, sentence negation |
 | `single_all`, `k2`, `k3` | flagged rate with one, two, three corrupted claims |
 | `n_<measure>` | number of summaries behind each rate |
-| `auc_single` | AUC, faithful vs. one corrupted claim |
+| `auc_<group>` | AUC of the faithful summaries against that group (threshold-free), for every group above |
 | `flagged_at_0.5_single` | flagged rate at the fixed threshold 0.5 |
 
-**`ablation_summary.md`**: mean and range over seeds per run, and the planned comparisons:
+**`ablation_summary.md`**: per run, AUC and flagged rate for every group with 95% intervals, and the planned
+comparisons on both measures. The file has 118 faithful summaries, so the 5% threshold rests on about six of them;
+every interval resamples articles and sets the threshold again in each resample, and the AUC needs no threshold.
+On simulated scores the flagged-rate intervals were about ±0.10 wide and the AUC intervals about ±0.04.
+
+Planned comparisons:
 
 | Comparison | Measure | Tests |
 |---|---|---|

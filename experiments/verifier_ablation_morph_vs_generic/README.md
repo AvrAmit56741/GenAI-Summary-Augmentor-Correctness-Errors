@@ -16,7 +16,11 @@ The paper has no such comparison. The released verifier was trained on all 20 fa
 - **H3:** the mixed arm (A3) is at least as good as each single arm on the other arm's kind
   (A3 vs. A1 on Hebrew-specific; A3 vs. A2 on generic).
 
-A result is reported as supporting a hypothesis only if the 95% interval of the difference excludes zero. If H1
+**Measure (amended 23 Dec, before any ablation model had finished training):** each comparison is reported on
+two measures, the AUC of the faithful summaries against the group (threshold-free) and the flagged rate at 5% false
+alarms. The reason: the evaluation file has 118 faithful summaries, so the 5% threshold rests on about six of them.
+Intervals resample articles and set the threshold again in every resample.
+A result is reported as supporting a hypothesis only if the 95% interval of the AUC difference excludes zero and the flagged-rate difference has the same sign. If H1
 fails, the paper says so: the injected Hebrew-specific families then add no measurable detection over generic ones
 at this budget.
 

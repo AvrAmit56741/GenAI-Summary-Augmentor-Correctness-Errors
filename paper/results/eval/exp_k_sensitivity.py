@@ -9,12 +9,14 @@ For each article the edits are shuffled once (seed 0) and applied cumulatively, 
 Threshold: 5th percentile of the scores of the unedited references (5% false alarms); 0.5 is reported too.
 
     ~/.cache/morphevalheb_env/bin/python3 exp_k_sensitivity.py   -> k_sensitivity.jsonl / _summary.csv / _by_kind.csv / .txt
+
+For a retrained verifier set VERIFIER_MODEL=<model dir> and VERIFIER_TAG=<name>; outputs then get the suffix _<name>.
 """
 import json, os, random, re, sys
 import numpy as np, pandas as pd, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import run_eval as R
-KS = [1, 2, 3, 5, 7, 9]; OUT = os.path.join(HERE, "k_sensitivity.jsonl")
+KS = [1, 2, 3, 5, 7, 9]; OUT = os.path.join(HERE, f"k_sensitivity{R.verifier_suffix()}.jsonl")
 strip = lambda t: re.sub(r"^[^\w]+|[^\w]+$", "", t)
 w = pd.read_csv(os.path.join(HERE, "layers_words_sample.csv")).drop_duplicates("unit_id")
 b = R.load_bench(); m = b[b.part == "MAFAT-Aug"]
@@ -57,7 +59,7 @@ print("articles", len({j["doc"] for j in jobs}), "| jobs", len(jobs), {v: sum(j[
 done = {}
 if os.path.exists(OUT):
     for l in open(OUT): j = json.loads(l); done[(j["doc"], j["version"], j.get("unit_id", -1))] = j
-tok, model = R.load_cls("NLI-hebrew-binary-correctness-metric"); cache = {}
+tok, model = R.load_verifier(); cache = {}
 with open(OUT, "a") as fh:
     for i, j in enumerate(jobs):
         key = (j["doc"], j["version"], j.get("unit_id", -1))
@@ -81,8 +83,8 @@ for name, sel in [("all articles", d), ("articles with 9+ edits", d[d.doc.isin(f
         if not len(x): continue
         f5, f50 = int((x.p < thr).sum()), int((x.p < 0.5).sum()); lo, hi = wil(f5, len(x))
         rows.append(dict(set=name, version=v, n=len(x), articles=x.doc.nunique(), flagged_5fa=f5 / len(x), ci_lo=lo, ci_hi=hi, flagged_05=f50 / len(x), median_p=x.p.median()))
-s = pd.DataFrame(rows); s.to_csv(os.path.join(HERE, "k_sensitivity_summary.csv"), index=False)
+s = pd.DataFrame(rows); s.to_csv(os.path.join(HERE, f"k_sensitivity_summary{R.verifier_suffix()}.csv"), index=False)
 x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean(), flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
-bk.to_csv(os.path.join(HERE, "k_sensitivity_by_kind.csv"), index=False)
+bk.to_csv(os.path.join(HERE, f"k_sensitivity_by_kind{R.verifier_suffix()}.csv"), index=False)
 txt = f"threshold (5% false alarms on {len(gold)} accepted references): P(faithful) < {thr:.4f}\n\n" + s.round(3).to_string(index=False) + "\n\nsingle edits by kind\n" + bk.round(3).to_string(index=False) + "\n"
-open(os.path.join(HERE, "k_sensitivity.txt"), "w").write(txt); print(txt)
+open(os.path.join(HERE, f"k_sensitivity{R.verifier_suffix()}.txt"), "w").write(txt); print(txt)

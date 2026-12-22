@@ -65,6 +65,23 @@ def load_cls(name):
     return tok, model
 
 
+def load_verifier():
+    """Released binary verifier, or the model directory in VERIFIER_MODEL (for retrained verifiers)."""
+    path = os.environ.get("VERIFIER_MODEL")
+    if not path:
+        return load_cls("NLI-hebrew-binary-correctness-metric")
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True)
+    model = AutoModelForSequenceClassification.from_pretrained(path, trust_remote_code=True, torch_dtype=torch.float32)
+    return tok, model.to(device()).eval()
+
+
+def verifier_suffix():
+    """File-name suffix for outputs of a retrained verifier: '_<VERIFIER_TAG>', empty for the released model."""
+    return "_" + os.environ["VERIFIER_TAG"] if os.environ.get("VERIFIER_MODEL") else ""
+
+
 # ------------------------------------------------------------------ MorphEvalHeb binary
 def run_binary(max_len=3072, bs=4):
     import torch
