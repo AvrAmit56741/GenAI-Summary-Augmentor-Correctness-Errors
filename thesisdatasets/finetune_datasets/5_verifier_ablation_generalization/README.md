@@ -39,3 +39,13 @@ held-out source or family. M1 has `validation_M1_mfact_only.csv` (the 1,050 Natu
   more than the held-out family: 474–916 dense rows remain of 1,500.
 - S and F files are not size-matched to R2.
 - M1 is the mFACT-only model at our Natural budget (10,000 rows), not a model trained on all of mFACT.
+
+## Added 22 Dec, before any ablation run: A2b
+
+`train_A2b_morph_no_construct.csv` (15,093 rows) repeats A2 without construct-state confusion. Reason: 35% of that
+family's injections replace a word by an unrelated word inside an intact construct and 29% delete a noun
+(`paper/results/eval/injection_edit_kind.csv`), so its place in the morphological arm is open to question. A1, A2
+and A3 are unchanged (checked by checksum) and remain the main comparison. Limit: without construct state only
+1,652 one-claim negatives exist, against 2,416 in the other arms, so A2b has 32% fewer negatives and is a
+sensitivity analysis, not a matched arm.
+

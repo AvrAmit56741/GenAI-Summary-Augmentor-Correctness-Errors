@@ -255,12 +255,14 @@ def main():
         if training_args.do_predict and data_args.test_file is not None:
             data_files["test"] = data_args.test_file
             extension = data_args.test_file.split(".")[-1]
-        raw_datasets = load_dataset(
-            extension,
-            data_files=data_files,
-            cache_dir=model_args.cache_dir,
-            #use_auth_token=True if model_args.use_auth_token else None,
-        )
+        # Read only the three columns the script uses. Loading every column with load_dataset fails when a
+        # metadata column has a different type in two files (e.g. doc_id numeric in one, text in another).
+        import pandas as _pd
+        from datasets import Dataset as _Dataset, DatasetDict as _DatasetDict
+        raw_datasets = _DatasetDict({
+            split: _Dataset.from_pandas(_pd.read_csv(path, usecols=["premise", "hypothesis", "label"]), preserve_index=False)
+            for split, path in data_files.items()
+        })
         # Convert label column to labelFeature in HF
         raw_datasets = raw_datasets.class_encode_column("label")
         if training_args.do_train:

@@ -7,6 +7,7 @@ M1	5_verifier_ablation_generalization/train_M1_mfact_only.csv	5_verifier_ablatio
 A1	5_verifier_ablation_generalization/train_A1_generic.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42	2	ablation: generic error families only
 A2	5_verifier_ablation_generalization/train_A2_morph.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42	2	ablation: Hebrew-specific families only
 A3	5_verifier_ablation_generalization/train_A3_both.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42	2	ablation: both, same budget
+A2b	5_verifier_ablation_generalization/train_A2b_morph_no_construct.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42	2	ablation sensitivity: Hebrew-specific families without construct state (1,652 negatives, not 2,416)
 S_Knesset	5_verifier_ablation_generalization/train_S_Knesset.csv	5_verifier_ablation_generalization/validation_S_Knesset.csv	42	3	leave one source out: Knesset
 S_Weizmann	5_verifier_ablation_generalization/train_S_Weizmann.csv	5_verifier_ablation_generalization/validation_S_Weizmann.csv	42	3	leave one source out: Weizmann
 S_Wikipedia	5_verifier_ablation_generalization/train_S_Wikipedia.csv	5_verifier_ablation_generalization/validation_S_Wikipedia.csv	42	3	leave one source out: Wikipedia

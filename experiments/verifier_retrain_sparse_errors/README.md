@@ -76,9 +76,9 @@ In total 17 runs and 19 trainings (R2 has three seeds), about 57 GPU hours at th
 
 `finetune/finetune_binary_verifier.py` is a copy of
 `models_finetune/bertencoderclassifiers/binaryclassifiers/mfact_original_binary_classifier.py`, the script that
-trained the released model, with two changes: `trust_remote_code=True` on the three model-loading calls (without it
+trained the released model, with three changes: `trust_remote_code=True` on the three model-loading calls (without it
 the load stops at a y/N prompt and fails when not run interactively), and the line that printed the server address
-is removed. Settings are those of the released run (`finetune/hyperparameters.args`):
+is removed. Settings are those of the released run (`finetune/hyperparameters.args`): A third change (22 Dec): the script reads only the `premise`, `hypothesis` and `label` columns with pandas. Loading every column failed on the first real run (M1), because `doc_id` is numeric in one file and text in another; the 24-row dry run had not shown this.
 
 | Setting | Value |
 |---|---|
