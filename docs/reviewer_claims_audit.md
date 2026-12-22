@@ -920,3 +920,32 @@ for any model trained on mFACT (0.990), so the verifier's 0.995 on Natural is no
 What it does not support: that Hebrew-specific injection helps more than generic injection (open: ablation), or
 that the verifier checks the source (wrong-article AUC 0.960). One seed.
 
+### 12j. Paper made consistent with the mFACT-He result (23 Dec)
+
+The new row made four statements in the paper wrong or incomplete; all fixed:
+
+| Where | Before | Now |
+|---|---|---|
+| Abstract | "the best one on each (0.987 and 0.893) reaches only 0.720 and 0.534 on the other" | best on Natural is now mFACT-He (0.990), which reaches 0.547 on Injected; stated |
+| Main results | "the best non-LLM baseline when pooled is ENFS (0.677)" | removed: mFACT-He is 0.880 pooled |
+| Main table | no mFACT-He row | row added (0.547 / 0.990 / 0.880 / 0.779) |
+| Main table caption | "baselines with only tau so far" | removed: none left |
+
+Also added: conclusion (RQ2) names the 0.547; Limitations says the Natural result shows fit to translated mFACT
+data and is not evidence for the injected training data. Build: 39 pages; the Conclusion ends on page 8 and
+Limitations starts page 9.
+
+
+### 12k. Re-check of the compiled 39-page paper against all four reviews (23 Dec)
+
+String check of the PDF and source after the mFACT-He update: no "Not yet recomputed", no pending result, no
+"MAFAT-Aug", no "summary level", no "product's price" example, no SHAP, no severity wording, no "0.987 and 0.893"
+in the abstract. Present: the mFACT-He row in both tables; "(0.990) reaches 0.547" in the abstract; 7.5% (six
+places; 9.1% only beside it); 2,818; "article + one claim"; the city-entrance example; "no evidence that
+post-training or quantization"; the precision caveat; 0.556; the 18% and 44% single-error results; the 73% edit-kind
+figure. Conclusion ends on page 8, Limitations starts page 9.
+
+Change since §12h: **mFACT-He moved from open to closed** (raised by all four reviews). Remaining open research
+gaps: sparse-error retraining (R2 running on the server, per the author), human annotation, morphological vs.
+generic ablation, generalization protocols, linguist validation of taxonomy labels, LLM judges on the 333 real
+summaries, agency reversal not injected, human-verified single-error pairs.
