@@ -1,121 +1,121 @@
 ﻿item_id,group,model,doc_id,finding_ids,verifier_p_faithful,summary_words,article_words
 S001,newer_flagged,GLM-4.7-Flash,culture-8232575,462,0.9989266991615295,426,1585
-S002,newer_unflagged,mistral.ministral-3-14b-instruct,travel-9355816,,,954,1284
+S002,newer_unflagged,mistral.ministral-3-14b-instruct,travel-9355816,,0.9986386895179749,954,1284
 S003,newer_flagged,Qwen3.8-Flash,general-14061589,490,0.9984622001647949,637,1791
-S004,newer_unflagged,openai.gpt-5.6-luna,business-13383132,,,778,927
+S004,newer_unflagged,openai.gpt-5.6-luna,business-13383132,,0.9989293217658997,778,927
 S005,older_flagged,older pool (5 models),food-4286346,,0.997819185256958,556,1491
 S006,older_flagged,older pool (5 models),celebrities-8932596,,0.2904303967952728,291,867
 S007,newer_flagged,DeepSeek V4 Pro 0813,culture-10266649,495,0.9984878301620483,557,1302
 S008,older_flagged,older pool (5 models),celebrities-7495006,,0.997816801071167,103,804
 S009,newer_flagged,GLM-4.7-Flash,celebrities-7495006,454,0.9976970553398132,538,804
-S010,newer_unflagged,z-ai/glm-4.7-flash,1818791,,,440,795
+S010,newer_unflagged,z-ai/glm-4.7-flash,1818791,,0.9980520009994507,440,795
 S011,newer_flagged,Qwen3.8-Flash,celebrities-8932596,489,0.9984750151634216,536,867
 S012,older_flagged,older pool (5 models),business-7443367,,0.9990052580833435,334,1404
-S013,newer_unflagged,mistralai/ministral-14b-2512,236901,,,524,1380
+S013,newer_unflagged,mistralai/ministral-14b-2512,236901,,0.9449717998504639,524,1380
 S014,older_flagged,older pool (5 models),magazine-7774873,,0.9985026121139526,596,1410
 S015,older_flagged,older pool (5 models),business-382915,,0.9988553524017334,541,1391
 S016,newer_flagged,DictaLM 3.0 1.7B-Instruct,218050,451,0.9993569254875183,200,845
 S017,newer_flagged,Kimi K2.6,culture-14198215,501,0.9991276860237122,639,818
-S018,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,food-13430735,,,649,920
+S018,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,food-13430735,,0.9979093670845032,649,920
 S019,newer_flagged,Ministral-3-14B-Instruct,business-13213875,470,0.9986522793769836,716,913
-S020,newer_unflagged,mistral.ministral-3-14b-instruct,20243,,,170,1411
+S020,newer_unflagged,mistral.ministral-3-14b-instruct,20243,,0.9989132881164551,170,1411
 S021,older_flagged,older pool (5 models),culture-8702233,,0.9971967935562134,381,863
-S022,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,business-2580075,,,199,951
+S022,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,business-2580075,,0.9983192086219788,199,951
 S023,newer_flagged,Ministral-3-14B-Instruct,culture-4533684,518;519;520,0.9988815188407898,760,828
-S024,newer_unflagged,moonshotai/kimi-k3,business-13769923,,,593,804
-S025,newer_unflagged,deepseek/deepseek-v4-pro-0813,food-3729027,,,679,946
+S024,newer_unflagged,moonshotai/kimi-k3,business-13769923,,0.9990787506103516,593,804
+S025,newer_unflagged,deepseek/deepseek-v4-pro-0813,food-3729027,,0.9984322190284729,679,946
 S026,older_flagged,older pool (5 models),business-11034696,,0.030441880226135254,250,1459
-S027,newer_unflagged,qwen/qwen3-32b,2010-01-12-what-olvers-paradox,,,267,161
-S028,newer_unflagged,qwen/qwen3.8-flash,lifestyle-3586710,,,530,1241
+S027,newer_unflagged,qwen/qwen3-32b,2010-01-12-what-olvers-paradox,,0.9629071354866028,267,161
+S028,newer_unflagged,qwen/qwen3.8-flash,lifestyle-3586710,,0.9988943934440613,530,1241
 S029,older_flagged,older pool (5 models),culture-13217869,,0.9989359974861145,119,902
 S030,newer_flagged,Ministral-3-14B-Instruct,culture-10266649,487,0.9986739158630371,1165,1302
 S031,newer_flagged,GLM-4.7-Flash,culture-13795813,481,0.9987868666648865,599,1145
-S032,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,general-13577952,,,812,1016
-S033,newer_unflagged,deepseek/deepseek-v4-pro-0813,business-11034367,,,416,833
+S032,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,general-13577952,,0.9990096092224121,812,1016
+S033,newer_unflagged,deepseek/deepseek-v4-pro-0813,business-11034367,,0.9986771941184998,416,833
 S034,older_flagged,older pool (5 models),culture-7819064,,0.003786203684285283,324,931
 S035,newer_flagged,GLM-4.7-Flash,news-3418430,468,0.99869304895401,332,1390
-S036,newer_unflagged,zai.glm-4.7-flash,23_ptm_586576,,,144,2241
-S037,newer_unflagged,amazon.nova-lite-v1:0,595973,,,122,892
+S036,newer_unflagged,zai.glm-4.7-flash,23_ptm_586576,,0.9976686835289001,144,2241
+S037,newer_unflagged,amazon.nova-lite-v1:0,595973,,0.9991015195846558,122,892
 S038,newer_flagged,DeepSeek V4 Pro 0813,1443644,496,0.9990488886833191,735,1224
 S039,older_flagged,older pool (5 models),culture-14100072,,0.9984195232391357,810,837
 S040,older_flagged,older pool (5 models),general-13165595,,0.9988113641738892,459,1108
-S041,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,116427,,,145,1179
-S042,newer_unflagged,openai.gpt-5.6-luna,animals-8321545,,,933,930
+S041,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,116427,,0.9992152452468872,145,1179
+S042,newer_unflagged,openai.gpt-5.6-luna,animals-8321545,,0.994436502456665,933,930
 S043,newer_flagged,GPT-5.6-Luna,culture-4678045,524,0.9987267851829529,1064,967
 S044,newer_flagged,Qwen3.8-Flash,culture-8031024,492,0.9926336407661438,518,970
-S045,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,18_ptm_195916,,,117,967
+S045,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,18_ptm_195916,,0.9988829493522644,117,967
 S046,older_flagged,older pool (5 models),general-9098692,,0.9966548681259155,346,1351
 S047,newer_flagged,GLM-4.7-Flash,animals-6829845,476,0.9954538345336914,709,1178
-S048,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,39558,,,217,868
+S048,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,39558,,0.9983270764350891,217,868
 S049,older_flagged,older pool (5 models),business-14277563,,0.9983749389648438,642,939
-S050,newer_unflagged,qwen.qwen3-32b-v1:0,culture-7819064,,,369,931
+S050,newer_unflagged,qwen.qwen3-32b-v1:0,culture-7819064,,0.03236997127532959,369,931
 S051,older_flagged,older pool (5 models),general-14092848,,0.998123824596405,400,903
 S052,newer_flagged,Qwen3-32B-v1.0,celebrities-8932596,482;483,0.9019172787666321,606,867
-S053,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,2020-12-05-what-hidden-between-galaxies,,,146,1285
-S054,newer_unflagged,mistralai/ministral-14b-2512,20_ptm_322172_9-excerpt,,,579,1450
+S053,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,2020-12-05-what-hidden-between-galaxies,,0.9977312684059143,146,1285
+S054,newer_unflagged,mistralai/ministral-14b-2512,20_ptm_322172_9-excerpt,,0.9981979727745056,579,1450
 S055,newer_flagged,GPT-5.6-Luna,animals-7318578,508,0.9963570237159729,1185,1006
 S056,newer_flagged,Kimi K2.6,2221137,499,0.9981523156166077,681,803
 S057,older_flagged,older pool (5 models),general-10007726,,0.497839093208313,311,902
 S058,newer_flagged,Ministral-3-14B-Instruct,celebrities-7916308,458,0.9984028935432434,809,1044
 S059,newer_flagged,Qwen3-32B-v1.0,culture-5856607,516,0.9985308647155762,858,1062
-S060,newer_unflagged,qwen/qwen3-32b,hesum_test_0002,,,530,1343
-S061,newer_unflagged,deepseek/deepseek-v4-pro-0813,culture-8020594,,,429,1080
+S060,newer_unflagged,qwen/qwen3-32b,hesum_test_0002,,0.13880851864814758,530,1343
+S061,newer_unflagged,deepseek/deepseek-v4-pro-0813,culture-8020594,,0.9983391761779785,429,1080
 S062,older_flagged,older pool (5 models),general-3480282,,0.998428463935852,661,1101
 S063,newer_flagged,GLM-4.7-Flash,food-14044992,467,0.9970380067825317,221,1132
-S064,newer_unflagged,moonshotai/kimi-k3,16048800_z04,,,1280,1450
+S064,newer_unflagged,moonshotai/kimi-k3,16048800_z04,,0.9862797260284424,1280,1450
 S065,older_flagged,older pool (5 models),food-13831833,,0.9987608194351196,277,1120
 S066,newer_flagged,Qwen3-32B-v1.0,celebrities-8902699,475,0.8921872973442078,331,980
-S067,newer_unflagged,mistralai/ministral-14b-2512,food-3460857,,,615,947
+S067,newer_unflagged,mistralai/ministral-14b-2512,food-3460857,,0.9986262321472168,615,947
 S068,newer_flagged,Qwen3-32B-v1.0,business-11034696,525,0.9874987006187439,687,1459
-S069,newer_unflagged,amazon.nova-lite-v1:0,47364,,,116,1553
-S070,newer_unflagged,deepseek/deepseek-v4-pro-0813,lifestyle-8133504,,,1088,1284
-S071,newer_unflagged,qwen/qwen3-32b,culture-8395248,,,419,1314
+S069,newer_unflagged,amazon.nova-lite-v1:0,47364,,0.998960018157959,116,1553
+S070,newer_unflagged,deepseek/deepseek-v4-pro-0813,lifestyle-8133504,,0.9979178309440613,1088,1284
+S071,newer_unflagged,qwen/qwen3-32b,culture-8395248,,0.9989270567893982,419,1314
 S072,older_flagged,older pool (5 models),animals-8561883,,0.9950180053710938,247,882
 S073,older_flagged,older pool (5 models),general-13339510,,0.99870765209198,90,929
-S074,newer_unflagged,qwen/qwen3-32b,1003978,,,575,692
-S075,newer_unflagged,qwen/qwen3.8-flash,1093499,,,555,996
+S074,newer_unflagged,qwen/qwen3-32b,1003978,,0.001593451015651226,575,692
+S075,newer_unflagged,qwen/qwen3.8-flash,1093499,,0.9989803433418274,555,996
 S076,older_flagged,older pool (5 models),business-4616256,,0.9991012811660767,174,1366
 S077,newer_flagged,GLM-4.7-Flash,culture-10230151,456;463,0.9988667964935303,685,1255
 S078,newer_flagged,GPT-5.6-Luna,food-14044992,465,0.998504638671875,1055,1132
 S079,older_flagged,older pool (5 models),business-13555079,,0.9986045956611633,396,994
-S080,newer_unflagged,zai.glm-4.7-flash,17_ptm_129552,,,101,1144
+S080,newer_unflagged,zai.glm-4.7-flash,17_ptm_129552,,0.9966909885406494,101,1144
 S081,newer_flagged,Ministral-3-14B-Instruct,culture-7822389,477,0.9983458518981934,1005,1538
-S082,newer_unflagged,zai.glm-4.7-flash,travel-9355816,,,509,1284
+S082,newer_unflagged,zai.glm-4.7-flash,travel-9355816,,0.9984763264656067,509,1284
 S083,older_flagged,older pool (5 models),culture-10230151,,0.9988524913787842,332,1255
 S084,newer_flagged,Qwen3.8-Flash,general-13160920,491,0.9953901767730713,826,1222
 S085,newer_flagged,Claude Haiku 4.5,culture-5856607,514,0.9988766312599182,858,1062
 S086,newer_flagged,Qwen3.8-Flash,animals-6829845,509,0.995698094367981,628,1178
-S087,newer_unflagged,moonshotai/kimi-k3,animals-8019915,,,923,1105
-S088,newer_unflagged,mistral.ministral-3-14b-instruct,food-6003789,,,224,1114
+S087,newer_unflagged,moonshotai/kimi-k3,animals-8019915,,0.9969958066940308,923,1105
+S088,newer_unflagged,mistral.ministral-3-14b-instruct,food-6003789,,0.9988901019096375,224,1114
 S089,newer_flagged,Ministral-3-14B-Instruct,culture-10230151,457,0.9989960789680481,872,1255
 S090,newer_flagged,GLM-4.7-Flash,business-232919,474,0.998892605304718,216,971
 S091,older_flagged,older pool (5 models),culture-13182727,,0.9988234639167786,93,820
 S092,older_flagged,older pool (5 models),celebrities-7785163,,0.9973581433296204,88,815
-S093,newer_unflagged,qwen.qwen3-32b-v1:0,business-13383132,,,442,927
-S094,newer_unflagged,qwen/qwen3-32b,general-198090,,,510,923
-S095,newer_unflagged,z-ai/glm-4.7-flash,103105,,,683,745
+S093,newer_unflagged,qwen.qwen3-32b-v1:0,business-13383132,,0.998656153678894,442,927
+S094,newer_unflagged,qwen/qwen3-32b,general-198090,,0.9012295007705688,510,923
+S095,newer_unflagged,z-ai/glm-4.7-flash,103105,,0.9986796975135803,683,745
 S096,older_flagged,older pool (5 models),business-7443367,,0.9990033507347107,179,1404
 S097,older_flagged,older pool (5 models),magazine-7774873,,0.008397066034376621,280,1410
 S098,older_flagged,older pool (5 models),animals-8019915,,0.00032963475678116083,357,1105
-S099,newer_unflagged,moonshotai/kimi-k3,83383,,,874,1424
-S100,newer_unflagged,qwen.qwen3-32b-v1:0,magazine-13238862,,,143,328
+S099,newer_unflagged,moonshotai/kimi-k3,83383,,0.9991090893745422,874,1424
+S100,newer_unflagged,qwen.qwen3-32b-v1:0,magazine-13238862,,0.9969010353088379,143,328
 S101,newer_flagged,Qwen3-32B-v1.0,73088,503,0.9989563226699829,394,920
 S102,newer_flagged,Claude Haiku 4.5,business-10248463,507,0.998927891254425,548,1089
 S103,older_flagged,older pool (5 models),food-8480186,,0.9986878037452698,339,972
 S104,older_flagged,older pool (5 models),food-13842759,,0.9987609386444092,127,800
 S105,older_flagged,older pool (5 models),business-7516139,,0.9988314509391785,196,1422
 S106,newer_flagged,Qwen3.8-Flash,judaism-7857613,497,0.9986968636512756,785,1214
-S107,newer_unflagged,qwen/qwen3.8-flash,817655,,,578,798
+S107,newer_unflagged,qwen/qwen3.8-flash,817655,,0.9989067316055298,578,798
 S108,newer_flagged,Ministral-3-14B-Instruct,culture-10115736,506,0.996991753578186,1298,1394
 S109,older_flagged,older pool (5 models),animals-8643125,,0.9961941242218018,366,1182
 S110,newer_flagged,Ministral-3-14B-Instruct,general-14268637,471,0.998784601688385,686,1048
 S111,newer_flagged,Ministral-3-14B-Instruct,general-14062152,459,0.9989309906959534,952,1038
 S112,older_flagged,older pool (5 models),food-14289438,,0.9983148574829102,54,1345
 S113,newer_flagged,GLM-4.7-Flash,celebrities-8902699,461,0.9873934984207153,456,980
-S114,newer_unflagged,z-ai/glm-4.7-flash,business-5073237,,,961,1379
+S114,newer_unflagged,z-ai/glm-4.7-flash,business-5073237,,0.9987056255340576,961,1379
 S115,newer_flagged,GPT-5.6-Luna,animals-6829845,510,0.99642413854599,1356,1178
-S116,newer_unflagged,qwen/qwen3.8-flash,4466,,,992,1776
-S117,newer_unflagged,moonshotai/kimi-k2.6,546994,,,796,874
+S116,newer_unflagged,qwen/qwen3.8-flash,4466,,0.9988811612129211,992,1776
+S117,newer_unflagged,moonshotai/kimi-k2.6,546994,,0.9988216757774353,796,874
 S118,newer_flagged,GLM-4.7-Flash,food-333642,480,0.9983104467391968,657,905
 S119,newer_flagged,GLM-4.7-Flash,culture-10266649,486,0.9985484480857849,454,1302
 S120,older_flagged,older pool (5 models),you-may-find-interesting-5461338,,0.13275840878486633,277,1331
@@ -125,17 +125,17 @@ S123,older_flagged,older pool (5 models),business-13213875,,0.9985700845718384,4
 S124,older_flagged,older pool (5 models),general-14268637,,0.4977107048034668,368,1048
 S125,newer_flagged,Claude Haiku 4.5,food-14044992,466,0.9986529350280762,642,1132
 S126,older_flagged,older pool (5 models),judaism-13104254,,0.9979667663574219,112,1233
-S127,newer_unflagged,qwen.qwen3-32b-v1:0,food-6139057,,,331,1354
-S128,newer_unflagged,amazon.nova-lite-v1:0,200532,,,125,1605
+S127,newer_unflagged,qwen.qwen3-32b-v1:0,food-6139057,,0.9983295798301697,331,1354
+S128,newer_unflagged,amazon.nova-lite-v1:0,200532,,0.9990678429603577,125,1605
 S129,newer_flagged,DeepSeek V4 Pro 0813,general-13160920,493;494,0.9944092631340027,912,1222
 S130,older_flagged,older pool (5 models),business-9904427,,0.9986477494239807,105,905
 S131,older_flagged,older pool (5 models),food-8321356,,0.9986007809638977,86,1120
 S132,older_flagged,older pool (5 models),food-13781388,,0.9988177418708801,45,994
-S133,newer_unflagged,moonshotai/kimi-k2.6,not_proven,,,905,991
-S134,newer_unflagged,mistral.ministral-3-14b-instruct,23_ptm_586576,,,237,2241
-S135,newer_unflagged,moonshotai/kimi-k2.6,food-5808979,,,666,828
+S133,newer_unflagged,moonshotai/kimi-k2.6,not_proven,,0.9992365837097168,905,991
+S134,newer_unflagged,mistral.ministral-3-14b-instruct,23_ptm_586576,,0.997736930847168,237,2241
+S135,newer_unflagged,moonshotai/kimi-k2.6,food-5808979,,0.9988853335380554,666,828
 S136,older_flagged,older pool (5 models),magazine-11028025,,0.9991076588630676,186,1290
-S137,newer_unflagged,mistral.ministral-3-14b-instruct,17_ptm_129552,,,145,1144
+S137,newer_unflagged,mistral.ministral-3-14b-instruct,17_ptm_129552,,0.9971838593482971,145,1144
 S138,newer_flagged,GLM-4.7-Flash,celebrities-1896448,515,0.9977697134017944,386,1357
 S139,older_flagged,older pool (5 models),general-14061589,,0.998696506023407,345,1791
 S140,older_flagged,older pool (5 models),general-6866595,,0.998433530330658,380,921
@@ -144,47 +144,47 @@ S142,newer_flagged,Qwen3-32B-v1.0,food-14044992,460,0.9980310797691345,698,1132
 S143,newer_flagged,Qwen3.8-Flash,magazine-7774873,488,0.9984014630317688,874,1410
 S144,newer_flagged,Claude Haiku 4.5,celebrities-1896448,523,0.9987442493438721,1039,1357
 S145,older_flagged,older pool (5 models),business-14047194,,0.9985622763633728,368,1089
-S146,newer_unflagged,moonshotai/kimi-k3,business-7516139,,,990,1422
+S146,newer_unflagged,moonshotai/kimi-k3,business-7516139,,0.9988200068473816,990,1422
 S147,newer_flagged,Ministral-3-14B-Instruct,culture-10173038,472,0.9987682700157166,639,1102
 S148,older_flagged,older pool (5 models),business-11034367,,0.9985951781272888,89,833
-S149,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,business-7664000,,,1007,1698
-S150,newer_unflagged,openai.gpt-5.6-luna,food-8321356,,,1176,1120
+S149,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,business-7664000,,0.9978016018867493,1007,1698
+S150,newer_unflagged,openai.gpt-5.6-luna,food-8321356,,0.9983928799629211,1176,1120
 S151,newer_flagged,GLM-4.7-Flash,culture-14100072,469,0.9985155463218689,291,837
 S152,newer_flagged,Ministral-3-14B-Instruct,business-13488077,513,0.9989500641822815,492,1097
-S153,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,food-6163018,,,515,888
+S153,newer_unflagged,us.anthropic.claude-haiku-4-5-20251001-v1:0,food-6163018,,0.9985566735267639,515,888
 S154,newer_flagged,Qwen3-32B-v1.0,business-7443185,504,0.9984592199325562,802,1810
-S155,newer_unflagged,moonshotai/kimi-k2.6,1736781,,,673,751
-S156,newer_unflagged,amazon.nova-lite-v1:0,23_ptm_586576,,,147,2241
+S155,newer_unflagged,moonshotai/kimi-k2.6,1736781,,0.9989631175994873,673,751
+S156,newer_unflagged,amazon.nova-lite-v1:0,23_ptm_586576,,0.9976690411567688,147,2241
 S157,newer_flagged,Kimi K3,animals-6829845,511,0.9942083358764648,628,1178
 S158,newer_flagged,GPT-5.6-Luna,general-13160920,479,0.9986224174499512,1698,1222
 S159,older_flagged,older pool (5 models),business-10723882,,0.9990270137786865,150,1585
-S160,newer_unflagged,moonshotai/kimi-k2.6,567741,,,561,589
+S160,newer_unflagged,moonshotai/kimi-k2.6,567741,,0.9993060827255249,561,589
 S161,newer_flagged,Kimi K2.6,9806,498,0.998963475227356,883,1580
-S162,newer_unflagged,mistralai/ministral-14b-2512,hesum_test_0002,,,604,1343
-S163,newer_unflagged,amazon.nova-lite-v1:0,1278183,,,136,885
-S164,newer_unflagged,qwen/qwen3.8-flash,business-13769923,,,400,804
+S162,newer_unflagged,mistralai/ministral-14b-2512,hesum_test_0002,,0.9977578520774841,604,1343
+S163,newer_unflagged,amazon.nova-lite-v1:0,1278183,,0.9990102052688599,136,885
+S164,newer_unflagged,qwen/qwen3.8-flash,business-13769923,,0.9990794658660889,400,804
 S165,newer_flagged,Kimi K2.6,business-13265098,500,0.998646080493927,943,1102
-S166,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,animals-7791155,,,215,926
-S167,newer_unflagged,mistral.ministral-3-14b-instruct,business-13302729,,,481,987
-S168,newer_unflagged,z-ai/glm-4.7-flash,food-8605451,,,241,1099
+S166,newer_unflagged,dicta-il/DictaLM-3.0-1.7B-Instruct,animals-7791155,,0.16624802350997925,215,926
+S167,newer_unflagged,mistral.ministral-3-14b-instruct,business-13302729,,0.9988434314727783,481,987
+S168,newer_unflagged,z-ai/glm-4.7-flash,food-8605451,,0.9977600574493408,241,1099
 S169,newer_flagged,GPT-5.6-Luna,general-14268637,473,0.9988829493522644,1015,1048
 S170,older_flagged,older pool (5 models),food-6632991,,0.9986591339111328,124,1208
 S171,older_flagged,older pool (5 models),magazine-7774873,,0.015936454758048058,280,1410
 S172,older_flagged,older pool (5 models),culture-8587384,,0.9983829259872437,180,1005
 S173,older_flagged,older pool (5 models),food-13430735,,0.9988009929656982,88,920
-S174,newer_unflagged,z-ai/glm-4.7-flash,2016-10-04-what-chances-of-winning-lottery,,,261,1367
-S175,newer_unflagged,zai.glm-4.7-flash,20243,,,124,1411
+S174,newer_unflagged,z-ai/glm-4.7-flash,2016-10-04-what-chances-of-winning-lottery,,0.0076623279601335526,261,1367
+S175,newer_unflagged,zai.glm-4.7-flash,20243,,0.9989646673202515,124,1411
 S176,older_flagged,older pool (5 models),food-7631408,,0.9990948438644409,140,845
 S177,older_flagged,older pool (5 models),culture-8078890,,0.9987336993217468,305,1423
 S178,newer_flagged,GPT-5.6-Luna,business-13488077,517,0.9989270567893982,1031,1097
-S179,newer_unflagged,mistralai/ministral-14b-2512,business-8481131,,,546,1113
+S179,newer_unflagged,mistralai/ministral-14b-2512,business-8481131,,0.9988264441490173,546,1113
 S180,older_flagged,older pool (5 models),business-10728355,,0.9983471632003784,94,1124
-S181,newer_unflagged,qwen.qwen3-32b-v1:0,62824,,,126,1249
-S182,newer_unflagged,openai.gpt-5.6-luna,magazine-13238862,,,160,328
-S183,newer_unflagged,qwen.qwen3-32b-v1:0,animals-8321545,,,330,930
+S181,newer_unflagged,qwen.qwen3-32b-v1:0,62824,,0.9961658716201782,126,1249
+S182,newer_unflagged,openai.gpt-5.6-luna,magazine-13238862,,0.9985874891281128,160,328
+S183,newer_unflagged,qwen.qwen3-32b-v1:0,animals-8321545,,0.9942440390586853,330,930
 S184,newer_flagged,Ministral-3-14B-Instruct,celebrities-1896448,521;522,0.9988675117492676,1047,1357
 S185,newer_flagged,Qwen3-32B-v1.0,magazine-13224346,484;485,0.9957488775253296,254,135
-S186,newer_unflagged,deepseek/deepseek-v4-pro-0813,business-13398944,,,672,1301
+S186,newer_unflagged,deepseek/deepseek-v4-pro-0813,business-13398944,,0.9991331696510315,672,1301
 S187,older_flagged,older pool (5 models),health-13135433,,0.9944165945053101,53,201
 S188,older_flagged,older pool (5 models),food-13842759,,0.9984097480773926,72,800
 S189,older_flagged,older pool (5 models),business-13577909,,0.9981454610824585,80,893
@@ -193,7 +193,7 @@ S191,newer_flagged,GLM-4.7-Flash,general-1502544,455,0.9989213943481445,423,1007
 S192,newer_flagged,GLM-4.7-Flash,business-13371570,453,0.9988447427749634,531,818
 S193,older_flagged,older pool (5 models),business-13398944,,0.999054491519928,393,1301
 S194,older_flagged,older pool (5 models),celebrities-8932596,,0.9982901215553284,70,867
-S195,newer_unflagged,zai.glm-4.7-flash,business-13302729,,,102,987
+S195,newer_unflagged,zai.glm-4.7-flash,business-13302729,,0.9941735863685608,102,987
 S196,older_flagged,older pool (5 models),culture-8587384,,0.9982151985168457,318,1005
 S197,newer_flagged,Ministral-3-14B-Instruct,food-14044992,464,0.9985122084617615,720,1132
-S198,newer_unflagged,openai.gpt-5.6-luna,culture-7819064,,,723,931
+S198,newer_unflagged,openai.gpt-5.6-luna,culture-7819064,,0.9974398612976074,723,931

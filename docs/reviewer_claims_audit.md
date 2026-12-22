@@ -949,3 +949,43 @@ Change since §12h: **mFACT-He moved from open to closed** (raised by all four r
 gaps: sparse-error retraining (R2 running on the server, per the author), human annotation, morphological vs.
 generic ablation, generalization protocols, linguist validation of taxonomy labels, LLM judges on the 333 real
 summaries, agency reversal not injected, human-verified single-error pairs.
+
+## 13. Reviews 5 and 6: second round on the 39-page version (received 23 Dec)
+
+Both reviewers re-read the paper after the mFACT-He row, the Figure 6 fix and the edit-kind audit. Scores rose from
+3/5 to **3.5/5** (Review 5: borderline accept; Review 6: borderline Main, strong accept for Findings). Review 6
+states that a single-error, source-dependent retraining evaluated on annotated summaries could move it to 4/5.
+
+### 13a. What they now count as resolved (checked against the paper: all true)
+
+mFACT-He baseline (0.990 / 0.547); Figure 6 aligned with the text; construct-state example; post-training
+conclusions softened; the 7.5% stated as a detection rate without precision; the audit of 2,402 corrupted claims.
+
+### 13b. New or repeated claims
+
+| # | Claim | Reviewer | Kind | Verdict and evidence | Action |
+|---|---|---|---|---|---|
+| P1 | No retraining on single-error, source-contrastive negatives | 5 (W1), 6 (W3, closing) | R | **True.** R2 is running on the server (author); no result yet. | Wait for R2; run acceptance tests. |
+| P2 | No human faithfulness annotation; no agreement; precision unmeasured | 5 (W2), 6 (W2) | R | **True**, stated in the paper. | Annotators. |
+| P3 | mFACT-He shows the effect of the whole pipeline, not of morphology: size, source, length, density and error types all change | 6 (W3) | W + R | **True.** The paper said the baseline "isolates the effect of our training data", which is right, but did not say what it leaves confounded. | **Fixed**: baseline appendix now states this. The research part is the ablation (A1-A3), running on the Mac. |
+| P4 | Ablation status: generic only, morphological only, single-error, source-dependent all missing | 6 (W3) | R | **True today.** A2, A1, A3 (seed 42) are training; single-error and source-dependent are R2 and R3. | In progress. |
+| P5 | The benchmark is still not representative (dense corruption; 0.950 without the article) | 6 (W1) | R | **True**, measured by us. A sparse, source-dependent test set exists (`eval_sparse_heldout.csv`) but is not in the paper as a benchmark. | Report retrained models on it; consider presenting it as the second benchmark. |
+| P6 | Taxonomy validity: 35% lexical and 29% deletion in construct state; agency reversal not injected (74 of 422) | 5 (W3), 6 (W4) | R | **True**, both from our own numbers. | Linguist validation; A2b/A1b sensitivity pair is prepared. |
+| P7 | Table 4 and Table 11 use decimal points (2.135, 1.077, 1.058, 1.030) | 5 (minor) | I | **Not true.** Source and extracted PDF text have commas ("2,135", "1,077", "1,058"); "1,030" does not occur in the source at all, and Table 11 is the claim-to-claim per-family table. Third time a reviewer reports this; it is a misreading of the PDF. | None. |
+| P8 | mFACT-He uses a non-standard schedule (625 steps, 500 warmup, step-500 checkpoint) | 5 (minor) | W | **True**, disclosed in the footnote. It follows from using the verifier's fixed settings on a smaller training set. | Optional: one extra run with a proportional warmup (about 35 minutes on the Mac) as a sensitivity check. |
+| P9 | 86% of the real-error findings come from an earlier, less strict protocol | 6 (W2) | — | True and disclosed (450 of 525). The re-check sheets await the author's review. | Open (author). |
+| P10 | How do GPT-5.4-mini, G-Eval and Jev do on the 333 real erroneous summaries? | 6 (Q1) | M | Not available. | Needs API credit. |
+| P11 | Does the failure of synthetic supervision extend to another morphologically rich language? | 6 (Q5) | R | Not tested; out of scope. The paper did not say so. | **Fixed (wording)**: Limitations now says the study is Hebrew only and the question is untested. |
+| P12 | "15 LLMs from nine laboratories" | 6 (S4) | I | The paper does not use this phrase; not checked further. | None. |
+| P13 | Appendices too long; limited modelling novelty | 5 (W4), 6 (W5, W6) | J | Author decision (kept). | None. |
+
+### 13c. Paper changes in this pass
+
+Baseline appendix: what the mFACT-He comparison does not separate (P3). Limitations: Hebrew only (P11).
+Build: 39 pages, Conclusion ends on page 8.
+
+### 13d. What stands between 3.5 and 4, in the reviewers' words
+
+1. A verifier trained on single-error, source-dependent negatives, compared with the released one (R2, running).
+2. Evaluation on independently annotated native Hebrew summaries, with agreement.
+3. The controlled morphological vs. generic ablation (running, one seed).

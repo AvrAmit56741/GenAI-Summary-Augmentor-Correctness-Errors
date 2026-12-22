@@ -80,7 +80,7 @@ In total 17 runs and 19 trainings (R2 has three seeds), about 57 GPU hours at th
 `models_finetune/bertencoderclassifiers/binaryclassifiers/mfact_original_binary_classifier.py`, the script that
 trained the released model, with three changes: `trust_remote_code=True` on the three model-loading calls (without it
 the load stops at a y/N prompt and fails when not run interactively), and the line that printed the server address
-is removed. Settings are those of the released run (`finetune/hyperparameters.args`): A third change (22 Dec): the script reads only the `premise`, `hypothesis` and `label` columns with pandas. Loading every column failed on the first real run (M1), because `doc_id` is numeric in one file and text in another; the 24-row dry run had not shown this.
+is removed. Settings are those of the released run (`finetune/hyperparameters.args`): A third change (22 Dec): the script reads only the `premise`, `hypothesis` and `label` columns with pandas. Loading every column failed on the first real run (M1), because `doc_id` is numeric in one file and text in another; the 24-row dry run had not shown this. A fourth change (23 Dec): on an Apple GPU the script releases the allocator's cached blocks after every batch. Without it, a run on long articles of many different lengths slowed from 7 to 47 seconds per step within ten steps as the machine began to swap; with it the speed is steady. It does nothing on CUDA and does not change results.
 
 | Setting | Value |
 |---|---|

@@ -70,8 +70,9 @@ took part in checkpoint selection.
 
 ## Training
 
-`finetune/finetune_binary_verifier.py` is the script that trained the released verifier, with three small changes
-(custom model code allowed without a prompt; server address line removed; only the three used columns are read).
+`finetune/finetune_binary_verifier.py` is the script that trained the released verifier, with four small changes
+(custom model code allowed without a prompt; server address line removed; only the three used columns are read;
+on an Apple GPU the allocator cache is released after every batch, which has no effect on CUDA or on results).
 `finetune/hyperparameters.args` holds the released settings:
 
 | Setting | Value |

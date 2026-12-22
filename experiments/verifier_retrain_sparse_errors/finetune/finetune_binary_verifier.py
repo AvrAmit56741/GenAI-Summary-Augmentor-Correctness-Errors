@@ -505,6 +505,14 @@ def main():
         tokenizer=tokenizer,
         data_collator=data_collator,
     )
+    # Apple GPU only: release the allocator's cached blocks after every batch. With inputs of many different
+    # lengths the cache otherwise grows until the machine swaps. No effect on CUDA or on the results.
+    if torch.backends.mps.is_available():
+        from transformers import TrainerCallback
+        class _FreeMpsCache(TrainerCallback):
+            def on_substep_end(self, args, state, control, **kwargs): torch.mps.empty_cache()
+            def on_step_end(self, args, state, control, **kwargs): torch.mps.empty_cache()
+        trainer.add_callback(_FreeMpsCache())
 
     # Training
     if training_args.do_train:
