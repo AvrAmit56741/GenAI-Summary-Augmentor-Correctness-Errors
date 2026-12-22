@@ -31,6 +31,15 @@ from dataclasses import dataclass
 MODEL_OPENAI = "openai"
 MODEL_GEMINI = "gemini"
 MODEL_CLAUDE = "claude"
+# Gemini through OpenRouter (uses OPENROUTER_API_KEY, no Google key needed).
+# Model id comes from WorkflowConfig.openrouter_gemini_model.
+MODEL_GEMINI_OPENROUTER = "gemini_openrouter"
+
+
+def openrouter_model(model_id: str) -> str:
+    """Pin one phase / error type to an exact OpenRouter model id,
+    e.g. openrouter_model("google/gemini-2.5-pro")."""
+    return f"openrouter:{model_id}"
 
 MAXIMUM_ALLOWED_NEGATIVE_SUMMARIES_SIMILARITY_THRESHOLD = 0.85  # Control
 PERCENTAGE_TRANSFORMATIONS_PERFORM_ON_NEGATIVE_SUMMARY =  90  # Control how much corrupted the negative summary will be (how much error transformations perform on in)
@@ -82,7 +91,8 @@ TRANSFORMATION_CONFIG = {
 # Per-error-type model mapping (HEBREW ONLY)
 # General error types continue to use apply_factuality_transformation_model_general
 HEBREW_ERROR_TYPE_TO_MODEL_MAPPING = {
-    # Hebrew error types - set to specific model (MODEL_OPENAI, MODEL_GEMINI, MODEL_CLAUDE) or None for default
+    # Hebrew error types - set to specific model (MODEL_OPENAI, MODEL_GEMINI, MODEL_GEMINI_OPENROUTER,
+    # MODEL_CLAUDE, or openrouter_model("<id>")) or None for default
     CorrectnessErrorTypes.HEBREW_ROOT_PATTEN_CONFUSION: MODEL_GEMINI,
     CorrectnessErrorTypes.IDIOM_COLLOCATION_CORRUPTION: MODEL_GEMINI,
     CorrectnessErrorTypes.MORPHOLOGICAL_CONNECTIVE_CONFUSION: MODEL_GEMINI,
@@ -112,6 +122,14 @@ class WorkflowConfig:
     apply_factuality_transformation_model_hebrew: str = MODEL_OPENAI  # Model for applying transformations (default for Hebrew)
     apply_factuality_transformation_model_general: str = MODEL_OPENAI  # Model for applying transformations
     verification_model: str = MODEL_OPENAI  # Model for grammar verification
+
+    # Gemini backend. "google" = Google's direct API (gemini-2.5-pro, needs GEMINI_API_KEY).
+    # "openrouter" = every MODEL_GEMINI call in every phase (claim selection, Hebrew error
+    # creation, error finder) goes through OpenRouter instead, using openrouter_gemini_model.
+    gemini_provider: str = "google"
+    # OpenRouter model id used for MODEL_GEMINI_OPENROUTER and for MODEL_GEMINI when
+    # gemini_provider == "openrouter".
+    openrouter_gemini_model: str = "google/gemini-4-carbon"
 
 
     # Processing limits

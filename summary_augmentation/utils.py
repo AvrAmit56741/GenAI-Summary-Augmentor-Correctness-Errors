@@ -1167,9 +1167,11 @@ def save_workflow_summary(
     error_types_str = "\n".join([f"  - {et.value}" for et in transformation_types])
     
     # Get model configuration
-    hebrew_model = workflow_config.apply_factuality_transformation_model_hebrew
-    general_model = workflow_config.apply_factuality_transformation_model_general
-    choose_model = workflow_config.choose_suitable_claim_model
+    # describe_model resolves config names to the real backend + model id (e.g. Gemini via OpenRouter)
+    from summary_augmentation.correctness_errors_llm_helper_functions import describe_model
+    hebrew_model = describe_model(workflow_config.apply_factuality_transformation_model_hebrew)
+    general_model = describe_model(workflow_config.apply_factuality_transformation_model_general)
+    choose_model = describe_model(workflow_config.choose_suitable_claim_model)
     
     # Get Hebrew error type to model mapping
     from summary_augmentation.config import HEBREW_ERROR_TYPE_TO_MODEL_MAPPING, get_model_for_hebrew_error_type
@@ -1177,7 +1179,7 @@ def save_workflow_summary(
     # Format Hebrew error type mapping
     hebrew_mapping_lines = []
     for error_type, model in HEBREW_ERROR_TYPE_TO_MODEL_MAPPING.items():
-        actual_model = get_model_for_hebrew_error_type(error_type)
+        actual_model = describe_model(get_model_for_hebrew_error_type(error_type))
         if model is None:
             hebrew_mapping_lines.append(f"  - {error_type.value}: {actual_model} (default)")
         else:

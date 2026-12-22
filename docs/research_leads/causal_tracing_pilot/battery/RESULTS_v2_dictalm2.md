@@ -1,10 +1,52 @@
 # Root-cause battery v2: DictaLM 2.0 results (2026-12-18)
 
-> **Superseded (2026-12-19).** The error numbers below were measured with a tokenization bug: a spurious space token
-> before the error sentence in 30 of 34 errors (see `PREREGISTRATION.md`, "v2.1 amendment"). The error measurements are
-> being re-run, and this document will be rewritten from the new run. The controls and the reproduction rates are not
-> affected.
+> **Updated 2026-12-22.** The section "Current results (v2.1)" below is the valid result. Everything after the
+> heading "Earlier text (v2, tokenization bug)" was measured with a spurious space token before the error sentence in
+> 30 of 34 errors (`PREREGISTRATION.md`, "v2.1 amendment") and is kept only for the record. Controls and reproduction
+> rates were not affected by the bug.
 
+## Current results (v2.1, joint tokenization, re-run complete)
+
+Run: 46/46 items, 0 failures, every ablation-rebuild check passed, tokenization `joint-v2.1`
+(`results_v2_dictalm2.jsonl`). 34 errors analysed (12 suspect items set aside, as before). Printouts:
+`analysis_v2_dictalm2.txt`, `analysis_v2b_fair_dictalm2.txt`, `decomposition_v2c_dictalm2.txt`,
+`analysis_cad_dictalm2.txt`. Figures: `rootcause_results.png`, `rootcause_examples.png`, `rootcause_cad.png`.
+
+**Errors against 91 fair controls**
+
+| Signal | Errors (34) | Controls (91) | p |
+|---|---|---|---|
+| The model's prior (no article) favours the wrong form | 62% | 21% | 3e-5 |
+| The article pushes toward the wrong form | 59% | 7% | 2e-9 |
+| Another article sentence pushes toward the wrong form | 56% | 29% | 0.006 |
+| The article barely moves the choice | 15% | 10% | 0.53 |
+
+Errors were selected because the model got them wrong, so these gaps show direction, not effect size.
+
+**Cause classes (34 errors):** A misleading article sentence 6; B prior and article both wrong 8; C article ignored
+4; D prior wrong, article helps but not enough 9; E other 7.
+
+**Reproduction:** the model repeats the error in 31% of samples; 9 of 34 errors never reproduce; 5 reproduce in
+20 of 20 samples (#87, 137, 164, 211, 219).
+
+**Repair by context-aware decoding (CAD), pre-registered predictions** (`cad_repair_dictalm2.jsonl`, 34/34 items,
+20 samples per setting, α = 0, 0.5, 1):
+
+| Prediction | Outcome | Evidence |
+|---|---|---|
+| P1: CAD fixes class D (prior wrong, article right) | **Held** | Errors 136 → 14 of 180 samples; 9 of 9 items improved; p = 0.004 |
+| P2: CAD does not help classes A and B | **Partly** | A got worse (39 → 60). B errors fell (127 → 49, p = 0.016), but no sample in B became correct at any α: the error turned into other text |
+| P3: removing the misleading sentence fixes class A | **Held** | Errors 24 → 6 on 4 items; #95 and #142 fully fixed (20 of 20 correct) |
+| P4: CAD harms at most 5% of correct control words | **Narrowly failed** | 5 of 91 = 5.5% at α = 1 (3 of 91 at α = 0) |
+
+**Reading:** one repair does not fit all errors. Amplifying the article helps only when the article is right and the
+prior is wrong (class D, about a quarter of the errors). When the article itself misleads (class A) the same repair
+makes things worse, and removing the misleading sentence is what works.
+
+**Limits:** one model (DictaLM 2.0), 34 errors, classes of 4 to 9 items; the error set is LLM-verified, not
+native-checked.
+
+## Earlier text (v2, tokenization bug) — kept for the record
 
 The question: why does an LLM write a summary that states something different from its source article, when the
 false fact is carried by a word form (morphology) or a swapped entity? This run tests the pre-registered candidate

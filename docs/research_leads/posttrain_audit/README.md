@@ -94,7 +94,7 @@ The design is a 2×2 plus extra stages. DictaLM-3.0-1.7B is Qwen3-1.7B-Base with
 
 ## 4. Data
 
-**Source:** `paper/results/eval/all_models_all_findings_master.json`, 525 confirmed findings across 14 models.
+**Source:** `paper/results/eval/all_models_all_findings_master.json` as of 2026-12-14: 503 confirmed findings across 14 models (findings 504–525 were added on 2026-12-17, after the audit was built).
 
 **Pipeline**
 

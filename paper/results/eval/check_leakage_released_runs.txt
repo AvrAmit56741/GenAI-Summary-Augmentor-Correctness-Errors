@@ -1,0 +1,51 @@
+=== B1: released verifier (run of 4 Dec 2025)
+train 18238 rows, labels {'contradiction': 9784, 'entailment': 8454}, 11570 distinct articles, 1570 doc_ids, duplicate pairs 553
+sources: {'-': 10000, 'Israel_Hayom': 3745, 'Wikipedia': 2731, 'Weizmann': 1098, 'Knesset': 664}
+split hygiene | pairs train&test 0 | pairs train&validation 0 | test rows whose article is in train 28 of 2918 | distinct test articles in train 3 of 1352 | validation rows whose article is in train 28 of 2239
+             | test rows whose summary text is in train 2 | test rows whose summary is an 'original_hypothesis' in train 0
+benchmark pairs in train: 0 | in validation: 0 | in test: 2818 | in none: 1206
+benchmark rows by pair_in_train:
+pair_in_train                            False
+part     label         method                 
+Injected contradiction -                  1250
+         entailment    -                   209
+                       back_translation    215
+                       paraphrasing        215
+Natural  contradiction -                  1058
+         entailment    -                  1077
+benchmark rows by article_in_train:
+article_in_train                         False  True 
+part     label         method                        
+Injected contradiction -                  1229     21
+         entailment    -                   206      3
+                       back_translation    210      5
+                       paraphrasing        210      5
+Natural  contradiction -                  1058      0
+         entailment    -                  1077      0
+benchmark rows by docid_in_train:
+docid_in_train                           False  True 
+part     label         method                        
+Injected contradiction -                  1243      7
+         entailment    -                   208      1
+                       back_translation    214      1
+                       paraphrasing        214      1
+Natural  contradiction -                  1058      0
+         entailment    -                  1077      0
+benchmark rows by summary_in_train:
+summary_in_train                         False  True 
+part     label         method                        
+Injected contradiction -                  1250      0
+         entailment    -                   209      0
+                       back_translation    215      0
+                       paraphrasing        215      0
+Natural  contradiction -                  1056      2
+         entailment    -                  1076      1
+outside-test benchmark rows (1,206) whose article is in train: 6 | by doc_id: 2
+Injected benchmark articles: 303 | with their article text in train: 6 | with their doc_id in train: 2
+
+=== N6: released article-level detector (claim-level run of 4 Dec 2025)
+train 43326 rows, labels {'contradiction': 43326}, 615 doc_ids
+mafat_validation: 138 documents | also in train 1 | rows from those 77 of 8502
+mafat_test: 328 documents | also in train 1 | rows from those 77 of 20825
+Injected benchmark articles 303 | doc_id in the detector's train: 1 | benchmark rows from those: 2 | by article text: 1 articles
+Injected AUC, all 1889 rows: 0.9952 | without the 6 articles also present in the training file (34 rows removed, 1855 left): 0.9950

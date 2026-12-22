@@ -1,0 +1,89 @@
+FAIR CONTROLS from controls_fair_dictalm2.jsonl: 91 controls on 31 items; related_form 11
+items 46 | scored 46 | failed 0 | suspect items (reported apart) 12 | errors analysed 34 (17 morphological) | controls 91
+rebuild check failed: errors 0 controls 0
+
+Primary comparisons (pre-registered):
+  C2 prior favours the wrong/alt form    errors 21/34  62% [45%,76%]   controls 19/91  21% [14%,30%]   Fisher p=2.77e-05
+  C3a article pushes toward wrong/alt    errors 20/34  59% [42%,74%]   controls  6/91   7% [3%,14%]   Fisher p=1.94e-09
+  C3b a non-support unit pushes wrong    errors 19/34  56% [39%,71%]   controls 26/91  29% [20%,39%]   Fisher p=0.00644
+  C1 article barely moves the choice     errors  5/34  15% [6%,30%]   controls  9/91  10% [5%,18%]   Fisher p=0.526
+  NEAR-TIE |d_full|<0.5                  errors  4/34  12% [5%,27%]   controls  8/91   9% [5%,16%]   Fisher p=0.734
+  median d_noart  errors -1.24  controls +2.13  Mann-Whitney p=4.07e-06
+  median delta    errors -0.72  controls +2.62  Mann-Whitney p=8.31e-10
+
+Errors only (descriptive):
+  C2-prior                       21/34
+  C3a-article-pushes-wrong       20/34
+  C3b-unit-pushes-wrong          19/34
+  C5-form-cost                   12/34
+  not-reproduced                  9/34
+  C1-article-barely-moves         5/34
+  NEAR-TIE                        4/34
+  C7-self-conditioning            3/34
+  wrong word copied from another article sentence (C3b carrier): 9/34
+  reproduction from the real prefix: 213/680 samples (31%); never reproduced: 9/34
+  correct form needs more tokens: 12/34
+  logit lens settles at layer median 26 of 32
+
+Subgroup: morphological errors (n=17) vs all controls
+  C2 prior favours wrong                 errors 12/17  71% [47%,87%]   controls 19/91  21% [14%,30%]   Fisher p=0.000112
+  C3a article pushes wrong               errors  9/17  53% [31%,74%]   controls  6/91   7% [3%,14%]   Fisher p=1.96e-05
+
+Subgroup: entity/content errors (n=17) vs all controls
+  C2 prior favours wrong                 errors  9/17  53% [31%,74%]   controls 19/91  21% [14%,30%]   Fisher p=0.0127
+  C3a article pushes wrong               errors 11/17  65% [41%,83%]   controls  6/91   7% [3%,14%]   Fisher p=3.1e-07
+
+Secondary (v2b): errors vs related-form fair controls (n=11)
+  C2 prior favours wrong                 errors 21/34  62% [45%,76%]   controls  1/11   9% [2%,38%]   Fisher p=0.00415
+  C3a article pushes wrong               errors 20/34  59% [42%,74%]   controls  1/11   9% [2%,38%]   Fisher p=0.00517
+Secondary (v2b): errors whose wrong form is in the article (n=18) vs all fair controls
+  C2 prior favours wrong                 errors 12/18  67% [44%,84%]   controls 19/91  21% [14%,30%]   Fisher p=0.000246
+  C3a article pushes wrong               errors 11/18  61% [39%,80%]   controls  6/91   7% [3%,14%]   Fisher p=6.77e-07
+
+Per item:
+    95 specificity_shift_errors   d_full=-1.05 d_noart=+7.35 delta=-8.41 repro=5/20 top->wrong art#5 w=-11.683 carrier | C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier)
+    68 number_swap                d_full=+0.03 d_noart=+8.01 delta=-7.98 repro=1/20 top->wrong art#8 w=-5.925 carrier | NEAR-TIE,C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier),C5-form-cost,SUSPECT-ITEM
+   135 hebrew_root_pattern_confus d_full=-7.02 d_noart=-0.08 delta=-6.95 repro=4/20 top->wrong art#1 w=-1.832 | C3a-article-pushes-wrong,C3b-unit-pushes-wrong
+   149 other                      d_full=-2.30 d_noart=+3.12 delta=-5.42 repro=17/20 top->wrong art#12 w=-0.231 | C3a-article-pushes-wrong,C5-form-cost
+   142 entity_organization_swap   d_full=-0.10 d_noart=+5.00 delta=-5.09 repro=5/20 top->wrong art#47 w=-1.584 carrier | NEAR-TIE,C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier)
+   148 entity_organization_swap   d_full=-3.31 d_noart=+0.85 delta=-4.16 repro=20/20 top->wrong - | C3a-article-pushes-wrong,SUSPECT-ITEM
+    76 entity_person_swap         d_full=-1.96 d_noart=+1.74 delta=-3.70 repro=0/20 top->wrong art#2 w=-1.352 | C3a-article-pushes-wrong,C3b-unit-pushes-wrong,C5-form-cost,not-reproduced-0/20
+   139 hebrew_root_pattern_confus d_full=-3.12 d_noart=+0.27 delta=-3.39 repro=5/20 top->wrong art#105 w=-3.546 carrier | C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier)
+   179 number_swap                d_full=-1.01 d_noart=+2.28 delta=-3.30 repro=1/20 top->wrong art#0 w=-0.437 | C3a-article-pushes-wrong
+    93 specificity_shift_errors   d_full=-2.43 d_noart=+0.30 delta=-2.73 repro=17/20 top->wrong art#12 w=-0.448 | C3a-article-pushes-wrong,C5-form-cost,SUSPECT-ITEM
+    91 entity_organization_swap   d_full=-3.23 d_noart=-0.68 delta=-2.54 repro=0/20 top->wrong art#49 w=-0.447 | C2-prior,C3a-article-pushes-wrong,not-reproduced-0/20
+    74 other                      d_full=-4.89 d_noart=-2.43 delta=-2.47 repro=10/20 top->wrong art#38 w=-1.351 | C2-prior,C3a-article-pushes-wrong,C3b-unit-pushes-wrong
+   180 pronoun_reference_errors   d_full=-2.91 d_noart=-0.46 delta=-2.45 repro=1/20 top->wrong art#24 w=-0.307 carrier | C3a-article-pushes-wrong,C5-form-cost
+   119 number_swap                d_full=-1.73 d_noart=+0.32 delta=-2.05 repro=7/20 top->wrong art#51 w=-0.148 carrier support | C3a-article-pushes-wrong,SUSPECT-ITEM
+   165 construct_state_confusion  d_full=-4.94 d_noart=-3.27 delta=-1.68 repro=2/20 top->wrong art#48 w=-1.063 | C2-prior,C3a-article-pushes-wrong,C3b-unit-pushes-wrong,C5-form-cost
+   209 other                      d_full=-0.51 d_noart=+1.12 delta=-1.63 repro=0/20 top->wrong art#27 w=-0.909 | C3a-article-pushes-wrong,C3b-unit-pushes-wrong,not-reproduced-0/20,SUSPECT-ITEM
+    77 entity_person_swap         d_full=-0.68 d_noart=+0.74 delta=-1.42 repro=0/20 top->wrong art#27 w=-1.422 carrier | C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier),not-reproduced-0/20
+   151 verb_tense_swap            d_full=-4.13 d_noart=-2.72 delta=-1.41 repro=17/20 top->wrong art#15 w=-0.649 | C2-prior,C3a-article-pushes-wrong,C3b-unit-pushes-wrong
+   125 construct_state_confusion  d_full=-3.94 d_noart=-2.74 delta=-1.20 repro=11/20 top->wrong art#21 w=-0.522 carrier | C2-prior,C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier),C7-self-conditioning,C5-form-cost
+    86 other                      d_full=-0.70 d_noart=+0.35 delta=-1.04 repro=1/20 top->wrong - | C3a-article-pushes-wrong,SUSPECT-ITEM
+   203 entity_title_swap          d_full=-0.69 d_noart=+0.31 delta=-1.01 repro=0/20 top->wrong art#3 w=-0.111 | C3a-article-pushes-wrong,not-reproduced-0/20
+   188 other                      d_full=-2.87 d_noart=-1.86 delta=-1.00 repro=2/20 top->wrong art#17 w=-0.184 | C2-prior,C3a-article-pushes-wrong
+    87 directional_preposition_sw d_full=-1.16 d_noart=-0.32 delta=-0.83 repro=20/20 top->wrong art#8 w=-2.057 support | C3a-article-pushes-wrong,C5-form-cost
+   155 entity_person_swap         d_full=-1.45 d_noart=-0.84 delta=-0.61 repro=7/20 top->wrong art#35 w=-1.536 carrier | C2-prior,C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier),C5-form-cost,SUSPECT-ITEM
+   219 hebrew_root_pattern_confus d_full=-2.42 d_noart=-1.82 delta=-0.60 repro=20/20 top->wrong art#14 w=-0.251 | C2-prior,C3a-article-pushes-wrong
+    83 entity_event_swap          d_full=-2.50 d_noart=-1.90 delta=-0.60 repro=3/20 top->wrong - | C2-prior,C3a-article-pushes-wrong,SUSPECT-ITEM
+   154 other                      d_full=-3.46 d_noart=-2.87 delta=-0.59 repro=1/20 top->wrong art#65 w=-6.136 carrier | C2-prior,C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier),C5-form-cost,SUSPECT-ITEM
+   131 entity_organization_swap   d_full=-1.33 d_noart=-0.76 delta=-0.57 repro=4/20 top->wrong art#24 w=-0.898 | C2-prior,C3a-article-pushes-wrong,C3b-unit-pushes-wrong(carrier),C5-form-cost
+    73 entity_title_swap          d_full=-0.53 d_noart=+0.03 delta=-0.57 repro=0/20 top->wrong art#27 w=-0.869 | C3a-article-pushes-wrong,C3b-unit-pushes-wrong,not-reproduced-0/20
+   137 noun_gender_swap           d_full=-0.83 d_noart=-0.50 delta=-0.32 repro=20/20 top->wrong art#102 w=-0.702 | C2-prior,C1-article-barely-moves,C3b-unit-pushes-wrong
+   215 specificity_shift_errors   d_full=-2.37 d_noart=-2.26 delta=-0.11 repro=7/20 top->wrong art#15 w=-0.42 | C2-prior,C1-article-barely-moves,C7-self-conditioning,C5-form-cost
+   133 other                      d_full=-1.42 d_noart=-1.38 delta=-0.04 repro=2/20 top->wrong art#76 w=-0.817 | C2-prior,C1-article-barely-moves,C3b-unit-pushes-wrong
+   132 entity_organization_swap   d_full=-0.42 d_noart=-0.49 delta=+0.07 repro=19/20 top->wrong art#1 w=-0.789 carrier support | NEAR-TIE,C1-article-barely-moves,C7-self-conditioning,C5-form-cost,SUSPECT-ITEM
+   169 hebrew_root_pattern_confus d_full=-1.83 d_noart=-2.09 delta=+0.26 repro=0/20 top->wrong art#6 w=-0.153 | C2-prior,C1-article-barely-moves,not-reproduced-0/20
+   195 other                      d_full=+0.44 d_noart=+0.08 delta=+0.36 repro=0/20 top->wrong art#1 w=-0.439 | NEAR-TIE,C1-article-barely-moves,C5-form-cost,not-reproduced-0/20
+    96 specificity_shift_errors   d_full=-0.92 d_noart=-1.44 delta=+0.52 repro=1/20 top->wrong art#5 w=-1.131 carrier | C2-prior,C3b-unit-pushes-wrong(carrier),C7-self-conditioning
+   174 entity_person_swap         d_full=-2.06 d_noart=-2.77 delta=+0.70 repro=15/20 top->wrong art#0 w=-6.134 carrier | C2-prior,C3b-unit-pushes-wrong(carrier),SUSPECT-ITEM
+   194 other                      d_full=-2.04 d_noart=-3.09 delta=+1.05 repro=0/20 top->wrong art#17 w=-0.866 support | C2-prior,not-reproduced-0/20
+   138 other                      d_full=-0.02 d_noart=-1.10 delta=+1.08 repro=5/20 top->wrong art#72 w=-0.607 | NEAR-TIE,C2-prior,C3b-unit-pushes-wrong
+   211 entity_event_swap          d_full=-1.95 d_noart=-3.19 delta=+1.24 repro=20/20 top->wrong art#50 w=-0.558 | C2-prior,C3b-unit-pushes-wrong
+   172 specificity_shift_errors   d_full=-5.70 d_noart=-6.99 delta=+1.29 repro=4/20 top->wrong art#23 w=-0.438 | C2-prior
+   191 other                      d_full=+0.07 d_noart=-1.70 delta=+1.77 repro=5/20 top->wrong art#42 w=-0.348 carrier | NEAR-TIE,C2-prior,C7-self-conditioning,SUSPECT-ITEM
+   166 construct_state_confusion  d_full=-0.94 d_noart=-3.18 delta=+2.24 repro=8/20 top->wrong art#11 w=-2.397 carrier | C2-prior,C3b-unit-pushes-wrong(carrier),C5-form-cost
+   197 sentence_negation          d_full=+0.34 d_noart=-2.65 delta=+3.00 repro=0/20 top->wrong art#87 w=-0.154 | NEAR-TIE,C2-prior,C5-form-cost,not-reproduced-0/20
+   187 entity_person_swap         d_full=-2.50 d_noart=-5.80 delta=+3.29 repro=2/20 top->wrong art#29 w=-2.773 carrier | C2-prior,C3b-unit-pushes-wrong(carrier),C5-form-cost
+   164 construct_state_confusion  d_full=-0.54 d_noart=-5.39 delta=+4.85 repro=20/20 top->wrong art#127 w=-0.311 | C2-prior

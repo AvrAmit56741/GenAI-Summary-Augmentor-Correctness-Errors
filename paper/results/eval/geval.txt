@@ -1,0 +1,7 @@
+G-Eval scored 4024 of 4024 pairs; mean probability mass on 1..5: 0.840; cost $1.06
+all        MorphEvalHeb             n=4024 AUC 0.992 [0.987, 0.996] tau 0.689 BAcc 0.969 p=
+all        G-Eval (GPT-4o-mini)     n=4024 AUC 0.763 [0.739, 0.787] tau 0.368 BAcc 0.664 p=0.0
+MAFAT-Aug  MorphEvalHeb             n=1889 AUC 0.995 [0.990, 0.999] tau 0.663 BAcc 0.980 p=
+MAFAT-Aug  G-Eval (GPT-4o-mini)     n=1889 AUC 0.987 [0.980, 0.993] tau 0.652 BAcc 0.939 p=0.016
+mFACT-He   MorphEvalHeb             n=2135 AUC 0.995 [0.993, 0.997] tau 0.700 BAcc 0.968 p=
+mFACT-He   G-Eval (GPT-4o-mini)     n=2135 AUC 0.720 [0.699, 0.741] tau 0.311 BAcc 0.674 p=0.0

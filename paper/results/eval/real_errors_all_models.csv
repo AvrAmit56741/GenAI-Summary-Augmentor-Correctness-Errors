@@ -1,0 +1,64 @@
+finding_id,model,tier,article_id,confidence,p_faithful,summary_words,file
+451,DictaLM 3.0 1.7B-Instruct,dictalm3_random_sample,218050,,0.9993569254875183,200,current_model_summaries_dictalm3.csv
+452,GLM-4.7-Flash,new_run_pool,news-3418430,high,0.9987890124320984,523,current_model_summaries_zai_glm-4_7-flash_targeted.csv
+453,GLM-4.7-Flash,new_run_pool,business-13371570,high,0.9988447427749634,531,current_model_summaries_zai_glm-4_7-flash_targeted.csv
+454,GLM-4.7-Flash,new_run_pool,celebrities-7495006,high,0.9976970553398132,538,current_model_summaries_zai_glm-4_7-flash_targeted.csv
+455,GLM-4.7-Flash,new_run_pool,general-1502544,high,0.9989213943481445,423,current_model_summaries_zai_glm-4_7-flash_targeted.csv
+456,GLM-4.7-Flash,new_run_pool,culture-10230151,high,0.9988667964935303,685,current_model_summaries_zai_glm-4_7-flash_targeted_round2.csv
+457,Ministral-3-14B-Instruct,new_run_pool,culture-10230151,high,0.9989960789680481,872,current_model_summaries_mistral_ministral-3-14b-instruct_targeted_round2.csv
+458,Ministral-3-14B-Instruct,new_run_pool,celebrities-7916308,high,0.9984028935432434,809,current_model_summaries_mistral_ministral-3-14b-instruct_targeted.csv
+459,Ministral-3-14B-Instruct,new_run_pool,general-14062152,high,0.9989309906959534,952,current_model_summaries_mistral_ministral-3-14b-instruct_targeted_round2.csv
+460,Qwen3-32B-v1.0,new_run_pool,food-14044992,high,0.9980310797691345,698,current_model_summaries_qwen_qwen3-32b-v1_0_targeted.csv
+461,GLM-4.7-Flash,new_run_pool,celebrities-8902699,high,0.9873934984207153,456,finder_20261205_193024_multimodel_gemini_openrouter_finder.csv
+462,GLM-4.7-Flash,new_run_pool,culture-8232575,high under project calibration,0.9989266991615295,426,current_model_summaries_zai_glm-4_7-flash_targeted_offset150.csv
+463,GLM-4.7-Flash,new_run_pool,culture-10230151,medium-high,0.9988667964935303,685,current_model_summaries_zai_glm-4_7-flash_targeted_round2.csv
+464,Ministral-3-14B-Instruct,new_run_pool,food-14044992,high,0.9985122084617615,720,current_model_summaries_mistral_ministral-3-14b-instruct_longform_val20_offset20.csv
+465,GPT-5.6-Luna,new_run_pool,food-14044992,high,0.998504638671875,1055,current_model_summaries_openai_gpt-5_6-luna_longform_val20_offset20.csv
+466,Claude Haiku 4.5,new_run_pool,food-14044992,high,0.9986529350280762,642,current_model_summaries_us_anthropic_claude-haiku-4-5-20251001-v1_0_longform_val20_offset20.csv
+467,GLM-4.7-Flash,new_run_pool,food-14044992,high,0.9970380067825317,221,current_model_summaries_zai_glm-4_7-flash_longform_val20_offset20.csv
+468,GLM-4.7-Flash,new_run_pool,news-3418430,high,0.99869304895401,332,current_model_summaries_zai_glm-4_7-flash_longform_val20_offset20.csv
+469,GLM-4.7-Flash,new_run_pool,culture-14100072,high,0.9985155463218689,291,current_model_summaries_zai_glm-4_7-flash_longform_val20_offset100.csv
+470,Ministral-3-14B-Instruct,new_run_pool,business-13213875,high,0.9986522793769836,716,current_model_summaries_mistral_ministral-3-14b-instruct_longform_val20_offset100.csv
+471,Ministral-3-14B-Instruct,new_run_pool,general-14268637,high,0.998784601688385,686,current_model_summaries_mistral_ministral-3-14b-instruct_longform_val20_offset50.csv
+472,Ministral-3-14B-Instruct,new_run_pool,culture-10173038,high,0.9987682700157166,639,current_model_summaries_mistral_ministral-3-14b-instruct_longform_val20_offset50.csv
+473,GPT-5.6-Luna,new_run_pool,general-14268637,high,0.9988829493522644,1015,current_model_summaries_openai_gpt-5_6-luna_longform_val20_offset50.csv
+474,GLM-4.7-Flash,new_run_pool,business-232919,high,0.998892605304718,216,current_model_summaries_zai_glm-4_7-flash_longform_val20.csv
+475,Qwen3-32B-v1.0,new_run_pool,celebrities-8902699,medium-high,0.8921872973442078,331,current_model_summaries_qwen_qwen3-32b-v1_0_longform_val20.csv
+488,Qwen3.8-Flash,openrouter_current_run,magazine-7774873,,0.9984014630317688,874,current_model_summaries_qwen_qwen3_8-flash_targeted.csv
+489,Qwen3.8-Flash,openrouter_current_run,celebrities-8932596,,0.9984750151634216,536,current_model_summaries_qwen_qwen3_8-flash_targeted.csv
+490,Qwen3.8-Flash,openrouter_current_run,general-14061589,,0.9984622001647949,637,current_model_summaries_qwen_qwen3_8-flash_targeted.csv
+491,Qwen3.8-Flash,openrouter_current_run,general-13160920,,0.9953901767730713,826,current_model_summaries_qwen_qwen3_8-flash_targeted_offset50.csv
+492,Qwen3.8-Flash,openrouter_current_run,culture-8031024,,0.9926336407661438,518,current_model_summaries_qwen_qwen3_8-flash_targeted_offset50.csv
+493,DeepSeek V4 Pro 0813,openrouter_current_run,general-13160920,,0.9944092631340027,912,current_model_summaries_deepseek_deepseek-v4-pro-0813_targeted_offset50.csv
+494,DeepSeek V4 Pro 0813,openrouter_current_run,general-13160920,,0.9944092631340027,912,current_model_summaries_deepseek_deepseek-v4-pro-0813_targeted_offset50.csv
+495,DeepSeek V4 Pro 0813,openrouter_current_run,culture-10266649,,0.9984878301620483,557,current_model_summaries_deepseek_deepseek-v4-pro-0813_targeted_offset100.csv
+496,DeepSeek V4 Pro 0813,openrouter_current_run,1443644,high,0.9990488886833191,735,current_model_summaries_deepseek_deepseek-v4-pro-0813_targeted_newpool.csv
+497,Qwen3.8-Flash,openrouter_current_run,judaism-7857613,medium,0.9986968636512756,785,current_model_summaries_qwen_qwen3_8-flash_targeted_newpool.csv
+498,Kimi K2.6,openrouter_current_run,9806,high,0.998963475227356,883,current_model_summaries_moonshotai_kimi-k2_6_targeted_newpool.csv
+499,Kimi K2.6,openrouter_current_run,2221137,high,0.9981523156166077,681,current_model_summaries_moonshotai_kimi-k2_6_targeted_newpool_round2.csv
+500,Kimi K2.6,openrouter_current_run,business-13265098,medium,0.998646080493927,943,current_model_summaries_moonshotai_kimi-k2_6_targeted_newpool_round2.csv
+501,Kimi K2.6,openrouter_current_run,culture-14198215,medium,0.9991276860237122,639,current_model_summaries_moonshotai_kimi-k2_6_targeted_newpool_round2.csv
+502,Ministral-3-14B-Instruct,mafat6_openrouter_wave,animals-7457479,medium,0.9909865260124207,588,current_model_summaries_mistralai_ministral-14b-2512_mafat6.csv
+503,Qwen3-32B-v1.0,mafat6_openrouter_wave,73088,low,0.9989563226699829,394,current_model_summaries_qwen_qwen3-32b_mafat6.csv
+504,Qwen3-32B-v1.0,openrouter_current_run,business-7443185,"high (manually re-read full generative_summary: genuine, repeated root confusion; surrounding text is otherwise coherent Hebrew, with one unrelated 7-char Arabic-script contamination elsewhere in the same summary, noted separately)",0.9984592199325562,802,finder_20261205_193024_multimodel_gemini_openrouter_finder.csv
+505,Ministral-3-14B-Instruct,openrouter_current_run,business-10723882,high (verbatim match confirmed against real generative_summary/premise),0.9990583062171936,1016,finder_20261205_193024_multimodel_gemini_openrouter_finder.csv
+506,Ministral-3-14B-Instruct,openrouter_current_run,culture-10115736,"high (initial evidence-string mismatch was markdown **bold** markers stripped by the judge, not fabrication; substantive text confirmed verbatim; surrounding ~18-section summary is well-formed, non-degenerate)",0.996991753578186,1298,finder_20261205_193024_multimodel_gemini_openrouter_finder.csv
+507,Claude Haiku 4.5,new_run_pool,business-10248463,high (verbatim match confirmed against real generative_summary/premise),0.998927891254425,548,current_model_summaries_us_anthropic_claude-haiku-4-5-20251001-v1_0_targeted.csv
+508,GPT-5.6-Luna,openrouter_current_run,animals-7318578,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.9963570237159729,1185,current_model_summaries_openai_gpt-5_6-luna_targeted.csv
+509,Qwen3.8-Flash,openrouter_current_run,animals-6829845,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.995698094367981,628,current_model_summaries_qwen_qwen3_8-flash_targeted.csv
+510,GPT-5.6-Luna,openrouter_current_run,animals-6829845,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.99642413854599,1356,current_model_summaries_openai_gpt-5_6-luna_targeted.csv
+511,Kimi K3,openrouter_current_run,animals-6829845,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.9942083358764648,883,finder_20261207_102512_batch2_multimodel_gemini_openrouter_finder.csv
+512,Qwen3-32B-v1.0,openrouter_current_run,business-13488077,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.002166994847357273,492,finder_20261207_102512_batch2_multimodel_gemini_openrouter_finder.csv
+513,Ministral-3-14B-Instruct,openrouter_current_run,business-13488077,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.9989500641822815,783,finder_20261207_102512_batch2_multimodel_gemini_openrouter_finder.csv
+514,Claude Haiku 4.5,openrouter_current_run,culture-5856607,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.9988766312599182,858,current_model_summaries_us_anthropic_claude-haiku-4-5-20251001-v1_0_targeted.csv
+515,GLM-4.7-Flash,openrouter_current_run,celebrities-1896448,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.9977697134017944,386,finder_20261207_102512_batch2_multimodel_gemini_openrouter_finder.csv
+516,Qwen3-32B-v1.0,openrouter_current_run,culture-5856607,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.9985308647155762,606,finder_20261207_102512_batch2_multimodel_gemini_openrouter_finder.csv
+517,GPT-5.6-Luna,openrouter_current_run,business-13488077,high (verbatim/substantive match confirmed against real generative_summary/premise; 0 CJK/Arabic contamination chars in the generation),0.9989270567893982,1031,current_model_summaries_openai_gpt-5_6-luna_targeted.csv
+518,Ministral-3-14B-Instruct,openrouter_current_run,culture-4533684,high (verbatim/substantive match confirmed against real generative_summary/premise once markdown formatting is accounted for),0.9988815188407898,760,finder_20261207_114327_batch3_multimodel_gemini_openrouter_finder.csv
+519,Ministral-3-14B-Instruct,openrouter_current_run,culture-4533684,high (verbatim/substantive match confirmed against real generative_summary/premise once markdown formatting is accounted for),0.9988815188407898,760,finder_20261207_114327_batch3_multimodel_gemini_openrouter_finder.csv
+520,Ministral-3-14B-Instruct,openrouter_current_run,culture-4533684,high (verbatim/substantive match confirmed against real generative_summary/premise once markdown formatting is accounted for),0.9988815188407898,760,finder_20261207_114327_batch3_multimodel_gemini_openrouter_finder.csv
+521,Ministral-3-14B-Instruct,openrouter_current_run,celebrities-1896448,high (verbatim/substantive match confirmed against real generative_summary/premise once markdown formatting is accounted for),0.9988675117492676,1047,finder_20261207_114327_batch3_multimodel_gemini_openrouter_finder.csv
+522,Ministral-3-14B-Instruct,openrouter_current_run,celebrities-1896448,high (verbatim/substantive match confirmed against real generative_summary/premise once markdown formatting is accounted for),0.9988675117492676,1047,finder_20261207_114327_batch3_multimodel_gemini_openrouter_finder.csv
+523,Claude Haiku 4.5,openrouter_current_run,celebrities-1896448,high (verbatim/substantive match confirmed against real generative_summary/premise once markdown formatting is accounted for),0.9987442493438721,1039,current_model_summaries_us_anthropic_claude-haiku-4-5-20251001-v1_0_targeted.csv
+524,GPT-5.6-Luna,openrouter_current_run,culture-4678045,high (verbatim/substantive match confirmed against real generative_summary/premise once markdown formatting is accounted for),0.9987267851829529,1064,current_model_summaries_openai_gpt-5_6-luna_targeted.csv
+525,Qwen3-32B-v1.0,openrouter_current_run,business-11034696,high (verbatim/substantive match confirmed against real generative_summary/premise once markdown formatting is accounted for),0.9874987006187439,687,finder_20261207_114327_batch3_multimodel_gemini_openrouter_finder.csv

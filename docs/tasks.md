@@ -120,7 +120,7 @@ Evidence for each is in `paper/research/claims_audit.md`.
 
 - [ ] **Setup 2 and Setup 3 training inputs:** original claim, article, or evidence? Docs and HF card say original claim. The released Setup 3 was trained on (original claim, corrupted claim) with no evidence; with evidence input it scores AUC 0.517 (chance). Determines §5, Figure 5 and §7.3.
 - [ ] **Which LLM versions generated the dataset:** gpt-4o + gemini-2.0-flash (committed until 2025-11-16) or gpt-4.1 + gemini-2.5-pro (after)?
-- [ ] **Is `combined.csv` disjoint from the binary verifier's 18,238 training pairs?** (Training file is on the server.)
+- [ ] **Is `combined.csv` disjoint from the binary verifier's 18,238 training pairs?** (Training file is on the server.) **Partial answer (2026-12-22):** 2,818 of the 4,024 pairs are in the verifier's own test split; 1,206 are not (221 Injected rewrites from 111 articles, 985 Natural), origin unknown without `train.csv` / `validation.csv`. On the 2,818 the AUC is 0.990. See `docs/reviewer_claims_audit.md` §3 and `paper/results/eval/check_benchmark_split.py`.
 - [ ] **Which script translated `test_mfact.csv`:** `mfact_translate.py` (gpt-4o-mini) or `azure_translate.py` (gpt-4o)?
 - [ ] **Introduction example:** which texts and settings gave ROUGE ≈ 0.94 / BERTScore ≈ 0.96? Repo code on the sentence pair gives 0.53 / 0.81.
 - [x] **Original ROUGE-1 τ = 0.1391 vs. re-run −0.093 — resolved, not a bug (2026-11-14).** Simpson's paradox from pooling the two benchmark parts: ROUGE-1 correlates *positively* with faithfulness within each part alone (MAFAT-Aug τ=+0.011, mFACT-He τ=+0.039), but MAFAT-Aug is both more extractive (mean ROUGE-1 0.153) and majority-unfaithful (33.8% faithful) while mFACT-He is less extractive (mean 0.046) and majority-faithful (50.4%); pooling the two flips the sign to −0.093 purely from this between-part confound, with no code bug in either run. Same exact mechanism confirmed for BERTScore (heBERT): within-part τ=+0.023/+0.138, pooled τ=−0.061. The original τ=0.1391 was very likely computed on an earlier, single-part (MAFAT-Aug-only, pre-mFACT-He-merge) version of the dataset, consistent in sign though not exact magnitude. See `docs/experiments.md` §14 for the full check.
@@ -164,3 +164,8 @@ Evidence for each is in `paper/research/claims_audit.md`.
 - [ ] Decide on the 3 taxonomy-figure cards that show unused families (impersonal→personal, double-verb dependency, verb-template agency reversal).
 - [ ] Responsible NLP checklist, AI-use disclosure (Acknowledgements), anonymized links, `aclpubcheck`.
 - [ ] Upload the changed files to Overleaf (`paper/overleaf/latex/acl_latex.tex`, figures).
+
+
+## Open gaps after the reviewer audit (2026-12-22)
+
+Full list with evidence and owners: `docs/paper_gaps.md` (9 research gaps, 3 server-blocked checks, 8 results missing from the paper, 14 wording fixes, 4 decisions, 5 housekeeping items). Claim-by-claim evidence: `docs/reviewer_claims_audit.md`.

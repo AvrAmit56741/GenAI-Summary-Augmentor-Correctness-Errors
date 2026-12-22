@@ -1,0 +1,22 @@
+benchmark 4024 | verifier test split 2918 | benchmark pairs found in the test split 2818
+test-split rows not in the benchmark: 100
+part      label          kind                  in_test
+Injected  contradiction  original or negative  True       1250
+          entailment     back_translation      False       111
+                                               True        104
+                         original or negative  True        209
+                         paraphrasing          False       110
+                                               True        105
+Natural   contradiction  original or negative  False       708
+                                               True        350
+          entailment     original or negative  False       277
+                                               True        800
+Injected: original references 209 from 192 articles | rewrites 430 from 215 articles | rewrite articles with no original in the benchmark 111
+negatives 1250 | median families 7.0 | single-family 45
+pooled AUC: 3,960,528 positive-negative comparisons, 51.1% across the two parts
+MorphEvalHeb | all 0.992 (n=4024) | in-test 0.990 (n=2818) | in-test Injected 0.995 (n=1668) | in-test Natural 0.994 (n=1150) | outside-test Natural 0.996 (n=985)
+Jev | all 0.963 (n=4024) | in-test 0.978 (n=2818) | in-test Injected 0.988 (n=1668) | in-test Natural 0.941 (n=1150) | outside-test Natural 0.948 (n=985)
+FineSurE | all 0.614 (n=4024) | in-test 0.556 (n=2818) | in-test Injected 0.973 (n=1668) | in-test Natural 0.536 (n=1150) | outside-test Natural 0.536 (n=985)
+FactCG | all 0.562 (n=4024) | in-test 0.388 (n=2818) | in-test Injected 0.538 (n=1668) | in-test Natural 0.883 (n=1150) | outside-test Natural 0.905 (n=985)
+ENFS | all 0.677 (n=4024) | in-test 0.648 (n=2818) | in-test Injected 0.660 (n=1668) | in-test Natural 0.754 (n=1150) | outside-test Natural 0.730 (n=985)
+SummaC-ZS | all 0.589 (n=4024) | in-test 0.489 (n=2818) | in-test Injected 0.643 (n=1668) | in-test Natural 0.705 (n=1150) | outside-test Natural 0.727 (n=985)

@@ -210,7 +210,7 @@ Key rules:
 | 2 | Subword fragmentation vs. classifier error | r = 0.02, null | rejected |
 | 3 | Binary + multi-label ensemble | 0.995 → 0.976, worse | one sentence recommended |
 | 6 | Error rate by family group | Single-group negatives err 10–14% vs. 3% for mixed; n too small | not added |
-| **10** | **Detection of real LLM errors** (265 Gemini-confirmed errors) | **Flags only 9.1%.** No metric tracks real errors either (11 metrics, Holm-corrected). | Limitation; not in the paper as a number |
+| **10 / 31** | **Detection of real LLM errors** (333 summaries with confirmed errors, 15 models, 525 findings) | **Flags only 7.5%** (older five models 24/265 = 9.1%; ten newer models 1/68 = 1.5%). No metric tracks real errors either (11 metrics, Holm-corrected). | Limitation; not in the paper as a number |
 | 11 | Contrastive-embedding probe | A frozen-embedding probe already gives AUC 0.983, so a contrastive retrain isn't needed | thesis (t-SNE figure) |
 | 14 | ROUGE-1 / BERTScore sign flip | Simpson's paradox between the two parts, not a bug | resolved |
 | 16 | Label-fidelity audit | An independent lexical check confirms 84.8% of injected labels (lower bound) | one sentence recommended |
@@ -306,7 +306,7 @@ out of the paper under the no-severity rule).
    read it as single-error detection.
    **Fix:** state the one-wrong-word result in Limitations. Every metric fails it (FactCG 6%, SummaC
    6%, Jev 15%), which makes it a finding about the whole field. `fig_single_error` is already made.
-2. **Real-error detection: 9%** (Exp. 10). Only 9.1% of 265 real, Gemini-confirmed LLM errors are
+2. **Real-error detection: 8%** (Exp. 10, 31). Only 7.5% of 333 real LLM summaries with confirmed errors, from all 15 models, are flagged (9.1% of 265 from the five older models; 1.5% of 68 from the ten newer models; errors flagged by frontier LLM judges and reviewed manually by the author). They are
    flagged. The paper says only that "injected errors need not match real ones". The number isn't
    given, and it is the strongest evidence for the synthetic-to-real gap.
 3. **No human labels.** The paper's "future work" and the thesis's "planned human-labeled test set of

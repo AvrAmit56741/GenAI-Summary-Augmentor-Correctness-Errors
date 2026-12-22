@@ -1,0 +1,78 @@
+benchmark 4024 {'Natural': 2135, 'Injected': 1889} | duplicate pairs inside the benchmark: 122
+
+===== 1a_binary_nli_011225_documented
+train: 8081 rows, 3918 articles, labels {'contradiction': 4973, 'entailment': 3108}, duplicate pairs 440
+validation: 2239 rows, 1224 articles, labels {'contradiction': 1313, 'entailment': 926}, duplicate pairs 83
+test: 2918 rows, 1352 articles, labels {'contradiction': 1700, 'entailment': 1218}, duplicate pairs 125
+split hygiene | pairs train&test 0 | pairs train&val 0 | pairs val&test 0
+             | articles train&test 1 of 1352 test articles | articles train&val 1 | articles val&test 1
+             | test rows whose article is in train: 8 | test rows whose summary text is in train: 2
+benchmark pairs by split (exact pair):
+col_0                                    none  test
+part     label         method                      
+Injected contradiction -                    0  1250
+         entailment    -                    0   209
+                       back_translation   111   104
+                       paraphrasing       110   105
+Natural  contradiction -                  708   350
+         entailment    -                  277   800
+benchmark rows whose ARTICLE is in train:
+a                       False  True 
+part     label                      
+Injected contradiction   1243      7
+         entailment       636      3
+Natural  contradiction   1058      0
+         entailment      1077      0
+benchmark rows whose SUMMARY text is in train:
+s                       False  True 
+part     label                      
+Injected contradiction   1250      0
+         entailment       639      0
+Natural  contradiction   1057      1
+         entailment      1076      1
+benchmark rows whose ARTICLE is in validation:
+a                       False  True 
+part     label                      
+Injected contradiction   1237     13
+         entailment       637      2
+Natural  contradiction   1058      0
+         entailment      1077      0
+released predictions.csv has 2918 rows; same pairs as this test.csv: True | columns ['index', 'premise', 'hypothesis', 'true_label', 'predicted_label', 'prob_contradiction', 'prob_entailment']
+
+===== 1b_binary_nli_171225
+train: 24168 rows, 15293 articles, labels {'contradiction': 12684, 'entailment': 11484}, duplicate pairs 1010
+validation: 3904 rows, 2464 articles, labels {'contradiction': 2124, 'entailment': 1780}, duplicate pairs 130
+test: 4836 rows, 2218 articles, labels {'contradiction': 2982, 'entailment': 1854}, duplicate pairs 277
+split hygiene | pairs train&test 0 | pairs train&val 0 | pairs val&test 433
+             | articles train&test 12 of 2218 test articles | articles train&val 11 | articles val&test 138
+             | test rows whose article is in train: 84 | test rows whose summary text is in train: 3
+benchmark pairs by split (exact pair):
+col_0                                    none  test
+part     label         method                      
+Injected contradiction -                 1011   239
+         entailment    -                    7   202
+                       back_translation     2   213
+                       paraphrasing         2   213
+Natural  contradiction -                  358   700
+         entailment    -                    0  1077
+benchmark rows whose ARTICLE is in train:
+a                       False  True 
+part     label                      
+Injected contradiction   1222     28
+         entailment       622     17
+Natural  contradiction   1058      0
+         entailment      1077      0
+benchmark rows whose SUMMARY text is in train:
+s                       False  True 
+part     label                      
+Injected contradiction   1250      0
+         entailment       639      0
+Natural  contradiction   1056      2
+         entailment      1076      1
+benchmark rows whose ARTICLE is in validation:
+a                       False  True 
+part     label                      
+Injected contradiction   1237     13
+         entailment       637      2
+Natural  contradiction   1058      0
+         entailment      1077      0

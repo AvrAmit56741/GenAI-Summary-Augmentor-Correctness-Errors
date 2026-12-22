@@ -216,7 +216,7 @@ real-error gap, interpretability and error origin, generalization and applicatio
 
 **Main finding.** No 2025–2026 work found that scoops the paper. The defensible claim is "to our knowledge, the first
 automatic, trained, morphology-typed summary-factuality verifier for a Semitic language". The remaining novelty is to
-measure the two admitted weaknesses (12% recall on one wrong word; 9.1% on 265 real errors) **per error family**, then fix
+measure the two admitted weaknesses (12% recall on one wrong word; 7.5% on 333 real erroneous summaries from 15 models; 9.1% on the older 265) **per error family**, then fix
 them, judged on real errors only.
 
 | Rank | Lead | Effort | Status |
@@ -243,6 +243,50 @@ judges" in general, "errors are context-induced" before the fair-control run, an
 **Related work to add:** AraHalluEval (2509.04656), Halluscoring 2026 (2609.38355), ParaWeave (2611.35264),
 FaithBench (2410.13210), SummEdits (2305.14540), SummExecEdit (2412.13378), Ramprasad & Wallace (2411.16638),
 BUMP (2212.09955). Several 2026 numbers come from abstracts only; verify against the PDFs before citing.
+
+### Part 0b — Triage of seven external leads (round 4, 2026-12-20)
+
+Full report: [`reports/Novel research leads for MorphEvalHeb 4.md`](../../reports/Novel%20research%20leads%20for%20MorphEvalHeb%204.md).
+Input: an external review proposing seven directions and a reframing of the paper around "morphological blind
+spots". Round 3's order stands; this round inserts two new experiments and two arms.
+
+| # | Proposed direction | Verdict | Where it lands |
+|---|---|---|---|
+| 1 | Morphological information density (same wrong fact as entity / free pronoun / suffix / suffix + entity) | **New, run now** | "MorphDense" factorial, with #4 |
+| 2 | Generator × judge blind-spot matrix | **New, blocked**: all 525 catalog findings were found by an LLM judge, so errors judges cannot see are missing | Pilot now: forced choice on the 84 verified audit pairs; full matrix after the human set |
+| 3 | Counterfactual contrastive training (4-term loss) | Same as round-3 lead 7 | Adds one arm: **document-side counterfactuals** (edit the article so the same summary flips label) |
+| 4 | Grammatical vs factual 2×2 with human judgments | **New, run now** | MorphDense factorial; run the summary-only shortcut audit first |
+| 5 | Translation information loss | Mostly done (`docs/experiments.md` §15, §17, paper appendix) | One addition: morphology-preserving translation recovery test. Collisions (9.4%) cap paired accuracy at ~95%, so they do not explain the 0.80 AUC |
+| 6 | Mechanistic study across training regimes | Same as round-3 leads 7 + 9 | Adds regime arms: single-error only / multi-error only / mixed, then re-run erasure and patching |
+| 7 | Hebrew → Arabic transfer | Follow-up paper (MorphEvalAr), unchanged | — |
+
+**Updated order.** (1) Native human set, now also labeling grammaticality separately and reading some summaries in
+full; (2) summary-only shortcut audit of the verifier (hours; proposed in the post-training report, never run);
+(3) MorphDense factorial on short sources, scored by paired accuracy, about 300 item sets, native-validated, with
+KibutzR's subword coreference chains (ACL 2026, 2026.acl-long.488) as a source of natural items; (4) judge
+forced-choice pilot on the 84 pairs; (5) round-3 lead 7 with the two new arms; (6) translation recovery test.
+
+**Design constraint from our own results.** One-word edits inside full summaries are at the floor for every metric
+(`docs/experiments.md` §26), and sentence-level scoring makes it worse (§27: 6% vs 13%). MorphDense must use short
+sources and one-sentence claims, or all encodings will tie at the floor.
+
+**Reframing.** The "blind spot shared by every evaluator" half is supported today (§25–§27). "Shared by summarizers
+and judges" and "mitigated by counterfactual learning" are not shown yet; keep the current title until the human set
+and the training study report.
+
+**Results of the first three experiments (2026-12-20, `docs/experiments.md` §28–§30).**
+
+| Experiment | Result |
+|---|---|
+| Summary-only audit (§28) | On the Injected part the verifier does not use the article: with a wrong article AUC is 0.96 and 99% of faithful summaries are accepted; unrelated article sentences are accepted 94%. On the Natural part it is source-grounded (AUC 0.69 without the right article). |
+| MorphDense pilot (§29) | Scorers that are perfect on a wrong name lose 9–34 points when the same fact is in a pronoun or suffix. LLM judges reject 36–97% of faithful claims with broken agreement. MorphEvalHeb rejects nearly all short-source items, so it cannot be scored here. |
+| Judge pilot (§30) | Five LLM judges jointly miss 22 of 79 verified real errors (5.5 expected if independent). Self-judging effect only for gpt-oss-20B (11/12 vs 39/67, p = 0.047). |
+
+Consequence for the order of work: the source-grounding retrain arm (mismatched-article negatives, document-side
+counterfactuals) moves up next to round-3 lead 7, with §28 as its acceptance test.
+
+**Status change in the round-3 table:** sentence-level (worst-sentence) scoring as a single-error fix was tested and
+is negative (§27); the fix has to be learned (lead 7).
 
 ---
 
@@ -1324,4 +1368,5 @@ conditions (e.g. repair method A vs. B across seeds), not about Hebrew or causal
 | Current-model check | `current_model_check/` | §Part 3 — confirms the error pattern still holds on newer models |
 | Parsed papers | `../parsed_papers/{pdf,docling}/` | §Part 4 — 68 full papers read and summarized |
 | Novelty round 3 | `../../reports/Novel research leads for MorphEvalHeb 3.md`, `../../research_notes/Novel research leads for MorphEvalHeb 3/` | Part 0 — ranked leads and run plan for the paper (2026-12-18) |
+| Novelty round 4 (triage of external leads) | `../../reports/Novel research leads for MorphEvalHeb 4.md` | Part 0b — verdict per proposed direction, MorphDense design, updated order |
 | Root-cause battery | `causal_tracing_pilot/battery/` | Pre-registered cause battery on 34 DictaLM 2.0 errors vs 62 controls (`RESULTS_v2_dictalm2.md`) |

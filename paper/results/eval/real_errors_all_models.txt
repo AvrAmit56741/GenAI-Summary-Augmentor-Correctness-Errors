@@ -1,0 +1,15 @@
+findings 75 | located 63 | distinct summaries 58 | not located 12
+flagged as unfaithful (P(faithful)<0.5): 1/58 = 1.7% | median P(faithful) 0.999
+  Claude Haiku 4.5             0/4  median 0.999  median words 750
+  DeepSeek V4 Pro 0813         0/3  median 0.998  median words 735
+  DictaLM 3.0 1.7B-Instruct    0/1  median 0.999  median words 200
+  GLM-4.7-Flash                0/12  median 0.999  median words 424
+  GPT-5.6-Luna                 0/6  median 0.999  median words 1059
+  Kimi K2.6                    0/4  median 0.999  median words 782
+  Kimi K3                      0/1  median 0.994  median words 883
+  Ministral-3-14B-Instruct     0/13  median 0.999  median words 783
+  Qwen3-32B-v1.0               1/7  median 0.998  median words 606
+  Qwen3.8-Flash                0/7  median 0.998  median words 637
+not located: 476(GLM-4.7-Flash), 477(Ministral-3-14B-Instruct), 478(Ministral-3-14B-Instruct), 479(GPT-5.6-Luna), 480(GLM-4.7-Flash), 481(GLM-4.7-Flash), 482(Qwen3-32B-v1.0), 483(Qwen3-32B-v1.0), 484(Qwen3-32B-v1.0), 485(Qwen3-32B-v1.0), 486(GLM-4.7-Flash), 487(Ministral-3-14B-Instruct)
+
+[2026-12-22 update] 12 previously unmatched findings (476-487) scored from the targeted-pool summaries (exp_real_errors_unmatched12.py): newer models 75 findings, 68 summaries, 1 flagged; all 15 models 333 summaries, 25 flagged.

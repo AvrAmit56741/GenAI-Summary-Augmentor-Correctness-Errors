@@ -905,9 +905,14 @@ def main():
     if filter_by_label:
         print(f"   Filter: label == '{filter_by_label}'")
     print(f"\n🔧 MODEL CONFIGURATION:")
-    print(f"   Choose Claims:  {workflow_config.choose_suitable_claim_model}")
-    print(f"   Hebrew Errors:  {workflow_config.apply_factuality_transformation_model_hebrew} (default)")
-    print(f"   General Errors: {workflow_config.apply_factuality_transformation_model_general}")
+    from summary_augmentation.correctness_errors_llm_helper_functions import describe_model
+    print(f"   Choose Claims:  {describe_model(workflow_config.choose_suitable_claim_model)}")
+    print(f"   Hebrew Errors:  {describe_model(workflow_config.apply_factuality_transformation_model_hebrew)} (default)")
+    for _et in hebrew_llm_transformations:
+        _m = get_model_for_hebrew_error_type(_et)
+        if _m != workflow_config.apply_factuality_transformation_model_hebrew:
+            print(f"      - {_et.value}: {describe_model(_m)}")
+    print(f"   General Errors: {describe_model(workflow_config.apply_factuality_transformation_model_general)}")
     print(f"\n🎯 ERROR TYPES ({len(transform_types)}):")
     for et in transform_types:
         print(f"   • {et.value}")

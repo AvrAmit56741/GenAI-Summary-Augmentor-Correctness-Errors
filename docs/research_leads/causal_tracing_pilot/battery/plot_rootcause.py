@@ -92,13 +92,13 @@ byid = {r["finding_id"]: r for r in R}
 ex = [
     ("95", "A · the article causes it", "specificity shift", heb('גברים "רגילים"'), heb("גברים"),
      '"“regular” men"  →  "men"', "Without the article the model is right (+7.3).\nThe sentence 'a group of \"regular\" men,\n"
-     "not selected by fertility' pulls it\nto the wrong phrase (weight −11.6).", "copied from another sentence"),
-    ("137", "B · prior wrong, article makes it worse", "noun gender", heb("כלבה יפהפייה"), heb("כלב יפהפה"),
-     '"beautiful (female) dog"  →  "(male) dog"', "The model already prefers the feminine form (−1.3);\n"
-     "the article pushes further (−1.8).\nRepeats in 20/20 resamples.", "stable preference"),
+     "not selected by fertility' pulls it\nto the wrong phrase (weight −11.7).\nRepeats in 5/20 resamples.", "copied from another sentence"),
+    ("125", "B · prior wrong, article makes it worse", "construct state", heb("המסעדה של השף יותם שילה"), heb("מפעל הקוקטיילים של יותם שילה"),
+     '"chef Y. Shilo’s restaurant"  →  "Y. Shilo’s cocktail factory"', "The model already prefers the wrong phrase (−2.7);\n"
+     "the article pushes further (−3.9).\nRepeats in 11/20 resamples.", "stable preference"),
     ("164", "D · article helps, not enough", "construct state", heb("פסטיבל כרמיאל"), heb("פסטיבל בכרמיאל"),
-     '"Karmiel Festival"  →  "festival in Karmiel"', "A frequent name pulls hard without the article (−5.0).\n"
-     "The article moves it almost all the way back\n(+5.0) — to a tie (−0.01). Repeats 20/20.", "frequent-phrase prior"),
+     '"Karmiel Festival"  →  "festival in Karmiel"', "A frequent name pulls hard without the article (−5.4).\n"
+     "The article moves it most of the way back\n(+4.9), but not enough (−0.54). Repeats 20/20.", "frequent-phrase prior"),
 ]
 fig, axs = plt.subplots(1, 3, figsize=(13.5, 4.9), sharey=True)
 for ax, (fid, title, fam, wrong, right, gloss, note, tag) in zip(axs, ex):

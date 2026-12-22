@@ -1,0 +1,439 @@
+# Reviewer claims audit (2026-12-22)
+
+Every claim in the two mock ACL 2027 reviews and the advisor's follow-up discussion, checked against the current
+paper source (`paper/overleaf/latex/acl_latex.tex`, uncommitted working copy) and the repo's data and experiment
+records. Three passes; **§7 is the current status of every claim** and overrides earlier rows where they differ.
+The only paper change made during the audit is the real-error sentence in Limitations (now 7.7% of 323, 15 models).
+
+**Sources of the claims**
+- **R1**: review of an older draft (conclusion on page 12), plus the follow-up discussion with the advisor.
+- **R2**: review of the v2 PDF.
+
+**The consolidated list of everything still open is `docs/paper_gaps.md`.**
+
+**How to read the verdicts**
+- **Research gap**: the claim is correct and closing it needs a new experiment, new data, or retraining.
+- **Missing result**: the claim is correct and the result exists in the repo but is not in the paper, or needs a
+  file that is only on the GPU server.
+- **Wording**: the claim is correct and a text edit fixes it.
+- **Outdated**: correct for the draft the reviewer read, already fixed in the current source.
+- **Not verified**: an external fact this audit did not check.
+
+New evidence produced by this audit: `paper/results/eval/check_benchmark_split.py`, output in
+`paper/results/eval/check_benchmark_split.txt`. All other evidence is cited by file and section.
+
+---
+
+## 1. The findings that matter most
+
+1. **The verifier largely ignores the article on the Injected part.** With a *wrong* article it still reaches AUC
+   0.960 and accepts 99% of faithful summaries; with no article, AUC 0.950 (`docs/experiments.md` §28). This is the
+   "summary-only" ablation both reviewers ask for. It is already run, it confirms their suspicion, and it is **not in
+   the paper**. On the Natural part the verifier does use the article (AUC falls 0.995 → 0.69).
+2. **Real errors are missed.** 7.5% flagged on 333 real erroneous summaries from all 15 models (§6f, §7f; 9.1% of 265 for the five older models, 1.5% of 68 for the ten newer); 12–13% on one-wrong-word
+   summaries (§21, §26); on 88 verified real errors the verifier gives the same score with and without the error
+   (6.8% flagged in both versions, §6c). The paper states the first two in Limitations only; the abstract and
+   conclusion do not.
+3. **30% of the benchmark is not in the verifier's test split, and its origin cannot be checked locally.** 2,818 of
+   the 4,024 pairs are in the 2,918-pair test split; 1,206 are not (new, §3 below). The headline does not depend on
+   them: on the 2,818 known-held-out pairs MorphEvalHeb scores AUC 0.990 (0.995 Injected, 0.994 Natural).
+4. **No human judgments on real LLM-generated summaries** (the 209 MAFAT references are human-written or
+   human-reviewed, §6e), no training ablation (morphological vs. generic corruptions), mFACT-He and
+   G-EVAL rows still empty. These need annotators or the GPU server.
+
+---
+
+## 2. Claim-by-claim table
+
+### 2a. Evaluation validity
+
+| # | Claim (source) | Verdict | Evidence | Action |
+|---|---|---|---|---|
+| 1 | Neither benchmark part has human faithfulness labels (R1 W1, R2) | **Research gap, but overstated** | True for the 430 rewrites, 1,250 negatives, 2,135 Natural pairs and all real LLM summaries. Not true for the 209 references: 77 written and 132 reviewed by a named MAFAT annotator (§6e). `docs/tasks.md` §5: human judgments unchecked. | Annotate 150–300 native LLM summaries, two annotators. Reword the Limitations sentence. |
+| 2 | 132 of 209 references are LLM drafts, 43 unedited, treated as faithful (R2) | Numbers correct; "never edited by humans" is not "never seen by humans" | Paper §6.1 and Limitations; MAFAT metadata: all 132 silver records name an annotator, 89 edited and 43 accepted unchanged (§6e). | Decide: keep, or restrict to the 77 gold (open in `docs/tasks.md` §3). |
+| 3 | Natural is 53% of the benchmark, machine-translated XSum, labels from four English metrics (R2) | Correct, disclosed | 2,135 / 4,024 = 53.1%. Paper §6.1, Limitations "Data and scope". | Wording only: state it next to the headline number. |
+| 4 | MorphEvalHeb was never scored against the manually verified real errors of the current-model appendix (R1 W1) | **Missing result** | **Now scored (§6f, §7):** all 11 catalog findings of Qwen3.8 Flash and DeepSeek V4 Pro (10 summaries) score P(faithful) ≥ 0.993; 0 flagged. All 15 models: 25 / 323 = 7.7%. | Add one sentence to the current-model appendix. |
+| 5 | Headline 0.992 overstates utility: 9.1% on real errors, 12% on single-word edits (R2 W1) | **Research gap** + wording | Paper Limitations (9.1%, 12% [8, 19], n=140). §27: 13.3% on all 203. §25: gap is uniform across families and tracks error count (5% → 12% → 19% for 1 / 2 / 3+ errors). | Abstract and conclusion must carry the limitation; fix needs retraining. Canonical number is now 7.7% of 323 summaries, 15 models (§6f). |
+| 6 | The paper says "265 real errors" (R2 quotes it) | **Wording** (paper error) | §10 and §25: 265 real **summaries** containing 422 error rows. Line 382 is fixed (now 323 summaries, 15 models); line 648 still says "265 real errors". | Fix line 648: "265 real erroneous summaries from the five older models". |
+| 7 | Median negative has seven error families; only 45 of 1,250 are single-family (R1 W2, R2) | Correct, disclosed | Recomputed from `scores.csv`: median 7.0, single-family 45. | None for the number. |
+| 8 | The 93% on single-family negatives is not single-error sensitivity, and has no per-family breakdown (R1, R2) | Correct, disclosed; breakdown **missing** | Paper Limitations says the same. Per-kind breakdown exists: `morphbump_by_kind.csv` (§26), `sentence_level_by_kind.csv` (§27): highest on root-pattern, entity and letter-swap edits (22–25%); gender, tense, definiteness and prefix clitics 0–8% (recomputed from `morphbump_by_kind.csv`; an earlier version of this row said "only numbers and entities", which was wrong for MorphEvalHeb). | Add the per-kind table to the appendix. |
+| 9 | ρ = 0.9 makes the verifier rely on accumulated multi-error signal (R2) | Correct | Paper §4 (ρ = 0.9). §26: recall 13% → 16% → 47% → 95% for 1 / 2 / 4 / all edits. §20–21: one shared direction. | Research gap: retrain with single-error or low-ρ negatives (`docs/experiments.md` "Proposed" items 4, 6). |
+| 10 | K = 1…9 sensitivity analysis is needed (advisor, R1) | **Partly done** | §26 has K = 1, 2, 4, all on 64 documents (K = 2 and 4 on only 45 and 15). | Extend to more documents and K = 3, 5, 7, 9. No GPU training needed. |
+| 11 | A summary-only (hypothesis-only) ablation is missing (R1 W2, R2) | **Missing result**, confirms the concern | §28, `summary_only.csv`: Injected AUC 0.960 with a wrong article, 0.950 with none; 94% of unrelated three-sentence "summaries" accepted. | Must go in the paper. Changes what the Injected AUC means. |
+| 12 | Rules leave artifacts, e.g. 2010 → 4020 (R2) | Plausible, consistent with #11 | The string is in a figure, not in the source text. §16 label-fidelity audit: 84.8% of lexically checkable edits match their family. §17b covers the "impossible year" case. | Covered by #11. |
+| 13 | Figure 8 localization could be a negation shortcut (R1 follow-up) | Correct | §12c: `sentence_negation` systematically masks co-injected families. Paper §7.4: top word is the family's own edit for 4 of 19 families, negation masks it for 7. | Already stated; keep. |
+| 14 | Figure 8 uses gradient × input, not SHAP (R1 follow-up) | Correct | Paper appendix "Error Localization by Attribution": 73.1% top-1, 11.5% chance, AUC 0.724 — all three numbers match. | None. |
+| 15 | Same summary, two different sources would rule out summary artifacts (R1 follow-up) | **Research gap**, outcome predictable | Not run in that form. §28 (wrong article accepted 99%) and §21 (patching: article tokens never carry the decision) predict failure on long sources. §29: on short sources the verifier rejects almost everything. | Run as the acceptance test after retraining (`docs/experiments.md` "Proposed" item 6). |
+| 16 | Localization does not transfer to real errors | Correct, disclosed | Paper line 648: top-5 hit 12% on real errors vs. 73.1% injected. §12d, §12k. | None. |
+
+### 2b. Data integrity and splits
+
+| # | Claim (source) | Verdict | Evidence | Action |
+|---|---|---|---|---|
+| 17 | 2,918 test pairs vs. 4,024 benchmark pairs is unexplained (R1 W4, R2) | **Wording + missing check** | `check_benchmark_split.txt`: 2,818 benchmark pairs are in the test split; the test split has 100 further negatives not in the benchmark; 1,206 benchmark pairs are outside the test split. | State the mapping in §6.1. See §3 below. |
+| 18 | Need a guarantee that no training or validation pair is in the benchmark (R2) | **Missing result** | `train.csv` and `validation.csv` are on the server only (`training_info.txt`). Open in `docs/tasks.md` §3. Paper has `% CHECK` comments at lines 270 and 344. | Copy both files and run an exact-match check. Until then report the 2,818-pair numbers as the safe ones. |
+| 19 | The source comment says the benchmark and the test split "share only 8 pairs" | **Wrong** (our own comment) | Matching on the first 150 article characters plus the full summary gives 2,818. The released `predictions.csv` truncates the article to 200 characters, which breaks full-text matching. | Delete the comment at line 344. |
+| 20 | 209 references but 430 rewrites, despite two rewrites each (R1 follow-up) | **Wording** (paper is inaccurate) | 430 rewrites come from 215 articles (2 each). 209 originals come from 192 articles. 111 rewrite articles have **no** original in the benchmark; their 221 rewrites are the Injected pairs outside the test split. | Rewrite "430 back-translations or paraphrases of them". |
+| 21 | The current-model appendix calls a pool with Weizmann / Wikipedia / Knesset articles "mFACT-He" (R1 follow-up) | **Wording** (naming leftover) | Paper line 774: "the mFACT-He portion … (293 articles…)". The pool file `current_model_summaries_qwen_qwen3_8-flash_targeted_newpool.csv` has `source = Weizmann` etc. mFACT-He / Natural has no article ids. It is the MAFAT (Injected) article pool. | Fix the name. |
+| 22 | Pooled AUC mixes two very different datasets; 51.1% of 3,960,528 comparisons are cross-dataset (R1 follow-up) | **Correct** | Recomputed: 3,960,528 comparisons, 51.1% across parts. Pooled AUC is unstable: FactCG is 0.562 pooled over 4,024 but 0.388 over the 2,818 in-test pairs, while its per-part AUCs barely move. §14 (Simpson's paradox for ROUGE-1). | Make per-part results primary, pooled secondary. |
+| 23 | Split is by article before augmentation | Stated, not verifiable locally | Paper §6.1; `docs/augmentation_project_structure_docs.md` line 558. Needs `train.csv`. | Same check as #18, at article level. |
+| 24 | 86% of the 525 catalog findings predate the strict protocol (R2) | Correct, disclosed | `all_models_all_findings_master.json`: 450 of 525 are `historical_pool`. Paper Limitations. | None. |
+| 25 | Table of benchmark statistics has blank cells and "1.058" (R2) | Blank cells **correct**; "1.058" **outdated** | Current source: "1,058". Natural "Articles" and "Median article" are "--". | Fill the two Natural cells. |
+| 26 | Naming switches between Injected and MAFAT-Aug (R2) | **Wording** | Still at lines 353 and 495, and inside figure images. | Replace. |
+
+### 2c. Baselines and missing results
+
+| # | Claim (source) | Verdict | Evidence | Action |
+|---|---|---|---|---|
+| 27 | mFACT-He row is empty; it is the key same-encoder comparison (R1 W3, R2) | **Research gap** | Paper table line 482: only τ = 0.529 from an earlier run. | Train or re-score on the server. |
+| 28 | G-EVAL row is empty (R1, R2) | **Missing result** | Line 490: only τ = 0.242. QAFactEval also unscored (TODO at line 693). | Run (API cost only). |
+| 29 | Zero-shot judge is pending (R1) | **Outdated** | Now 0.895 / 0.943 / 0.845 (§24, paper Table 1). | None. |
+| 30 | Abstract omits the 0.895 zero-shot judge and FineSurE's 0.970 on Injected (R2) | **Wording** | Abstract line 122: "peer-reviewed baselines stay at or below 0.68". True for pooled AUC only; ENFS 0.677 is the top. | Report per-part numbers and the judge in the abstract. |
+| 31 | FineSurE uses GPT-4o-mini, the judge GPT-5.4-mini with a prompt tuned on 66 pairs and a taxonomy checklist (R2) | Correct, disclosed | Paper appendix: tuned on 66 pairs (AUC 0.890 → 0.911), scored on the other 3,958; prompt lists names, numbers, negation, gender, number. | Optional: run FineSurE on GPT-5.4-mini. |
+| 32 | Improvement over Jev is small on native Hebrew: 0.995 vs. 0.988 (R1) | Correct | Table 1; p = 0.017 on Injected. | None. |
+| 33 | FineSurE is 2.5 points behind on Injected; FactCG 10.2 behind on Natural (R1 follow-up) | Correct | 0.970 vs. 0.995; 0.893 vs. 0.995. | Supports #22. |
+| 34 | Summary-level error-type detector (Setup 2) has no results (R2) | **Missing result** | TODO at line 354. As served on Injected: AUC 0.844 for max family probability, family recall 0.850 recomputed (7,554 / 8,888; an older note says 0.860), but it predicts at least one family for 100% of the 639 faithful summaries (mean max probability 0.986) (`claims_audit.md` §F, §3). | Report it, including the false-alarm problem. |
+| 35 | Claim-to-claim detector (F1 0.787) is not reference-free; figure shows retrieved evidence (R1 W5, R2) | First half correct and stated; figure mismatch **outdated** (current caption says "claim-to-claim error typing") | Paper §7.3: "measures error typing rather than reference-free detection". With evidence input the released model is at chance, AUC 0.517 (`claims_audit.md` §F). Per-family F1 still TODO (needs the server's `test.csv`; script `paper/results/setup3_per_family.py` is ready). | Confirm the figure image itself no longer shows retrieved evidence. |
+| 36 | No training ablation: morphological vs. generic corruptions, equal budgets (R1 W2, advisor) | **Research gap** | Not run. | Server: about 3 h per run; priority pair is mFACT-He + generic vs. mFACT-He + all. |
+| 37 | No leave-one-domain-out or leave-one-family-out (advisor) | **Research gap** | Not run. | Server. Lower priority. |
+
+### 2d. Taxonomy, scope and presentation
+
+| # | Claim (source) | Verdict | Evidence | Action |
+|---|---|---|---|---|
+| 38 | The 26 families are never all listed with definitions (R2) | **Wording / missing table** | Paper shows 8 in the taxonomy figure; no full table. | Add an appendix table. |
+| 39 | The flagship binyan agency-reversal family is not among the 20 used for generation (R2) | Correct; also a **research gap** | Paper line 217. §25: it is the second-largest family among real errors (74 of 422 rows) and is never injected. | Say it in the text; add the family to the pipeline. |
+| 40 | Appendices on representation geometry (n = 27), the post-training audit (Holm p = 0.13) and Jev are tangential (R2, advisor) | Judgment call; numbers correct | n = 27; p = 0.021, Holm 0.13. | Shorten or cut. |
+| 41 | Main text exceeds 8 pages; conclusion on page 12 (R1) | **Outdated**, but currently over again | 20 Dec build: 8 pages. After adding the short example table to the intro, the main text ends about 17 lines into page 9. | Move two paragraphs to the appendix. |
+| 42 | "293 summaries, 408 errors, 86%" gives 1.39 errors per summary (R1 follow-up) | **Outdated** | Not in the current source. Repo figure: 265 real erroneous summaries, 422 error rows, median 2 errors per summary, against 7 families in an injected negative (§25). | Use the §25 numbers. |
+| 43 | A classifier alone is limited novelty; reframe around research questions (advisor, R1) | Judgment call | `reports/Novel research leads for MorphEvalHeb 3.md` reaches the same framing. | Authors' decision. |
+
+### 2e. External facts
+
+| # | Claim | Status |
+|---|---|---|
+| 44 | mFACT keeps only top- and bottom-ranked examples; XNLI 52.9% / mFACT 95.3% accuracy; 13 of 100 "faithful" Chinese examples contain hallucinations | **Verified in pass 2** against the locally parsed paper (`docs/parsed_papers/docling/Detecting and Mitigating Hallucinations… 2305.13632v2.md`): "k top-ranked and k bottom-ranked" pairs (line 64); Table 1 rows XNLI 52.9 / 15.0, mF-T 64.2 / 42.5, X.-mF 95.0 / 94.9, mF 95.3 / 95.2 (lines 115–118); 13 hallucinated of 100, 4 from translation and 9 from the English-metric ranking (line 428). |
+| 45 | HeSum has 10,000 article–summary pairs | Consistent: the local `cache/hesum_test.csv` test split has 1,000 rows. The paper itself was not re-read. |
+| 46 | ACL 2027 deadline is 4 January 2027; 8-page limit | Not verified. Check the call for papers. |
+| 47 | The illustrative detection table, 1 − 0.5^K | Arithmetic is correct. |
+
+---
+
+## 3. New in this audit: how the 4,024 benchmark pairs relate to the 2,918 test pairs
+
+Script: `paper/results/eval/check_benchmark_split.py`.
+
+| Benchmark pairs | In the verifier's test split | Outside it |
+|---|---|---|
+| Injected negatives (1,250) | 1,250 | 0 |
+| Injected original references (209) | 209 | 0 |
+| Injected rewrites (430) | 209 | **221** (from 111 articles with no original in the benchmark) |
+| Natural (2,135) | 1,150 | **985** (277 faithful, 708 unfaithful) |
+| **Total (4,024)** | **2,818** | **1,206** |
+
+The test split also holds 100 negatives that are not in the benchmark (2,818 + 100 = 2,918).
+
+**What this means**
+- The benchmark is not the test split, and not a subset of it. The paper should say so.
+- Where the 1,206 outside pairs came from (training, validation, or unused data) cannot be determined without the
+  server files. Validation was used for checkpoint selection, so either origin weakens those pairs.
+- The headline does not rest on them:
+
+| Metric | All 4,024 | 2,818 in-test | In-test Injected (1,668) | In-test Natural (1,150) | Outside-test Natural (985) |
+|---|---|---|---|---|---|
+| MorphEvalHeb | 0.992 | 0.990 | 0.995 | 0.994 | 0.996 |
+| Jev | 0.963 | 0.978 | 0.988 | 0.941 | 0.948 |
+| FineSurE | 0.614 | 0.556 | 0.973 | 0.536 | 0.536 |
+| FactCG | 0.562 | 0.388 | 0.538 | 0.883 | 0.905 |
+| ENFS | 0.677 | 0.648 | 0.660 | 0.754 | 0.730 |
+| SummaC-ZS | 0.589 | 0.489 | 0.643 | 0.705 | 0.727 |
+
+- MorphEvalHeb is not better on the outside pairs than every baseline is: its 0.996 vs. 0.994 is the same size of
+  shift FactCG and SummaC-ZS show (they were never trained on this data). That is weak evidence against leakage,
+  not proof.
+- All 221 outside Injected pairs are faithful rewrites; the verifier accepts 100% of them, against 99.3% of the 418
+  in-test faithful summaries.
+- The pooled column moves a lot for baselines when the part mix changes (FactCG 0.562 → 0.388), which is the
+  reviewer's point #22.
+
+---
+
+## 4. Summary by kind
+
+**Real research gaps (new experiments, data, or training)**
+1. Human faithfulness judgments on real LLM-generated summaries (#1). The MAFAT references already passed a human.
+2. Source grounding and single-error sensitivity of the verifier (#5, #9, #11, #15) — needs retraining.
+3. Training ablation and mFACT-He baseline (#27, #36); generalization protocols (#37).
+4. Agency-reversal family not injected (#39).
+
+**Results that exist but are not in the paper, or need a server file**
+- Summary-only audit §28 (#11); real-error judge matrix §30 (#4); per-kind single-edit table (#8); Setup 2 numbers
+  (#34); K-sensitivity so far (#10); split mapping (#17); leakage check (#18, #23); G-EVAL, QAFactEval (#28);
+  per-family F1 (#35).
+
+**Wording and presentation**
+- "265 real errors" → summaries (#6); "430 … of them" (#20); "mFACT-He portion" (#21); "share only 8 pairs" comment
+  (#19); abstract framing (#30); MAFAT-Aug leftovers (#26); empty table cells (#25); full 26-family table (#38);
+  per-part results primary (#22); page limit (#41).
+
+**Reviewer statements that no longer apply**
+- Zero-shot judge pending (#29); "1.058" (#25); page 12 (#41); 293 / 408 / 86% (#42).
+
+---
+
+## 5. Second validation pass (2026-12-22)
+
+Pass 1 took several numbers from the experiment notes. Pass 2 recomputed them from the raw files, checked the claims
+pass 1 skipped, and verified the external facts that are available locally.
+
+### 5a. Numbers recomputed from raw files (all match the paper or the notes)
+
+| Number | Recomputed from | Result |
+|---|---|---|
+| 9.1% of real erroneous summaries flagged | `severity.csv` | 24 / 265 = 9.1%. 265 summaries from 198 articles, 422 errors. |
+| Real errors per erroneous summary | `severity.csv` | Median 2, mean 1.59; 125 summaries have exactly one error. Flagged: 4.8% (1 error), 12.1% (2), 18.8% (3+). |
+| Summary-only audit | `summary_only.csv` | Injected: true article 0.995, wrong article 0.960 [0.937, 0.979], no article 0.950. Faithful accepted with a wrong article: 99.0%. Natural: 0.995 / 0.688 / 0.653. |
+| One-wrong-word recall at 5% false alarms | `morphbump_summary.csv` | 13.3% (203), 15.6% (K=2, n=45), 46.7% (K=4, n=15), 95.3% (all edits). Faithful rewrites flagged: 0.5%. |
+| 12% [8, 19] on 140 | `docs/experiments.md` §21; cache has 140 units | 12.1%; FactCG 6.4%, SummaC-ZS 5.7%, Jev 15.0%. |
+| Localization | `attribution.csv` | Top-1 73.1%, chance 11.5%, AUC 0.724, n = 171. Signed gradient × input: 55.0%, AUC 0.523. |
+| AttCAT collapses | `attribution_attcat.csv` | AUC 0.500, top-1 0%. |
+| Calibration | `scores.csv` | Brier 0.028, ECE 0.026, 10 pairs (0.25%) within ±0.1 of the threshold. |
+| Reference provenance | MAFAT `summarization-7-heb.jsonl` joined to the benchmark | 209 references: 77 gold, 89 edited LLM drafts, 43 unedited LLM drafts. |
+| Catalog | `all_models_all_findings_master.json` | 525 findings, 15 models, 450 from the historical pool (86%). |
+| Injected families | `scores.csv` | 20 distinct families. |
+| Real errors in never-injected families | `family_gap.json` | 131 / 422 = 31%; agency reversal 74, second after root-pattern confusion (77). |
+| Multi-label detectors as served | `scores.csv` setup columns | Setup 2 AUC 0.844; Setup 3 with evidence input 0.517. |
+| Year doubling 2010 → 4020 | `paper/figures_src/fig6_attribution_more_families.tex` lines 35–44 | Present in the per-family examples figure, with 13.7 → 27.4 and 46.5 → 93.0. |
+| Current-model check | paper line 778 | 6 / 149 and 4 / 248 = 397 summaries, as R1 says. |
+| Multi-source claims | paper line 371 | 56% of sentences multi-source; false alarms 4% (full article) → 42% (top three sentences). |
+| Training time | paper line 284 | "about three hours" on one RTX 6000 Ada, as the advisor's GPU-budget estimate assumes. |
+
+### 5b. New points found in pass 2
+
+| # | Finding | Kind | Evidence |
+|---|---|---|---|
+| 48 | A negative summary has a median of **16 edited words** (mean 19.3) out of about 150, not just "seven families". The reviewer's request to count K as edits is well founded, and the contrast with real errors (median 2 per summary) is larger than the paper states. | Wording + supports the research gap | `attribution.csv`, `n_edited`, n = 171. |
+| 49 | Only **11 of the 17** Hebrew-specific families are injected; the other 9 injected families are generic (6 entity swaps, negation, number, unit). "Most of our operators act on Hebrew morphology" (paper §4) holds by a narrow margin, 11 of 20. | Wording | Family list from `scores.csv`; paper line 221. |
+| 50 | Paper Limitations says the one-wrong-word test covers "(140 articles)". The experiment note says 140 single-error summaries from 56 articles. | Wording, to confirm | `docs/experiments.md` §21 ("Same 140 single-error summaries (56 articles)"). The cache has 140 units but no article ids. |
+| 51 | No grammar check is applied to generated summaries: `verify_transformed_summary_grammar` is defined and imported, never called. R2's "neither rewrites nor corruptions are verified for grammaticality" is correct. | Correct, disclosed | `summary_augmentation/correctness_errors_llm_helper_functions.py` line 689; imports only in two pipeline files; `docs/tasks.md` §4. |
+| 52 | The catalog holds 7 Qwen3.8 Flash findings; the appendix reports 6 of 149. | To reconcile | `all_models_all_findings_master.json` (`openrouter_current_run`). Probably one finding from a later wave. |
+| 53 | Advisor: "all other methods are training-free". Partly wrong: FactCG and mFACT-He are trained, and BARTScore and the NLI models are fine-tuned. None is trained on this benchmark's data, which is the point that matters. | Reviewer imprecision | Paper baseline appendix. |
+| 54 | R2's summary: 17 Hebrew-specific + 3 logical + 6 entity families; 15 LLMs; 4,024 = 1,889 + 2,135; Natural 49.6% unfaithful. | All correct | Paper line 221; catalog; 1,058 / 2,135 = 49.6%. |
+
+### 5c. Corrections to pass 1
+
+- **#35**: the setups figure caption in the current source already says "claim-to-claim error typing". The mismatch R1
+  saw is from the older draft. Only the figure image still needs a look.
+- **#34**: Setup 2 family recall recomputes to 0.850, not 0.860.
+- **#44, #45**: now verified (see §2e).
+
+### 5d. Still not verifiable locally
+
+- Whether the 1,206 benchmark pairs outside the test split were in training or validation (#18, #23): needs
+  `train.csv` and `validation.csv` from the server.
+- Per-family F1 of the claim-to-claim detector: needs the server's `test.csv`.
+- ACL 2027 deadline and page limit (#46): check the call for papers.
+- Which article count is right for the one-wrong-word test (#50).
+
+---
+
+## 6. Third pass: fresh model inference and label provenance (2026-12-22)
+
+Script `paper/results/eval/exp_reviewer_recheck.py`; raw scores `reviewer_recheck.jsonl`; summary `reviewer_recheck.txt`.
+Model in every test below: the released **binary NLI verifier** (`NLI-hebrew-binary-correctness-metric`), which is the
+MorphEvalHeb score. The per-error-type detectors are not involved.
+
+### 6a. Stored scores reproduce exactly
+
+| Check | Result |
+|---|---|
+| 30 random benchmark pairs re-scored | Maximum difference from `scores.csv`: 0.0000 |
+| 30 random real-error summaries re-scored | Maximum difference from `severity.csv`: 0.0000 |
+
+### 6b. Wrong-article test on a new sample (seed 1; the original run used seed 0)
+
+100 faithful + 100 unfaithful Injected summaries.
+
+| Article given to the verifier | AUC | Faithful accepted | Unfaithful rejected |
+|---|---|---|---|
+| Its own article | 0.993 | 100% | 94% |
+| Another document's article | 0.971 | 98% | 86% |
+| None | 0.953 | 48% | 98% |
+
+Replicates §28 (0.960 and 0.950 on the larger sample). 98% of faithful summaries are accepted against an article that
+does not support them.
+
+### 6c. Verified real errors in the verifier's native input format
+
+The 88 audit items with verdict OK or FIX (`posttrain_audit/items.json`), each scored as article + **whole real
+summary**, once with the erroneous sentence and once with the corrected sentence in its place.
+
+| Measure | Result |
+|---|---|
+| Summary with the verified error flagged as unfaithful | 6 / 88 = 6.8% |
+| Same summary with the error corrected, flagged | 6 / 88 = 6.8% |
+| Erroneous version scored below the corrected one | 61.4% |
+| Pairs whose two scores differ by less than 0.01 | 94% |
+| Median P(faithful): erroneous / corrected | 0.998 / 0.998 |
+| By generator | DictaLM 2.0 0/28, Gemma-3-12B 0/13, gpt-oss-20B 0/14, GPT-3.5 1/7, Qwen3-14B 5/26 |
+
+The six flagged summaries are the same six with and without the correction, so the verifier is
+reacting to something else in those summaries, not to the verified error. This test does not depend on the noisy
+labels of the 265-summary set: both versions of each summary are scored, and the verifier does not separate them.
+
+### 6d. Label provenance of each test set
+
+| Set | What it is | Who labelled the errors | Reliability |
+|---|---|---|---|
+| 265 real summaries (9.1%) | `thesisdatasets/error_finder/*.csv`, 450 error rows, 5 generators (GPT-3.5, DictaLM 2.0, Gemma-3-12B, gpt-oss-20B, Qwen3-14B), Israel Hayom articles | An LLM: Gemini in 13 files, Claude in 2 | Not human-verified. This is the catalog's "historical pool". In a later re-verification of similar findings only 16 of 55 reproduced (§19). The 9.1% is therefore an upper bound on the miss-rate claim's precision, not a clean number. |
+| 88 verified errors (6.8%) | Subset of the catalog with a minimal correction | LLM-written correction, independent LLM review (81 OK, 7 fixed, 6 rejected and dropped) | Better, still no native speaker. |
+| 203 one-wrong-word summaries (13.3%) | Rule-based single edits on MAFAT gold references | By construction | Edits not checked by a person. |
+| Injected benchmark | 209 MAFAT references, 430 LLM rewrites, 1,250 injected negatives | References: human (below). Rewrites and negatives: by construction | No grammar or faithfulness check on rewrites or negatives (#51). |
+
+The paper says the 265 errors were "identified by Gemini"; 42 of the 450 rows come from the two Claude-finder files.
+
+### 6e. Correction: the MAFAT references are human-written or human-reviewed
+
+Pass 1 repeated the paper's sentence "Neither part of the benchmark is labeled by human annotators". For the
+references this is too strong. From `summarization-7-heb.jsonl` metadata:
+
+| MAFAT type | All 5,368 | The benchmark's 209 references |
+|---|---|---|
+| Gold: written by an annotator | 2,373 | 77 |
+| Silver: LLM draft edited by a named annotator | 1,977 | 89 |
+| Silver: LLM draft accepted unchanged by a named annotator | 1,018 | 43 |
+
+Every silver record names an annotator. So all 209 references passed a human. What has no human label: the 430 LLM
+rewrites, the 1,250 negatives, the 2,135 Natural pairs, and every real LLM-generated summary.
+
+**Revised statement of gap #1:** no human has judged real LLM-generated Hebrew summaries, which is where the verifier
+fails (6c). The Limitations sentence should say that references are human-written or human-reviewed and that the
+unfaithful side and the rewrites are unlabelled.
+
+### 6f. Real errors from all 15 models (2026-12-22)
+
+The 9.1% covers the five older models only (the catalog's `historical_pool`: 450 findings in 265 summaries). The
+catalog's other 75 findings come from ten newer models and were judged under the strict protocol. Script
+`paper/results/eval/exp_real_errors_all_models.py`; output `real_errors_all_models.csv` / `.txt`. Binary verifier,
+article + whole summary.
+
+| Set | Models | Findings | Summaries scored | Flagged as unfaithful |
+|---|---|---|---|---|
+| Historical pool | GPT-3.5, DictaLM 2.0, Gemma-3-12B, gpt-oss-20B, Qwen3-14B | 450 | 265 | 24 = 9.1% |
+| Newer models, strict protocol | GLM-4.7-Flash, Ministral-3-14B, Qwen3-32B, GPT-5.6-Luna, Claude Haiku 4.5, Qwen3.8-Flash, DeepSeek V4 Pro, Kimi K2.6, Kimi K3, DictaLM 3.0 | 75 | 58 (63 findings located) | 1 = 1.7% |
+| **All 15 models** | | **525** | **323** | **25 = 7.7%** |
+
+Per newer model: Qwen3-32B 1/7; every other model 0 (GLM 0/12, Ministral 0/13, Qwen3.8 0/7, GPT-5.6-Luna 0/6,
+Haiku 0/4, Kimi K2.6 0/4, DeepSeek 0/3, Kimi K3 0/1, DictaLM 3.0 0/1). Median P(faithful) 0.999.
+
+Limits: 12 of the 75 findings (ids 476–487) could not be matched to a stored summary. The newer summaries are long
+(median 420–1,060 words per model, against 142 for MAFAT references), so they are further from the training
+distribution than the historical ones. No clean version of each summary exists, so this measures the flag rate only;
+the paired test in 6c is the one that shows the verifier does not react to the error itself.
+
+---
+
+## 7. Third pass: current status of every claim (2026-12-22)
+
+Every claim was checked again against the paper source as it stands now and against the new results of §6.
+Baseline numbers were recomputed from `paper/results/eval/scores.csv`.
+
+### 7a. What changed since passes 1 and 2
+
+| # | Earlier verdict | Verdict now | Evidence |
+|---|---|---|---|
+| 1 | Research gap | **Research gap, restated**: no human judgments on real LLM summaries. References are human-written or human-reviewed. | §6e |
+| 2 | Correct, disclosed | Numbers correct; R2's "43 never edited by humans" hides that an annotator reviewed and accepted them. | §6e |
+| 4 | Missing result | **Closed.** Verifier scored on the current-model findings: 0 of 10 summaries flagged (11 findings, all P(faithful) ≥ 0.993). | `real_errors_all_models.csv`, ids 488–497, 509 |
+| 5 | 9.1% of 265 | **7.7% of 323 summaries, 15 models** (older five 24/265; newer ten 1/58). Paired test: same score with and without a verified error. | §6c, §6f |
+| 6 | Two lines wrong | One line left (648). | Paper source |
+| 11 | From stored file | **Replicated on a new sample**: wrong article 0.971, no article 0.953. | §6b |
+| 52 | To reconcile | **Explained.** The catalog has 7 Qwen3.8 Flash findings because id 509 was added on 2026-12-17, after the appendix's 6 of 149 was written. | Catalog; `posttrain_audit/README.md` |
+| — | "identified by Gemini" in Limitations | **Fixed** in the new sentence ("found by LLM judges"). | Paper line 382 |
+| — | "97% of 88 missed" | **Replaced** by the whole-summary paired test (6.8% flagged in both versions); the 97% used a one-sentence input the verifier was not trained on. | §6c |
+
+### 7b. Reviewers' numbers recomputed in this pass (all correct)
+
+| Claim | Recomputed |
+|---|---|
+| R1 table: MorphEvalHeb 0.995 / 0.995 / 0.992 | 0.995 / 0.995 / 0.992 |
+| Jev 0.988 / 0.942 / 0.963 | 0.988 / 0.942 / 0.963 |
+| SummaC 0.645 / 0.710 / 0.589 | 0.645 / 0.710 / 0.589 |
+| ENFS 0.652 / 0.739 / 0.677 | 0.652 / 0.739 / 0.677 |
+| FactCG 0.534 / 0.893 / 0.562 | 0.534 / 0.893 / 0.562 |
+| FineSurE 0.970 / 0.536 / 0.614 | 0.970 / 0.536 / 0.614 |
+| "FineSurE only 2.5 points behind on native Hebrew" | 0.995 − 0.970 = 2.5 points, on Injected. |
+| "Five document domains" (advisor) | Injected sources: Israel Hayom 864, Wikipedia 655, Weizmann 199, Knesset 141, Bagatz 30. Bagatz is too small for leave-one-domain-out. |
+| Negation erasure 19–27% (R2) | Paper lines 373, 508. |
+| Micro-F1 0.787 on the claim-to-claim detector (R1, R2) | Paper line 353: F1 0.787, precision 0.674, recall 0.945, 41,650 pairs. |
+| Post-training audit: Holm p = 0.13 (R2) | Paper line 805: p = 0.021, Holm 0.13. |
+| 26 families = 17 + 3 + 6; six not operationalized, agency reversal among them | Paper lines 217, 221. |
+
+### 7c. Status of all claims
+
+**Real research gaps: need annotators, new data or training (9)**
+
+| # | Gap | What closes it |
+|---|---|---|
+| 1 | No human judgments on real LLM-generated Hebrew summaries | 150–300 summaries, two native annotators |
+| 5, 9 | Real and single errors are missed: 7.7% of 323 real summaries; 13% of one-wrong-word summaries; no reaction to a verified error | Retrain with single-error / low-ρ negatives |
+| 11, 15 | The verifier barely reads the article on Injected (wrong article: AUC 0.96–0.97) | Same retraining, plus same-summary / two-source pairs as the acceptance test |
+| 27 | mFACT-He baseline row empty | Server run |
+| 36 | No ablation of morphological vs. generic corruptions | Server, about 3 h per run |
+| 37 | No leave-one-domain / leave-one-family tests | Server |
+| 39 | Agency reversal, the abstract's example, is never injected, and is the second-largest real family | Add the family |
+| 10 | K-sensitivity only partly run (K = 1, 2, 4, all) | Local, no training |
+| 18, 23 | Leakage check on the 1,206 benchmark pairs outside the test split | Server files `train.csv`, `validation.csv` |
+
+**Results that exist but are missing from the paper (7)**: summary-only audit (#11); split mapping 2,818 / 1,206
+(#17); per-kind single-edit table (#8); Setup 2 numbers with its 100% false-alarm rate (#34); per-family F1 (#35,
+needs server `test.csv`); G-EVAL and QAFactEval (#28); verifier on the current-model findings (#4).
+
+**Wording only, still open in the paper source (12)**
+
+| # | Line | Fix |
+|---|---|---|
+| 1 | 382 | "Neither part of the benchmark is labeled by human annotators" → references are human-written or human-reviewed; rewrites, negatives, Natural are not |
+| 6 | 648 | "265 real errors" → "265 real erroneous summaries from the five older models" |
+| 20 | 268, 438 | "430 back-translations or paraphrases of them": 221 of the 430 come from 111 articles with no original in the benchmark |
+| 21 | 774 | "the mFACT-He portion" → the MAFAT article pool |
+| 19 | 343 | Delete the comment "share only 8 pairs" (the real overlap is 2,818) |
+| 26 | 353, 495 | "MAFAT-Aug" → "Injected" |
+| 50 | 384 | "(140 articles)" → 140 summaries (56 articles per the experiment note) |
+| 30 | 122 | Abstract: "peer-reviewed baselines stay at or below 0.68" holds for pooled AUC only; add the per-part numbers and the 0.895 judge |
+| 22 | Table 1, abstract | Per-part results first, pooled second |
+| 25 | Table 2 | Two empty Natural cells |
+| 38 | Appendix | Full table of the 26 families |
+| 41 | Main text | About 17 lines over 8 pages |
+
+**Correct and already disclosed in the paper (no action)**: #3, #7, #8 (first half), #13, #14, #16, #24, #31, #32,
+#33, #51, #54.
+
+**Outdated (true for the draft the reviewer read, fixed since)**: #29 zero-shot judge pending; #25 "1.058";
+#41 conclusion on page 12; #42 "293 / 408 / 86%"; #35 figure caption mismatch.
+
+**Reviewer imprecision**: #14 "SHAP" (it is gradient × input); #53 "all other methods are training-free";
+R2's "265 real errors" (summaries, and now 323); R2's "43 never edited by humans" (reviewed by an annotator).
+
+**Judgment calls for the authors**: #40 cut the tangential appendices; #43 reframe around research questions.
+
+**Not verifiable from this machine**: #18 / #23 leakage; per-family F1; #46 the ACL deadline and page limit.
+
+### 7d. How reliable is each piece of evidence
+
+| Evidence | Reliability |
+|---|---|
+| Benchmark AUCs, split mapping, summary-only test | High: recomputed from raw scores; fresh inference reproduces stored scores exactly (§6a) |
+| 88-error paired test | Medium-high: paired design; corrections LLM-written and LLM-reviewed |
+| 1.7% of 58 (newer models) | Medium: errors judged manually under the strict protocol by an LLM judge; long summaries; 12 of 75 findings not matched |
+| 9.1% of 265 (older models) | Low-medium: LLM-found, never re-verified |
+| One-wrong-word 13.3% | Medium: rule-made edits, not human-checked |
+| Leakage | Unknown until the server files are checked |
+
+### 7e. Who verified the real errors (author's statement, 2026-12-22)
+
+Real errors in the catalog were flagged by frontier LLM judges (Gemini, Claude) and also reviewed manually by the author. This corrects "Not human-verified" in §6d and the "Low-medium" rating in §7d for the older pool: the open limits are that the older 450 findings predate the strict protocol and were not re-checked against it, and that the share covered by manual review is not recorded. The paper wording was updated accordingly.
+
+### 7f. Totals after scoring the last 12 findings (2026-12-22)
+
+**Updated 2026-12-22 (later the same day):** the 12 newer-model findings that were first left out (ids 476–487) are now scored from their targeted-pool summaries (`exp_real_errors_unmatched12.py`, `real_errors_all_models_complete.csv`). Canonical numbers: **25 of 333 summaries = 7.5%, all 15 models**; older five 24/265 = 9.1%; newer ten 1/68 = 1.5% (all 75 newer findings covered). 497 of the 525 catalog findings are covered; the other 28 are older findings with no stored summary text. Wherever earlier sections of this document say "7.7% of 323" or "1.7% of 58", read these numbers. How the 12 were matched: their quoted evidence is not stored in the catalog, so each was matched to the targeted-pool summary of the same model and article (the pool the finder ran on); the recorded erroneous word form is present in 11 of the 12. None is flagged (P(faithful) 0.90–0.999).

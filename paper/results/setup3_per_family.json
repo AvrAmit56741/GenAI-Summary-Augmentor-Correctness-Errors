@@ -1,0 +1,158 @@
+{
+  "n_claims": 41650,
+  "n_clean_claims": 20846,
+  "alignment": "(premise, hypothesis) key; 42 prediction rows not found in test.csv",
+  "micro_p_r_f1": [
+    0.673,
+    0.9453,
+    0.7863
+  ],
+  "macro_p_r_f1": [
+    0.6255,
+    0.8622,
+    0.7139
+  ],
+  "false_alarm_rate_on_clean_claims": 0.0017,
+  "per_family": [
+    {
+      "family": "sentence_negation",
+      "support": 3470,
+      "precision": 0.998,
+      "recall": 0.9885,
+      "f1": 0.9932
+    },
+    {
+      "family": "number_swap",
+      "support": 3532,
+      "precision": 0.9073,
+      "recall": 0.9975,
+      "f1": 0.9502
+    },
+    {
+      "family": "entity_person_swap",
+      "support": 3984,
+      "precision": 0.8649,
+      "recall": 0.9912,
+      "f1": 0.9237
+    },
+    {
+      "family": "morphological_connective_confusion",
+      "support": 504,
+      "precision": 0.8441,
+      "recall": 0.9881,
+      "f1": 0.9104
+    },
+    {
+      "family": "entity_location_swap",
+      "support": 1754,
+      "precision": 0.8194,
+      "recall": 0.9749,
+      "f1": 0.8904
+    },
+    {
+      "family": "entity_title_swap",
+      "support": 1821,
+      "precision": 0.803,
+      "recall": 0.9962,
+      "f1": 0.8892
+    },
+    {
+      "family": "verb_tense_swap",
+      "support": 1474,
+      "precision": 0.7786,
+      "recall": 0.9593,
+      "f1": 0.8596
+    },
+    {
+      "family": "entity_event_swap",
+      "support": 839,
+      "precision": 0.7686,
+      "recall": 0.9583,
+      "f1": 0.8531
+    },
+    {
+      "family": "entity_organization_swap",
+      "support": 2006,
+      "precision": 0.6809,
+      "recall": 0.9731,
+      "f1": 0.8011
+    },
+    {
+      "family": "hebrew_root_pattern_confusion",
+      "support": 2958,
+      "precision": 0.6144,
+      "recall": 0.9571,
+      "f1": 0.7483
+    },
+    {
+      "family": "measure_unit_swap",
+      "support": 1249,
+      "precision": 0.5953,
+      "recall": 0.9728,
+      "f1": 0.7386
+    },
+    {
+      "family": "pronoun_reference_errors",
+      "support": 2051,
+      "precision": 0.6096,
+      "recall": 0.8762,
+      "f1": 0.7189
+    },
+    {
+      "family": "construct_state_confusion",
+      "support": 3806,
+      "precision": 0.5686,
+      "recall": 0.9015,
+      "f1": 0.6974
+    },
+    {
+      "family": "entity_date_swap",
+      "support": 1371,
+      "precision": 0.5549,
+      "recall": 0.9074,
+      "f1": 0.6886
+    },
+    {
+      "family": "verb_gender_swap",
+      "support": 1238,
+      "precision": 0.4993,
+      "recall": 0.9184,
+      "f1": 0.6469
+    },
+    {
+      "family": "noun_gender_swap",
+      "support": 698,
+      "precision": 0.4224,
+      "recall": 0.8467,
+      "f1": 0.5637
+    },
+    {
+      "family": "specificity_shift_errors",
+      "support": 1030,
+      "precision": 0.4095,
+      "recall": 0.8087,
+      "f1": 0.5437
+    },
+    {
+      "family": "directional_preposition_swap",
+      "support": 144,
+      "precision": 0.5041,
+      "recall": 0.4236,
+      "f1": 0.4604
+    },
+    {
+      "family": "idiom_collocation_corruption",
+      "support": 875,
+      "precision": 0.2669,
+      "recall": 0.8057,
+      "f1": 0.401
+    },
+    {
+      "family": "homographic_gender_errors",
+      "support": 42,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+Re-check of catalog findings with ONE reader and ONE rule for all 15 models (2026-12-22).
+Judge: Claude, from each finding's stored source quote and summary quote (not the full article). No second reader.
+real_error = the summary quote states something the source quote contradicts or does not support.
+strict = real_error AND carried by a Hebrew morphological mechanism that would not arise the same way in English.
+
+Ten newer models: all 75 findings; 12 have no stored quotes and were not judged; 63 judged.
+  real factual error 54/63 = 86% [75%, 92%] | uncertain 5 | not an error 4
+  strict            45/63 = 71% [59%, 81%]
+Five older models: random sample of 50 of the 450 findings (10 per model).
+  real factual error 21/50 = 42% [29%, 56%] | uncertain 4 | not an error 25
+  strict            4/50 = 8% [3%, 19%]
+
+per model (judged, real, strict):
+                                 judged  real  strict
+grp   model                                          
+newer Claude Haiku 4.5                4     3       3
+      DeepSeek V4 Pro 0813            4     2       2
+      DictaLM 3.0 1.7B-Instruct       1     1       1
+      GLM-4.7-Flash                  13    13       8
+      GPT-5.6-Luna                    6     6       5
+      Kimi K2.6                       4     4       4
+      Kimi K3                         1     1       1
+      Ministral-3-14B-Instruct       16    13      10
+      Qwen3-32B-v1.0                  7     4       4
+      Qwen3.8-Flash                   7     7       7
+older DictaLM 2.0                    10     2       0
+      GPT-3.5-Turbo                  10     5       1
+      Gemma-3-12B                    10     4       0
+      Qwen3-14B                      10     4       1
+      gpt-oss-20B                    10     6       2

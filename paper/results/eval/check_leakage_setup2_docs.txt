@@ -1,0 +1,4 @@
+Injected benchmark articles (303) vs the claim-level detector's files (v1 train; released run trained on train_cleaned.csv, server only)
+mafat_train: 459 documents | Injected benchmark articles among them 1 | benchmark rows 2
+mafat_validation: 138 documents | Injected benchmark articles among them 3 | benchmark rows 29
+mafat_test: 328 documents | Injected benchmark articles among them 193 | benchmark rows 1669

@@ -1,0 +1,7 @@
+A. benchmark reproduction: 30 pairs, max |new - stored| = 0.0000, mean 0.0000
+A. real-error reproduction: 30 summaries, max |new - stored| = 0.0000, mean 0.0000
+B. Injected, article = true : AUC 0.993 | faithful accepted 100.0% | unfaithful rejected 94.0%  (n=100+100, seed 1)
+B. Injected, article = wrong: AUC 0.971 | faithful accepted 98.0% | unfaithful rejected 86.0%  (n=100+100, seed 1)
+B. Injected, article = none : AUC 0.953 | faithful accepted 48.0% | unfaithful rejected 98.0%  (n=100+100, seed 1)
+C. verified real errors, whole summary: n=88 | flagged as unfaithful (p<0.5): 6.8% (6/88) | corrected version flagged: 6.8% | erroneous scored below corrected: 61.4% | median p_err 0.998, median p_fix 0.998
+C. by generator: {'DictaLM 2.0': '0/28', 'GPT-3.5-Turbo': '1/7', 'Gemma-3-12B': '0/13', 'Qwen3-14B': '5/26', 'gpt-oss-20B': '0/14'}

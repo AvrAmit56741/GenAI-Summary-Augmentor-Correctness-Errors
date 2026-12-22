@@ -1,0 +1,5 @@
+all prediction rows (as reported)                          n= 41608 docs= 328 micro P/R/F1 0.674/0.945/0.787  macro F1 0.715  false alarms on unchanged claims 0.0007
+unique pairs                                               n=  7584 docs= 328 micro P/R/F1 0.673/0.951/0.788  macro F1 0.713  false alarms on unchanged claims 0.0007
+unique pairs, documents not in validation or training      n=  4434 docs= 190 micro P/R/F1 0.672/0.950/0.787  macro F1 0.712  false alarms on unchanged claims 0.0012
+unique pairs, validation documents only                    n=  3150 docs= 138 micro P/R/F1 0.675/0.953/0.790  macro F1 0.708  false alarms on unchanged claims 0.0000
+test documents 328 | also in validation 138 | also in training 1

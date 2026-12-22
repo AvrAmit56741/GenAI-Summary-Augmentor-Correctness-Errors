@@ -330,13 +330,15 @@ def _extract_json_object(text):
 
 
 def llm_query_to_gemini_openrouter(system_message, user_message, output_object: Type[BaseModel],
-                                    parser=None, openrouter_model=OPENROUTER_GEMINI_MODEL):
+                                    parser=None, openrouter_model=None):
     """
     Query Gemini via OpenRouter rather than Google's direct API (google.generativeai), so the
     project can test whichever Gemini tier OpenRouter currently serves as its most capable one,
     using the same OPENROUTER_API_KEY already used elsewhere in this project, without needing a
     separate Google API key.
     """
+    if not openrouter_model:
+        openrouter_model = _configured_openrouter_gemini_model()
     logger.info(f"Starting Gemini-via-OpenRouter API call with model: {openrouter_model}")
     logger.debug(f"System message length: {len(system_message)} chars")
     logger.debug(f"User message length: {len(user_message)} chars")
@@ -466,6 +468,68 @@ def llm_query_to_openai(system_message, user_message, output_object: Type[BaseMo
     #     return None
 
 
+OPENROUTER_MODEL_PREFIX = "openrouter:"
+
+
+def _workflow_config():
+    # Imported lazily: config.py imports utils.py, which imports this module.
+    from summary_augmentation.config import get_workflow_config
+    return get_workflow_config()
+
+
+def _configured_openrouter_gemini_model() -> str:
+    try:
+        return _workflow_config().openrouter_gemini_model or OPENROUTER_GEMINI_MODEL
+    except Exception:
+        return OPENROUTER_GEMINI_MODEL
+
+
+def describe_model(model: str) -> str:
+    """Human-readable 'which backend + which model id' for a config model name (for logs/banners)."""
+    if isinstance(model, str) and model.startswith(OPENROUTER_MODEL_PREFIX):
+        return f"{model[len(OPENROUTER_MODEL_PREFIX):]} (OpenRouter)"
+    if model == "gemini_openrouter":
+        return f"{_configured_openrouter_gemini_model()} (OpenRouter)"
+    if model == "gemini":
+        if _workflow_config().gemini_provider == "openrouter":
+            return f"{_configured_openrouter_gemini_model()} (OpenRouter, via gemini_provider)"
+        return "gemini-2.5-pro (Google direct)"
+    if model == "claude":
+        return "claude-sonnet-4-20250514 (Anthropic direct)"
+    return f"{model} (OpenAI direct)"
+
+
+def llm_query(model: str, system_message, user_message, output_object: Type[BaseModel], parser=None,
+              strict: bool = False, openai_model=None):
+    """
+    Single routing point for every pipeline phase. `model` is one of:
+      "openai"                 -> OpenAI direct
+      "claude"                 -> Anthropic direct
+      "gemini"                 -> Google direct, OR OpenRouter when WorkflowConfig.gemini_provider == "openrouter"
+      "gemini_openrouter"      -> OpenRouter, model = WorkflowConfig.openrouter_gemini_model
+      "openrouter:<model-id>"  -> OpenRouter with that exact model id (e.g. "openrouter:google/gemini-2.5-pro")
+    Unknown names fall back to OpenAI (the historical behaviour) unless strict=True.
+    """
+    if isinstance(model, str) and model.startswith(OPENROUTER_MODEL_PREFIX):
+        return llm_query_to_gemini_openrouter(system_message=system_message, user_message=user_message,
+                                              output_object=output_object, parser=parser,
+                                              openrouter_model=model[len(OPENROUTER_MODEL_PREFIX):])
+    if model == "gemini_openrouter" or (model == "gemini" and _workflow_config().gemini_provider == "openrouter"):
+        return llm_query_to_gemini_openrouter(system_message=system_message, user_message=user_message,
+                                              output_object=output_object, parser=parser)
+    if model == "gemini":
+        return llm_query_to_gemini(system_message=system_message, user_message=user_message,
+                                   output_object=output_object, parser=parser)
+    if model == "claude":
+        return llm_query_to_claude(system_message=system_message, user_message=user_message,
+                                   output_object=output_object, parser=parser)
+    if model != "openai" and strict:
+        raise ValueError(f"unknown model: {model!r}")
+    kwargs = {"openai_model": openai_model} if openai_model else {}
+    return llm_query_to_openai(system_message=system_message, user_message=user_message,
+                               output_object=output_object, parser=parser, **kwargs)
+
+
 def choose_suitable_claim(claim_decomposition: SummaryDecompositionClaims, apply_transformation_types,
                           transformation_examples, model="openai") -> str:
     class SuitableClaimDecomposition(BaseModel):
@@ -495,14 +559,8 @@ def choose_suitable_claim(claim_decomposition: SummaryDecompositionClaims, apply
                                                                   suitable_claims_decomposition_base_parser)
     #logger.info(f"Start suitable_transformation_claims - find  suitable transformation claims")
     print(f"Perform llm query on choose_suitable_claim with model {model}")
-    if model=="openai":
-        result = llm_query_to_openai(system_message=system, user_message=user, output_object=TransformationSuitableClaims,parser=retry_parser)
-    elif model=="claude":
-        result = llm_query_to_claude(system_message=system, user_message=user, output_object=TransformationSuitableClaims,parser=retry_parser)
-    elif model=="gemini":
-        result = llm_query_to_gemini(system_message=system, user_message=user, output_object=TransformationSuitableClaims,parser=retry_parser)
-    else:
-        result = llm_query_to_openai(system_message=system, user_message=user, output_object=TransformationSuitableClaims,parser=retry_parser)
+    result = llm_query(model, system_message=system, user_message=user,
+                       output_object=TransformationSuitableClaims, parser=retry_parser)
     if isinstance(result, dict):
         result = TransformationSuitableClaims.model_validate(result)
 
@@ -535,14 +593,8 @@ def summary_negative_augmentation(apply_transformation_types,
                                                              transformation_examples=transformation_examples,
                                                              output_instructions_parser=parser)
         # Send request to the model
-        if model == "openai":
-            result = llm_query_to_openai(system_message=system, user_message=user, output_object=CorruptedTransformedClaims)
-        elif model == "claude":
-            result = llm_query_to_claude(system_message=system, user_message=user, output_object=CorruptedTransformedClaims)
-        elif model == "gemini":
-            result = llm_query_to_gemini(system_message=system, user_message=user, output_object=CorruptedTransformedClaims)
-        else:
-            result = llm_query_to_openai(system_message=system, user_message=user, output_object=CorruptedTransformedClaims)
+        result = llm_query(model, system_message=system, user_message=user,
+                           output_object=CorruptedTransformedClaims)
 
 
         # Process results to ensure original claims come from suitable_claims_decomposition_list
@@ -600,16 +652,8 @@ def correctness_error_finder(source_article, summary, model="claude"):
 
     try:
         system, user = correctness_errors_finder_prompt(source_article=source_article, claims_decomposition_list=summary,  output_instructions_parser=retry_parser)
-        if model == "claude":
-            result = llm_query_to_claude(system_message=system, user_message=user, output_object=TotalCorrectnessErrors)
-        elif model == "gemini":
-            result = llm_query_to_gemini(system_message=system, user_message=user, output_object=TotalCorrectnessErrors)
-        elif model == "gemini_openrouter":
-            result = llm_query_to_gemini_openrouter(system_message=system, user_message=user, output_object=TotalCorrectnessErrors)
-        elif model == "openai":
-            result = llm_query_to_openai(system_message=system, user_message=user, output_object=TotalCorrectnessErrors, parser=None, openai_model="gpt-5-mini")
-        else:
-            raise ValueError(f"unknown correctness_error_finder model: {model!r}")
+        result = llm_query(model, system_message=system, user_message=user, output_object=TotalCorrectnessErrors,
+                           strict=True, openai_model="gpt-5-mini")
         return result
 
     except Exception as e:

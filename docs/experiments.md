@@ -181,9 +181,11 @@ Status legend: ✅ positive finding, worth adding to the paper · ⚠️ negativ
 | Spearman ρ(severity, unfaithful_prob) | −0.040 (p=0.52, not significant) |
 | Mean unfaithful_prob | 0.084 |
 | Median unfaithful_prob | 0.0016 |
-| Overall flagged rate (prob > 0.5) | **9.1%** |
+| Overall flagged rate (prob > 0.5) | **9.1%** (five older models only; see the update below the table) |
 | Severity distribution (1/2/3/4/5) | 1 / 3 / 47 / 120 / 94 |
 | Flagged rate by severity (3/4/5) | 2.1% / 9.2% / 11.7% |
+
+**Canonical real-error number (2026-12-22): 25 of 333 summaries = 7.5%, all 15 models** (497 of 525 catalog findings covered; older five models 24/265 = 9.1%, ten newer models 1/68 = 1.5%). Use this, not 9.1% alone. `docs/reviewer_claims_audit.md` §6f, `paper/results/eval/real_errors_all_models.csv`.
 
 **Conclusion:** no severity calibration at all (ρ≈0, not significant), and more importantly, a real generalization gap: the verifier flags only 9% of real, Gemini-confirmed LLM errors as unfaithful, versus ~93%+ detection on the injected MAFAT-Aug benchmark it was trained on. Training almost entirely on injected errors does not transfer well to naturally occurring LLM errors in this sample. Severity classes are also heavily imbalanced (severity ≤2: n=4), which limits how far the null correlation result can be trusted on its own, but the low overall flag rate does not depend on that imbalance.
 
@@ -1021,7 +1023,7 @@ MorphEvalHeb is better on every split (paired bootstrap, p < 0.001). Score distr
 
 ## 25. Per-family synthetic-to-real gap (2026-12-18) — ⚠️ the gap is not family-specific; it tracks error count
 
-**Question (novelty round 3, lead 1):** is the 9.1% recall on real errors concentrated in some error families?
+**Question (novelty round 3, lead 1):** is the 9.1% recall on real errors (older five models; all 15 models: 7.5% of 333, §31) concentrated in some error families?
 **Method:** `paper/results/eval/exp_family_gap.py`. Each of the 422 Gemini-found real error rows
 (`thesisdatasets/error_finder/*.csv`, 265 summaries, Israel Hayom) was mapped to one taxonomy family by GPT-5.4-mini
 (OpenRouter, temp 0, from the error name, reasoning and both evidence quotes; 1 invalid label; cost ≈ $0.35).
@@ -1101,4 +1103,187 @@ human-written. Jev covers 125 of 203 singles. The MorphEvalHeb threshold at 5% g
 MorphEvalHeb's count curve and its near-zero false alarms on rewrites as the distinguishing points. Do not claim
 single-edit detection. The ≤ 2 judge row needs its false-alarm rate next to it.
 
+## 27. Sentence-level scoring (worst sentence) for single-error recall (2026-12-20) — ❌ negative: it lowers single-error recall; the edit is not registered even in isolation
+
+**Question:** §12i showed that sentence-level input removes the negation masking of whole-summary attribution. Does scoring each summary sentence separately against the full article, and taking the worst sentence, raise the paper's 12% single-error recall at a 5% false-alarm rate?
+
+**Method:** `paper/results/eval/exp_sentence_level.py` (raw: `cache/sentence_level.jsonl`; `sentence_level_summary.csv`, `sentence_level_by_kind.csv`). Same 203 items as §21 / `exp_single_edit_baselines.py` (all 203, not the 140 of the paper's run): gold = faithful reference, single = gold with one wrong word, multi = an Injected negative of the same article. Three scores: **whole** (binary verifier on article + full summary, the paper setting), **sent_min** (binary verifier on article + each sentence, minimum P(faithful)), **ml_max** (Setup-2 multilabel detector per sentence, 1 − max family probability over sentences and families). Threshold per method = 5th percentile of its gold scores. Paired bootstrap over articles (2,000 resamples, thresholds refit per resample).
+
+**Results (flagged at 5% false alarms):**
+
+| Method | one wrong word | many errors (multi) | single scored below gold |
+|---|---|---|---|
+| whole (paper) | **13.3%** [9.3, 18.7] | **94.1%** | 83.7% |
+| sent_min | 6.4% [3.8, 10.6] | 87.2% | 27.1% |
+| ml_max | 5.9% [3.4, 10.0] | 16.3% | 29.6% |
+
+sent_min − whole: 95% CI [−15.6, −1.5] points; ml_max − whole: [−19.0, −1.1]. Both significantly **worse**. By kind, whole is best or tied everywhere except pronoun suffix (ml_max 0.20 vs 0.12) and tense (ml_max 0.14 vs 0.05), n≈20 per kind.
+
+**Why (diagnostic on the binary verifier's per-sentence scores):**
+1. **Isolation creates false alarms.** 26% of the 203 *faithful* summaries contain at least one sentence the verifier scores p(faithful) < 0.5 when read alone (3.4% of all sentences) — the multi-source/out-of-context effect of §7.4. The 5%-FA threshold therefore drops to p < 0.013, far below where a single edit lands.
+2. **The edit is barely registered even in isolation.** The edited sentence scores lower than its own original in 86% of pairs, but the median drop is 0.000 and only 8% cross p < 0.5 (originals: 0%). It is the summary's worst sentence in only 28%.
+
+**Conclusion:** single-error insensitivity is **not** a dilution/aggregation problem (the whole-summary score already ranks the single-error summary below gold 84% of the time). The verifier simply does not move much for one edited word, at any granularity — consistent with §20–21's "one shared direction that a single edit barely moves". Aggregation tricks will not fix it; the remaining candidate fix is training on single-edit negatives (or a many-to-one-edit curriculum), not yet run. Not for the paper beyond, at most, one clause in the single-error limitation ("scoring sentences separately does not help: 6% vs 13%").
+
+## 28. Summary-only shortcut audit of the binary verifier (2026-12-20) — ⚠️ important, negative for the metric
+
+**Question:** does MorphEvalHeb compare the summary with the article, or does it judge the summary by itself? First experiment of the round-4 triage (`reports/Novel research leads for MorphEvalHeb 4.md`).
+
+**Method:** `paper/results/eval/exp_summary_only.py` (`score`, `analyze`, `cross`). The released verifier, no retraining. Same summaries and labels as the benchmark, with the article (a) removed (all 4,024 pairs), (b) replaced by the article of a different document from the same part (600 Injected + 600 Natural, seed 0; 0 of 1,200 equal the own article), (c) replaced by an article from the other part (150 per part and label), and (d) 200 "summaries" made of three sentences copied from a different MAFAT article. Cache `cache/summary_only.jsonl`; table `summary_only.csv`; log `summary_only_run.log`. CIs: bootstrap over articles.
+
+**Result:**
+
+| Part | Article | n | AUC [95% CI] | Faithful accepted | Unfaithful rejected |
+|---|---|---|---|---|---|
+| Injected | true | 1,889 | 0.995 [0.991, 0.999] | 99.5% | 95.8% |
+| Injected | **wrong article (same part)** | 600 | **0.960 [0.937, 0.979]** | **99.0%** | 87.3% |
+| Injected | none | 1,889 | 0.950 [0.931, 0.970] | 52.4% | 97.2% |
+| Injected | article from Natural | 300 | 0.886 | 32.0% | 97.3% |
+| Natural | true | 2,135 | 0.995 [0.993, 0.997] | 96.6% | 96.9% |
+| Natural | wrong article (same part) | 600 | 0.688 [0.645, 0.728] | 0.3% | 100% |
+| Natural | none | 2,135 | 0.653 [0.630, 0.677] | 0.3% | 100% |
+| Natural | article from Injected | 300 | 0.714 | 53.3% | 75.3% |
+
+Three sentences copied from an unrelated MAFAT article, paired with a MAFAT article, are accepted as faithful in **94%** of 200 cases.
+
+**Conclusion:**
+1. On the Injected part the verifier does not need the right article. With a wrong article it still separates faithful from corrupted summaries at AUC 0.96 and accepts 99% of the faithful ones, although none of them is supported by that article. It reads the summary for signs of corruption; it does not check facts against the source.
+2. On the Natural part it behaves as a source-grounded checker: without the right article it rejects everything (AUC falls from 0.995 to 0.69).
+3. So the headline Injected AUC (0.992 in the paper) measures corruption detection, and long-article inputs get a default "faithful" unless the summary itself looks corrupted. This is the simplest explanation so far of the single-error miss (§21, §26, §27): one fluent wrong word leaves no summary-internal cue. It also agrees with §21 (patching: article tokens never carry the decision) and §20 (erasure).
+
+**Limits:** one model, no retrain. The mismatch sample is 600 per part. "Accepted" uses the 0.5 threshold. The test shows the verifier *can* decide without the source on this data, not which summary cues it uses.
+
+**Recommendation:** this must be in the paper (Limitations at least, better a short analysis paragraph with the table): it changes what the Injected AUC means. It also sets the first requirement for retraining: negatives that are fluent and wrong only relative to the article (document-side counterfactuals, mismatched-article negatives).
+
+---
+
+## 29. MorphDense pilot: fact encoding and grammaticality (2026-12-20) — ✅ positive for the encoding hypothesis, ⚠️ for the verifier
+
+**Question:** (a) is the same wrong fact harder to detect when it is carried by a pronoun or a possessive suffix than by a name? (b) do metrics react to ungrammatical agreement when the fact is right?
+
+**Method:** `paper/results/eval/exp_morphdense.py` (`build`, `local`, `llm`, `analyze`). Templated items, seed 0: 288 item sets, 1,872 claims (`morphdense_items.jsonl`). Source = two sentences introducing two people; claim = one sentence. Family P (10 frames, possessive): the same fact as named entity (ההצעה של יואב), free pronoun (ההצעה שלו), bound suffix (הצעתו), suffix + name (הצעתו של יואב), each with a faithful and an unfaithful twin; pronoun and suffix only for opposite-gender pairs (120 item sets), same-gender pairs as control (40); plus `clash` (suffix gender contradicts the name). Family V (8 frames, 128 item sets): verb agreement 2×2, grammatical or not × faithful or not. Scorers: MorphEvalHeb, HEntailment, HebNLI, FactCG, SummaC-ZS, and zero-shot YES/NO judges GPT-5.4-mini, Claude Haiku 4.5, Gemma-3-12B (prompt says "judge only the facts, not style or grammar"). Statistic: paired accuracy = faithful twin scored above the unfaithful one (ties 0.5), bootstrap over items. Outputs `morphdense_summary.csv`, `morphdense_cells.csv`, cache `cache/morphdense_scores.jsonl`.
+
+**Result, family P (opposite-gender pairs, n = 120 per cell), paired accuracy:**
+
+| Scorer | Named entity | Free pronoun | Bound suffix | Entity − mean(pronoun, suffix) [95% CI] |
+|---|---|---|---|---|
+| GPT-5.4-mini | 1.00 | 0.86 | 0.83 | +0.15 [+0.12, +0.19] |
+| Claude Haiku 4.5 | 1.00 | 0.75 | 0.90 | +0.18 [+0.14, +0.21] |
+| Gemma-3-12B | 1.00 | 0.90 | 0.93 | +0.09 [+0.05, +0.12] |
+| FactCG | 1.00 | 0.66 | 0.67 | +0.34 [+0.26, +0.42] |
+| SummaC-ZS | 1.00 | 0.68 | 0.63 | +0.34 [+0.28, +0.40] |
+| HebNLI | 0.90 | 0.86 | 0.82 | +0.06 [−0.01, +0.13] |
+| HEntailment | 0.68 | 0.80 | 0.59 | −0.01 [−0.11, +0.08] |
+
+Suffix + name is detected like the plain name (1.00 for the five scorers that are perfect on names). Same-gender control: entity and redundant 1.00 for those five.
+
+**Result, family V, share of claims accepted:**
+
+| Scorer | Grammatical + faithful | **Ungrammatical + faithful** | Grammatical + unfaithful | Ungrammatical + unfaithful |
+|---|---|---|---|---|
+| GPT-5.4-mini | 100% | **23%** | 0% | 0% |
+| Claude Haiku 4.5 | 100% | **3%** | 0% | 0% |
+| Gemma-3-12B | 100% | **64%** | 0% | 0% |
+| FactCG | 98% | 45% | 0% | 0% |
+| HebNLI | 100% | 100% | 4% | 1% |
+| SummaC-ZS | 100% | 100% | 20% | 19% |
+
+**MorphEvalHeb is outside its operating range on these items:** it rejects nearly everything (0.8% of grammatical faithful claims accepted; mean P(faithful) < 0.1 in every cell), so its paired accuracies (entity 0.22, pronoun 0.86, suffix 0.62) are rank noise near zero and should not be interpreted. Within that floor, its scores move with grammaticality (paired 0.84 and 0.95) more than with the fact (0.60 and 0.64). This matches §28: with a short source it behaves as on the Natural part and rejects.
+
+**Conclusion:**
+1. Encoding matters. Every scorer that is perfect when the wrong referent is named loses 9 to 34 points when the same fact is carried by a pronoun or suffix. The Hebrew-trained NLI models do not show the gap, but they are also not perfect on names.
+2. Free pronoun and bound suffix are about equally hard; the hypothesis "the denser the encoding, the harder" holds for name vs. pronominal, not for pronoun vs. suffix.
+3. LLM judges and FactCG reject faithful claims with broken verb agreement (דנה ניצח) even when told to ignore grammar. So a "detected" gender error may be a grammar reaction, and agreement families need separate grammaticality labels.
+
+**Limits:** templates, 16 names, 18 frames; no human validation of naturalness or of whether a native reader treats broken agreement as a factual error; bound forms are formal register; one prompt per judge; Gemini not run (API parameter error).
+
+**Recommendation:** promising for the paper as the "information density" analysis, after (i) native validation of the items, (ii) natural items from KibutzR chains, (iii) a retrained or short-input verifier so MorphEvalHeb can be included.
+
+---
+
+## 30. Generator × judge blind-spot pilot on real verified errors (2026-12-20) — ⚠️ partly positive, small n
+
+**Question:** do LLM judges miss the real Hebrew errors LLM summarizers make, do they miss the same ones, and is a judge worse on its own model's errors?
+
+**Method:** `paper/results/eval/exp_judge_blindspot.py` (`llm`, `local`, `analyze`). 88 verified (erroneous, corrected) sentence pairs from the post-training audit (`posttrain_audit/items.json`, REJECT dropped; generators DictaLM 2.0 28, Qwen3-14B 26, gpt-oss-20B 14, Gemma-3-12B 13, GPT-3.5-Turbo 7). Per judge: article + one sentence → YES/NO (both versions), and forced choice between the two versions (both orders). Judges: GPT-5.4-mini, Claude Haiku 4.5, Gemma-3-12B, Qwen3-14B, gpt-oss-20B (the last three are also generators); local: MorphEvalHeb, HEntailment, HebNLI. Outputs `judge_blindspot_summary.csv`, `judge_blindspot_matrix.csv`, cache `cache/judge_blindspot.jsonl`.
+
+**Result:**
+
+| Judge | n | Misses the error [95% CI] | Rejects the correction | Both right | Forced choice |
+|---|---|---|---|---|---|
+| Claude Haiku 4.5 | 88 | 38% [28, 48] | 38% | 28% | 0.86 |
+| GPT-5.4-mini | 88 | 41% [31, 51] | 22% | 40% | 0.81 |
+| gpt-oss-20B | 79 | 63% [52, 73] | 9% | 30% | 0.89 |
+| Qwen3-14B | 88 | 66% [56, 75] | 10% | 27% | 0.87 |
+| Gemma-3-12B | 88 | 88% [79, 93] | 0% | 13% | 0.77 |
+| MorphEvalHeb | 88 | 97% [91, 99] | 2% | 1% | 0.72 |
+| HEntailment | 88 | 40% | 57% | 7% | 0.55 |
+| HebNLI | 88 | 0% | 100% | 0% | 0.51 |
+
+- **Shared misses:** over the 79 items all five LLM judges answered, 22 are missed by all five; 5.5 would be expected if judges were independent (mean pairwise φ = 0.37). Only 3 are caught by all.
+- **Knowledge vs. detection:** shown both versions, judges pick the right one 77–90% of the time, but shown the erroneous sentence alone they accept it 38–88% of the time.
+- **Self-judging:** gpt-oss-20B misses 11 of 12 of its own errors vs. 39 of 67 from other generators (Fisher p = 0.047, uncorrected). Qwen3-14B: 17/26 vs. 41/62 (no difference). Gemma-3-12B is near ceiling on everything (12/13 vs. 65/75).
+- No link to the audit margins: judges miss 61% both where DictaLM-3 1.7B base prefers the error and where it prefers the correction (Spearman −0.13).
+
+**Conclusion:** judges share blind spots on real Hebrew errors far beyond chance, and no judge gets more than 40% of pairs fully right. Evidence that a model is worse on its own errors is weak: one of three testable models, n = 12, borderline p. MorphEvalHeb misses 97% of these single-sentence real errors, in line with §23.
+
+**Limits:** all items were originally found by an LLM judge, so the miss rates are a lower bound on real miss rates. Corrections were LLM-written and model-verified, not native-checked. Cells per generator are 7–28. gpt-oss-20B returned no answer on 9 items. One prompt; judges see a single sentence, not the whole summary.
+
+**Recommendation:** not for the current paper as a claim; one sentence at most ("five LLM judges jointly miss 22 of 79 verified errors, four times the independent expectation"). The full matrix needs the native human set.
+
+---
+
+## 31. Real errors from all 15 models, and re-run checks for the reviewer audit (2026-12-22) — ⚠️ the real-error gap holds on every model
+
+**Question:** §10's 9.1% covers only the five older models (historical pool). What does the binary verifier do on the confirmed errors of the ten newer models, and do the stored numbers reproduce?
+
+**Method:** `paper/results/eval/exp_real_errors_all_models.py` (output `real_errors_all_models.csv`, `.txt`) and `exp_reviewer_recheck.py` (`reviewer_recheck.jsonl`, `.txt`). Released binary NLI verifier, article + whole summary, flagged if P(faithful) < 0.5. Newer-model findings are the 75 catalog rows outside `historical_pool`, each matched to its stored summary by article id and the quoted false claim.
+
+**Result (canonical real-error table — use these numbers from now on):**
+
+| Set | Models | Catalog findings | Summaries scored | Flagged as unfaithful |
+|---|---|---|---|---|
+| Older models (historical pool, §10) | GPT-3.5, DictaLM 2.0, Gemma-3-12B, gpt-oss-20B, Qwen3-14B | 450 | 265 | 24 = 9.1% |
+| Newer models (strict protocol) | GLM-4.7-Flash, Ministral-3-14B, Qwen3-32B, GPT-5.6-Luna, Claude Haiku 4.5, Qwen3.8-Flash, DeepSeek V4 Pro, Kimi K2.6, Kimi K3, DictaLM 3.0 | 75 | 58 | 1 = 1.7% |
+| **All 15 models** | | **525** | **323** | **25 = 7.7%** |
+
+**Updated 2026-12-22 (later the same day):** the 12 newer-model findings that were first left out (ids 476–487) are now scored from their targeted-pool summaries (`exp_real_errors_unmatched12.py`, `real_errors_all_models_complete.csv`). Canonical numbers: **25 of 333 summaries = 7.5%, all 15 models**; older five 24/265 = 9.1%; newer ten 1/68 = 1.5% (all 75 newer findings covered). 497 of the 525 catalog findings are covered; the other 28 are older findings with no stored summary text.
+
+Newer models one by one: Qwen3-32B 1/7, all others 0 (GLM 0/12, Ministral 0/13, Qwen3.8 0/7, GPT-5.6-Luna 0/6, Haiku 0/4, Kimi K2.6 0/4, DeepSeek 0/3, Kimi K3 0/1, DictaLM 3.0 0/1); median P(faithful) 0.999.
+
+**Re-run checks:** 30 benchmark pairs and 30 real-error summaries re-scored: identical to the stored scores (max difference 0.0000). Wrong-article test on a new sample (seed 1, 100 + 100 Injected): AUC 0.993 own article, 0.971 another document's article, 0.953 no article; 98% of faithful summaries accepted with a wrong article (replicates §28). 88 verified real errors scored as whole summaries, with the error and with the correction: 6/88 = 6.8% flagged in both versions, 94% of pairs differ by less than 0.01 — the verifier does not react to the error.
+
+**Limits:** 12 of the 75 newer findings (ids 476–487) were not matched to a stored summary. Newer summaries are long (median 420–1,060 words per model vs. 142 for MAFAT references). Older-pool labels are LLM-found (Gemini in 13 files, Claude in 2) and not human-verified; newer ones were judged manually under the strict protocol. No native-speaker labels anywhere.
+
+**Recommendation:** in the paper, use "7.5% of 333 summaries from 15 models" (done 2026-12-22).
+
+---
+
+## 32. G-Eval, edit-count sensitivity, two sources, training-data checks (2026-12-22) — ⚠️ the single-error and source-use limits are confirmed; leakage is cleared for validation only
+
+All scripts and outputs in `paper/results/eval/` unless noted. Training data: `~/Downloads/thesis thesis data data/`.
+
+| What | Script → output | Result |
+|---|---|---|
+| G-Eval (GPT-4o-mini, original consistency prompt `geval_con_detailed_prompt.txt`, score = probability-weighted rating from the token probabilities) | `exp_geval.py` → `geval_raw.jsonl`, `geval_meta_eval.json`, `geval.txt` | 4,024 / 4,024 scored, $1.06. AUC Injected 0.987 [0.980, 0.993], Natural 0.720 [0.699, 0.741], pooled 0.763; τ 0.368; vs MorphEvalHeb p = 0.016 on Injected, < 0.001 elsewhere. In-test: 0.724 pooled, 0.986 / 0.718. |
+| K one-word edits in the same reference (151 articles, edits from the benchmark's injected negatives, cumulative) | `exp_k_sensitivity.py` → `k_sensitivity.jsonl`, `_summary.csv`, `_by_kind.csv`, `.txt` | Flagged at 5% false alarms: K=1 17.9%, 2 33.1%, 3 48.8%, 5 64.6% (n=79), 7 72.4% (n=29), 9 83.3% (n=12); full negatives 98.0%. 718 single edits: 20.3%; letter swap 33%, digit 31%, entity 28%, lexical 27%, root-pattern 16%, gender 14%, pronoun suffix 13%, definiteness 6%, tense 2%. |
+| Same summary, two sources (373 edits, 127 articles; article edited by whole-word replacement) | `exp_two_sources.py` → `two_sources.jsonl`, `_summary.csv`, `.txt` | Supporting source scores higher 70.0%, moves > 0.01 in 11.8%; AUC supported vs contradicted 0.556; accepted 94.4% vs 89.8%. Entity 0.62, digit 0.60, letter swap 0.60; gender 0.51, pronoun 0.51, tense 0.51, definiteness 0.50. Edited articles not checked for grammaticality. |
+| Leakage of benchmark pairs | `check_leakage.py` → `check_leakage.txt`, `check_leakage_benchmark_rows.csv` | Released run = 4 Dec 2025 (18,238 train rows, server only). Its validation file: 0 benchmark pairs. 1–2 Dec train (8,081): 0 pairs, 10 Injected rows share an article. 17 Dec train (24,168): 0 pairs, 45 rows share an article. The 1,206 pairs outside the test split are the unsampled rows of the same source files. **The released run's own training file is still unchecked.** |
+| Claim-to-claim detector per family | `paper/results/setup3_per_family.py`, `setup3_per_family_checks.py` → `setup3_per_family.csv/.json`, `setup3_per_family_checks.txt` | Micro 0.674 / 0.945 / 0.787 reproduced; F1 0.993 (negation) … 0.401 (idiom), 0 (homographic gender, n=42); macro F1 0.714. Unique pairs from 190 clean documents: 0.672 / 0.950 / 0.787. |
+| Article-level detector provenance | `check_leakage_setup2_docs.txt` | Claim-level run of 4 Dec (article + one claim, 3,072 tokens, corrupted claims only). 193 of 303 Injected articles in its test documents, 3 in validation, 1 in the earlier run's training documents. |
+
+**Update, same day, with the server's own files** (`check_leakage_released_runs.py` → `check_leakage_released_runs.txt`, `check_leakage_released_rows.csv`): the released verifier's training file (18,238 rows, MD5-identical to the server) holds 0 of the 4,024 benchmark pairs; 6 of 303 Injected articles appear in it with other summaries (34 rows; Injected AUC without them 0.9950) and no Natural article does. The released article-level detector's training file (43,326 corrupted claims, 615 documents) holds 1 of the 303 Injected articles. Leakage is now cleared for training and validation.
+
+Method note for the K test: the word positions stored in `layers_words_sample.csv` come from another tokenizer, so an
+edit is applied only when the faithful word occurs exactly once in its sentence (737 of 1,004 units usable).
+
 ## Proposed, not yet run (awaiting prioritization — do not auto-run when the GPU frees up; wait for an explicit go-ahead)
+
+From the round-4 triage (`reports/Novel research leads for MorphEvalHeb 4.md`, 2026-12-20), in order:
+
+1. ~~Summary-only shortcut audit~~ **done, §28.** Score the benchmark with the article removed and with a mismatched article. If Injected AUC stays high, the verifier uses summary-internal cues. Proposed in the post-training report, never run.
+2. **MorphDense factorial** — templated pilot done (§29); still open: native validation, KibutzR natural items. About 300 short-source item sets crossing fact encoding (named entity / free pronoun / bound suffix / suffix + entity) with grammaticality (grammatical or not × faithful or not). Paired accuracy per cell for MorphEvalHeb, LLM judges, Jev, Hebrew NLI, FactCG. Controls: same-gender referents, naturalness rating, mention order.
+3. ~~Judge forced-choice pilot~~ **done, §30.** On the 84 verified (erroneous, corrected) pairs of the post-training audit, ask each judge which sentence the article supports; compare with the generator-family preference margins.
+4. **Two extra arms for the single-error training study** (GPU): document-side counterfactuals, and single-only / multi-only / mixed corruption regimes with erasure and patching re-run per arm.
+5. **Translation recovery test** (low priority): translate with gender, number and negation kept explicit, then re-score with FactCG.
+6. **Source-grounding retrain arm** (GPU; new from §28): add mismatched-article negatives (faithful summary + wrong article = unfaithful) and document-side counterfactuals, then re-run §28 as the acceptance test: Injected AUC with a wrong article should fall to about 0.5.

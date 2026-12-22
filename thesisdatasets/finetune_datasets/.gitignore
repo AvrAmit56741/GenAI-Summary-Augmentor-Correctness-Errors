@@ -1,0 +1,5 @@
+# Large data files stay local (several exceed GitHub's 100 MB limit). The README and small text files are tracked.
+*.csv
+*.json
+!script_arguments.json
+!all_results.json
