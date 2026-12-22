@@ -1,0 +1,32 @@
+build_sparse_error_dataset.py, seed 13
+training articles excluded from new rows (also in validation, test or the benchmark): 11
+validation articles excluded from new rows (also in train, test or the benchmark): 6
+released training rows dropped because their article is in the test split or the benchmark: 20
+
+== train_R1.csv: 21125 rows | labels {'contradiction': 12684, 'entailment': 8441}
+   by construction: {'natural': 10000, 'single': 4229, 'faithful': 3441, 'dense': 1500, 'k3': 983, 'k2': 972}
+   MAFAT part: 11125 rows, 30.9% faithful, 1563 articles
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 169
+   single-error rows per family: {'sentence_negation': 750, 'construct_state_confusion': 536, 'entity_person_swap': 489, 'hebrew_root_pattern_confusion': 473, 'number_swap': 285, 'pronoun_reference_errors': 226, 'entity_organization_swap': 216, 'specificity_shift_errors': 170, 'entity_location_swap': 165, 'verb_tense_swap': 158, 'entity_date_swap': 124, 'verb_gender_swap': 111, 'entity_event_swap': 103, 'noun_gender_swap': 89, 'idiom_collocation_corruption': 85, 'entity_title_swap': 81, 'morphological_connective_confusion': 66, 'measure_unit_swap': 57, 'directional_preposition_swap': 41, 'homographic_gender_errors': 4}
+   single-error rows: 586 articles, median 7 per article
+
+== train_R2.csv: 22125 rows | labels {'contradiction': 13684, 'entailment': 8441}
+   by construction: {'natural': 10000, 'single': 4229, 'faithful': 3441, 'dense': 1500, 'wrong_article': 1000, 'k3': 983, 'k2': 972}
+   MAFAT part: 12125 rows, 28.4% faithful, 1563 articles
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 169
+   single-error rows per family: {'sentence_negation': 750, 'construct_state_confusion': 536, 'entity_person_swap': 489, 'hebrew_root_pattern_confusion': 473, 'number_swap': 285, 'pronoun_reference_errors': 226, 'entity_organization_swap': 216, 'specificity_shift_errors': 170, 'entity_location_swap': 165, 'verb_tense_swap': 158, 'entity_date_swap': 124, 'verb_gender_swap': 111, 'entity_event_swap': 103, 'noun_gender_swap': 89, 'idiom_collocation_corruption': 85, 'entity_title_swap': 81, 'morphological_connective_confusion': 66, 'measure_unit_swap': 57, 'directional_preposition_swap': 41, 'homographic_gender_errors': 4}
+   single-error rows: 586 articles, median 7 per article
+
+== train_R3.csv: 17670 rows | labels {'contradiction': 9229, 'entailment': 8441}
+   by construction: {'natural': 10000, 'single': 4229, 'faithful': 3441}
+   MAFAT part: 7670 rows, 44.9% faithful, 1563 articles
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 100
+   single-error rows per family: {'sentence_negation': 750, 'construct_state_confusion': 536, 'entity_person_swap': 489, 'hebrew_root_pattern_confusion': 473, 'number_swap': 285, 'pronoun_reference_errors': 226, 'entity_organization_swap': 216, 'specificity_shift_errors': 170, 'entity_location_swap': 165, 'verb_tense_swap': 158, 'entity_date_swap': 124, 'verb_gender_swap': 111, 'entity_event_swap': 103, 'noun_gender_swap': 89, 'idiom_collocation_corruption': 85, 'entity_title_swap': 81, 'morphological_connective_confusion': 66, 'measure_unit_swap': 57, 'directional_preposition_swap': 41, 'homographic_gender_errors': 4}
+   single-error rows: 586 articles, median 7 per article
+
+== validation_sparse.csv: 2758 rows | labels {'contradiction': 1832, 'entailment': 926}
+   by construction: {'natural': 1050, 'dense': 913, 'single': 300, 'faithful': 276, 'wrong_article': 100, 'k3': 60, 'k2': 59}
+   MAFAT part: 1708 rows, 16.2% faithful, 174 articles
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 83
+   single-error rows per family: {'specificity_shift_errors': 19, 'verb_gender_swap': 19, 'pronoun_reference_errors': 19, 'entity_organization_swap': 19, 'entity_title_swap': 19, 'verb_tense_swap': 19, 'entity_date_swap': 19, 'number_swap': 19, 'entity_person_swap': 19, 'hebrew_root_pattern_confusion': 19, 'construct_state_confusion': 19, 'sentence_negation': 18, 'entity_location_swap': 18, 'noun_gender_swap': 17, 'idiom_collocation_corruption': 10, 'morphological_connective_confusion': 9, 'entity_event_swap': 8, 'measure_unit_swap': 7, 'directional_preposition_swap': 4}
+   single-error rows: 108 articles, median 2 per article

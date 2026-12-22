@@ -1,0 +1,132 @@
+# Experiment: retrain the verifier on sparse errors
+
+Status (22 Dec 2026): data built, training not started. Closes reviewer gaps A2, A3 and A4 in
+`docs/paper_gaps.md`.
+
+## Why
+
+The released verifier (`NLI-hebrew-binary-correctness-metric`, run of 4 Dec 2025) scores 0.995 AUC on the
+benchmark but fails three checks:
+
+| Check | Released model |
+|---|---|
+| Summaries with one injected edit that are flagged (5% false alarms) | 18% |
+| Real erroneous LLM summaries flagged | 7.5% of 333 |
+| Injected-part AUC when the article is replaced by a wrong one | 0.96 (it should fall to about 0.5) |
+
+The cause we test: its training negatives carry a median of 7 error families each (2.9% have one), so the model
+learned to detect a heavily edited summary and has little need to read the article.
+
+## Hypothesis
+
+Training on summaries with one, two or three errors, plus faithful summaries paired with the wrong article,
+makes the verifier flag single errors and depend on the article, without losing benchmark accuracy.
+
+## Data
+
+No LLM generation. Every row is assembled from data already in `thesisdatasets/finetune_datasets/`:
+
+| Source | Used for |
+|---|---|
+| `1_binary_verifier_RELEASED_041225/` (train, validation, test) | faithful rows, dense negatives, Natural part, test file |
+| `2_article_level_detector_RELEASED_041225/` (single corrupted claims) | the one-, two- and three-error rows |
+| benchmark `combined.csv` | leakage guard only |
+
+Built files are in `thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/` (builder script,
+`build_report.txt` and a README with construction details are there). The CSV files are git-ignored: copy them
+to the server, or rebuild there with `python build_sparse_error_dataset.py` (seed 13, deterministic).
+
+| File | Rows | Content |
+|---|---|---|
+| `train_R1.csv` | 21,125 | faithful 3,441; one error 4,229; two errors 972; three errors 983; dense 1,500; Natural 10,000 |
+| `train_R2.csv` | 22,125 | R1 + 1,000 wrong-article rows |
+| `train_R3.csv` | 17,670 | faithful 3,441; one error 4,229; Natural 10,000 |
+| `validation_sparse.csv` | 2,758 | released validation 2,239 + 300 one-error, 59 two-error, 60 three-error, 100 wrong-article |
+
+The test file is the released `test.csv` (2,918 rows) for every run, so test numbers compare directly with the
+released model. No pair in any new file occurs in the test split or the benchmark.
+
+## Runs
+
+| Run | Train file | Validation file | Seeds | What it isolates |
+|---|---|---|---|---|
+| R0 | released `train.csv` | released `validation.csv` | 13 | seed noise of the released setup |
+| R1 | `train_R1.csv` | `validation_sparse.csv` | 42 | sparse errors alone |
+| R2 | `train_R2.csv` | `validation_sparse.csv` | 42, 13, 7 | the proposed model |
+| R3 | `train_R3.csv` | `validation_sparse.csv` | 42 | one-error negatives only |
+
+Six trainings, about 3 GPU hours each on the RTX 6000 Ada (estimate from the released run's size).
+
+## Fine-tuning
+
+`finetune/finetune_binary_verifier.py` is an unchanged copy of
+`models_finetune/bertencoderclassifiers/binaryclassifiers/mfact_original_binary_classifier.py`, the script that
+trained the released model. Settings are those of the released run (`finetune/hyperparameters.args`):
+
+| Setting | Value |
+|---|---|
+| Base model | `dicta-il/neodictabert` |
+| Learning rate | 2e-5 |
+| Batch size | 2, gradient accumulation 8 (effective 16) |
+| Epochs | 1 |
+| Max sequence length | 4,096 |
+| Warmup steps | 500 |
+| Weight decay | 0.01 |
+| Max gradient norm | 1.0 |
+| Evaluation and checkpoint | every 500 steps, keep 1 |
+| Best checkpoint | highest `eval_f1` |
+| Seed | per run (the released run used the default, 42) |
+
+Run on the server, from `finetune/`:
+
+```
+export DATA_ROOT=/path/to/finetune_datasets     # holds the 1_… and 4_… folders
+export OUT_ROOT=/path/to/output
+./run_finetune.sh R2 42      # one run
+./run_finetune.sh all        # all six, one after the other
+```
+
+Each run writes `verifier_<run>_seed<seed>/` with the model, `all_results.json`, `predictions.csv`,
+`training_info.txt` and `train.log`. Bring back the model folders (or push them to Hugging Face) for scoring.
+
+## Acceptance tests
+
+Fixed before training. Scripts are in `paper/results/eval/`.
+
+| Test | Released model | Target | Script |
+|---|---|---|---|
+| Benchmark AUC, each part | 0.995 | at least 0.98 | `analyze.py` |
+| Flagged at one edit, 5% false alarms | 18% | at least 50% | `exp_k_sensitivity.py` |
+| Same summary, two sources (AUC) | 0.556 | at least 0.75 | `exp_two_sources.py` |
+| Injected AUC with the wrong article | 0.96 | near 0.5 | `exp_summary_only.py` |
+| Real erroneous summaries flagged | 7.5% of 333 | reported, no target | `exp_real_errors_all_models.py` |
+| False alarms on faithful rewrites | 0.5% | at most 5% | `exp_k_sensitivity.py` (gold rows) |
+
+The targets are proposals, not derived from data. R2 is reported as mean and range over its three seeds; a
+difference from the released model counts only if it is larger than the R0 difference.
+
+## Known limits
+
+- The corrupted claims were never checked by a person; some one-error rows may not be factual errors.
+- Faithful summaries are 28% of the MAFAT part in R2 (42% in the released file). If false alarms rise, add
+  positives or reduce the one-error rows.
+- Each reference summary appears in a median of 7 one-error rows that differ in one claim.
+- The six error families that were never injected (agency reversal among them) are still absent.
+- The released train file has 20 rows whose article is also in the test split or benchmark. R1–R3 drop them;
+  R0 keeps them, as the released run did.
+
+## Files
+
+```
+experiments/verifier_retrain_sparse_errors/
+  README.md                         this file
+  finetune/finetune_binary_verifier.py   training script (copy of the released one)
+  finetune/hyperparameters.args     shared settings
+  finetune/runs.tsv                 run -> train file, validation file, seeds
+  finetune/run_finetune.sh          launcher
+thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/
+  build_sparse_error_dataset.py     data builder
+  build_report.txt                  counts and leakage checks
+  README.md                         construction details
+  *.csv                             built files (git-ignored)
+```

@@ -1,0 +1,5 @@
+run	train_file	validation_file	seeds	purpose
+R0	1_binary_verifier_RELEASED_041225/train.csv	1_binary_verifier_RELEASED_041225/validation.csv	13	control: released data, new seed
+R1	4_verifier_retrain_sparse_errors/train_R1.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42	sparse errors, no wrong-article rows
+R2	4_verifier_retrain_sparse_errors/train_R2.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42 13 7	proposed model
+R3	4_verifier_retrain_sparse_errors/train_R3.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42	single-error negatives only
