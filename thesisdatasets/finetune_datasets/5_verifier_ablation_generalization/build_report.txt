@@ -1,0 +1,54 @@
+build_ablation_generalization.py, seed 13
+usable one-claim negatives: generic 4278 (1670 with negation), morphological 2417
+ablation budget: 2416 negatives per arm (negation capped at 15% of the generic arm)
+reference: train_R2.csv has 22125 rows, validation_sparse.csv 2758
+
+== train_M1_mfact_only.csv: 10000 rows | {'contradiction': 5000, 'entailment': 5000} | {'natural': 10000}
+   pairs also in the test split or the benchmark: 0
+== validation_M1_mfact_only.csv: 1050 rows | {'entailment': 650, 'contradiction': 400} | {'natural': 1050}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_A1_generic.csv: 15857 rows | {'entailment': 8441, 'contradiction': 7416} | {'natural': 10000, 'faithful': 3441, 'single': 1567, 'k2': 651, 'k3': 198} | MAFAT part 58.8% faithful, sources {'Israel_Hayom': 2742, 'Wikipedia': 2075, 'Knesset': 574, 'Weizmann': 466}
+   pairs also in the test split or the benchmark: 0
+   negatives per family: {'entity_person_swap': 861, 'number_swap': 572, 'entity_organization_swap': 390, 'sentence_negation': 362, 'entity_location_swap': 343, 'entity_title_swap': 303, 'entity_date_swap': 259, 'entity_event_swap': 188, 'measure_unit_swap': 185}
+== train_A2_morph.csv: 15857 rows | {'entailment': 8441, 'contradiction': 7416} | {'natural': 10000, 'faithful': 3441, 'single': 1959, 'k2': 422, 'k3': 35} | MAFAT part 58.8% faithful, sources {'Israel_Hayom': 2717, 'Wikipedia': 1934, 'Weizmann': 872, 'Knesset': 334}
+   pairs also in the test split or the benchmark: 0
+   negatives per family: {'construct_state_confusion': 764, 'hebrew_root_pattern_confusion': 696, 'pronoun_reference_errors': 331, 'specificity_shift_errors': 268, 'verb_tense_swap': 252, 'verb_gender_swap': 179, 'noun_gender_swap': 135, 'idiom_collocation_corruption': 117, 'morphological_connective_confusion': 108, 'directional_preposition_swap': 50, 'homographic_gender_errors': 8}
+== train_A3_both.csv: 15857 rows | {'entailment': 8441, 'contradiction': 7416} | {'natural': 10000, 'faithful': 3441, 'single': 1759, 'k2': 551, 'k3': 106} | MAFAT part 58.8% faithful, sources {'Israel_Hayom': 2713, 'Wikipedia': 2019, 'Weizmann': 677, 'Knesset': 448}
+   pairs also in the test split or the benchmark: 0
+   negatives per family: {'entity_person_swap': 425, 'construct_state_confusion': 378, 'hebrew_root_pattern_confusion': 351, 'number_swap': 298, 'sentence_negation': 191, 'entity_organization_swap': 179, 'pronoun_reference_errors': 160, 'entity_location_swap': 158, 'entity_title_swap': 156, 'verb_tense_swap': 129, 'specificity_shift_errors': 129, 'entity_date_swap': 127, 'verb_gender_swap': 100, 'measure_unit_swap': 100, 'entity_event_swap': 97, 'noun_gender_swap': 61, 'idiom_collocation_corruption': 60, 'morphological_connective_confusion': 53, 'directional_preposition_swap': 26, 'homographic_gender_errors': 1}
+== train_S_Knesset.csv: 21221 rows | {'contradiction': 13047, 'entailment': 8174} | {'natural': 10000, 'single': 4011, 'faithful': 3174, 'dense': 1355, 'wrong_article': 931, 'k2': 880, 'k3': 870} | MAFAT part 28.3% faithful, sources {'Israel_Hayom': 5514, 'Wikipedia': 4085, 'Weizmann': 1622}
+   pairs also in the test split or the benchmark: 0
+== validation_S_Knesset.csv: 2607 rows | {'contradiction': 1709, 'entailment': 898} | {'natural': 1050, 'dense': 829, 'single': 279, 'faithful': 248, 'wrong_article': 94, 'k3': 54, 'k2': 53} | MAFAT part 15.9% faithful, sources {'Israel_Hayom': 819, 'Wikipedia': 477, 'Weizmann': 249, 'Bagatz': 12}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_S_Weizmann.csv: 20503 rows | {'contradiction': 12352, 'entailment': 8151} | {'natural': 10000, 'single': 3476, 'faithful': 3151, 'dense': 1263, 'wrong_article': 915, 'k3': 869, 'k2': 829} | MAFAT part 30.0% faithful, sources {'Israel_Hayom': 5514, 'Wikipedia': 4085, 'Knesset': 904}
+   pairs also in the test split or the benchmark: 0
+== validation_S_Weizmann.csv: 2509 rows | {'contradiction': 1619, 'entailment': 890} | {'natural': 1050, 'dense': 745, 'single': 270, 'faithful': 240, 'wrong_article': 93, 'k3': 57, 'k2': 54} | MAFAT part 16.4% faithful, sources {'Israel_Hayom': 819, 'Wikipedia': 477, 'Knesset': 151, 'Bagatz': 12}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_S_Wikipedia.csv: 18040 rows | {'contradiction': 10839, 'entailment': 7201} | {'natural': 10000, 'single': 2933, 'faithful': 2201, 'dense': 1024, 'k2': 633, 'k3': 629, 'wrong_article': 620} | MAFAT part 27.4% faithful, sources {'Israel_Hayom': 5514, 'Weizmann': 1622, 'Knesset': 904}
+   pairs also in the test split or the benchmark: 0
+== validation_S_Wikipedia.csv: 2281 rows | {'contradiction': 1430, 'entailment': 851} | {'natural': 1050, 'dense': 684, 'faithful': 201, 'single': 199, 'wrong_article': 67, 'k2': 41, 'k3': 39} | MAFAT part 16.3% faithful, sources {'Israel_Hayom': 819, 'Weizmann': 249, 'Knesset': 151, 'Bagatz': 12}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_S_Israel_Hayom.csv: 16611 rows | {'contradiction': 9814, 'entailment': 6797} | {'natural': 10000, 'single': 2267, 'faithful': 1797, 'dense': 858, 'k3': 581, 'k2': 574, 'wrong_article': 534} | MAFAT part 27.2% faithful, sources {'Wikipedia': 4085, 'Weizmann': 1622, 'Knesset': 904}
+   pairs also in the test split or the benchmark: 0
+== validation_S_Israel_Hayom.csv: 1939 rows | {'contradiction': 1149, 'entailment': 790} | {'natural': 1050, 'dense': 488, 'single': 155, 'faithful': 140, 'wrong_article': 46, 'k2': 32, 'k3': 28} | MAFAT part 15.7% faithful, sources {'Wikipedia': 477, 'Weizmann': 249, 'Knesset': 151, 'Bagatz': 12}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_F_construct_state_confusion.csv: 20079 rows | {'contradiction': 11638, 'entailment': 8441} | {'natural': 10000, 'single': 3693, 'faithful': 3441, 'wrong_article': 1000, 'k2': 778, 'k3': 693, 'dense': 474} | MAFAT part 34.1% faithful, sources {'Israel_Hayom': 4602, 'Wikipedia': 3444, 'Weizmann': 1250, 'Knesset': 783}
+   pairs also in the test split or the benchmark: 0
+== validation_F_construct_state_confusion.csv: 1892 rows | {'contradiction': 966, 'entailment': 926} | {'natural': 1050, 'faithful': 276, 'single': 254, 'dense': 135, 'wrong_article': 100, 'k2': 41, 'k3': 36} | MAFAT part 32.8% faithful, sources {'Israel_Hayom': 419, 'Wikipedia': 266, 'Weizmann': 88, 'Knesset': 67, 'Bagatz': 2}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_F_hebrew_root_pattern_confusion.csv: 20286 rows | {'contradiction': 11845, 'entailment': 8441} | {'natural': 10000, 'single': 3756, 'faithful': 3441, 'wrong_article': 1000, 'k2': 786, 'k3': 719, 'dense': 584} | MAFAT part 33.5% faithful, sources {'Israel_Hayom': 4727, 'Wikipedia': 3554, 'Weizmann': 1239, 'Knesset': 766}
+   pairs also in the test split or the benchmark: 0
+== validation_F_hebrew_root_pattern_confusion.csv: 2147 rows | {'contradiction': 1221, 'entailment': 926} | {'natural': 1050, 'dense': 354, 'faithful': 276, 'single': 273, 'wrong_article': 100, 'k2': 48, 'k3': 46} | MAFAT part 25.2% faithful, sources {'Israel_Hayom': 531, 'Wikipedia': 323, 'Weizmann': 125, 'Knesset': 106, 'Bagatz': 12}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_F_pronoun_reference_errors.csv: 20858 rows | {'contradiction': 12417, 'entailment': 8441} | {'natural': 10000, 'single': 4003, 'faithful': 3441, 'wrong_article': 1000, 'k2': 863, 'k3': 798, 'dense': 753} | MAFAT part 31.7% faithful, sources {'Israel_Hayom': 5015, 'Wikipedia': 3596, 'Weizmann': 1419, 'Knesset': 828}
+   pairs also in the test split or the benchmark: 0
+== validation_F_pronoun_reference_errors.csv: 2327 rows | {'contradiction': 1401, 'entailment': 926} | {'natural': 1050, 'dense': 507, 'single': 288, 'faithful': 276, 'wrong_article': 100, 'k2': 55, 'k3': 51} | MAFAT part 21.6% faithful, sources {'Israel_Hayom': 606, 'Wikipedia': 349, 'Weizmann': 207, 'Knesset': 103, 'Bagatz': 12}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_F_verb_tense_swap.csv: 21184 rows | {'contradiction': 12743, 'entailment': 8441} | {'natural': 10000, 'single': 4071, 'faithful': 3441, 'wrong_article': 1000, 'dense': 916, 'k2': 892, 'k3': 864} | MAFAT part 30.8% faithful, sources {'Israel_Hayom': 5102, 'Wikipedia': 3781, 'Weizmann': 1475, 'Knesset': 826}
+   pairs also in the test split or the benchmark: 0
+== validation_F_verb_tense_swap.csv: 2379 rows | {'contradiction': 1453, 'entailment': 926} | {'natural': 1050, 'dense': 549, 'single': 289, 'faithful': 276, 'wrong_article': 100, 'k2': 59, 'k3': 56} | MAFAT part 20.8% faithful, sources {'Israel_Hayom': 649, 'Wikipedia': 353, 'Weizmann': 219, 'Knesset': 96, 'Bagatz': 12}
+   pairs also in the test split or the benchmark: n/a (validation)
+== train_F_sentence_negation.csv: 19972 rows | {'contradiction': 11531, 'entailment': 8441} | {'natural': 10000, 'single': 3479, 'faithful': 3441, 'wrong_article': 1000, 'k2': 732, 'k3': 680, 'dense': 640} | MAFAT part 34.5% faithful, sources {'Israel_Hayom': 4573, 'Wikipedia': 3485, 'Weizmann': 1104, 'Knesset': 810}
+   pairs also in the test split or the benchmark: 0
+== validation_F_sentence_negation.csv: 2107 rows | {'contradiction': 1181, 'entailment': 926} | {'natural': 1050, 'dense': 341, 'faithful': 276, 'single': 255, 'wrong_article': 100, 'k2': 45, 'k3': 40} | MAFAT part 26.1% faithful, sources {'Israel_Hayom': 546, 'Wikipedia': 277, 'Weizmann': 117, 'Knesset': 113, 'Bagatz': 4}
+   pairs also in the test split or the benchmark: n/a (validation)

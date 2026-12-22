@@ -11,7 +11,8 @@ New MAFAT negatives
   dense          sample of the released multi-family negatives
   wrong_article  a faithful summary paired with another article of the same source
 
-Outputs (this folder): train_R1.csv, train_R2.csv, train_R3.csv, validation_sparse.csv, build_report.txt
+Outputs (this folder): train_R1.csv, train_R2.csv, train_R3.csv, validation_sparse.csv,
+  eval_sparse_heldout.csv, eval_sparse_all_validation_docs.csv (evaluation only), build_report.txt
   R0 = the released train.csv with a new seed (no new file)
   R1 = faithful + single + k2/k3 + dense + Natural            (no wrong-article rows)
   R2 = R1 + wrong_article                                      (the proposed model)
@@ -157,8 +158,22 @@ def main():
 
     spl_tr = build_spliced(ctr, tr_refs, N_SINGLE, N_K2, N_K3, rng, ban_tr)
     wrong_tr = build_wrong_article(tr, N_WRONG, rng, ban_tr)
-    spl_va = build_spliced(cva, va_refs, V_SINGLE, V_K2, V_K3, rng, ban_va)
-    wrong_va = build_wrong_article(va, V_WRONG, rng, ban_va)
+    # Validation articles are split: 40% feed validation_sparse (checkpoint selection), 60% are held out for
+    # evaluation only, so no evaluation row is ever seen during checkpoint selection.
+    vdocs = sorted(set(cva.doc_id) & set(va_refs) - ban_va)
+    sel = set(np.random.default_rng(SEED + 1).choice(vdocs, size=int(0.4 * len(vdocs)), replace=False))
+    ban_sel, ban_held = ban_va | (set(vdocs) - sel), ban_va | sel
+    spl_va = build_spliced(cva, va_refs, V_SINGLE, V_K2, V_K3, rng, ban_sel)
+    wrong_va = build_wrong_article(va, V_WRONG, rng, ban_sel)
+    erng = np.random.default_rng(SEED + 2)
+    big = 10 ** 6  # take every usable single-family claim, no negation cap
+
+    def eval_file(banned):
+        neg = build_spliced(cva, va_refs, big, 200, 200, erng, banned)
+        pos = tag_released(va)
+        pos = pos[(pos.neg_type == "faithful") & pos.doc_id.isin(set(neg.doc_id))]
+        return pd.concat([pos, neg], ignore_index=True)
+    eval_held, eval_all = eval_file(ban_held), eval_file(ban_va)
 
     rel = tag_released(tr)
     n_before = len(rel)
@@ -178,7 +193,13 @@ def main():
         "train_R2.csv": finish([faithful, spl_tr, dense, wrong_tr, natural]),
         "train_R3.csv": finish([faithful, single, natural]),
         "validation_sparse.csv": pd.concat([tag_released(va), spl_va, wrong_va], ignore_index=True),
+        # evaluation only: sparse errors on the 60% of validation articles that feed no validation_sparse row
+        "eval_sparse_heldout.csv": eval_held,
+        # evaluation only: every usable single-error row of all validation articles (for the released model and
+        # for leave-one-family-out runs, whose validation file drops the family)
+        "eval_sparse_all_validation_docs.csv": eval_all,
     }
+    assert not (set(eval_held.doc_id) & set(spl_va.doc_id)), "held-out evaluation article feeds validation_sparse"
     rep = [f"build_sparse_error_dataset.py, seed {SEED}",
            f"training articles excluded from new rows (also in validation, test or the benchmark): {len(ban_tr)}",
            f"validation articles excluded from new rows (also in train, test or the benchmark): {len(ban_va)}",

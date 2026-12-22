@@ -790,3 +790,107 @@ and five other families not injected; QAFactEval. Optional wording: N15 (footnot
 - The evaluation protocol for the human annotation is now fixed in writing (the advisor's assistant asked for
   frozen checkpoints and thresholds): `docs/research_leads/human_annotation_package/README.md`.
 - Server addresses removed from tracked files (N16); they remain in git history until N9 is decided.
+
+## 12. Two new reviews of the revised paper (Review 3 and Review 4, received 2026-12-22)
+
+Both reviews are of the 38-page revision (RQ framing, 7.5% of 333, validity appendix). Scores: Review 3 gives
+3/5 (weak accept as a diagnostic paper, borderline reject as a metric paper); Review 4 gives 3/5, accept to
+Findings, borderline reject for Main. Every claim was checked against the compiled PDF, the source and the data.
+
+Kinds as before: **R** research gap; **M** missing result; **W** wording or presentation; **I** reviewer
+imprecision; **J** judgment call.
+
+### 12a. What the reviewers now accept as done (checked: all true in the paper)
+
+| Statement | Reviewer | Evidence |
+|---|---|---|
+| RQ1–RQ3 framing; negative transfer result stated in the abstract and results | 3, 4 | abstract, RQ3 section, conclusion |
+| Zero pairs of the benchmark in training or validation; 2,818 test-split pairs reported separately | 3 | validity appendix; `check_leakage_released_runs.txt` |
+| Wrong-article AUC 0.960, no-article 0.950, two-sources 0.556, K = 1…9 curve | 3, 4 | `summary_only.csv`, `two_sources.jsonl`, `k_sensitivity.jsonl` (§11a) |
+| All 26 families listed with real-error counts; 93% of stored older errors covered | 3 | `tab:taxonomy_full`: 393 of 422 |
+| G-Eval complete, also on GPT-5.4-mini; per-part AUC primary; Simpson's paradox noted | 3 | table and footnote |
+| Real erroneous summaries: 7.5% of 333; newer models 1.5% | 3, 4 | §11a |
+| Injected negatives: median seven families, about 16 edited words; real errors: median two | 4 | Limitations; `severity.csv` median 2 |
+
+### 12b. Weaknesses and new claims
+
+| # | Claim | Reviewer | Kind | Verdict and evidence | Action |
+|---|---|---|---|---|---|
+| N1 | The paper diagnoses the failure but does not test the fix: no retraining on single-error and source-dependent negatives | 3 (W1), 4 (W3, Q3) | R | **True, and now the top gap.** Training files, launcher and acceptance tests are ready (`experiments/verifier_retrain_sparse_errors/`); no model trained yet. | Run it. A Mac pilot is possible (§12d). |
+| N2 | No human faithfulness labels on the benchmark; real errors flagged by LLM judges, about half reviewed by the authors; no inter-annotator agreement | 3 (W2), 4 (W2, Q4) | R | **True**, stated in Limitations. Annotation package and frozen protocol are ready. | Annotators needed. |
+| N3 | mFACT-He still "not yet recomputed" | 3 (W3), 4 (W3) | R | **True.** Review 3 calls the remaining 0.529 a balanced accuracy; it is Kendall's tau (third column). | Run M1 (short rows; trainable on the Mac, §12d). |
+| N4 | Controlled ablation missing: mFACT only, generic only, morphological only, combined, single-error | 4 (W3, Q2) | R | **True.** The five arms map to prepared runs M1, A1, A2, A3 and R3. | Run them. |
+| N5 | Agency reversal, the abstract's example and second most frequent real family (74 of 422), is not injected | 3 (W4) | R | **True**, disclosed. | Open (needs new generation). |
+| N6 | **Figure 6 contradicts the text**: the figure shows the error-type detector taking article + summary at up to 4,096 tokens ("summary level"); Section 5.2 says article + one summary claim at up to 3,072 tokens | 3 (W4) | W | **True.** The released run's arguments (`2_article_level_detector_RELEASED_041225/script_arguments.json`: `max_seq_length` 3072, claim-level train file) confirm the text; the figure was wrong. | **Fixed**: figure now reads "article + one claim", "Summary claim", "≤ 3,072 tokens", "error families in the claim". |
+| N7 | Table 4 uses a decimal point: "2.135", "1.058" | 3 (W4) | I | **Not true.** Source and the PDF's extracted text both read "2,135" and "1,058" (PDF page 16). The same misreading appeared in Review 2. | None. |
+| N8 | **Taxonomy validity**: Figure 2 illustrates construct-state confusion by "the product's price" → "the service's price", a lexical substitution that keeps a valid construct state; some "Hebrew-specific" families are semantic errors expressed through a Hebrew construction | 4 (W4) | W + R | **True for the figure and for about half of this family's injected data.** The figure's rule said "replace a noun". The taxonomy table says "broken, merged or misattached". The injection prompt prefers deletion and forbids plain substitution, yet of 696 corrupted claims labelled only construct-state, 320 (46%) replace one word by one word, 200 (29%) delete a noun, 168 (24%) are larger rewrites. | **Fixed in part**: Figure 2's card now shows a deletion ("the city's entrance was closed" → "the city was closed") and the rule "delete or replace one noun"; the 46% / 29% split is in Limitations. **Open**: the same check for the other Hebrew-specific families, and a linguist's validation of the labels. |
+| N9 | How does the verifier compare with the strongest LLM judges on the 333 real erroneous summaries and faithful counterparts? | 4 (Q1) | M | **Not available.** Baselines on the 265 older summaries exist for FactCG, SummaC-ZS, ENFS and BERTScore only; a forced-choice judge test exists on 84 corrected pairs (`docs/experiments.md` §30). No detection run of an LLM judge on the 333. | New gap; needs API credit (about $5–10) and faithful counterparts. |
+| N10 | Do native annotators agree with the taxonomy and the injected labels? | 4 (Q4) | R | **Not measured.** Only an automatic lexical check (84.8% on 6 families). | Part of the annotation gap. |
+| N11 | Appendix M's conclusions on post-training and quantization are stronger than the sample supports | 4 (W6) | W | **Fair.** The text said these stages "neither create nor remove" the errors, on 84 errors with non-significant tests. | **Fixed**: now "we find no evidence that… a larger sample could show effects this one cannot". |
+| N12 | Appendices are sprawling (representation-geometry pilot, post-training audit) | 3 (W5), 4 (W6) | J | Author decided to keep them (22 Dec). | None. |
+| N13 | Limited methodological novelty; the contribution is the taxonomy, augmentation and diagnosis | 4 (W5) | J | Agreed in the paper's own framing. | None. |
+| N14 | Benchmark validity: 0.950 AUC without the article means the benchmark is largely solvable from the summary | 4 (W1) | R | **True**, measured by us and stated. A benchmark of sparse, source-dependent negatives would answer it; the held-out sparse evaluation file (1,135 rows) is a first step. | Report the retrained models on `eval_sparse_heldout.csv`. |
+| N15 | "HEntailment and HebNLI trained on the exact same NeoDictaBERT backbone" | 3 (strength) | I | They use NeoDictaBERT, but they are public checkpoints by other authors, not trained by us. | None. |
+| N16 | "zero causal contribution from article tokens" | 3 (strength) | — | Matches the internals appendix. | None. |
+
+### 12c. What changed in the paper in this pass
+
+- Figure 6 (model setups) corrected to match the text (N6).
+- Figure 2: construct-state card replaced by a deletion example, rule reworded (N8).
+- Limitations: one sentence on lexical substitutions inside a Hebrew construction, with the 46% / 29% split (N8).
+- Post-training appendix: interpretation softened (N11).
+- Build: 38 pages, Conclusion and Limitations on page 8.
+
+### 12d. Mac GPU smoke test (same day): what can run locally
+
+Machine: Apple M5 Pro, 48 GB. Throwaway environment with transformers 4.53.3.
+
+| Test | Result |
+|---|---|
+| Released configuration (pad every row to 4,096 tokens, batch 2) | **Fails**: out of memory at 62 GB, even on short rows |
+| No padding, batch 2, short Natural rows (median 328 tokens) | Works: 4.6 rows per second |
+| No padding, batch 2, long MAFAT rows (median 1,581 tokens, 90th percentile 2,373) | Starts, then thrashes on a 3,050-token batch (24 GB swap); stopped |
+| No padding, batch 1 with gradient accumulation 16, long rows up to 3,050 tokens | Works: 48 rows in 51 seconds (0.94 rows per second) |
+| Same, the 8 longest rows (3,755–4,096 tokens) | **Thrashes**; stopped after 400 seconds |
+| Same 8 rows capped at 3,072 tokens | Works: 19 seconds (2.4 seconds per row) |
+
+Conclusion: the Mac can train with **no padding, batch 1 × accumulation 16, maximum length 3,072** (the length
+the evaluation scripts already use; it truncates the article for roughly the longest 3% of MAFAT rows). Estimated
+training time, before evaluation passes: M1 about 40 minutes; A1–A3 about 2.5 hours each; R1–R3 about 4.5 hours
+each. These are extrapolations from 48-row tests, not measured full runs. Results from such runs differ from the
+server configuration in batch size and maximum length and must be labelled as such.
+
+### 12e. Open gaps after the two new reviews, in the reviewers' own order of weight
+
+1. Retraining on single-error, source-dependent negatives (both reviews: the condition for a clear accept).
+2. Human-annotated native Hebrew test set with agreement.
+3. mFACT-He and the controlled ablation.
+4. Taxonomy validation by a linguist (new, N8/N10).
+5. LLM judges on the real erroneous summaries (new, N9).
+6. Agency reversal not injected.
+
+### 12f. Second pass on Reviews 3 and 4: references and counts (22 Dec)
+
+Checked against the compiled 38-page PDF.
+
+| Reviewer statement | Verdict |
+|---|---|
+| Table 3 = 26-family taxonomy; Table 4 = benchmark statistics; Table 5 = full meta-evaluation; Figure 6 = three classifiers | All correct (PDF pages 15, 16, 20, 22) |
+| Appendix F attribution, G internals, H validity checks, J representation geometry (n = 27), M post-training audit | All correct |
+| "Not yet recomputed… remaining columns are pending" under Table 5 | Present, page 20. It is the only "pending" result left in the paper |
+| 11 Hebrew-specific families injected; rho = 0.9; median seven families; about 16 edited words; real errors median two | All in the paper (pages 5, 9, 29) |
+| 43 unedited LLM drafts; 430 rewrites; 1,250 injected negatives | Table 4 caption and Section 6.1 |
+| Agency reversal 74 of 422, second most frequent | Correct: root-pattern 77, agency reversal 74, construct state 42 |
+| No inter-annotator agreement reported | Correct: the term does not appear in the paper |
+| The real-error set cannot give precision or specificity (Review 4, W2) | Correct: all 333 summaries are erroneous, so only a flag rate can be measured. The 150-item annotation set (100 flagged, 50 unflagged) is what would supply it |
+| Review 3: detector input stated in "Section 5.2 and Appendix F" | Section 5.2 yes; the appendix with classifier details is E, not F. Minor |
+
+No new gap from this pass. Open list is unchanged from §12e.
+
+### 12g. Follow-up fixes (22 Dec)
+
+- **Edit kind per Hebrew-specific family** (`paper/results/eval/exp_injection_edit_kind.py`, `injection_edit_kind.csv`; 2,402 corrupted claims with exactly one Hebrew-specific family). Share that changes the form of one word / replaces one word by an unrelated word: verb gender 90 / 1 (n=146); noun gender 68 / 2 (107); pronoun reference 84 / 2 (266); verb tense 62 / 5 (194); root-pattern 92 / 4 (568); idiom 78 / 18 (99); directional preposition 51 / 9 (45); connective 18 / 45 (76; a different function word is the intended edit); specificity shift 32 / 7 (201; 53% larger rewrites); homographic gender n=4; **construct state 11 / 35 (696), plus 29% deletions**. Ten families without construct state: 73% / 7% of 1,706. So Review 4's W4 holds for construct state and not for the other families. "Related form" is a character-similarity proxy (ratio at least 0.5), not a morphological analysis. Reported in a new appendix paragraph and in Limitations. A linguist's validation is still open.
+- Limitations now says the 7.5% is a detection rate and gives no precision on real summaries (Review 4, W2).
+- RQ3 text now gives the Hebrew-specific vs. generic single-claim rates (21% vs. 28%).
+- Appendix explains why the single-claim test (44%) and the K=1 test (18%) differ; without negation they are 24% and 18%.
+- Build: 38 pages, Conclusion and Limitations on page 8.

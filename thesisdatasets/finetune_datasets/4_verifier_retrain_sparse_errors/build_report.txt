@@ -25,8 +25,22 @@ released training rows dropped because their article is in the test split or the
    single-error rows: 586 articles, median 7 per article
 
 == validation_sparse.csv: 2758 rows | labels {'contradiction': 1832, 'entailment': 926}
-   by construction: {'natural': 1050, 'dense': 913, 'single': 300, 'faithful': 276, 'wrong_article': 100, 'k3': 60, 'k2': 59}
+   by construction: {'natural': 1050, 'dense': 913, 'single': 300, 'faithful': 276, 'wrong_article': 100, 'k2': 60, 'k3': 59}
    MAFAT part: 1708 rows, 16.2% faithful, 174 articles
-   pairs also in the test split or the benchmark: 0 | duplicate pairs: 83
-   single-error rows per family: {'specificity_shift_errors': 19, 'verb_gender_swap': 19, 'pronoun_reference_errors': 19, 'entity_organization_swap': 19, 'entity_title_swap': 19, 'verb_tense_swap': 19, 'entity_date_swap': 19, 'number_swap': 19, 'entity_person_swap': 19, 'hebrew_root_pattern_confusion': 19, 'construct_state_confusion': 19, 'sentence_negation': 18, 'entity_location_swap': 18, 'noun_gender_swap': 17, 'idiom_collocation_corruption': 10, 'morphological_connective_confusion': 9, 'entity_event_swap': 8, 'measure_unit_swap': 7, 'directional_preposition_swap': 4}
-   single-error rows: 108 articles, median 2 per article
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 84
+   single-error rows per family: {'construct_state_confusion': 46, 'sentence_negation': 45, 'entity_person_swap': 33, 'hebrew_root_pattern_confusion': 27, 'number_swap': 20, 'entity_title_swap': 20, 'entity_date_swap': 18, 'entity_location_swap': 14, 'entity_organization_swap': 12, 'pronoun_reference_errors': 12, 'verb_tense_swap': 11, 'specificity_shift_errors': 10, 'noun_gender_swap': 9, 'verb_gender_swap': 6, 'measure_unit_swap': 5, 'idiom_collocation_corruption': 5, 'directional_preposition_swap': 3, 'entity_event_swap': 2, 'morphological_connective_confusion': 2}
+   single-error rows: 51 articles, median 6 per article
+
+== eval_sparse_heldout.csv: 1135 rows | labels {'contradiction': 1017, 'entailment': 118}
+   by construction: {'single': 628, 'k3': 196, 'k2': 193, 'faithful': 118}
+   MAFAT part: 1135 rows, 10.4% faithful, 80 articles
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 0
+   single-error rows per family: {'sentence_negation': 203, 'construct_state_confusion': 95, 'hebrew_root_pattern_confusion': 54, 'entity_person_swap': 45, 'number_swap': 40, 'entity_date_swap': 35, 'verb_tense_swap': 23, 'entity_organization_swap': 23, 'verb_gender_swap': 21, 'pronoun_reference_errors': 21, 'specificity_shift_errors': 16, 'entity_location_swap': 13, 'entity_title_swap': 10, 'noun_gender_swap': 8, 'morphological_connective_confusion': 7, 'entity_event_swap': 6, 'idiom_collocation_corruption': 5, 'measure_unit_swap': 2, 'directional_preposition_swap': 1}
+   single-error rows: 78 articles, median 8 per article
+
+== eval_sparse_all_validation_docs.csv: 1593 rows | labels {'contradiction': 1402, 'entailment': 191}
+   by construction: {'single': 1013, 'k2': 195, 'k3': 194, 'faithful': 191}
+   MAFAT part: 1593 rows, 12.0% faithful, 131 articles
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 0
+   single-error rows per family: {'sentence_negation': 324, 'construct_state_confusion': 150, 'hebrew_root_pattern_confusion': 81, 'entity_person_swap': 78, 'number_swap': 60, 'entity_date_swap': 53, 'entity_organization_swap': 35, 'verb_tense_swap': 34, 'pronoun_reference_errors': 33, 'entity_title_swap': 30, 'verb_gender_swap': 27, 'entity_location_swap': 27, 'specificity_shift_errors': 26, 'noun_gender_swap': 17, 'idiom_collocation_corruption': 10, 'morphological_connective_confusion': 9, 'entity_event_swap': 8, 'measure_unit_swap': 7, 'directional_preposition_swap': 4}
+   single-error rows: 129 articles, median 8 per article

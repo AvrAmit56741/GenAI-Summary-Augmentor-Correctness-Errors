@@ -325,6 +325,7 @@ def main():
         num_labels=num_labels,
         cache_dir=model_args.cache_dir,
         revision=model_args.model_revision,
+        trust_remote_code=True,  # NeoDictaBERT ships custom model code; without this the load stops at a y/N prompt
         use_auth_token=True if model_args.use_auth_token else None,
     )
     tokenizer = AutoTokenizer.from_pretrained(
@@ -333,6 +334,7 @@ def main():
         cache_dir=model_args.cache_dir,
         use_fast=model_args.use_fast_tokenizer,
         revision=model_args.model_revision,
+        trust_remote_code=True,  # NeoDictaBERT ships custom model code; without this the load stops at a y/N prompt
         use_auth_token=True if model_args.use_auth_token else None,
     )
     model = AutoModelForSequenceClassification.from_pretrained(
@@ -341,6 +343,7 @@ def main():
         config=config,
         cache_dir=model_args.cache_dir,
         revision=model_args.model_revision,
+        trust_remote_code=True,  # NeoDictaBERT ships custom model code; without this the load stops at a y/N prompt
         use_auth_token=True if model_args.use_auth_token else None,
         ignore_mismatched_sizes=model_args.ignore_mismatched_sizes,
     )

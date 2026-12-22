@@ -1301,6 +1301,26 @@ Limits: one reader; quotes only, not the full article; in the older sample 18 so
 
 **Paper consistency fixes the same day:** main results table restored (the RQ reframe had deleted it); Gemini 1.5 stated as part of the initial check only, not among the 15 models; Figure 1 caption aligned with RQ1–RQ3 and the real verification process; Limitations no longer repeats RQ3 and reports the 6-of-94 audit rejections; multi-source analysis moved to the appendix for page fit.
 
+## 34. One corrupted claim by family; training files for the baseline, ablation and generalization runs (2026-12-22) — ⚠️ Hebrew-specific single errors are caught least
+
+**Per-family test** (`exp_sparse_eval.py`, `sparse_eval_released.txt`, `sparse_eval_released_by_family.csv`). One claim of a reference summary is replaced by its corrupted version (one family). 1,013 summaries, 129 articles from the verifier's validation split (not training, not benchmark). Threshold: 5% false alarms on the 191 faithful summaries of the same articles (P(faithful) < 0.9947).
+
+| Set | n | Flagged |
+|---|---|---|
+| One corrupted claim, all families | 1,013 | 44% [41, 47] |
+| Negation | 324 | 86% |
+| The other 18 families | 689 | 24% |
+| 10 Hebrew-specific families | 391 | 21% (macro 17%) |
+| 8 generic families without negation | 298 | 28% (macro 25%) |
+| Two corrupted claims | 195 | 55% |
+| Three corrupted claims | 194 | 70% |
+
+Lowest among families with n ≥ 30: date swap 4%, verb tense 9%, title swap 10%, construct state 15%, pronoun reference 15%. Highest outside negation: number swap 48%, root pattern 44%. Limits: corrupted claims unverified by a person; the articles were used for the released model's checkpoint selection.
+
+**Unseen source, free result:** the High Court source is absent from training; on its 30 benchmark pairs (4 articles) AUC is 0.989. Too small to conclude from.
+
+**Training files built, not yet trained** (`thesisdatasets/finetune_datasets/5_verifier_ablation_generalization/`): M1 mFACT only; A1/A2/A3 generic, Hebrew-specific, both (2,416 negatives each); four leave-one-source-out and five leave-one-family-out files. Run table and launcher: `experiments/verifier_retrain_sparse_errors/`. The launcher passed a local dry run after two fixes (`trust_remote_code`, evaluation-strategy argument name).
+
 ## Proposed, not yet run (awaiting prioritization — do not auto-run when the GPU frees up; wait for an explicit go-ahead)
 
 From the round-4 triage (`reports/Novel research leads for MorphEvalHeb 4.md`, 2026-12-20), in order:

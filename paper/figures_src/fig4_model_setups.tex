@@ -28,25 +28,25 @@
 
 % ---------- titles ----------
 \node[title] (tb)  at ($(b)+(0,0)$)  {NLI-based detection\\[-1pt]\scriptsize\mdseries (binary verifier)};
-\node[title] (t1)  at ($(s1)+(0,0)$) {Error-type detection\\[-1pt]\scriptsize\mdseries (summary level)};
+\node[title] (t1)  at ($(s1)+(0,0)$) {Error-type detection\\[-1pt]\scriptsize\mdseries (article + one claim)};
 \node[title] (t3)  at ($(s3)+(0,0)$) {Claim-to-claim\\[-1pt]\scriptsize\mdseries (error typing)};
 
 % ---------- inputs ----------
 \node[inp] at ($(tb.south)+(-8mm,-2.5mm)$)  (bA) {Article};
 \node[inp] at ($(tb.south)+(8mm,-2.5mm)$) (bS) {Summary};
 \node[inp] at ($(t1.south)+(-8mm,-2.5mm)$)  (1A) {Article};
-\node[inp] at ($(t1.south)+(8mm,-2.5mm)$) (1S) {Summary};
+\node[inp] at ($(t1.south)+(8mm,-2.5mm)$) (1S) {Summary\\claim};
 \node[inp] at ($(t3.south)+(-8mm,-2.5mm)$)  (3E) {Original\\claim $c_i$};
 \node[inp] at ($(t3.south)+(8mm,-2.5mm)$) (3C) {Corrupted\\claim $c_i'$};
 
 % ---------- encoder ----------
 \node[encb, below=5mm of tb.south |- bA.south] (bE) {NeoDictaBERT\\[1pt]\scriptsize pair input, $\le$4{,}096 tokens};
-\node[encb, below=5mm of t1.south |- 1A.south] (1E) {NeoDictaBERT\\[1pt]\scriptsize pair input, $\le$4{,}096 tokens};
+\node[encb, below=5mm of t1.south |- 1A.south] (1E) {NeoDictaBERT\\[1pt]\scriptsize pair input, $\le$3{,}072 tokens};
 \node[encb, below=5mm of t3.south |- 3E.south] (3E2) {NeoDictaBERT\\[1pt]\scriptsize pair input, $\le$512 tokens};
 
 % ---------- heads / outputs ----------
 \node[outb, fill=bin, below=5mm of bE] (bO) {Softmax over 2 labels\\[1pt]\scriptsize $P(\text{faithful})$ = MorphEvalHeb score};
-\node[outb, fill=ml, below=5mm of 1E] (1O) {20 independent sigmoids\\[1pt]\scriptsize error families in the summary};
+\node[outb, fill=ml, below=5mm of 1E] (1O) {20 independent sigmoids\\[1pt]\scriptsize error families in the claim};
 \node[outb, fill=ml, below=5mm of 3E2] (3O) {20 independent sigmoids\\[1pt]\scriptsize family that turned $c_i$ into $c_i'$};
 
 % ---------- arrows ----------

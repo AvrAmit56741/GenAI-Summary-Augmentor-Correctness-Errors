@@ -41,7 +41,7 @@ to the server, or rebuild there with `python build_sparse_error_dataset.py` (see
 | `train_R1.csv` | 21,125 | faithful 3,441; one error 4,229; two errors 972; three errors 983; dense 1,500; Natural 10,000 |
 | `train_R2.csv` | 22,125 | R1 + 1,000 wrong-article rows |
 | `train_R3.csv` | 17,670 | faithful 3,441; one error 4,229; Natural 10,000 |
-| `validation_sparse.csv` | 2,758 | released validation 2,239 + 300 one-error, 59 two-error, 60 three-error, 100 wrong-article |
+| `validation_sparse.csv` | 2,758 | released validation 2,239 + 300 one-error, 60 two-error, 59 three-error, 100 wrong-article |
 
 The test file is the released `test.csv` (2,918 rows) for every run, so test numbers compare directly with the
 released model. No pair in any new file occurs in the test split or the benchmark.
@@ -57,11 +57,28 @@ released model. No pair in any new file occurs in the test split or the benchmar
 
 Six trainings, about 3 GPU hours each on the RTX 6000 Ada (estimate from the released run's size).
 
+### More runs: baseline, ablation, generalization (added 22 Dec)
+
+Files in `thesisdatasets/finetune_datasets/5_verifier_ablation_generalization/` (its README has the details).
+
+| Run | Priority | What it answers | Reviewer gap |
+|---|---|---|---|
+| M1 | 1 | Same encoder trained on the Natural rows alone | mFACT-He row |
+| A1, A2, A3 | 2 | Generic errors only, Hebrew-specific only, both at the same budget | Morphological vs. generic ablation |
+| S_Knesset, S_Weizmann, S_Wikipedia | 3 | Leave one source out | Generalization |
+| F_construct_state_confusion, F_hebrew_root_pattern_confusion, F_sentence_negation | 3 | Leave one error family out | Generalization |
+| S_Israel_Hayom, F_pronoun_reference_errors, F_verb_tense_swap | 4 | Further leave-one-out runs | Generalization |
+
+In total 17 runs and 19 trainings (R2 has three seeds), about 57 GPU hours at three hours each: priority 1 is
+7 trainings, priority 2 adds 3, priority 3 adds 6, priority 4 adds 3.
+
 ## Fine-tuning
 
-`finetune/finetune_binary_verifier.py` is an unchanged copy of
+`finetune/finetune_binary_verifier.py` is a copy of
 `models_finetune/bertencoderclassifiers/binaryclassifiers/mfact_original_binary_classifier.py`, the script that
-trained the released model. Settings are those of the released run (`finetune/hyperparameters.args`):
+trained the released model, with two changes: `trust_remote_code=True` on the three model-loading calls (without it
+the load stops at a y/N prompt and fails when not run interactively), and the line that printed the server address
+is removed. Settings are those of the released run (`finetune/hyperparameters.args`):
 
 | Setting | Value |
 |---|---|
@@ -82,12 +99,37 @@ Run on the server, from `finetune/`:
 ```
 export DATA_ROOT=/path/to/finetune_datasets     # holds the 1_… and 4_… folders
 export OUT_ROOT=/path/to/output
-./run_finetune.sh R2 42      # one run
-./run_finetune.sh all        # all six, one after the other
+./run_finetune.sh R2 42          # one run
+./run_finetune.sh priority 1     # the 7 most important trainings
+./run_finetune.sh all            # all 19
+```
+
+Finished runs are skipped, so the command can be restarted after an interruption. The launcher picks
+`--eval_strategy` or `--evaluation_strategy` according to the installed transformers version.
+
+**Dry run (22 Dec, local):** `R2 42` on 24 training rows ran end to end (train, evaluate, predict) and wrote the
+model, `all_results.json`, `predictions.csv` and `training_info.txt`; `exp_sparse_eval.py` then scored the saved
+model. To repeat it anywhere:
+
+```
+EXTRA_ARGS="--max_train_samples 24 --max_eval_samples 8 --max_predict_samples 8 --max_seq_length 256 --eval_steps 1 --save_steps 1 --warmup_steps 0 --gradient_accumulation_steps 1 --report_to none" ./run_finetune.sh R2 42
 ```
 
 Each run writes `verifier_<run>_seed<seed>/` with the model, `all_results.json`, `predictions.csv`,
 `training_info.txt` and `train.log`. Bring back the model folders (or push them to Hugging Face) for scoring.
+
+### Running on the Mac (smoke-tested 22 Dec, Apple M5 Pro, 48 GB)
+
+The released settings do not fit: padding every row to 4,096 tokens runs out of memory. This variant works:
+
+```
+EXTRA_ARGS="--pad_to_max_length False --per_device_train_batch_size 1 --gradient_accumulation_steps 16 --max_seq_length 3072 --report_to none" ./run_finetune.sh M1 42
+```
+
+Measured on 48-row tests: about 4.6 short (Natural) rows or 1 long (MAFAT) row per second; rows above about
+3,100 tokens make the machine swap, hence the 3,072 cap. Estimated training time: M1 40 minutes, A1–A3 2.5 hours
+each, R1–R3 4.5 hours each, plus evaluation passes. A model trained this way differs from the server settings in
+batch size and maximum length and must be reported as such.
 
 ## Acceptance tests
 
@@ -101,6 +143,7 @@ Fixed before training. Scripts are in `paper/results/eval/`.
 | Injected AUC with the wrong article | 0.96 | near 0.5 | `exp_summary_only.py` |
 | Real erroneous summaries flagged | 7.5% of 333 | reported, no target | `exp_real_errors_all_models.py` |
 | False alarms on faithful rewrites | 0.5% | at most 5% | `exp_k_sensitivity.py` (gold rows) |
+| One corrupted claim flagged, held-out articles, 5% false alarms | 44% (24% without negation; Hebrew-specific families 21%) | reported per family | `exp_sparse_eval.py` |
 
 The targets are proposals, not derived from data. R2 is reported as mean and range over its three seeds; a
 difference from the released model counts only if it is larger than the R0 difference.

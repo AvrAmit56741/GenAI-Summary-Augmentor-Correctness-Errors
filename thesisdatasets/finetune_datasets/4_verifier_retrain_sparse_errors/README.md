@@ -16,7 +16,14 @@ Experiment design, training script, settings and launcher: `experiments/verifier
 | `train_R1.csv` | 21,125 | faithful 3,441; single-error 4,229; two-error 972; three-error 983; dense 1,500; Natural 10,000 |
 | `train_R2.csv` | 22,125 | R1 + 1,000 wrong-article rows (the proposed model) |
 | `train_R3.csv` | 17,670 | faithful 3,441; single-error 4,229; Natural 10,000 |
-| `validation_sparse.csv` | 2,758 | released validation (2,239) + 300 single, 59 two-error, 60 three-error, 100 wrong-article |
+| `validation_sparse.csv` | 2,758 | released validation (2,239) + 300 single, 60 two-error, 59 three-error, 100 wrong-article |
+
+| `eval_sparse_heldout.csv` | 1,135 | **Evaluation only.** 628 one-claim, 193 two-claim, 196 three-claim negatives and 118 faithful summaries from the 60% of validation articles that feed no `validation_sparse` row |
+| `eval_sparse_all_validation_docs.csv` | 1,593 | **Evaluation only.** The same for all validation articles (1,013 one-claim negatives). For the released model and for leave-one-family-out runs |
+
+The validation articles are split 40/60: 40% feed the new rows of `validation_sparse.csv` (checkpoint selection),
+60% are held out, so no evaluation row is seen during checkpoint selection. Score with
+`paper/results/eval/exp_sparse_eval.py`.
 
 Column `neg_type` says how each row was built (`faithful`, `single`, `k2`, `k3`, `dense`, `wrong_article`,
 `natural`). The training script reads only `premise`, `hypothesis`, `label`.
