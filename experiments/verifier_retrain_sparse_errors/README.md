@@ -175,3 +175,39 @@ thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/
   README.md                         construction details
   *.csv                             built files (git-ignored)
 ```
+
+## Results so far
+
+### M1: mFACT-He baseline (22 Dec 2026) — done
+
+| Item | Value |
+|---|---|
+| Purpose | the same encoder trained only on translated mFACT data; isolates the effect of the injected training data |
+| Training file | `5_verifier_ablation_generalization/train_M1_mfact_only.csv`: 10,000 rows (5,000 faithful, 5,000 unfaithful), the Natural rows of the verifier's training data; 0 pairs in the benchmark or test split |
+| Validation file | `validation_M1_mfact_only.csv`: 1,050 rows |
+| Machine and settings | Apple M5 Pro (MPS); released hyperparameters with `--pad_to_max_length False` (the padded setting runs out of memory); batch 2 x accumulation 8; seed 42 |
+| Training | 625 steps, 35 minutes, training loss 0.360; checkpoint kept: step 500 (the only evaluation step) |
+| Validation | F1 0.960, accuracy 0.950 |
+| Verifier's test split (2,918 pairs) | accuracy 0.691, F1 0.690 |
+
+Benchmark (4,024 pairs; `paper/results/eval/exp_mfact_he.py`, same scoring as the verifier):
+
+| Part | AUC | Balanced accuracy | Kendall tau-b | MorphEvalHeb AUC |
+|---|---|---|---|---|
+| Pooled | 0.880 [0.86, 0.90] | 0.779 | 0.531 | 0.992 |
+| Injected (1,889) | 0.547 | 0.536 | | 0.995 |
+| Natural (2,135) | 0.990 | 0.951 | | 0.995 |
+
+Reading: translated mFACT supervision solves Natural and is near chance on Injected. It shows where the Injected
+score comes from (the injected training data); it does not separate Hebrew-specific from generic injection (that is
+the ablation, `../verifier_ablation_morph_vs_generic`) and does not show source-based verification (the
+wrong-article test still gives 0.960 on Injected for the released verifier).
+
+Limits: one seed; the 500-step warmup covers most of the 625 steps; not padded, unlike the released run.
+
+Files: `logs/M1_seed42.train.txt`, `logs/M1_seed42.all_results.json`, `logs/M1_seed42.training_info.txt` (local
+paths removed); row scores `paper/results/eval/mfact_he_M1.jsonl`; summary `paper/results/eval/mfact_he_M1.txt`.
+The model itself (`finetune/outputs/verifier_M1_seed42/`) is on the Mac only, not in git.
+
+### R0, R1, R2, R3 and the generalization runs — not run yet
+

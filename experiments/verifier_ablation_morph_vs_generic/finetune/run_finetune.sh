@@ -33,8 +33,12 @@ run_one() {
   "$PYTHON" "$HERE/finetune_binary_verifier.py" $(tr '\n' ' ' < "$HERE/hyperparameters.args") \
     --train_file "$DATA_ROOT/$train" --validation_file "$DATA_ROOT/$val" --test_file "$TEST_FILE" \
     "$EVAL_ARG" steps --seed "$seed" --output_dir "$out" ${EXTRA_ARGS:-} < /dev/null 2>&1 | tee "$out/train.log"
-  mkdir -p "$HERE/../logs" && cp "$out/train.log" "$HERE/../logs/${run}_seed${seed}.train.txt"
-  for f in all_results.json training_info.txt; do [ -f "$out/$f" ] && cp "$out/$f" "$HERE/../logs/${run}_seed${seed}.$f"; done; true
+  # copy the log and metrics to ../logs without progress-bar lines and without local paths (user names stay out of git)
+  mkdir -p "$HERE/../logs"; local root; root="$(cd "$HERE/../../.." && pwd)"
+  for f in train.log training_info.txt all_results.json; do
+    [ -f "$out/$f" ] || continue
+    tr '\r' '\n' < "$out/$f" | grep -v 'it/s\]\|s/it\]' | sed -e "s#$root/##g" -e "s#$HOME#~#g" > "$HERE/../logs/${run}_seed${seed}.${f/train.log/train.txt}"
+  done; true
 }
 
 run_many() {  # $1 = highest priority to include

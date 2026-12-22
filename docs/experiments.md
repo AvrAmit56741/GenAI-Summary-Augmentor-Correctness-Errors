@@ -1331,3 +1331,27 @@ From the round-4 triage (`reports/Novel research leads for MorphEvalHeb 4.md`, 2
 4. **Two extra arms for the single-error training study** (GPU): document-side counterfactuals, and single-only / multi-only / mixed corruption regimes with erasure and patching re-run per arm.
 5. **Translation recovery test** (low priority): translate with gender, number and negation kept explicit, then re-score with FactCG.
 6. **Source-grounding retrain arm** (GPU; new from §28): add mismatched-article negatives (faithful summary + wrong article = unfaithful) and document-side counterfactuals, then re-run §28 as the acceptance test: Injected AUC with a wrong article should fall to about 0.5.
+
+## 35. mFACT-He baseline: the same encoder trained on translated mFACT only (22 Dec 2026)
+
+Run M1 of `experiments/verifier_retrain_sparse_errors`. Training: 10,000 Natural (translated mFACT) rows of the
+verifier's training data, 0 of them in the benchmark; released hyperparameters except that inputs are not padded
+to 4,096 tokens (the Mac runs out of memory otherwise); 625 steps in 35 minutes on an Apple M5 Pro; seed 42; the
+kept checkpoint is step 500. Validation (1,050 Natural rows): F1 0.960, accuracy 0.950.
+
+| Scored on | AUC | BAcc | tau-b |
+|---|---|---|---|
+| Benchmark, pooled (4,024) | 0.880 [0.86, 0.90] | 0.779 | 0.531 |
+| Injected (1,889) | 0.547 | 0.536 | |
+| Natural (2,135) | 0.990 | 0.951 | |
+| MorphEvalHeb for comparison | 0.992 / 0.995 / 0.995 | 0.969 / 0.980 / 0.968 | 0.689 |
+
+On the verifier's 2,918-pair test split the model reaches accuracy 0.691 (F1 0.690).
+
+Reading: translated mFACT supervision alone solves Natural and is near chance on Injected. The injected training
+data is therefore what gives the verifier its Injected score; the wrong-article test already showed that this
+score rests largely on the summary alone. The earlier run's tau (0.529) is reproduced (0.531).
+
+Limits: one seed; the 500-step warmup covers most of the 625 steps; a first launch failed on a data-loading bug
+(fixed, see `docs/paper_gaps.md`). Scoring: `paper/results/eval/exp_mfact_he.py`.
+

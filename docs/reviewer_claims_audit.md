@@ -908,3 +908,15 @@ it; 2,818 and "two for each of 215" present; "pending" appears once as a result 
 | Reviewer errors | decimal points in Table 4 (R2, R3); 0.529 called balanced accuracy (R3); 397 "manually examined" summaries (R1); "9.1% recall on 265 real errors" is of summaries (R2) | No action |
 | Open research gaps | retraining on sparse, source-dependent errors (R2, R3, R4); human annotation with agreement (all four); mFACT-He row (all four; training in progress on the Mac); morphological vs generic ablation (R1, advisor, R4); generalization protocols (advisor); linguist validation of taxonomy labels (R4); LLM judges on the 333 (R4); agency reversal not injected (R2, R3); human-verified single-error pairs (R1, advisor) | Open; files and launcher ready for all training runs |
 | Author decisions | appendix length (kept); title (open); limited novelty (accepted as framing) | — |
+
+### 12i. mFACT-He row closed (22 Dec, late)
+
+Claim (all four reviews): the mFACT-He row is empty or pending. **Closed.** Run M1: pooled AUC 0.880 [0.86, 0.90],
+BAcc 0.779, tau 0.531; Injected 0.547 / 0.536; Natural 0.990 / 0.951 (`docs/experiments.md` §35). The paper's
+Table 5 row, footnote, main-results sentence and baseline appendix are updated; no pending result remains.
+
+What it supports: translated supervision alone does not detect injected Hebrew errors (0.547), and Natural is easy
+for any model trained on mFACT (0.990), so the verifier's 0.995 on Natural is not evidence for the method.
+What it does not support: that Hebrew-specific injection helps more than generic injection (open: ablation), or
+that the verifier checks the source (wrong-article AUC 0.960). One seed.
+
