@@ -1,6 +1,7 @@
 """mFACT-He baseline row: NeoDictaBERT fine-tuned on translated mFACT only (run M1), scored on the 4,024-pair benchmark.
 
-Usage: python exp_mfact_he.py <model_dir> [tag]
+Usage: python exp_mfact_he.py <model_dir> [tag] [file_prefix] [column_name]
+(the last two default to mfact_he and mFACT-He; other experiments pass their own, e.g. ablation and A2)
 Scores every benchmark pair exactly as run_eval.run_binary does (max length 3,072, length-sorted batches),
 then computes the table row with analyze.evaluate (article-grouped bootstrap, out-of-fold thresholds, Holm).
 Outputs: mfact_he_<tag>.jsonl (scores, resumable), mfact_he_<tag>.txt (row and comparison with MorphEvalHeb).
@@ -14,7 +15,8 @@ def main():
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     path = sys.argv[1]; tag = sys.argv[2] if len(sys.argv) > 2 else "M1"
-    out = os.path.join(HERE, f"mfact_he_{tag}.jsonl")
+    prefix = sys.argv[3] if len(sys.argv) > 3 else "mfact_he"; col = sys.argv[4] if len(sys.argv) > 4 else "mFACT-He"
+    out = os.path.join(HERE, f"{prefix}_{tag}.jsonl")
     d = R.load_bench()
     done = {json.loads(l)["uid"] for l in open(out)} if os.path.exists(out) else set()
     todo = d[~d.uid.isin(done)]
@@ -36,10 +38,10 @@ def main():
                 if (i // 4) % 100 == 0: print(f"  {i + len(b)}/{len(todo)}", flush=True)
     s = pd.DataFrame([json.loads(l) for l in open(out)]).drop_duplicates("uid").set_index("uid").p
     df = pd.read_csv(os.path.join(HERE, "scores.csv"))
-    df["mFACT-He"] = df.uid.map(s)
-    assert df["mFACT-He"].notna().all()
+    df[col] = df.uid.map(s)
+    assert df[col].notna().all()
     df["group"] = np.where(df.doc_id.notna(), df.doc_id.astype(str), "u" + df.uid.astype(str))
-    ms = ["MorphEvalHeb", "mFACT-He"]
+    ms = ["MorphEvalHeb", col]
     res = {"all": A.evaluate(df, ms)}
     for part, g in df.groupby("part"): res[part] = A.evaluate(g.reset_index(drop=True), ms)
     lines = []
@@ -49,7 +51,7 @@ def main():
                      f"Injected AUC {i['auc']:.3f} BAcc {i['bacc_cv']:.3f} | Natural AUC {n['auc']:.3f} BAcc {n['bacc_cv']:.3f}"
                      + (f" | Holm p vs MorphEvalHeb: all {a.get('p_vs_ours_holm')}, Injected {i.get('p_vs_ours_holm')}, Natural {n.get('p_vs_ours_holm')}" if m != "MorphEvalHeb" else ""))
     txt = "\n".join(lines); print(txt)
-    open(os.path.join(HERE, f"mfact_he_{tag}.txt"), "w").write(txt + "\n")
+    open(os.path.join(HERE, f"{prefix}_{tag}.txt"), "w").write(txt + "\n")
 
 if __name__ == "__main__":
     main()

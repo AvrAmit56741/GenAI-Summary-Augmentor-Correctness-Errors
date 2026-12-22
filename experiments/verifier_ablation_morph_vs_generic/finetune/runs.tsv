@@ -1,0 +1,6 @@
+run	train_file	validation_file	seeds	priority	purpose
+A1	5_verifier_ablation_generalization/train_A1_generic.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42 13 7	1	generic error families only (2,416 negatives)
+A2	5_verifier_ablation_generalization/train_A2_morph.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42 13 7	1	Hebrew-specific families only (2,416 negatives)
+A3	5_verifier_ablation_generalization/train_A3_both.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42 13 7	1	both groups, half each (2,416 negatives)
+A2b	5_verifier_ablation_generalization/train_A2b_morph_no_construct.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42	2	sensitivity: Hebrew-specific without construct state (1,652 negatives)
+A1b	5_verifier_ablation_generalization/train_A1b_generic_matched.csv	4_verifier_retrain_sparse_errors/validation_sparse.csv	42	2	sensitivity control: generic cut to 1,652 negatives

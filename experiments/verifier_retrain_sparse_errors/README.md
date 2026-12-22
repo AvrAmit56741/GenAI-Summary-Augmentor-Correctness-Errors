@@ -59,6 +59,8 @@ Six trainings, about 3 GPU hours each on the RTX 6000 Ada (estimate from the rel
 
 ### More runs: baseline, ablation, generalization (added 22 Dec)
 
+**22 Dec: the ablation runs (A1, A2, A3 and the two sensitivity runs) moved to their own folder, `experiments/verifier_ablation_morph_vs_generic/`, with their own run list, launcher and evaluation. Text about them below is kept for history; this folder's `runs.tsv` no longer lists them.**
+
 Files in `thesisdatasets/finetune_datasets/5_verifier_ablation_generalization/` (its README has the details).
 
 | Run | Priority | What it answers | Reviewer gap |

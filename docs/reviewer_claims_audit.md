@@ -894,3 +894,17 @@ No new gap from this pass. Open list is unchanged from §12e.
 - RQ3 text now gives the Hebrew-specific vs. generic single-claim rates (21% vs. 28%).
 - Appendix explains why the single-claim test (44%) and the K=1 test (18%) differ; without negation they are 24% and 18%.
 - Build: 38 pages, Conclusion and Limitations on page 8.
+
+### 12h. Consolidated status over all four reviews and the advisor discussion (22 Dec, 23:10)
+
+Compiled PDF re-checked by string search: no "MAFAT-Aug", no "at or below 0.68", no "summary level", no "product's price"
+example, no "neither create", no "not human-verified", no severity wording; 7.5% appears 6 times and 9.1% only beside
+it; 2,818 and "two for each of 215" present; "pending" appears once as a result (mFACT-He footnote).
+
+| Group | Items | Status |
+|---|---|---|
+| Closed by an experiment | split reconciliation and leakage (R1 W4, R2); wrong-article and no-article test (R1 W2, R2); same summary, two sources (advisor); K = 1…9 curve (advisor); per-family single-claim test (advisor, R2); G-Eval and zero-shot judge (R1 W3); Setup 2 results (R2); verifier scored on real errors, 7.5% of 333 (R1 W1, R2); number-doubling check (R2) | Done, in the paper |
+| Closed by rewriting | 8-page limit; RQ framing; abstract baseline framing; per-part AUC primary; full 26-family table; naming Injected/Natural; 209 vs 430 and mFACT pool wording; Gradient x Input not SHAP; Figure 6 vs text (R3); Figure 2 construct-state example (R4); post-training appendix overstated (R4); precision caveat (R4) | Done |
+| Reviewer errors | decimal points in Table 4 (R2, R3); 0.529 called balanced accuracy (R3); 397 "manually examined" summaries (R1); "9.1% recall on 265 real errors" is of summaries (R2) | No action |
+| Open research gaps | retraining on sparse, source-dependent errors (R2, R3, R4); human annotation with agreement (all four); mFACT-He row (all four; training in progress on the Mac); morphological vs generic ablation (R1, advisor, R4); generalization protocols (advisor); linguist validation of taxonomy labels (R4); LLM judges on the 333 (R4); agency reversal not injected (R2, R3); human-verified single-error pairs (R1, advisor) | Open; files and launcher ready for all training runs |
+| Author decisions | appendix length (kept); title (open); limited novelty (accepted as framing) | — |

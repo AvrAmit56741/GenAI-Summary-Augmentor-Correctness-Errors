@@ -49,3 +49,5 @@ and A3 are unchanged (checked by checksum) and remain the main comparison. Limit
 1,652 one-claim negatives exist, against 2,416 in the other arms, so A2b has 32% fewer negatives and is a
 sensitivity analysis, not a matched arm.
 
+`train_A1b_generic_matched.csv` (15,093 rows, added the same day) is A1 cut to 1,652 negatives, the matched control for A2b.
+The ablation's design, launcher and evaluation are in `experiments/verifier_ablation_morph_vs_generic/`.

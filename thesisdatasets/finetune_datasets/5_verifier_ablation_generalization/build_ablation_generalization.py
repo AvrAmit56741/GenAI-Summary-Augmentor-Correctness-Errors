@@ -5,6 +5,7 @@ single corrupted claims of ../2_article_level_detector_RELEASED_041225.
 
   M1  mFACT only                 the Natural rows alone (the mFACT-He baseline at our Natural budget)
   A1  generic errors only        faithful + N one-claim negatives from the 9 generic families + Natural
+  A1b as A1 cut to the number of negatives in A2b (its matched control)
   A2b as A2 without construct-state confusion (sensitivity; added 22 Dec before any ablation run)
   A2  morphological errors only  faithful + N one-claim negatives from the 11 Hebrew-specific families + Natural
   A3  both, same budget          faithful + N/2 generic + N/2 morphological + Natural
@@ -75,6 +76,7 @@ def main():
     # morphological changes (paper/results/eval/injection_edit_kind.csv), so A2b repeats A2 without that family.
     mor_nc = mor[~mor.error_types.str.contains("construct_state_confusion")]
     m_nc = mor_nc.sample(n=min(n, len(mor_nc)), random_state=SEED)
+    g_small = g.sample(n=len(m_nc), random_state=SEED + 2)   # A1b: generic arm cut to A2b's size, its matched control
 
     def finish(parts):
         d = pd.concat(parts, ignore_index=True).sample(frac=1, random_state=SEED).reset_index(drop=True)
@@ -85,7 +87,8 @@ def main():
     files = {"train_M1_mfact_only.csv": finish([natural]), "validation_M1_mfact_only.csv": val[val.neg_type == "natural"],
              "train_A1_generic.csv": finish([faithful, g, natural]), "train_A2_morph.csv": finish([faithful, m, natural]),
              "train_A3_both.csv": finish([faithful, mix, natural]),
-             "train_A2b_morph_no_construct.csv": finish([faithful, m_nc, natural])}
+             "train_A2b_morph_no_construct.csv": finish([faithful, m_nc, natural]),
+             "train_A1b_generic_matched.csv": finish([faithful, g_small, natural])}
     for s in SOURCES:
         files[f"train_S_{s}.csv"], files[f"validation_S_{s}.csv"] = finish([r2[r2.source != s]]), val[val.source != s]
     for f in FAMILIES:
