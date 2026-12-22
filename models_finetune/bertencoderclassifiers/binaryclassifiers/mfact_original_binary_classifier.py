@@ -361,7 +361,6 @@ def main():
     log_and_save("="*50)
     if torch.cuda.is_available():
         log_and_save(f"GPU: {torch.cuda.get_device_name(0)}")
-    log_and_save(f"Host IP: {socket.gethostbyname(socket.gethostname())}")
     log_and_save(f"Model: {model_args.model_name_or_path}")
     log_and_save(f"Output dir: {training_args.output_dir}")
     log_and_save(f"Batch size: {training_args.per_device_train_batch_size}")

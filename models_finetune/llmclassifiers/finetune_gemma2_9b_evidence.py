@@ -96,7 +96,6 @@ print("TRAINING CONFIGURATION")
 print("="*50)
 if torch.cuda.is_available():
     print(f"GPU: {torch.cuda.get_device_name(0)}")
-print(f"Host IP: {socket.gethostbyname(socket.gethostname())}")
 print(f"Model: unsloth/gemma-2-9b")
 print(f"Output dir: {output_dir}")
 print(f"Max seq length: {max_seq_length}")

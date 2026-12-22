@@ -555,3 +555,238 @@ Of the 54 rows in 8b: **9 carry an open research gap** (#1, 5, 9, 24, 27, 28b, 3
 - "Closed" for a wording item means the sentence is in the source; it was not re-read by a second person.
 - The negative results (#11, #15) close the reviewers' request for the test, not the weakness the test shows.
 - The re-check behind #24 has one reader and used stored quotes, not full articles.
+
+## 9. Fifth pass: the compiled PDF, the reviewers' own numbers, and the external facts (2026-12-22, night)
+
+Passes 1–4 checked the LaTeX source. This pass checks what a reviewer reads: the text of the compiled PDF
+(37 pages, extracted with `pypdf`). It also checks every number the reviewers quote against the paper, and the
+three external facts that §8 left unchecked. **§8b stays the status table; this section corrects two of its rows
+and closes three.**
+
+### 9a. Corrections to §8
+
+| Row | §8 said | What the PDF shows | Action |
+|---|---|---|---|
+| #12 (2010 → 4020) | "Closed: string not in the source" | **Wrong.** The example is inside the figure `fig6_attribution_more_families.pdf` (PDF page 23), which a source search does not see. The number operator does double every value (`summary_augmentation/correctness_errors_augmentation_v2.py` lines 367–371). | Now disclosed in Limitations, with a new measurement: 683 of the 1,250 Injected negatives (54.6%) carry a number edit; Injected AUC is 0.9966 on the negatives with one and 0.9934 on the 567 without. The benchmark score does not depend on the number edits. The reviewer's wider point (shortcuts) is confirmed by #11. |
+| #52 / DeepSeek rate | "Closed" | The appendix said "3 of its 248 judged summaries (1.2%)" and, two paragraphs later, "its overall 1.6% rate". Both are right (3 summaries; 4 errors) but read as a contradiction. | Second mention reworded to "4 errors in 248 summaries". |
+
+One more wording fix: the Natural part was described as "English-translated" summaries, which reads as translated
+into English; now "translated from English".
+
+### 9b. Strings that must not appear in the PDF
+
+| String | In the PDF | Verdict |
+|---|---|---|
+| "TODO", "MAFAT-Aug", "1.058", "share only 8", "severity", "SHAP", "??" (broken reference), "not human-verified", "degrade under Hebrew" | absent | OK |
+| "pending", "Not yet recomputed" | once, in the mFACT-He footnote of the full table (page 20) | Honest: the row is still empty (#27, open) |
+| "9.1%" | twice, each time after "7.5%" and labelled "of 265 from the five older models" | OK |
+| "265 real erroneous summaries" | once (page 18), labelled "from the five older models" | OK |
+| "QAFactEval" | abstract and related work only, as a description of the method family; no performance claim | OK; the baseline is still not scored (#28b) |
+| "Gemini 1.5" | twice (page 4), with the sentence that its findings are not in the catalog | OK |
+| "408", "293" | only as other quantities (line numbers, 293 articles in a later pool) | OK |
+
+Layout: Conclusion and Limitations start on page 8, References on page 10.
+
+### 9c. Numbers the reviewers quote, checked against the PDF
+
+| Reviewer's number | Where it is in the PDF | Match |
+|---|---|---|
+| 26 families: 17 Hebrew-specific, 3 logical, 6 entity; 20 injected | pages 2, 4 | yes |
+| 15 LLMs, 525 findings | pages 1, 4, 7 | yes |
+| 4,024 = 1,889 + 2,135; 18,238 / 2,239 / 2,918 | page 6 | yes |
+| 0.992 pooled; Jev 0.963; judge 0.895 | pages 7, 20 | yes |
+| Top-3 retrieval raises multi-source false alarms to 42% | page 28 | yes |
+| 56% of summary sentences fuse several article sentences | pages 8, 28 | yes |
+| Negation erased by translation in 19–27% | page 14: 27% and 19% | yes |
+| Top attribution word is an edit 73.1% of the time, chance 11.5%, AUC 0.724 | pages 8, 16 | yes |
+| Claim-to-claim micro-F1 0.787 | pages 7, 28 | yes |
+| 12% flagged on one-word edits (n = 140) | page 9 | yes; the larger test gives 18% (151 articles) |
+| AttCAT AUC exactly 0.500 | page 17 | yes |
+| Qwen3.8 Flash 6 of 149 (4.0%) | page 33 | yes |
+| DeepSeek 4 of 248 (1.6%) | page 33 | now "4 errors, in 3 of 248 summaries (1.2%)"; see 9a |
+| Judge prompt tuned on 66 pairs | pages 20, 29 | yes; those pairs are excluded from its score |
+| 84-error post-training audit | pages 35–36 | yes |
+| Five document sources | page 4 | yes |
+| Median 142 and 16 words | page 6 | yes |
+| About three hours of training | page 15 | yes |
+| 397 summaries in the current-model check (Review 1) | 149 + 248 = 397 | yes (derived) |
+| "Real errors: 9.1% of 265" (Review 2) | superseded | paper now leads with 7.5% of 333 |
+| "293 summaries, 408 errors, 86%" (advisor's assistant) | not in the paper | outdated draft |
+
+No reviewer misquotes the current paper on a number that still exists in it.
+
+### 9d. External facts (rows #44–46 of §8, now checked)
+
+| Claim | Check | Verdict |
+|---|---|---|
+| mFACT keeps the top- and bottom-ranked XSum samples by four English metrics | Paper (arXiv 2305.13632): scores of DAE, QAFactEval, ENFS% and EntFA are normalised and averaged; "the k top-ranked and k bottom-ranked document–summary pairs are then considered positive and negative". | **Correct.** Consequence for us: the Natural part contains only clear-cut cases by construction, which helps explain high scores on it. Our paper says the labels are automatic but does not say the middle was removed. |
+| mFACT classifier table: XNLI 52.9 / 15.0; mFACT-Transfer 64.2 / 42.5; XNLI+mFACT 95.0 / 94.9; mFACT 95.3 / 95.2, averaged over six languages | Table 1 of that paper | **Correct** (row is named "XNLI-mFACT" there). |
+| 13 of 100 "faithful" Chinese samples hallucinated, 9 from the automatic labelling | Appendix A.4: 13 found, 4 from translation, 9 from "incorrect ranking based on the four English metrics" | **Correct.** It gives a rough label-noise figure for the source of our Natural part (9%), measured on Chinese, not on our Hebrew translation. |
+| mFACT languages | Chinese, Spanish, French, Hindi, Turkish, Vietnamese | Hebrew is not among them. Our paper says correctly that we translated the test split ourselves. |
+| HeSum has 10,000 pairs | Findings of ACL 2024 abstract | **Correct.** |
+| ACL 2027 ARR deadline 4 January 2027; 8 pages | ACL 2027 first call for papers | **Correct** (one extra page on acceptance; a Limitations section is required). |
+
+Sources: https://ar5iv.labs.arxiv.org/html/2305.13632, https://aclanthology.org/2024.findings-acl.381,
+https://www.aclweb.org/portal/content/acl-2027-first-call-papers.
+
+### 9e. New small gap from this pass
+
+| ID | Gap | Kind | Effort |
+|---|---|---|---|
+| N14 | The paper does not say that mFACT keeps only the highest- and lowest-ranked samples, so Natural holds no borderline cases, and that the mFACT authors found about 9% label noise in a "faithful" sample | W | Two sentences in the data section or Limitations |
+
+### 9f. Open research gaps after five passes (unchanged from §8c, with progress)
+
+| Gap | Status |
+|---|---|
+| Human annotation of real LLM summaries | Open. Package ready; annotators needed. |
+| Real and single errors missed | Open. Training data, script and launcher built (`experiments/verifier_retrain_sparse_errors/`); training not run. |
+| Older catalog findings (N8) | Open. Waits for the author's review of the two sheets. |
+| mFACT-He row | Open. Server run. |
+| Morphological vs. generic ablation | Open. |
+| Generalization tests | Open. |
+| Agency reversal and five other families not injected | Open. |
+| QAFactEval | Open. |
+
+### 9g. Limits of this pass
+
+- PDF text extraction drops figure images that are not vector text; only text inside vector figures was seen.
+- The mFACT facts were read from the arXiv HTML version, not the EMNLP camera-ready.
+- The number-edit AUC uses the family labels the pipeline recorded, which match an independent lexical check
+  84.8% of the time.
+
+## 10. Sixth pass: every table row re-derived, and the praised methods checked in code (2026-12-22, night)
+
+Earlier passes recomputed six metrics and read the paper. This pass re-derives **every row** of the two results
+tables from the stored scores, checks that the statistical methods both reviewers list as strengths exist in the
+code, and re-reads the reviews sentence by sentence for claims without a row in §8b.
+**§8b remains the status table; §9 and this section amend it.**
+
+### 10a. Results tables re-derived from stored scores
+
+| What | Checked | Result |
+|---|---|---|
+| 16 metrics in `scores.csv` (MorphEvalHeb, Jev, FineSurE, FactCG, SummaC-ZS, ENFS, BARTScore, three BERTScores, ROUGE-1/2/L, BLEU, chrF, Token F1) | AUC on Injected, Natural and pooled; Kendall tau-b; cross-validated balanced accuracy on each part and pooled (112 numbers) | **All 112 found in the paper's table rows** at three decimals |
+| G-Eval (GPT-4o-mini) | 0.987 / 0.720 / 0.763 from `geval_meta_eval.json` | in the table |
+| Zero-shot judge (GPT-5.4-mini) | 0.943 / 0.845 / 0.895, n = 3,958, from `zeroshot_v2_meta_eval.json` | in the table |
+| HEntailment and HebNLI, sentence-level and whole-article | four rows from `hentailment_meta_eval.json` and `hentailment_sent_meta_eval.json` | in the table |
+| One-word edits: 12% [8, 19], n = 140; FactCG 6%, SummaC-ZS 6% | `single_edit_baselines_summary.csv` | match |
+| Per-kind one-word table (n = 203) | `morphbump_by_kind.csv` | match |
+| Calibration: Brier 0.028, expected calibration error 0.026 (10 bins) | recomputed from `scores.csv` | 0.0281, 0.0256 |
+| mFACT-He row | no stored scores | still empty (#27) |
+| Claim-to-claim per-family table (41,650 pairs) | scores are on the server, not local | **not re-derived**; taken from the run's report |
+
+### 10b. Methods the reviewers credit, checked in `paper/results/eval/analyze.py`
+
+| Claimed method | In the code |
+|---|---|
+| Confidence intervals from article-grouped bootstrap | `grouped_boot_idx`: resamples articles, 1,000 resamples |
+| Paired bootstrap against MorphEvalHeb, Holm-corrected | same resamples for both metrics; Holm step-down at lines 87–91 |
+| Tie-adjusted Kendall tau-b | `scipy.stats.kendalltau` (tau-b by default) |
+| Threshold for balanced accuracy tuned out of fold | `cv_bacc`: five folds grouped by article, threshold chosen on the other four |
+
+All four are implemented as the paper describes.
+
+### 10c. Review sentences without a row in §8b
+
+| Reviewer statement | Check | Verdict |
+|---|---|---|
+| R1 W5: "Figure 5 describes Setup 3 using retrieved evidence" | The figure (`fig4_model_setups.pdf`) now shows "Original claim / Corrupted claim" for the claim-to-claim model; no retrieved evidence. | Outdated; closed |
+| R1: "the improvement over Jev is considerably smaller on native Hebrew data" | 0.995 vs. 0.988 on Injected (native Hebrew), 0.995 vs. 0.942 on Natural | Correct, and disclosed (p = 0.017); same as #32 |
+| Advisor's assistant: "define K as the number of injected edits, not families" | `exp_k_sensitivity.py` counts edited words | Done as asked |
+| Advisor's assistant: "30–50 verified single-edit examples per family; per-family recall at a fixed false-positive rate; macro average" | Per-kind table exists at 5% false alarms, but with 5–25 examples per kind (n = 203), not verified by a person, and no macro average | **Partly done.** Part of the open single-error gap |
+| Advisor's assistant: "visualize how attribution changes between the two sources" | Not done | Optional; not a claim about the paper |
+| Advisor's assistant: "reduce the agent-related motivation, shorten the Jev discussion, move representation geometry out of the main narrative" | Representation geometry is in the appendix; agent motivation is two sentences in the intro; Jev has one appendix | Judgment calls; geometry done |
+| Advisor's assistant: "thresholds and checkpoints frozen before the human evaluation" | The annotation package fixes the protocol; the scoring thresholds are not yet written down | To do when annotation starts |
+| R2: "curriculum schedules" as an alternative to single-error training | Not planned; the retraining experiment uses mixed sparse negatives | Reviewer suggestion, not a claim |
+| R2 strength: "planned release of benchmark, code, models, raw scores and the 525-finding catalog" | The repository is public and holds code, raw scores and the catalog; the training CSV files are not in it (too large) | Mostly true; the anonymity question for submission (N9) is still open |
+| R2: "the 84-error audit's main effect does not survive Holm correction" | The paper states this itself | Correct, disclosed |
+
+### 10d. Closed in this pass
+
+- **N14** (from §9e): Limitations now says that mFACT keeps only the highest- and lowest-ranked summaries, so
+  Natural has no borderline cases, and cites the mFACT authors' own check (13 of 100, 9 from the labels).
+
+### 10e. One new observation
+
+| ID | Observation | Kind | Suggested action |
+|---|---|---|---|
+| N15 | The stored files hold three scoring variants for each Hebrew NLI baseline. The table reports the entailment-probability variant. Another variant is higher for HEntailment sentence-level pooled (0.664 against the reported 0.546) and for HebNLI whole-article pooled (0.608 against 0.495). All stay far below MorphEvalHeb. | W | One footnote: "the best of three scoring variants reaches at most 0.664 pooled". Protects against "baselines not tuned". Not yet added. |
+
+### 10f. Where the audit stands after six passes
+
+- Every number in the results tables that can be recomputed locally has been recomputed and matches.
+- Every reviewer number matches the current paper or refers to an older draft.
+- The external facts are verified.
+- What remains is the same eight research gaps (§9f) and one optional footnote (N15). Further audit passes over
+  the same reviews are unlikely to find more; the remaining risk is in the gaps, not in the wording.
+
+## 11. Seventh pass: the newer experiments recomputed from raw rows; catalog, taxonomy and anonymity (2026-12-22, late)
+
+Passes 4–6 re-read the summary files of the experiments that were added to answer the reviewers. This pass
+recomputes them from their **raw per-row outputs** with newly written code, and recounts the findings catalog.
+**§8b remains the status table, amended by §9–§11. Nothing changed status in this pass.**
+
+### 11a. Recomputed from raw rows
+
+| Claim in the paper | Raw file | Recomputed | Match |
+|---|---|---|---|
+| Edit-count curve: 18 / 33 / 49 / 65 / 72 / 83% flagged at 1 / 2 / 3 / 5 / 7 / 9 edited words, 98% for full negatives, 151 articles | `k_sensitivity.jsonl` (1,585 scored rows) | 18 / 33 / 49 / 65 / 72 / 83 / 98; n = 151, 139, 121, 79, 29, 12, 151 | yes |
+| Same summary, two sources: AUC 0.556; right source scores higher in 70% | `two_sources.jsonl` (373 edit units, 127 articles) | 0.556; 70.0% | yes |
+| Wrong article: Injected AUC 0.96; Natural 0.69; no article: 0.95 / 0.65 | `summary_only.csv` | 0.960 / 0.688; 0.950 / 0.653 | yes |
+| Older five models: 24 of 265 summaries flagged (9.1%) | `severity.csv` (verifier score per summary) | 24 of 265 = 9.1% | yes |
+| Newer ten models: 1 of 68 summaries flagged (1.5%) | `real_errors_all_models.csv` (63 findings, 58 summaries) + `real_errors_unmatched12.csv` (12 findings, 10 further summaries, no overlap) | 68 distinct summaries, 1 flagged | yes |
+| All 15 models: 25 of 333 = 7.5% | sum of the two rows above | 25 of 333 = 7.5% | yes |
+| 422 errors in the 265 stored summaries; median two errors per erroneous summary | `severity.csv` | 422; median 2, mean 1.59 | yes |
+| 525 findings, 15 models, 450 (86%) from the earlier pass | `all_models_all_findings_master.json` | 525; 15 models; 450 `historical_pool` | yes |
+| 26 families listed | rows of `tab:taxonomy_full` in the source | 26 | yes |
+
+Two details worth knowing, neither an error:
+
+- The edit-count curve uses the 151 articles whose reference the verifier accepts; 2 of 153 references are
+  rejected by the verifier and dropped (`exp_k_sensitivity.py` line 72). With all 153 the curve is
+  16 / 30 / 50 / 64 / 74 / 85 / 97, the same picture.
+- The mean of 1.59 errors per stored erroneous summary agrees with the "about 1.62" that the advisor's assistant
+  derived from the old draft's numbers (408 errors, 293 summaries, 86% with errors).
+
+### 11b. Anonymity of the compiled PDF
+
+| Check | Result |
+|---|---|
+| Author line | "Anonymous ACL submission" |
+| Author name, username, university, employer, e-mail in the text | none found |
+| Links to our repository or model hub | none; the only GitHub link is the MAFAT dataset's citation |
+
+The PDF is anonymous. The repository itself is public under the author's account and holds the paper source
+(gap N9, the author's decision; not a reviewer claim).
+
+### 11c. Coverage after seven passes
+
+| Layer | Checked in |
+|---|---|
+| Each reviewer claim classified (research gap / missing result / wording / outdated / imprecise) | §2, §7, §8 |
+| Paper source wording | §8 |
+| Compiled PDF text | §9 |
+| Reviewers' quoted numbers against the paper | §9 |
+| External facts (mFACT, HeSum, ACL call) | §9 |
+| Every results-table row from stored scores | §10 |
+| Statistical methods in code | §10 |
+| Model inference rerun on fresh samples | §6 |
+| Newer experiments from raw rows | §11 |
+| Catalog counts, taxonomy table, anonymity | §11 |
+
+Not verifiable locally, and therefore still taken from run reports: the claim-to-claim per-family table (scores
+on the server) and the mFACT-He baseline (never rescored).
+
+### 11d. Open items (unchanged)
+
+Research gaps: human annotation; real and single errors missed (training files ready, runs not started); older
+catalog findings (N8); mFACT-He row; morphological vs. generic ablation; generalization tests; agency reversal
+and five other families not injected; QAFactEval. Optional wording: N15 (footnote on NLI scoring variants).
+
+### 11e. Follow-up fixes after pass 7 (22 Dec)
+
+- N15 closed: footnote on the NLI scoring variants added to the full results table.
+- The evaluation protocol for the human annotation is now fixed in writing (the advisor's assistant asked for
+  frozen checkpoints and thresholds): `docs/research_leads/human_annotation_package/README.md`.
+- Server addresses removed from tracked files (N16); they remain in git history until N9 is decided.

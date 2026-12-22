@@ -3,7 +3,6 @@
 TRAINING CONFIGURATION
 ==================================================
 GPU: NVIDIA RTX 6000 Ada Generation
-Host IP: 132.72.180.129
 Model: dicta-il/neodictabert
 Output dir: /home/avramit/classifier/04122025/classifier/binary/neodictabert-finetuned-binary-041225
 Batch size: 2

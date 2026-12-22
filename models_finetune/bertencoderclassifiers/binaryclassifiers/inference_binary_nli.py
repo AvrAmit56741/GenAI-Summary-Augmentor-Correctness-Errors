@@ -70,7 +70,6 @@ def load_model_and_tokenizer():
         print(f"GPU: {torch.cuda.get_device_name(0)}")
     else:
         print("Device: CPU (⚠ WARNING: inference will be slow)")
-    print(f"Host IP: {socket.gethostbyname(socket.gethostname())}")
     print(f"Model Type: {config.model_type}")
     print(f"Model Folder: {MODEL_PATH}")
     print("="*60 + "\n")

@@ -145,7 +145,7 @@ with tab1:
 # ============================================================================
 with tab2:
     st.markdown("### 🤖 Model Inference API")
-    st.markdown("### Tunnel command: `ssh -N -L 8080:localhost:8080 avramit@132.72.180.195`")
+    st.markdown("### Tunnel command: `ssh -N -L 8080:localhost:8080 <user>@<server>`")
     st.markdown("Send inference requests to the model API server.")
     
     # API Configuration

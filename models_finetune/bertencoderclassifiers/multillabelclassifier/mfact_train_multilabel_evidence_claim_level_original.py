@@ -108,7 +108,6 @@ def main():
     print("="*50)
     if torch.cuda.is_available():
         print(f"GPU: {torch.cuda.get_device_name(0)}")
-    print(f"Host IP: {socket.gethostbyname(socket.gethostname())}")
     print(f"Model: {model_args.model_name_or_path}")
     print(f"Output dir: {training_args.output_dir}")
     print(f"Batch size: {training_args.per_device_train_batch_size} (effective: {training_args.per_device_train_batch_size * training_args.gradient_accumulation_steps})")

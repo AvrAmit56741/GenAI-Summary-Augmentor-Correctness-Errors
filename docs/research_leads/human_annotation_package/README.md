@@ -39,3 +39,19 @@ Annotators do not see the group, the model, or what the judges found.
 2. Pilot: first 30 items. Run `compute_agreement.py`. If kappa is below about 0.6, discuss the disagreements, refine
    the guidelines, and discard the pilot items from the final numbers.
 3. Full run, then `compute_agreement.py` again; disagreements are resolved by a third reader or reported as is.
+
+## Evaluation protocol, fixed before annotation starts (22 Dec 2026)
+
+Written down now so that no choice below can be made after seeing the human labels.
+
+| Item | Fixed choice |
+|---|---|
+| Gold label | A summary is unfaithful if both annotators mark it unfaithful, or if the third reader does after a disagreement. Results are also reported on the items where the two annotators agree. |
+| Pilot | The first 30 items are a pilot. If the guidelines change after it, those 30 are excluded from all final numbers. |
+| Verifier | The released checkpoint of 4 Dec 2025 (`NLI-hebrew-binary-correctness-metric`), input and truncation as in `paper/results/eval/exp_real_errors_all_models.py`. No retraining or tuning on these items. |
+| Retrained verifiers | Any model from `experiments/verifier_retrain_sparse_errors/` is scored as a separate row and named as trained after the released one. Its checkpoint is chosen on `validation_sparse.csv` only. |
+| Thresholds | Two, both fixed in advance: P(faithful) < 0.5, and P(faithful) < 0.9945 (the 5% false-alarm point on benchmark references, from `single_edit_baselines_summary.csv`). |
+| Baselines | Jev, FineSurE, G-Eval and the zero-shot judge, with the prompts, models and settings used for the benchmark table. No prompt changes. |
+| Statistics | ROC AUC with article-grouped bootstrap intervals; balanced accuracy and recall on unfaithful summaries at the two thresholds; Cohen's kappa between annotators. |
+| Reported regardless of outcome | All of the above for every method, including the released verifier if it scores at chance. |
+| LLM judges that built the catalog | Precision = share of `*_flagged` summaries that the annotators mark unfaithful; missed errors = share of `newer_unflagged` summaries they mark unfaithful. |
