@@ -1277,6 +1277,30 @@ All scripts and outputs in `paper/results/eval/` unless noted. Training data: `~
 Method note for the K test: the word positions stored in `layers_words_sample.csv` come from another tokenizer, so an
 edit is applied only when the faithful word occurs exactly once in its sentence (737 of 1,004 units usable).
 
+## 33. G-Eval on a stronger model, and a re-check of catalog findings for all 15 models (2026-12-22) — ⚠️ the older findings look much weaker than the newer ones
+
+**G-Eval prompt on GPT-5.4-mini** (`paper/results/eval/exp_geval_strong.py` → `geval_strong.txt`, `geval_strong_raw.jsonl`). Same consistency prompt as §32. The model returns no token probabilities and ignores n > 1, so the score is its integer rating 1–5 at temperature 0; the prompt goes in a user message. 3,905 of 4,024 pairs rated, $4.68; 111 returned no rating and 8 failed with OpenRouter 402 (payment required).
+
+| Part | GPT-5.4-mini rating | GPT-4o-mini, probability-weighted | GPT-4o-mini, rounded to integer | MorphEvalHeb |
+|---|---|---|---|---|
+| Injected (n = 1,881) | 0.989 | 0.987 | 0.924 | 0.995 |
+| Natural (n = 2,024) | 0.705 | 0.727 | 0.700 | 0.994 |
+
+Conclusion: a stronger judge does not change the picture. One sentence in the baselines appendix.
+
+**Re-check of catalog findings** (`f1_recheck.txt`, `f1_recheck_sample_judged.csv`, `f1_recheck_newer_judged.csv`). One reader (Claude), one rule for all 15 models, judging from each finding's stored source quote and summary quote. real_error = the summary states something the source contradicts or does not support; strict = real_error and carried by a Hebrew morphological mechanism that would not arise the same way in English.
+
+| Group | Judged | Real factual error | Real and Hebrew-specific |
+|---|---|---|---|
+| Ten newer models | 63 of 75 (12 have no stored quotes) | 54 = 86% [75, 92] | 45 = 71% [59, 81] |
+| Five older models | random 50 of 450, 10 per model (seed 7) | 21 = 42% [29, 56] | 4 = 8% [3, 19] |
+
+Limits: one reader; quotes only, not the full article; in the older sample 18 source quotes and 22 summary quotes are not verbatim in the stored text, so some "not an error" calls may come from paraphrased quotes. If the sample holds, the RQ1 numbers (525 findings, 86% Hebrew-specific) overstate the older models. Open as gap N8 in `docs/paper_gaps.md`; the paper is unchanged until the author reviews the two sheets.
+
+**Update, the 12 findings without quotes (N11):** their source and summary sentences were recovered from the stored model summaries and written into `all_models_all_findings_master.json`. With them, all 75 newer findings are judged: real factual error 61/75 = 81% [71%, 89%], real and Hebrew-specific 51/75 = 68% [57%, 77%]; of the 12, 7 real (6 Hebrew-specific) and 5 uncertain (gender-agreement slips on a named person).
+
+**Paper consistency fixes the same day:** main results table restored (the RQ reframe had deleted it); Gemini 1.5 stated as part of the initial check only, not among the 15 models; Figure 1 caption aligned with RQ1–RQ3 and the real verification process; Limitations no longer repeats RQ3 and reports the 6-of-94 audit rejections; multi-source analysis moved to the appendix for page fit.
+
 ## Proposed, not yet run (awaiting prioritization — do not auto-run when the GPU frees up; wait for an explicit go-ahead)
 
 From the round-4 triage (`reports/Novel research leads for MorphEvalHeb 4.md`, 2026-12-20), in order:

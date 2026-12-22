@@ -28,3 +28,10 @@ older DictaLM 2.0                    10     2       0
       Gemma-3-12B                    10     4       0
       Qwen3-14B                      10     4       1
       gpt-oss-20B                    10     6       2
+
+Update (N11, 2026-12-22): quotes for the 12 newer findings that had none were recovered from the stored summaries
+(written back into all_models_all_findings_master.json). All 75 newer findings are now judged:
+  real factual error 61/75 = 81% [71%, 89%] | uncertain 10 | not an error 4
+  strict            51/75 = 68% [57%, 77%]
+  Of the 12: 7 real (6 strict), 5 uncertain (gender-agreement slips on a named person with no other fact changed).
+  Finding 481: the recorded mechanism (homograph) is not supported by the source sentence, which says 'attentively'.
