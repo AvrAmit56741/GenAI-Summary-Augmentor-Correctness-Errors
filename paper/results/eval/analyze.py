@@ -73,10 +73,10 @@ def evaluate(df, metrics):
             print(f"  {m}: {(~ok).sum()} missing scores -> dropped")
         yy, ss, gg = y[ok], s[ok], groups[ok]
         boot_auc = np.array([roc_auc_score(y[i], s[i]) if np.isfinite(s[i]).all() and 0 < y[i].sum() < len(i) else np.nan for i in idxs])
-        boot_tau = np.array([kendalltau(s[i], y[i]).statistic if np.isfinite(s[i]).all() else np.nan for i in idxs])
+        boot_tau = np.array([kendalltau(s[i], y[i])[0] if np.isfinite(s[i]).all() else np.nan for i in idxs])
         aucs[m] = boot_auc
         out[m] = {"n": int(ok.sum()),
-                  "tau_b": float(kendalltau(ss, yy).statistic), "tau_b_ci": np.nanpercentile(boot_tau, [2.5, 97.5]).tolist(),
+                  "tau_b": float(kendalltau(ss, yy)[0]), "tau_b_ci": np.nanpercentile(boot_tau, [2.5, 97.5]).tolist(),
                   "auc": float(roc_auc_score(yy, ss)), "auc_ci": np.nanpercentile(boot_auc, [2.5, 97.5]).tolist(),
                   "bacc_cv": float(cv_bacc(yy, ss, gg))}
     if OURS in aucs:
