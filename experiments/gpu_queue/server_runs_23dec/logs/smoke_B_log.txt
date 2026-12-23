@@ -1,0 +1,35 @@
+------------------------------------
+Wed 23 Dec 2026 22:33:25 IST
+SLURM_JOBID:		25840253
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25840253
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	5
+Running as <user> from <account> account with  QOS
+------------------------------------
+smoke on <node> job 25840253 CUDA_VISIBLE_DEVICES=0
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+
+##### [22:33:27] exp9 RPI fold 0 tiny
+train pairs 81 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 73 x 1 without fold 0 faithful replay every 1 steps from 3257 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.067, "auc": 0.553, "mean_orig": 0.978, "mean_copy": 0.914}, "minutes": 0.2, "held_k1": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.504}, "held_k2": {"lower_005": 1.0, "auc": 0.75, "mean_orig": 0.783, "mean_copy": 0.393}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.997, "mean_copy": 0.499}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 81, "loss": 1.418, "train": {"lower_005": 0.2, "auc": 0.578, "mean_orig": 0.387, "mean_copy": 0.306}, "minutes": 1.7, "held_k1": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.499, "mean_copy": 0.007}, "held_k2": {"lower_005": 0.0, "auc": 1.0, "mean_orig": 0.007, "mean_copy": 0.001}, "held_k3": {"lower_005": 1.0, "auc": 0.75, "mean_orig": 0.442, "mean_copy": 0.183}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.829, "mean_copy": 0.0}, "faithful_flagged": 0.25, "natural_accuracy": 1.0, "held_auc_mean": 0.875, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RPI_fold0_seed42
+##### rc=0 [22:35:41]
+
+##### [22:35:41] exp9 INJ tiny
+train pairs 8 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 3257 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.781, "mean_orig": 0.999, "mean_copy": 0.5}, "minutes": 0.0, "held_k1": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.504}, "held_k2": {"lower_005": 1.0, "auc": 0.75, "mean_orig": 0.783, "mean_copy": 0.393}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.997, "mean_copy": 0.499}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 8, "loss": 2.015, "train": {"lower_005": 0.625, "auc": 0.859, "mean_orig": 0.978, "mean_copy": 0.36}, "minutes": 0.2, "held_k1": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.99, "mean_copy": 0.492}, "held_k2": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.494, "mean_copy": 0.001}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.718, "mean_copy": 0.496}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.994, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_INJ_foldall_seed42
+##### rc=0 [22:36:18]
+
+##### [22:36:18] exp9 tiny evaluate (partial)

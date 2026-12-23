@@ -1,0 +1,167 @@
+------------------------------------
+Wed 23 Dec 2026 22:53:03 IST
+SLURM_JOBID:		25840253
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25840253
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	5
+Running as <user> from <account> account with  QOS
+------------------------------------
+smoke on <node> job 25840253 CUDA_VISIBLE_DEVICES=0
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+
+##### [22:53:03] exp9 RPI fold 0 tiny
+train pairs 81 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 73 x 1 without fold 0 faithful replay every 1 steps from 3257 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.067, "auc": 0.553, "mean_orig": 0.978, "mean_copy": 0.914}, "minutes": 0.2, "held_k1": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.504}, "held_k2": {"lower_005": 1.0, "auc": 0.75, "mean_orig": 0.783, "mean_copy": 0.393}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.997, "mean_copy": 0.499}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 81, "loss": 1.418, "train": {"lower_005": 0.2, "auc": 0.578, "mean_orig": 0.387, "mean_copy": 0.306}, "minutes": 1.7, "held_k1": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.499, "mean_copy": 0.007}, "held_k2": {"lower_005": 0.0, "auc": 1.0, "mean_orig": 0.007, "mean_copy": 0.001}, "held_k3": {"lower_005": 1.0, "auc": 0.75, "mean_orig": 0.442, "mean_copy": 0.183}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.829, "mean_copy": 0.0}, "faithful_flagged": 0.25, "natural_accuracy": 1.0, "held_auc_mean": 0.875, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RPI_fold0_seed42
+##### rc=0 [22:55:07]
+
+##### [22:55:07] exp9 INJ tiny
+train pairs 8 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 3257 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.781, "mean_orig": 0.999, "mean_copy": 0.5}, "minutes": 0.0, "held_k1": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.504}, "held_k2": {"lower_005": 1.0, "auc": 0.75, "mean_orig": 0.783, "mean_copy": 0.393}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.997, "mean_copy": 0.499}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 8, "loss": 2.015, "train": {"lower_005": 0.625, "auc": 0.859, "mean_orig": 0.978, "mean_copy": 0.36}, "minutes": 0.2, "held_k1": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.99, "mean_copy": 0.492}, "held_k2": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.494, "mean_copy": 0.001}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.718, "mean_copy": 0.496}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.994, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_INJ_foldall_seed42
+##### rc=0 [22:55:40]
+
+##### [22:55:40] trim
+trimmed ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+##### rc=0 [22:55:40]
+
+##### [22:55:40] exp9 tiny evaluate (partial)
+released 0 / 693
+released 200 / 693
+released 400 / 693
+released 600 / 693
+verifier_INJ_foldall_seed42 0 / 693
+verifier_INJ_foldall_seed42 200 / 693
+verifier_INJ_foldall_seed42 400 / 693
+verifier_INJ_foldall_seed42 600 / 693
+verifier_RPI_fold0_seed42 0 / 129
+# Experiment 9: training on real errors, out-of-fold results
+
+88 real pairs (erroneous LLM summary, the same summary with one sentence corrected) and the 333 real erroneous summaries. Token limit 4096.
+Intervals: bootstrap over articles. Every item is scored by a model that did not see its article.
+
+| Measure | n | released | INJ seed 42 | RPI seed 42 (PARTIAL) |
+|---|---|---|---|---|
+| pairs: erroneous scored below its correction by more than 0.05 | 88 | 0.011 [0.000, 0.032] | 0.045 [0.011, 0.077] | 0.133 [0.000, 0.308] |
+| pairs: erroneous scored below its correction (any margin) | 88 | 0.625 [0.544, 0.723] | 0.625 [0.538, 0.762] | 0.533 [0.219, 0.797] |
+| pairs: the same with NO article (should stay near the released value) | 88 | 0.000 [0.000, 0.000] | 0.023 [0.000, 0.057] | 0.000 [0.000, 0.000] |
+| pairs: erroneous flagged at 0.5 | 88 | 0.068 [0.034, 0.120] | 0.205 [0.134, 0.293] | 0.800 [0.589, 0.932] |
+| pairs: correction flagged at 0.5, summaries with no other recorded error | 22 | 0.045 [0.000, 0.178] | 0.045 [0.000, 0.178] | 0.000  |
+| pairs: correction flagged at the 5% threshold, summaries with no other recorded error | 22 | 0.273 [0.061, 0.500] | 0.091 [0.000, 0.250] | 0.000  |
+| real erroneous summaries flagged at 0.5 | 333 | 0.075 [0.055, 0.103] | 0.165 [0.128, 0.208] | 0.525 [0.402, 0.685] |
+| real erroneous summaries flagged at 1% false alarms on faithful Injected | 333 | 0.291 [0.226, 0.358] | 0.165 [0.128, 0.208] | 0.180 [0.090, 0.291] |
+| real erroneous summaries flagged at 5% false alarms | 333 | 0.291 [0.226, 0.358] | 0.171 [0.136, 0.216] | 0.230 [0.129, 0.365] |
+| real erroneous summaries flagged at 10% false alarms | 333 | 0.291 [0.226, 0.358] | 0.174 [0.136, 0.217] | 0.344 [0.198, 0.473] |
+| real erroneous summaries flagged at 5% false alarms, without the articles of the pairs | 204 | 0.255 [0.193, 0.315] | 0.176 [0.125, 0.231] | 0.243 [0.135, 0.353] |
+
+Summary-only control (n-gram classifier, no article, trained on the other folds): correction ranked above the erroneous summary in 0.477 of 88 pairs (0.5 = chance).
+
+## Benchmark sanity per model (639 faithful Injected, 400 unfaithful Injected, 400 Natural)
+
+| arm | fold | faithful Injected flagged | AUC Injected | AUC Natural |
+|---|---|---|---|---|
+| released | all | 0.000 | 1.000 | 1.000 |
+| INJ seed 42 | all | 0.000 | 1.000 | 1.000 |
+| RPI seed 42 | 0 | 0.500 | 1.000 | 1.000 |
+
+## Paired difference from the released verifier (same pairs; bootstrap over articles)
+
+| arm | erroneous below its correction by more than 0.05: arm minus released | 95% interval |
+|---|---|---|
+| INJ seed 42 | +0.034 | [-0.009, +0.102] |
+##### rc=0 [22:57:36]
+
+##### [22:57:36] results
+outputs/train_INJ_foldall_seed42.log
+outputs/train_RPI_fold0_seed42.log
+
+outputs:
+train_INJ_foldall_seed42.log
+train_RPI_fold0_seed42.log
+verifier_INJ_foldall_seed42
+verifier_RPI_fold0_seed42
+work_INJ_foldall_seed42
+work_RPI_fold0_seed42
+
+outputs/verifier_INJ_foldall_seed42:
+all_results.json
+config.json
+modeling_neobert.py
+model.safetensors
+special_tokens_map.json
+tokenizer_config.json
+tokenizer.json
+training_log.jsonl
+vocab.txt
+
+outputs/verifier_RPI_fold0_seed42:
+all_results.json
+config.json
+modeling_neobert.py
+model.safetensors
+special_tokens_map.json
+tokenizer_config.json
+tokenizer.json
+training_log.jsonl
+vocab.txt
+
+outputs/work_INJ_foldall_seed42:
+log.jsonl
+
+outputs/work_RPI_fold0_seed42:
+log.jsonl
+
+results:
+real_cv_results.csv
+real_cv_summary.md
+scores_released.jsonl
+scores_verifier_INJ_foldall_seed42.jsonl
+scores_verifier_RPI_fold0_seed42.jsonl
+# Experiment 9: training on real errors, out-of-fold results
+
+88 real pairs (erroneous LLM summary, the same summary with one sentence corrected) and the 333 real erroneous summaries. Token limit 4096.
+Intervals: bootstrap over articles. Every item is scored by a model that did not see its article.
+
+| Measure | n | released | INJ seed 42 | RPI seed 42 (PARTIAL) |
+|---|---|---|---|---|
+| pairs: erroneous scored below its correction by more than 0.05 | 88 | 0.011 [0.000, 0.032] | 0.045 [0.011, 0.077] | 0.133 [0.000, 0.308] |
+| pairs: erroneous scored below its correction (any margin) | 88 | 0.625 [0.544, 0.723] | 0.625 [0.538, 0.762] | 0.533 [0.219, 0.797] |
+| pairs: the same with NO article (should stay near the released value) | 88 | 0.000 [0.000, 0.000] | 0.023 [0.000, 0.057] | 0.000 [0.000, 0.000] |
+| pairs: erroneous flagged at 0.5 | 88 | 0.068 [0.034, 0.120] | 0.205 [0.134, 0.293] | 0.800 [0.589, 0.932] |
+| pairs: correction flagged at 0.5, summaries with no other recorded error | 22 | 0.045 [0.000, 0.178] | 0.045 [0.000, 0.178] | 0.000  |
+| pairs: correction flagged at the 5% threshold, summaries with no other recorded error | 22 | 0.273 [0.061, 0.500] | 0.091 [0.000, 0.250] | 0.000  |
+| real erroneous summaries flagged at 0.5 | 333 | 0.075 [0.055, 0.103] | 0.165 [0.128, 0.208] | 0.525 [0.402, 0.685] |
+| real erroneous summaries flagged at 1% false alarms on faithful Injected | 333 | 0.291 [0.226, 0.358] | 0.165 [0.128, 0.208] | 0.180 [0.090, 0.291] |
+| real erroneous summaries flagged at 5% false alarms | 333 | 0.291 [0.226, 0.358] | 0.171 [0.136, 0.216] | 0.230 [0.129, 0.365] |
+| real erroneous summaries flagged at 10% false alarms | 333 | 0.291 [0.226, 0.358] | 0.174 [0.136, 0.217] | 0.344 [0.198, 0.473] |
+| real erroneous summaries flagged at 5% false alarms, without the articles of the pairs | 204 | 0.255 [0.193, 0.315] | 0.176 [0.125, 0.231] | 0.243 [0.135, 0.353] |
+
+Summary-only control (n-gram classifier, no article, trained on the other folds): correction ranked above the erroneous summary in 0.477 of 88 pairs (0.5 = chance).
+
+## Benchmark sanity per model (639 faithful Injected, 400 unfaithful Injected, 400 Natural)
+
+| arm | fold | faithful Injected flagged | AUC Injected | AUC Natural |
+|---|---|---|---|---|
+| released | all | 0.000 | 1.000 | 1.000 |
+| INJ seed 42 | all | 0.000 | 1.000 | 1.000 |
+| RPI seed 42 | 0 | 0.500 | 1.000 | 1.000 |
+
+## Paired difference from the released verifier (same pairs; bootstrap over articles)
+
+| arm | erroneous below its correction by more than 0.05: arm minus released | 95% interval |
+|---|---|---|
+| INJ seed 42 | +0.034 | [-0.009, +0.102] |
+##### rc=0 [22:57:36]
+SMOKE_B2_FINISHED

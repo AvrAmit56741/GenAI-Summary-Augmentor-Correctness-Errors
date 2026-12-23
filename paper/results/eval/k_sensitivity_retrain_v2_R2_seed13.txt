@@ -1,0 +1,37 @@
+threshold (5% false alarms on 0 accepted references): P(faithful) < nan
+
+                   set version   n  articles  flagged_5fa  ci_lo  ci_hi  flagged_05  median_p
+          all articles    gold 153       153          NaN    NaN    NaN         1.0     0.251
+          all articles  single 737       153          NaN    NaN    NaN         1.0     0.253
+          all articles      k1 153       153          NaN    NaN    NaN         1.0     0.250
+          all articles      k2 141       141          NaN    NaN    NaN         1.0     0.251
+          all articles      k3 123       123          NaN    NaN    NaN         1.0     0.250
+          all articles      k5  81        81          NaN    NaN    NaN         1.0     0.259
+          all articles      k7  31        31          NaN    NaN    NaN         1.0     0.249
+          all articles      k9  13        13          NaN    NaN    NaN         1.0     0.266
+          all articles   multi 153       153          NaN    NaN    NaN         1.0     0.249
+articles with 9+ edits    gold  13        13          NaN    NaN    NaN         1.0     0.266
+articles with 9+ edits  single 129        13          NaN    NaN    NaN         1.0     0.266
+articles with 9+ edits      k1  13        13          NaN    NaN    NaN         1.0     0.266
+articles with 9+ edits      k2  13        13          NaN    NaN    NaN         1.0     0.266
+articles with 9+ edits      k3  13        13          NaN    NaN    NaN         1.0     0.266
+articles with 9+ edits      k5  13        13          NaN    NaN    NaN         1.0     0.266
+articles with 9+ edits      k7  13        13          NaN    NaN    NaN         1.0     0.266
+articles with 9+ edits      k9  13        13          NaN    NaN    NaN         1.0     0.266
+articles with 9+ edits   multi  13        13          NaN    NaN    NaN         1.0     0.266
+
+single edits by kind
+          kind     n  flagged_5fa  flagged_05
+     construct  11.0          NaN         1.0
+  definiteness  51.0          NaN         1.0
+        entity  94.0          NaN         1.0
+        gender  70.0          NaN         1.0
+   letter_swap  85.0          NaN         1.0
+       lexical 106.0          NaN         1.0
+  number_digit  87.0          NaN         1.0
+   number_infl   6.0          NaN         1.0
+        person   1.0          NaN         1.0
+        prefix  20.0          NaN         1.0
+pronoun_suffix  85.0          NaN         1.0
+  root_pattern  72.0          NaN         1.0
+         tense  49.0          NaN         1.0

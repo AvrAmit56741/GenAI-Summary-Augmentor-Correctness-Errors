@@ -1,0 +1,11 @@
+kind,n,flagged_5fa,flagged_05
+prefix,1.0,1.0,0.0
+root_pattern,1.0,1.0,0.0
+tense,2.0,0.5,0.0
+entity,5.0,0.4,0.0
+pronoun_suffix,3.0,0.3333333333333333,0.0
+construct,1.0,0.0,0.0
+gender,4.0,0.0,0.0
+lexical,4.0,0.0,0.0
+number_digit,2.0,0.0,0.0
+number_infl,1.0,0.0,0.0

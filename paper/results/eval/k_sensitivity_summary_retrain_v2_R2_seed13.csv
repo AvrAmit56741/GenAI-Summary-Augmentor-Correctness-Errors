@@ -1,0 +1,19 @@
+set,version,n,articles,flagged_5fa,ci_lo,ci_hi,flagged_05,median_p
+all articles,gold,153,153,,,,1.0,0.25059565901756287
+all articles,single,737,153,,,,1.0,0.25274357199668884
+all articles,k1,153,153,,,,1.0,0.2504691481590271
+all articles,k2,141,141,,,,1.0,0.2512003481388092
+all articles,k3,123,123,,,,1.0,0.2502126097679138
+all articles,k5,81,81,,,,1.0,0.2591916620731354
+all articles,k7,31,31,,,,1.0,0.24906018376350403
+all articles,k9,13,13,,,,1.0,0.26559799909591675
+all articles,multi,153,153,,,,1.0,0.248739555478096
+articles with 9+ edits,gold,13,13,,,,1.0,0.26562049984931946
+articles with 9+ edits,single,129,13,,,,1.0,0.2655925452709198
+articles with 9+ edits,k1,13,13,,,,1.0,0.2656223475933075
+articles with 9+ edits,k2,13,13,,,,1.0,0.26597118377685547
+articles with 9+ edits,k3,13,13,,,,1.0,0.2655652165412903
+articles with 9+ edits,k5,13,13,,,,1.0,0.2657095491886139
+articles with 9+ edits,k7,13,13,,,,1.0,0.26553428173065186
+articles with 9+ edits,k9,13,13,,,,1.0,0.26559799909591675
+articles with 9+ edits,multi,13,13,,,,1.0,0.2661852240562439

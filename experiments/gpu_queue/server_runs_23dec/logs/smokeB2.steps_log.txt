@@ -1,0 +1,2 @@
+[2026-12-23 22:53:03] queue smokeB2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25840253
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB

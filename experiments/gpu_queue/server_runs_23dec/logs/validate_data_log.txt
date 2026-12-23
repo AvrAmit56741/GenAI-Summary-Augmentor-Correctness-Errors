@@ -1,0 +1,242 @@
+PASS train_A1_generic: no empty premise, hypothesis or label
+PASS train_A1_generic: labels are entailment / contradiction only
+PASS train_A1_generic: label agrees with the construction (faithful = entailment; k1-k4, dense, wrong article = contradiction)
+PASS train_A1_generic: no pair appears with two different labels [0 conflicting]
+INFO train_A1_generic: 94 duplicate (article, summary) rows of 15266
+PASS train_A2_morph: no empty premise, hypothesis or label
+PASS train_A2_morph: labels are entailment / contradiction only
+PASS train_A2_morph: label agrees with the construction (faithful = entailment; k1-k4, dense, wrong article = contradiction)
+PASS train_A2_morph: no pair appears with two different labels [0 conflicting]
+INFO train_A2_morph: 94 duplicate (article, summary) rows of 15266
+PASS train_A3_both: no empty premise, hypothesis or label
+PASS train_A3_both: labels are entailment / contradiction only
+PASS train_A3_both: label agrees with the construction (faithful = entailment; k1-k4, dense, wrong article = contradiction)
+PASS train_A3_both: no pair appears with two different labels [0 conflicting]
+INFO train_A3_both: 94 duplicate (article, summary) rows of 15266
+PASS train_B1: no empty premise, hypothesis or label
+PASS train_B1: labels are entailment / contradiction only
+PASS train_B1: label agrees with the construction (faithful = entailment; k1-k4, dense, wrong article = contradiction)
+PASS train_B1: no pair appears with two different labels [0 conflicting]
+INFO train_B1: 167 duplicate (article, summary) rows of 18766
+PASS train_B2: no empty premise, hypothesis or label
+PASS train_B2: labels are entailment / contradiction only
+PASS train_B2: label agrees with the construction (faithful = entailment; k1-k4, dense, wrong article = contradiction)
+PASS train_B2: no pair appears with two different labels [0 conflicting]
+INFO train_B2: 167 duplicate (article, summary) rows of 19766
+PASS validation_pairs: no empty premise, hypothesis or label
+PASS validation_pairs: labels are entailment / contradiction only
+PASS validation_pairs: label agrees with the construction (faithful = entailment; k1-k4, dense, wrong article = contradiction)
+PASS validation_pairs: no pair appears with two different labels [0 conflicting]
+INFO validation_pairs: 10 duplicate (article, summary) rows of 972
+PASS eval_balanced_heldout: no empty premise, hypothesis or label
+PASS eval_balanced_heldout: labels are entailment / contradiction only
+PASS eval_balanced_heldout: label agrees with the construction (faithful = entailment; k1-k4, dense, wrong article = contradiction)
+PASS eval_balanced_heldout: no pair appears with two different labels [0 conflicting]
+INFO eval_balanced_heldout: 0 duplicate (article, summary) rows of 1304
+PASS train_A1_generic: every k1-k4 row names its faithful original
+PASS train_A1_generic: every k1-k4 row has its original as a faithful row of the same file on the same article [0 without]
+PASS train_A1_generic: every k1-k4 copy differs from its original
+PASS train_A1_generic: n_errors equals the level in neg_type
+INFO train_A1_generic: families named per row, by level: {'k1': 1.0, 'k2': 2.0, 'k3': 3.0, 'k4': 4.0}
+INFO train_A1_generic: median changed words per level {'k1': 1, 'k2': 3, 'k3': 4, 'k4': 6}; max 20; rows with more than 30 changed words 0
+PASS train_A1_generic: changed words grow with the number of errors
+PASS train_A1_generic: every copy changes at least one word
+INFO train_A1_generic: length of copy / original: median 1.000, 1st pct 0.98, 99th pct 1.03
+PASS train_A2_morph: every k1-k4 row names its faithful original
+PASS train_A2_morph: every k1-k4 row has its original as a faithful row of the same file on the same article [0 without]
+PASS train_A2_morph: every k1-k4 copy differs from its original
+PASS train_A2_morph: n_errors equals the level in neg_type
+INFO train_A2_morph: families named per row, by level: {'k1': 1.0, 'k2': 2.0, 'k3': 3.0, 'k4': 4.0}
+INFO train_A2_morph: median changed words per level {'k1': 1, 'k2': 2, 'k3': 3, 'k4': 5}; max 20; rows with more than 30 changed words 0
+PASS train_A2_morph: changed words grow with the number of errors
+PASS train_A2_morph: every copy changes at least one word
+INFO train_A2_morph: length of copy / original: median 1.000, 1st pct 0.97, 99th pct 1.01
+PASS train_A3_both: every k1-k4 row names its faithful original
+PASS train_A3_both: every k1-k4 row has its original as a faithful row of the same file on the same article [0 without]
+PASS train_A3_both: every k1-k4 copy differs from its original
+PASS train_A3_both: n_errors equals the level in neg_type
+INFO train_A3_both: families named per row, by level: {'k1': 1.0, 'k2': 2.0, 'k3': 3.0, 'k4': 4.0}
+INFO train_A3_both: median changed words per level {'k1': 1, 'k2': 3, 'k3': 4, 'k4': 5}; max 22; rows with more than 30 changed words 0
+PASS train_A3_both: changed words grow with the number of errors
+PASS train_A3_both: every copy changes at least one word
+INFO train_A3_both: length of copy / original: median 1.000, 1st pct 0.97, 99th pct 1.03
+PASS train_B1: every k1-k4 row names its faithful original
+PASS train_B1: every k1-k4 row has its original as a faithful row of the same file on the same article [0 without]
+PASS train_B1: every k1-k4 copy differs from its original
+PASS train_B1: n_errors equals the level in neg_type
+INFO train_B1: families named per row, by level: {'k1': 1.0, 'k2': 2.0, 'k3': 3.0, 'k4': 4.0}
+INFO train_B1: median changed words per level {'k1': 1, 'k2': 2, 'k3': 4, 'k4': 5}; max 18; rows with more than 30 changed words 0
+PASS train_B1: changed words grow with the number of errors
+PASS train_B1: every copy changes at least one word
+INFO train_B1: length of copy / original: median 1.000, 1st pct 0.97, 99th pct 1.03
+PASS train_B2: every k1-k4 row names its faithful original
+PASS train_B2: every k1-k4 row has its original as a faithful row of the same file on the same article [0 without]
+PASS train_B2: every k1-k4 copy differs from its original
+PASS train_B2: n_errors equals the level in neg_type
+INFO train_B2: families named per row, by level: {'k1': 1.0, 'k2': 2.0, 'k3': 3.0, 'k4': 4.0}
+INFO train_B2: median changed words per level {'k1': 1, 'k2': 2, 'k3': 4, 'k4': 5}; max 18; rows with more than 30 changed words 0
+PASS train_B2: changed words grow with the number of errors
+PASS train_B2: every copy changes at least one word
+INFO train_B2: length of copy / original: median 1.000, 1st pct 0.97, 99th pct 1.03
+PASS validation_pairs: every k1-k4 row names its faithful original
+PASS validation_pairs: every k1-k4 row has its original as a faithful row of the same file on the same article [0 without]
+PASS validation_pairs: every k1-k4 copy differs from its original
+PASS validation_pairs: n_errors equals the level in neg_type
+INFO validation_pairs: families named per row, by level: {'k1': 1.0, 'k2': 2.0, 'k3': 3.0, 'k4': 4.0}
+INFO validation_pairs: median changed words per level {'k1': 1, 'k2': 2, 'k3': 3, 'k4': 5}; max 12; rows with more than 30 changed words 0
+PASS validation_pairs: changed words grow with the number of errors
+PASS validation_pairs: every copy changes at least one word
+INFO validation_pairs: length of copy / original: median 1.000, 1st pct 0.98, 99th pct 1.03
+PASS eval_balanced_heldout: every k1-k4 row names its faithful original
+PASS eval_balanced_heldout: every k1-k4 row has its original as a faithful row of the same file on the same article [0 without]
+PASS eval_balanced_heldout: every k1-k4 copy differs from its original
+PASS eval_balanced_heldout: n_errors equals the level in neg_type
+INFO eval_balanced_heldout: families named per row, by level: {'k1': 1.0, 'k2': 2.0, 'k3': 3.0, 'k4': 4.0}
+INFO eval_balanced_heldout: median changed words per level {'k1': 1, 'k2': 2, 'k3': 3, 'k4': 5}; max 15; rows with more than 30 changed words 0
+PASS eval_balanced_heldout: changed words grow with the number of errors
+PASS eval_balanced_heldout: every copy changes at least one word
+INFO eval_balanced_heldout: length of copy / original: median 1.000, 1st pct 0.98, 99th pct 1.04
+PASS ablation: the natural rows are identical in the three arms
+PASS ablation: the faithful rows are identical in the three arms
+PASS ablation A1: only generic families [[]]
+PASS ablation A2: no generic family [[]]
+INFO ablation A1: sparse negatives 2000, articles 357, sources {'Israel_Hayom': 909, 'Wikipedia': 773, 'Knesset': 171, 'Weizmann': 147}, median summary words 176, mean changed words 4.00
+INFO ablation A2: sparse negatives 2000, articles 367, sources {'Israel_Hayom': 812, 'Wikipedia': 604, 'Weizmann': 527, 'Knesset': 57}, median summary words 156, mean changed words 3.33
+INFO ablation A3: sparse negatives 2000, articles 480, sources {'Israel_Hayom': 900, 'Wikipedia': 632, 'Weizmann': 347, 'Knesset': 121}, median summary words 160, mean changed words 3.65
+PASS train_A1_generic: no Hebrew article shared with the held-out file [0]
+PASS train_A1_generic: no Hebrew article shared with the validation pairs [0]
+PASS train_A1_generic: no Natural pair shared with the validation pairs
+PASS train_A2_morph: no Hebrew article shared with the held-out file [0]
+PASS train_A2_morph: no Hebrew article shared with the validation pairs [0]
+PASS train_A2_morph: no Natural pair shared with the validation pairs
+PASS train_A3_both: no Hebrew article shared with the held-out file [0]
+PASS train_A3_both: no Hebrew article shared with the validation pairs [0]
+PASS train_A3_both: no Natural pair shared with the validation pairs
+PASS train_B1: no Hebrew article shared with the held-out file [0]
+PASS train_B1: no Hebrew article shared with the validation pairs [0]
+PASS train_B1: no Natural pair shared with the validation pairs
+PASS train_B2: no Hebrew article shared with the held-out file [0]
+PASS train_B2: no Hebrew article shared with the validation pairs [0]
+PASS train_B2: no Natural pair shared with the validation pairs
+PASS validation pairs and held-out file share no article [0]
+PASS train_A1_generic: no Hebrew article of the benchmark's Injected part [0]
+PASS train_A1_generic: no Natural pair of the benchmark
+INFO train_A1_generic: Natural rows whose article is also a benchmark Natural article: 0 of 10000
+PASS train_A2_morph: no Hebrew article of the benchmark's Injected part [0]
+PASS train_A2_morph: no Natural pair of the benchmark
+INFO train_A2_morph: Natural rows whose article is also a benchmark Natural article: 0 of 10000
+PASS train_A3_both: no Hebrew article of the benchmark's Injected part [0]
+PASS train_A3_both: no Natural pair of the benchmark
+INFO train_A3_both: Natural rows whose article is also a benchmark Natural article: 0 of 10000
+PASS train_B1: no Hebrew article of the benchmark's Injected part [0]
+PASS train_B1: no Natural pair of the benchmark
+INFO train_B1: Natural rows whose article is also a benchmark Natural article: 0 of 10000
+PASS train_B2: no Hebrew article of the benchmark's Injected part [0]
+PASS train_B2: no Natural pair of the benchmark
+INFO train_B2: Natural rows whose article is also a benchmark Natural article: 0 of 10000
+PASS validation_pairs: no Hebrew article of the benchmark's Injected part [0]
+PASS validation_pairs: no Natural pair of the benchmark
+INFO validation_pairs: Natural rows whose article is also a benchmark Natural article: 0 of 300
+INFO held-out file: articles also in the benchmark's Injected part: 0 of 75
+PASS train_A1_generic: no article of the 333 real erroneous summaries [0]
+PASS train_A2_morph: no article of the 333 real erroneous summaries [0]
+PASS train_A3_both: no article of the 333 real erroneous summaries [0]
+PASS train_B1: no article of the 333 real erroneous summaries [0]
+PASS train_B2: no article of the 333 real erroneous summaries [0]
+PASS validation_pairs: no article of the 333 real erroneous summaries [0]
+PASS eval_balanced_heldout: no article of the 333 real erroneous summaries [0]
+PASS train_A1_generic: no pair of the released test split
+INFO train_A1_generic: Hebrew articles also in the released test split: 0
+PASS train_A2_morph: no pair of the released test split
+INFO train_A2_morph: Hebrew articles also in the released test split: 0
+PASS train_A3_both: no pair of the released test split
+INFO train_A3_both: Hebrew articles also in the released test split: 0
+PASS train_B1: no pair of the released test split
+INFO train_B1: Hebrew articles also in the released test split: 0
+PASS train_B2: no pair of the released test split
+INFO train_B2: Hebrew articles also in the released test split: 0
+INFO held-out articles that are in the released verifier's training file: 0 of 75
+PASS B2 wrong-article rows: the summary comes from another article
+PASS B2 wrong-article rows: the summary is a faithful summary of the file (under 1% differ, by text normalization) [6]
+PASS B2 wrong-article rows: the article is not the summary's own article [0]
+INFO B1 dense rows: families per row median 7
+INFO summary-only n-gram classifier, trained on B1 (Hebrew part), tested on the held-out file: AUC {'all': 0.667, 'k1': 0.644, 'k2': 0.663, 'k3': 0.69, 'k4': 0.715}
+PASS held-out one-error pairs are not solvable from the summary alone (n-gram AUC below 0.75) [0.644]
+INFO summary-only n-gram classifier, trained on B1 (Hebrew part), tested on the validation pairs: AUC {'all': 0.785, 'k1': 0.699, 'k2': 0.735, 'k3': 0.778, 'k4': 0.792, 'dense': 0.852}
+INFO summary-only n-gram classifier, trained on train_A1_generic (Hebrew part), tested on the held-out file: AUC {'all': 0.669, 'k1': 0.638, 'k2': 0.679, 'k3': 0.709, 'k4': 0.715}
+INFO summary-only n-gram classifier, trained on train_A2_morph (Hebrew part), tested on the held-out file: AUC {'all': 0.603, 'k1': 0.607, 'k2': 0.603, 'k3': 0.612, 'k4': 0.581}
+INFO held-out file: 75 articles; one-error rows per family {'sentence_negation': 182, 'construct_state_confusion': 97, 'hebrew_root_pattern_confusion': 57, 'entity_person_swap': 37, 'number_swap': 35, 'verb_tense_swap': 28, 'entity_date_swap': 28, 'entity_title_swap': 24, 'pronoun_reference_errors': 17, 'specificity_shift_errors': 17, 'verb_gender_swap': 16, 'entity_organization_swap': 14, 'noun_gender_swap': 13, 'entity_location_swap': 12, 'idiom_collocation_corruption': 6, 'morphological_connective_confusion': 6, 'entity_event_swap': 5, 'measure_unit_swap': 3, 'directional_preposition_swap': 2}
+INFO held-out file: negatives with only generic families 495, only Hebrew-specific 355, mixed 349; by level generic/specific {'k1': (340, 259), 'k2': (75, 55), 'k3': (41, 24), 'k4': (39, 17)}
+PASS held-out file: at least 50 articles with a faithful summary [75]
+INFO train_B2: tokens per pair median 1556, max 3840; over 4,096: 0; over 3,072: 201 of 9599
+INFO eval_balanced_heldout: tokens per pair median 1463, max 3635; over 4,096: 0; over 3,072: 13 of 1304
+INFO validation_pairs: tokens per pair median 1565, max 2765; over 4,096: 0; over 3,072: 0 of 662
+PASS train_CJ: no empty field, both labels present [{'contradiction': 9499, 'entailment': 8268}]
+PASS train_CJ: no article of the 333 real erroneous summaries [0 shared]
+PASS train_CJ: no article of the benchmark [0 shared]
+PASS train_CJ: no article of the released test split [0 shared]
+PASS train_CJ: no article of the held-out pairs of dataset 6 [0 shared]
+PASS train_CJ: no pair appears with two different labels [0 conflicting]
+PASS train_CI: no empty field, both labels present [{'contradiction': 4499, 'entailment': 3268}]
+PASS train_CI: no article of the 333 real erroneous summaries [0 shared]
+PASS train_CI: no article of the benchmark [0 shared]
+PASS train_CI: no article of the released test split [0 shared]
+PASS train_CI: no article of the held-out pairs of dataset 6 [0 shared]
+PASS train_CI: no pair appears with two different labels [0 conflicting]
+PASS train_CN: no empty field, both labels present [{'entailment': 5000, 'contradiction': 5000}]
+PASS train_CN: no article of the 333 real erroneous summaries [0 shared]
+PASS train_CN: no article of the benchmark [0 shared]
+PASS train_CN: no article of the released test split [0 shared]
+PASS train_CN: no article of the held-out pairs of dataset 6 [0 shared]
+PASS train_CN: no pair appears with two different labels [0 conflicting]
+PASS validation_CJ: no empty field, both labels present [{'entailment': 802, 'contradiction': 744}]
+PASS validation_CJ: no article of the 333 real erroneous summaries [0 shared]
+PASS validation_CJ: no article of the benchmark [0 shared]
+PASS validation_CJ: no article of the released test split [0 shared]
+PASS validation_CJ: no article of the held-out pairs of dataset 6 [0 shared]
+PASS validation_CJ: no pair appears with two different labels [0 conflicting]
+PASS validation_CI: no empty field, both labels present [{'contradiction': 344, 'entailment': 152}]
+PASS validation_CI: no article of the 333 real erroneous summaries [0 shared]
+PASS validation_CI: no article of the benchmark [0 shared]
+PASS validation_CI: no article of the released test split [0 shared]
+PASS validation_CI: no article of the held-out pairs of dataset 6 [0 shared]
+PASS validation_CI: no pair appears with two different labels [0 conflicting]
+PASS validation_CN: no empty field, both labels present [{'entailment': 650, 'contradiction': 400}]
+PASS validation_CN: no article of the 333 real erroneous summaries [0 shared]
+PASS validation_CN: no article of the benchmark [0 shared]
+PASS validation_CN: no article of the released test split [0 shared]
+PASS validation_CN: no article of the held-out pairs of dataset 6 [0 shared]
+PASS validation_CN: no pair appears with two different labels [0 conflicting]
+PASS train_CJ: no article of dataset 6's validation pairs
+PASS train_CI: no article of dataset 6's validation pairs
+PASS train_CN: no article of dataset 6's validation pairs
+PASS train_CJ and validation_CJ share no article
+PASS train_CI and validation_CI share no article
+PASS train_CN and validation_CN share no article
+PASS train_CJ and validation_CI share no article
+PASS train_CJ and validation_CN share no article
+PASS train_CI has only Hebrew-article rows and train_CN only translated rows
+PASS train_CI and train_CN split train_CJ exactly, with no shared article [7767 + 10000 = 17767]
+PASS every row of train_CJ is a row of the released training file
+PASS every removed row is on an article of an evaluation set [471 rows removed]
+INFO train_CJ: 17767 rows, faithful share 0.465, steps per epoch at batch 16: 1110, epochs in 1,140 steps: 1.03
+INFO train_CI: 7767 rows, faithful share 0.421, steps per epoch at batch 16: 485, epochs in 1,140 steps: 2.35
+INFO train_CN: 10000 rows, faithful share 0.500, steps per epoch at batch 16: 625, epochs in 1,140 steps: 1.82
+INFO Hebrew-article rows, faithful share: released 0.419, train_CI 0.421; sources released {'Israel_Hayom': 3745, 'Wikipedia': 2731, 'Weizmann': 1098, 'Knesset': 664}, train_CI {'Israel_Hayom': 3292, 'Wikipedia': 2721, 'Weizmann': 1098, 'Knesset': 656}
+PASS validation_CI: at least 100 rows of each label for checkpoint selection [{'contradiction': 344, 'entailment': 152}]
+PASS validation_CN: at least 100 rows of each label for checkpoint selection [{'entailment': 650, 'contradiction': 400}]
+PASS faithful replay: at least 2,000 faithful rows that are not the original of a training pair [2661: {'paraphrasing': 1295, 'back_translation': 1295, 'reference': 71}]
+PASS faithful replay rows share no article with the held-out pairs
+PASS real pairs: 88 pairs, none empty, error and correction differ
+PASS real pairs: every erroneous summary is one of the 333 real erroneous summaries
+PASS real pairs: all pairs of an article are in one fold
+PASS real folds: every article of the 333 summaries has exactly one fold [207]
+PASS real pairs and real folds agree on the fold of every article
+PASS real folds: no article text is in two folds
+PASS real folds: at least 12 pairs and 50 erroneous summaries in every fold [pairs {0: 15, 1: 17, 2: 20, 3: 18, 4: 18}, summaries {0: 61, 1: 67, 2: 74, 3: 69, 4: 62}]
+PASS no article of the real pairs or of the 333 summaries is in train_B2 (the injected pairs and replay rows of experiment 9)
+PASS real pairs: every correction changes at least one word, median at most 5 [median 2, max 9]
+INFO real pairs: length error / correction median 1.000, min 0.943, max 1.019; clean_original 22; per model {'DictaLM 2.0': 28, 'Qwen3-14B': 26, 'gpt-oss-20B': 14, 'Gemma-3-12B': 13, 'GPT-3.5-Turbo': 7}
+INFO real pairs: the corrected summary of 0 pairs is the erroneous summary of another pair; summaries with more than one pair 13
+INFO total FAIL lines: 0
+EXIT=0

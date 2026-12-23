@@ -1,0 +1,348 @@
+------------------------------------
+Wed 23 Dec 2026 22:33:25 IST
+SLURM_JOBID:		25832317
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25832317
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	2
+Running as <user> from <account> account with  QOS
+------------------------------------
+smoke on <node> job 25832317 CUDA_VISIBLE_DEVICES=0
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+
+##### [22:33:27] mem: released verifier, 4 longest benchmark pairs
+device cuda | input shape (4, 3280) | probs [[1.0, 0.0], [1.0, 0.0], [1.0, 0.0], [0.0010000000474974513, 0.9990000128746033]] | peak GB 2.3 | sec 1.0
+##### rc=0 [22:33:49]
+
+##### [22:33:49] exp8 CJ tiny train (4 steps)
+=== CJ seed 42 -> ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42
+hello
+12/23/2026 22:33:59 - WARNING - __main__ - Process rank: 0, device: cuda:0, n_gpu: 1distributed training: True, 16-bits training: False
+
+Casting to class labels:   0%|          | 0/17767 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 17767/17767 [00:00<00:00, 247642.88 examples/s]
+
+Casting to class labels:   0%|          | 0/1546 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 1546/1546 [00:00<00:00, 307871.71 examples/s]
+
+Casting to class labels:   0%|          | 0/2918 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 2918/2918 [00:00<00:00, 294022.46 examples/s]
+The label list is ['contradiction', 'entailment']
+[WARNING|modeling_utils.py:4972] 2026-12-23 22:34:07,256 >> Some weights of NeoBERTForSequenceClassification were not initialized from the model checkpoint at dicta-il/neodictabert and are newly initialized: ['classifier.bias', 'classifier.weight', 'dense.bias', 'dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+==================================================
+TRAINING CONFIGURATION
+==================================================
+GPU: NVIDIA RTX 6000 Ada Generation
+Model: dicta-il/neodictabert
+Output dir: ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42
+Batch size: 1
+Learning rate: 2e-05
+Epochs: 3.0
+Max seq length: 4096
+Labels: ['contradiction', 'entailment']
+==================================================
+
+✅ Arguments saved to ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42/training_info_args.json
+
+
+Running tokenizer on train dataset:   0%|          | 0/64 [00:00<?, ? examples/s]
+Running tokenizer on train dataset: 100%|██████████| 64/64 [00:02<00:00, 27.24 examples/s]
+Running tokenizer on train dataset: 100%|██████████| 64/64 [00:02<00:00, 27.21 examples/s]
+Sample of the training set: [row text removed]
+Sample of the training set: [row text removed]
+Sample of the training set: [row text removed]
+
+Running tokenizer on validation dataset:   0%|          | 0/8 [00:00<?, ? examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 8/8 [00:00<00:00, 31.64 examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 8/8 [00:00<00:00, 31.50 examples/s]
+
+Running tokenizer on prediction dataset:   0%|          | 0/8 [00:00<?, ? examples/s]
+Running tokenizer on prediction dataset: 100%|██████████| 8/8 [00:00<00:00, 21.83 examples/s]
+Running tokenizer on prediction dataset: 100%|██████████| 8/8 [00:00<00:00, 21.74 examples/s]
+Dataset sizes - Train: 64, Val: 8, Test: 8
+Train file: ~/gpu_queue_runs/repo_smoke/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/7_verifier_released_recipe_clean/train_CJ.csv
+Val file: ~/gpu_queue_runs/repo_smoke/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/7_verifier_released_recipe_clean/validation_CJ.csv
+Test file: ~/gpu_queue_runs/repo_smoke/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/1_binary_verifier_RELEASED_041225/test.csv
+
+Paired metric: 0 negatives of the validation file have their own original in it
+~/gpu_queue_runs/repo_smoke/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py:526: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+wandb: WARNING The `run_name` is currently set to the same value as `TrainingArguments.output_dir`. If this was not intended, please specify a different run name by setting the `TrainingArguments.run_name` parameter.
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+ 25%|██▌       | 1/4 [00:02<00:08,  2.73s/it]
+                                             
+{'loss': 0.8019, 'grad_norm': 30.090768814086914, 'learning_rate': 2e-05, 'epoch': 0.25}
+
+ 25%|██▌       | 1/4 [00:02<00:08,  2.73s/it]
+ 50%|█████     | 2/4 [00:05<00:05,  2.89s/it]
+                                             
+{'loss': 0.7023, 'grad_norm': 25.39388656616211, 'learning_rate': 1.3333333333333333e-05, 'epoch': 0.5}
+
+ 50%|█████     | 2/4 [00:05<00:05,  2.89s/it]
+
+  0%|          | 0/1 [00:00<?, ?it/s][A
+                                             
+
+                                     
+[A{'eval_loss': 0.0792555958032608, 'eval_accuracy': 1.0, 'eval_f1': 1.0, 'eval_precision': 1.0, 'eval_recall': 1.0, 'eval_runtime': 0.6037, 'eval_samples_per_second': 13.251, 'eval_steps_per_second': 1.656, 'epoch': 0.5}
+
+ 50%|█████     | 2/4 [00:06<00:05,  2.89s/it]
+
+100%|██████████| 1/1 [00:00<00:00, 16.06it/s][A
+
+                                             [A~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+
+ 75%|███████▌  | 3/4 [00:18<00:07,  7.30s/it]
+                                             
+{'loss': 0.1034, 'grad_norm': 5.449225425720215, 'learning_rate': 6.666666666666667e-06, 'epoch': 0.75}
+
+ 75%|███████▌  | 3/4 [00:18<00:07,  7.30s/it]
+100%|██████████| 4/4 [00:20<00:00,  5.48s/it]
+                                             
+{'loss': 0.0323, 'grad_norm': 1.7909992933273315, 'learning_rate': 0.0, 'epoch': 1.0}
+
+100%|██████████| 4/4 [00:21<00:00,  5.48s/it]
+
+  0%|          | 0/1 [00:00<?, ?it/s][A
+                                             
+
+                                     
+[A{'eval_loss': 0.013604831881821156, 'eval_accuracy': 1.0, 'eval_f1': 1.0, 'eval_precision': 1.0, 'eval_recall': 1.0, 'eval_runtime': 0.5871, 'eval_samples_per_second': 13.627, 'eval_steps_per_second': 1.703, 'epoch': 1.0}
+
+100%|██████████| 4/4 [00:21<00:00,  5.48s/it]
+
+100%|██████████| 1/1 [00:00<00:00, 24.38it/s][A
+
+                                             [A~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+
+                                             
+{'train_runtime': 31.5576, 'train_samples_per_second': 2.028, 'train_steps_per_second': 0.127, 'train_loss': 0.40996509697288275, 'epoch': 1.0}
+
+100%|██████████| 4/4 [00:31<00:00,  5.48s/it]
+100%|██████████| 4/4 [00:32<00:00,  8.00s/it]
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+***** train metrics *****
+  epoch                    =        1.0
+  total_flos               =   156272GF
+  train_loss               =       0.41
+  train_runtime            = 0:00:31.55
+  train_samples            =         64
+  train_samples_per_second =      2.028
+  train_steps_per_second   =      0.127
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 27.57it/s]
+***** eval metrics *****
+  epoch                   =        1.0
+  eval_accuracy           =        1.0
+  eval_f1                 =        1.0
+  eval_loss               =     0.0793
+  eval_precision          =        1.0
+  eval_recall             =        1.0
+  eval_runtime            = 0:00:00.60
+  eval_samples            =          8
+  eval_samples_per_second =     13.161
+  eval_steps_per_second   =      1.645
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 27.36it/s]
+***** predict metrics *****
+  predict_accuracy           =        1.0
+  predict_f1                 =        1.0
+  predict_loss               =     0.2018
+  predict_precision          =        1.0
+  predict_recall             =        1.0
+  predict_runtime            = 0:00:01.06
+  predict_samples            =          8
+  predict_samples_per_second =       7.53
+  predict_steps_per_second   =      0.941
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 29.56it/s]
+✅ Predictions saved to ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42/predictions.txt
+✅ Predictions CSV saved to ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42/predictions.csv
+
+✅ Training info saved to ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42/training_info.txt
+##### rc=0 [22:34:54]
+
+##### [22:34:54] exp8 tiny evaluate (QUICK, 10 longest held-out rows)
+=== released verifier on the held-out file
+=== CJ_seed42
+# retrain_v2: results on held-out articles
+
+Evaluation file: `smoke_held.csv`: 1 faithful summaries; pairs per group: all 9, all_no_negation 9.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | all | all_no_negation |
+|---|---|---|---|
+| CJ | 1 | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| released | 1 | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | all | all_no_negation |
+|---|---|---|---|
+| CJ | 1 | 0.444 [0.444, 0.444] | 0.444 [0.444, 0.444] |
+| released | 1 | 0.556 [0.556, 0.556] | 0.556 [0.556, 0.556] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | all | all_no_negation |
+|---|---|---|---|
+| CJ | 1 | 0.444 | 0.444 |
+| released | 1 | 0.556 | 0.556 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | all | all_no_negation |
+|---|---|---|---|
+| CJ | 1 | 0.444 | 0.444 |
+| released | 1 | 0.556 | 0.556 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| CJ | 42 | nan | 0.000 |
+| released | 0 | nan | 0.000 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| CJ minus released | all_no_negation | +0.000 | [+0.000, +0.000] | -0.111 | [-0.111, -0.111] | 1 vs 1 |
+| CJ minus released | all | +0.000 | [+0.000, +0.000] | -0.111 | [-0.111, -0.111] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | CJ (1) |
+|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass |  |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass |  |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail |  |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail |  |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 |  |
+| Injected AUC with no article (600 pairs) | reported | 0.946 |  |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 |  |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 |  |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass |  |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.000 | 0.000 |
+|   one error | reported |  |  |
+|   two errors | reported |  |  |
+|   three errors | reported |  |  |
+|   four errors | reported |  |  |
+|   one error, Hebrew-specific families | reported |  |  |
+|   paired AUC, 1-4 errors | reported | 0.556 | 0.444 |
+##### rc=0 [22:35:09]
+
+##### [22:35:09] exp6 CPWF tiny train
+train pairs 8 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init verifier_CJ_seed42 extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 3257 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.0, "auc": 0.484, "mean_orig": 0.891, "mean_copy": 0.892}, "minutes": 0.0, "held_k1": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.937, "mean_copy": 0.937}, "held_k2": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.963, "mean_copy": 0.963}, "held_k3": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.959, "mean_copy": 0.959}, "held_k4": {"lower_005": 0.0, "auc": 0.75, "mean_orig": 0.927, "mean_copy": 0.926}, "faithful_flagged": 0.0, "natural_accuracy": 0.75, "held_auc_mean": 0.562}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 4, "loss": 2.01, "train": {"lower_005": 0.0, "auc": 0.453, "mean_orig": 0.675, "mean_copy": 0.676}, "minutes": 0.1, "held_k1": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.829, "mean_copy": 0.829}, "held_k2": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.918, "mean_copy": 0.918}, "held_k3": {"lower_005": 0.0, "auc": 0.75, "mean_orig": 0.899, "mean_copy": 0.899}, "held_k4": {"lower_005": 0.0, "auc": 0.75, "mean_orig": 0.82, "mean_copy": 0.819}, "faithful_flagged": 0.0, "natural_accuracy": 0.75, "held_auc_mean": 0.625, "saved_best": true}
+{"step": 8, "loss": 1.412, "train": {"lower_005": 0.0, "auc": 0.453, "mean_orig": 0.499, "mean_copy": 0.499}, "minutes": 0.3, "held_k1": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.693, "mean_copy": 0.693}, "held_k2": {"lower_005": 0.0, "auc": 0.25, "mean_orig": 0.814, "mean_copy": 0.815}, "held_k3": {"lower_005": 0.0, "auc": 0.75, "mean_orig": 0.793, "mean_copy": 0.792}, "held_k4": {"lower_005": 0.0, "auc": 0.75, "mean_orig": 0.709, "mean_copy": 0.707}, "faithful_flagged": 0.5, "natural_accuracy": 0.5, "held_auc_mean": 0.562}
+done
+done: ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/6_from_scratch_pairwise_token/outputs/verifier_CPWF_seed42
+##### rc=0 [22:35:45]
+
+##### [22:35:45] exp4 PWF tiny train
+train pairs 8 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 3257 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.781, "mean_orig": 0.999, "mean_copy": 0.5}, "minutes": 0.0, "held_k1": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.504}, "held_k2": {"lower_005": 1.0, "auc": 0.75, "mean_orig": 0.783, "mean_copy": 0.393}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.997, "mean_copy": 0.499}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.999, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 4, "loss": 2.691, "train": {"lower_005": 0.625, "auc": 0.781, "mean_orig": 0.997, "mean_copy": 0.374}, "minutes": 0.1, "held_k1": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.998, "mean_copy": 0.5}, "held_k2": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.524, "mean_copy": 0.012}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.974, "mean_copy": 0.498}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.997, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875, "saved_best": true}
+{"step": 8, "loss": 1.339, "train": {"lower_005": 0.625, "auc": 0.859, "mean_orig": 0.978, "mean_copy": 0.36}, "minutes": 0.3, "held_k1": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.99, "mean_copy": 0.492}, "held_k2": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.494, "mean_copy": 0.001}, "held_k3": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.718, "mean_copy": 0.496}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.994, "mean_copy": 0.0}, "faithful_flagged": 0.0, "natural_accuracy": 1.0, "held_auc_mean": 0.875}
+done
+done: ~/gpu_queue_runs/repo_smoke/experiments/gpu_queue/4_pairwise_margin/outputs/verifier_PWF_seed42
+##### rc=0 [22:36:22]
+
+##### [22:36:22] list outputs
+4_pairwise_margin/outputs/verifier_PWF_seed42:
+all_results.json
+config.json
+modeling_neobert.py
+model.safetensors
+special_tokens_map.json
+tokenizer_config.json
+tokenizer.json
+training_log.jsonl
+vocab.txt
+
+6_from_scratch_pairwise_token/outputs/verifier_CPWF_seed42:
+all_results.json
+config.json
+modeling_neobert.py
+model.safetensors
+special_tokens_map.json
+tokenizer_config.json
+tokenizer.json
+training_log.jsonl
+vocab.txt
+
+released_recipe/outputs/verifier_CJ_seed42:
+all_results.json
+checkpoint-2
+config.json
+eval_results.json
+model.safetensors
+predictions.csv
+predictions.txt
+predict_results.json
+special_tokens_map.json
+tokenizer_config.json
+tokenizer.json
+trainer_state.json
+training_args.bin
+training_info_args.json
+training_info.txt
+train.log
+train_results.json
+vocab.txt
+{
+    "epoch": 1.0,
+    "eval_accuracy": 1.0,
+    "eval_f1": 1.0,
+    "eval_loss": 0.0792555958032608,
+    "eval_precision": 1.0,
+    "eval_recall": 1.0,
+    "eval_runtime": 0.6079,
+    "eval_samples": 8,
+    "eval_samples_per_second": 13.161,
+    "eval_steps_per_second": 1.645,
+    "predict_accuracy": 1.0,
+    "predict_f1": 1.0,
+    "predict_loss": 0.2018192708492279,
+    "predict_precision": 1.0,
+    "predict_recall": 1.0,
+    "predict_runtime": 1.0624,
+    "predict_samples": 8,
+    "predict_samples_per_second": 7.53,
+    "predict_steps_per_second": 0.941,
+    "total_flos": 167795907964188.0,
+    "train_loss": 0.40996509697288275,
+    "train_runtime": 31.5576,
+    "train_samples": 64,
+    "train_samples_per_second": 2.028,
+    "train_steps_per_second": 0.127
+}##### rc=0 [22:36:22]
+SMOKE_A_FINISHED

@@ -1,0 +1,12 @@
+[2026-12-23 22:59:58] queue A on <node>, CUDA_VISIBLE_DEVICES=0, job 25832317
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-23 22:59:58] START exp8_CJ42_train :: ./8_released_recipe_clean_seeds/run.sh CJ 42
+[2026-12-24 00:22:48] END   exp8_CJ42_train rc=0 (82 min)
+NVIDIA RTX 6000 Ada Generation, 2352 MiB
+[2026-12-24 00:22:48] START exp8_evaluate :: ./8_released_recipe_clean_seeds/run.sh evaluate
+[2026-12-24 00:44:09] END   exp8_evaluate rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 2688 MiB
+[2026-12-24 00:44:09] START exp8_CJ42_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42 CJ_seed42
+[2026-12-24 00:45:41] END   exp8_CJ42_matched_fpr rc=0 (1 min)
+NVIDIA RTX 6000 Ada Generation, 2376 MiB
+[2026-12-24 00:45:41] START exp6_CPWF42_train :: env CLEAN_INIT=~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42 ./6_from_scratch_pairwise_token/run.sh CPWF 42

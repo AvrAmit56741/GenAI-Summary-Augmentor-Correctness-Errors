@@ -1,0 +1,94 @@
+------------------------------------
+Wed 23 Dec 2026 22:33:25 IST
+SLURM_JOBID:		25838145
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25838145
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	1
+Running as <user> from <account> account with  QOS
+------------------------------------
+smoke on <node> job 25838145 CUDA_VISIBLE_DEVICES=0
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+
+##### [22:33:28] mem: R2 seed42, 4 longest benchmark pairs (RTX 4090 worst case)
+device cuda | input shape (4, 3280) | probs [[0.6589999794960022, 0.3409999907016754], [0.6589999794960022, 0.3409999907016754], [0.6589999794960022, 0.3409999907016754], [0.6579999923706055, 0.34200000762939453]] | peak GB 2.3 | sec 1.3
+##### rc=0 [22:34:00]
+
+##### [22:34:00] exp1 tiny evaluate R0 (QUICK, 10 longest held-out rows)
+=== released verifier on the held-out file
+=== R0_seed13
+# retrain_v2: results on held-out articles
+
+Evaluation file: `smoke_held.csv`: 1 faithful summaries; pairs per group: all 9, all_no_negation 9.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | all | all_no_negation |
+|---|---|---|---|
+| R0 | 1 | 0.556 [0.556, 0.556] | 0.556 [0.556, 0.556] |
+| released | 1 | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | all | all_no_negation |
+|---|---|---|---|
+| R0 | 1 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| released | 1 | 0.556 [0.556, 0.556] | 0.556 [0.556, 0.556] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | all | all_no_negation |
+|---|---|---|---|
+| R0 | 1 | 1.000 | 1.000 |
+| released | 1 | 0.556 | 0.556 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | all | all_no_negation |
+|---|---|---|---|
+| R0 | 1 | 1.000 | 1.000 |
+| released | 1 | 0.556 | 0.556 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| R0 | 13 | 0.996 | 0.000 |
+| released | 0 | nan | 0.000 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| R0 minus released | all_no_negation | +0.556 | [+0.556, +0.556] | +0.444 | [+0.444, +0.444] | 1 vs 1 |
+| R0 minus released | all | +0.556 | [+0.556, +0.556] | +0.444 | [+0.444, +0.444] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | R0 (1) |
+|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass |  |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass |  |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail |  |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail |  |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 |  |
+| Injected AUC with no article (600 pairs) | reported | 0.946 |  |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 |  |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 |  |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass |  |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.000 | 0.556 |
+|   one error | reported |  |  |
+|   two errors | reported |  |  |
+|   three errors | reported |  |  |
+|   four errors | reported |  |  |
+|   one error, Hebrew-specific families | reported |  |  |
+|   paired AUC, 1-4 errors | reported | 0.556 | 1.000 |
+##### rc=0 [22:34:53]
+SMOKE_C_FINISHED
