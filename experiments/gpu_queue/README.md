@@ -11,7 +11,7 @@ data, models, design, requirements, command, expected results, how to read the o
 | 4 | `4_pairwise_margin` | 3 runs | about 6 hours each | yes; start after the Mac pilot is read |
 | 5 | `5_token_level_supervision` | 6 runs | about 6 hours each | yes; code smoke-tested on four pairs only |
 | 6 | `6_from_scratch_pairwise_token` | 12 runs (4 arms, 3 seeds) | about 6 hours each | yes; rehearsed at tiny size; local learning gate in `VALIDATION.md` |
-| 7 | `7_single_part_training` | 4 runs | about 2.5 hours each | yes; rehearsed at tiny size |
+| 7 | `7_single_part_training` | 4 runs | about 5 hours each (Hebrew-article arm), 1 hour (translated arm) | yes; rehearsed at tiny size |
 | 8 | `8_released_recipe_clean_seeds` | 3 runs | about 2.5 hours each | yes; rehearsed at tiny size |
 
 Experiments 6 to 8 train from the base encoder and were added after the user confirmed that full retraining is

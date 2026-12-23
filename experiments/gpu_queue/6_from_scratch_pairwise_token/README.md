@@ -42,6 +42,8 @@ Script: `experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_ru
 warm-up 10% then linear decay, weight decay 0.01, gradient clipping 1.0, inputs truncated at 4,096 tokens.
 The run stops at step 2,000 if the training pairs have not improved (paired AUC +0.03 or share scored lower +0.05).
 The saved model is the checkpoint with the best paired AUC on the 400 validation pairs, scored every 1,000 steps.
+That rule looks only at the pairs, as in experiments 4 and 5; it does not look at Natural rows or false alarms, so
+the benchmark AUC and the false-alarm rate of the saved model must be read from the evaluation, not assumed.
 
 Order of runs (each run is about 6 hours, so start with the gate):
 

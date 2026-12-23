@@ -35,7 +35,7 @@ if todo:
     tok, model = R.load_verifier()
     with open(OUT, "a") as fh:
         for i, (k, art, summ) in enumerate(todo):
-            enc = tok(str(art), str(summ), return_tensors="pt", truncation="only_first", max_length=3072).to(R.device())
+            enc = tok(str(art), str(summ), return_tensors="pt", truncation="only_first", max_length=int(os.environ.get("EVAL_MAXLEN", 3072))).to(R.device())
             with torch.no_grad(): done[k] = float(torch.softmax(model(**enc).logits.float(), -1)[0, 1])
             fh.write(json.dumps({"k": k, "p": done[k]}) + "\n"); fh.flush()
             if (i + 1) % 200 == 0: print(f"  {i + 1}/{len(todo)}", flush=True)

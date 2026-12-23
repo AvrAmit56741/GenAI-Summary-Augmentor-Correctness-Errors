@@ -17,6 +17,11 @@ HELD="${EVAL_CSV:-$REPO/thesisdatasets/finetune_datasets/6_verifier_retrain_bala
 export RESULTS_DIR="${RESULTS_DIR:-$HERE/../results}"   # RESULTS_DIR: another results folder, for rehearsals (no STAGE1_PASSED is written then)
 SC="$RESULTS_DIR/scores"
 mkdir -p "$SC"; export EVAL_CSV="$HELD"
+# EVAL_MAXLEN: token limit of every scoring script. 4096 is the limit the models are trained with. On a machine that
+# cannot hold 4,096 tokens set EVAL_MAXLEN=3072 (it shortens the article in 13 of 1,304 held-out rows, 24 of 4,024
+# benchmark pairs and 14 of the 333 real summaries). Scores are cached per run name: do not mix the two limits in one
+# results folder.
+export EVAL_MAXLEN="${EVAL_MAXLEN:-4096}"
 P=retrain_v2
 if [ ! -f "$SC/sparse_eval_${P}_released_seed0.jsonl" ]; then
   echo "=== released verifier on the held-out file"

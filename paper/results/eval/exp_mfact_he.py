@@ -30,7 +30,7 @@ def main():
         with open(out, "a") as fh:
             for i in range(0, len(todo), 4):
                 b = todo.iloc[i:i + 4]
-                enc = tok(list(b.premise), list(b.hypothesis), return_tensors="pt", padding=True, truncation=True, max_length=3072).to(R.device())
+                enc = tok(list(b.premise), list(b.hypothesis), return_tensors="pt", padding=True, truncation=True, max_length=int(os.environ.get("EVAL_MAXLEN", 3072))).to(R.device())
                 with torch.no_grad():
                     p = torch.softmax(model(**enc).logits.float(), -1)[:, ent].cpu().numpy()
                 for u, s in zip(b.uid, p): fh.write(json.dumps({"uid": int(u), "p": float(s)}) + "\n")

@@ -18,7 +18,7 @@ OUT = os.path.join(HERE, f"real_errors_matched_fpr_{TAG}.csv"); real = pd.read_c
 def score(path):
     tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True); m = AutoModelForSequenceClassification.from_pretrained(path, trust_remote_code=True, torch_dtype=torch.float32).to(R.device()).eval(); out = []
     for a, s in zip(real.premise, real.summary):
-        with torch.no_grad(): out.append(float(torch.softmax(m(**tok(str(a), str(s), return_tensors="pt", truncation="only_first", max_length=3072).to(R.device())).logits.float(), -1)[0, 1]))
+        with torch.no_grad(): out.append(float(torch.softmax(m(**tok(str(a), str(s), return_tensors="pt", truncation="only_first", max_length=int(os.environ.get("EVAL_MAXLEN", 3072))).to(R.device())).logits.float(), -1)[0, 1]))
         if R.device() == "mps": torch.mps.empty_cache()
     return np.array(out)
 if os.path.exists(OUT): sc = pd.read_csv(OUT)

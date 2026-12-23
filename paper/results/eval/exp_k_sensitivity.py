@@ -66,7 +66,7 @@ with open(OUT, "a") as fh:
         if key in done: continue
         ck = (j["art"][:300], j["text"])
         if ck not in cache:
-            enc = tok(j["art"], j["text"], return_tensors="pt", truncation="only_first", max_length=3072).to(R.device())
+            enc = tok(j["art"], j["text"], return_tensors="pt", truncation="only_first", max_length=int(os.environ.get("EVAL_MAXLEN", 3072))).to(R.device())
             with torch.no_grad(): cache[ck] = float(torch.softmax(model(**enc).logits.float(), -1)[0, 1])
         r = {k: v for k, v in j.items() if k not in ("art", "text")}; r["p"] = cache[ck]; r["words"] = len(j["text"].split())
         fh.write(json.dumps(r, ensure_ascii=False) + "\n"); fh.flush(); done[key] = r

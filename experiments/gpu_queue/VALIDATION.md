@@ -70,6 +70,20 @@ negatives reaches 0.95 on the benchmark's Injected part (experiment 6 states thi
 experiment 6 on the Mac (base encoder, margin loss and faithful replay, 300 pairs, 3 epochs) was started after the
 gate of experiments 2 and 3 and its result is added to `docs/experiments.md` when it ends.
 
+## Fourth pass: all eight experiments re-read against the code (23 Dec, night)
+
+| # | Finding | Fix |
+|---|---|---|
+| 21 | Every scoring script cut inputs at 3,072 tokens (the Mac's limit) while the models train with 4,096. Affected: 13 of 1,304 held-out rows, 24 of 4,024 benchmark pairs (all Injected), 14 of the 333 real summaries | `EVAL_MAXLEN` in the six scoring scripts; `run_evaluation.sh` sets 4,096 unless told otherwise. Do not mix the two limits in one results folder |
+| 22 | Time of the Hebrew-article-only arm of experiment 7 was given as 2.5 hours. Its rows are long articles (median 1,547 tokens against 321 for a translated row), about twice the tokens of the joint run | README: about 5 hours for `CI`, 1 hour for `CN` |
+| 23 | Experiment 6 picks its saved model by paired AUC on validation pairs only | Stated in its README: benchmark AUC and false alarms of the saved model must be read from the evaluation |
+
+Checked against the code and found correct: all scoring scripts read the faithful probability at index 1, which is
+also what the pairwise script trains from the base encoder (no label-name lookup can flip it; `exp_mfact_he.py` falls
+back to index 1); the four arms of experiment 6 draw their pairs, order and wrong articles from one generator seeded
+by the seed only, so they differ in loss terms alone; no row of dataset 7 or of the released test split is longer than
+4,096 tokens; all nine `run.sh` files and all changed Python files parse.
+
 ## Checks that passed
 
 Data (`validate_data.py`, 0 failures after the rebuild):

@@ -32,7 +32,7 @@ if len(done) < len(d):
     with open(OUT, "a") as fh:
         for i, r in enumerate(d.itertuples()):
             if r.row in done: continue
-            enc = tok(r.premise, r.hypothesis, return_tensors="pt", truncation="only_first", max_length=3072).to(R.device())
+            enc = tok(r.premise, r.hypothesis, return_tensors="pt", truncation="only_first", max_length=int(os.environ.get("EVAL_MAXLEN", 3072))).to(R.device())
             with torch.no_grad(): p = float(torch.softmax(model(**enc).logits.float(), -1)[0, 1])
             done[r.row] = p; fh.write(json.dumps({"row": int(r.row), "p": p}) + "\n"); fh.flush()
             if (i + 1) % 100 == 0: print(f"  {i + 1}/{len(d)}", flush=True)

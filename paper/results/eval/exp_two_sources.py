@@ -41,7 +41,7 @@ tok, model = R.load_verifier(); cache = {}
 def p(a, s):
     k = (hash(a), s)
     if k not in cache:
-        enc = tok(a, s, return_tensors="pt", truncation="only_first", max_length=3072).to(R.device())
+        enc = tok(a, s, return_tensors="pt", truncation="only_first", max_length=int(os.environ.get("EVAL_MAXLEN", 3072))).to(R.device())
         with torch.no_grad(): cache[k] = float(torch.softmax(model(**enc).logits.float(), -1)[0, 1])
     return cache[k]
 with open(OUT, "a") as fh:

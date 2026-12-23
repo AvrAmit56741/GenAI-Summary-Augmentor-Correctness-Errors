@@ -68,7 +68,9 @@ GPU=1 ../released_recipe/run.sh CN 42
 ../released_recipe/run.sh evaluate         # tables in ../released_recipe/results
 ```
 
-About 2.5 hours per run (the reproduction R0 took 2 h 33 min for 1,139 steps) plus about 1 hour of evaluation per model.
+Time (estimates from token counts; the reproduction R0 took 2 h 33 min for 1,139 steps on the joint file): `CI` about
+5 hours, because every row is a long Hebrew article (median 1,547 tokens against 321 for a translated row, so about
+twice the tokens of the joint run); `CN` about 1 hour. Plus about 1 hour of evaluation per model.
 
 ## Expected results
 
