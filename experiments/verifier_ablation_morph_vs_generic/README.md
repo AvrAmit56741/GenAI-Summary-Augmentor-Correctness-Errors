@@ -34,7 +34,7 @@ at this budget.
 | A2b | 1,652 Hebrew-specific without construct state | 42 | 15,093 | sensitivity |
 | A1b | 1,652 generic (A1 cut down) | 42 | 15,093 | matched control for A2b |
 
-Everything else is equal across A1–A3: the same 3,441 faithful summaries, the same 10,000 Natural (translated
+Everything else is equal across A1–A3: the same 3,266 faithful summaries, the same 10,000 Natural (translated
 mFACT) rows, the same validation file, the same hyperparameters, the same number of rows. Only the families of the
 negatives differ. Each negative is a reference summary in which **one claim** is replaced by its corrupted version
 (one to three families in that claim, all from the arm's group), so the arms train on sparse errors, not on the
@@ -229,7 +229,7 @@ tested: the data builder and its leakage checks, the training script with the pa
 | A1 | `train_A1_generic.csv` | 500 each with 1-4 errors, generic families (negation capped at 15%) | 42, 13, 7 |
 | A3 | `train_A3_both.csv` | 500 each with 1-4 errors, both kinds | 42, 13, 7 |
 
-The arms are equal in size (15,441 rows), share the faithful and Natural rows, and have no dense rows.
+The arms are equal in size (15,266 rows), share the faithful and Natural rows, and have no dense rows.
 
 ```
 cd finetune && PYTHON=<python> ./run_v2.sh A2 42      # stage 1: one arm
@@ -238,8 +238,10 @@ cd ../finetune && ./run_v2.sh priority 1              # the rest; refused until 
 ```
 
 **Order:** this experiment should start only after the retraining experiment's stage 1 (B1) has passed, since B1
-tests the same recipe with more data. Stage 1 here (A2 seed 42) passes if its primary measure on all pairs is at
-least 0.10 above the released verifier's and the article explains less than 90% of its score variance.
+tests the same recipe with more data. Stage 1 here (A2 seed 42) passes if its primary measure on one-error
+Hebrew-specific pairs, the kind of error this arm is trained on, is at least 0.10 above the released verifier's and
+the article explains less than 90% of its score variance. (Changed on 23 Dec before any run of this design: the rule
+was first written for all pairs, which would judge the arm on generic errors it never sees.)
 
 **Measure for H1 to H3:** the paired primary measure on one-error pairs of the tested kind
 (`hebrew_specific`, `generic`), difference between arms with a 95% interval over articles; supported only if the

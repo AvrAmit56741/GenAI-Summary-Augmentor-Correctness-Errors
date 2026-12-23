@@ -1,0 +1,116 @@
+"""Checks of dataset 6 before the server runs. Prints PASS / FAIL / INFO lines and writes validate_data_report.txt.
+    python validate_data.py        (needs pandas, scikit-learn; the tokenizer check needs transformers and the released verifier)
+"""
+import difflib, os, sys, numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.join(HERE, "..", ".."); FD = os.path.join(REPO, "thesisdatasets", "finetune_datasets")
+D = os.path.join(FD, "6_verifier_retrain_balanced_errors"); EV = os.path.join(REPO, "paper", "results", "eval"); sys.path.insert(0, EV)
+out = []; fails = 0
+def say(kind, msg):
+    global fails
+    fails += kind == "FAIL"; line = f"{kind:4} {msg}"; out.append(line); print(line, flush=True)
+def check(ok, msg, detail=""): say("PASS" if ok else "FAIL", msg + (f" [{detail}]" if detail else ""))
+L = {n: pd.read_csv(os.path.join(D, n + ".csv")) for n in ["train_A1_generic", "train_A2_morph", "train_A3_both", "train_B1", "train_B2", "validation_pairs", "eval_balanced_heldout"]}
+KS = ["k1", "k2", "k3", "k4"]; TRAIN = [n for n in L if n.startswith("train")]
+GENERIC = {"entity_person_swap", "number_swap", "sentence_negation", "entity_location_swap", "entity_organization_swap", "entity_date_swap", "entity_event_swap", "entity_title_swap", "measure_unit_swap"}
+fam = lambda s: [x.strip() for x in str(s).split(",") if x.strip() and x.strip() != "nan"]
+wdiff = lambda a, b: sum(max(i2 - i1, j2 - j1) for t, i1, i2, j1, j2 in difflib.SequenceMatcher(None, str(a).split(), str(b).split(), autojunk=False).get_opcodes() if t != "equal")
+# ---------------------------------------------------------------- 1. basic integrity
+for n, d in L.items():
+    check(d[["premise", "hypothesis", "label"]].notna().all().all(), f"{n}: no empty premise, hypothesis or label")
+    check(set(d.label) <= {"entailment", "contradiction"}, f"{n}: labels are entailment / contradiction only")
+    check((d[d.neg_type == "faithful"].label == "entailment").all() and (d[d.neg_type.isin(KS + ["dense", "wrong_article"])].label == "contradiction").all(), f"{n}: label agrees with the construction (faithful = entailment; k1-k4, dense, wrong article = contradiction)")
+    g = d.groupby(["premise", "hypothesis"]).label.nunique(); check((g == 1).all(), f"{n}: no pair appears with two different labels", f"{int((g > 1).sum())} conflicting")
+    dup = int(d.duplicated(["premise", "hypothesis"]).sum()); say("INFO", f"{n}: {dup} duplicate (article, summary) rows of {len(d)}")
+# ---------------------------------------------------------------- 2. sparse negatives
+for n, d in L.items():
+    k = d[d.neg_type.isin(KS)]
+    check(k.original_hypothesis.notna().all(), f"{n}: every k1-k4 row names its faithful original")
+    pos = set(zip(d[d.label == "entailment"].doc_id, d[d.label == "entailment"].hypothesis))
+    has = np.array([(a, b) in pos for a, b in zip(k.doc_id, k.original_hypothesis)]); check(has.all(), f"{n}: every k1-k4 row has its original as a faithful row of the same file on the same article", f"{int((~has).sum())} without")
+    check((k.hypothesis != k.original_hypothesis).all(), f"{n}: every k1-k4 copy differs from its original")
+    check((k.n_errors == k.neg_type.str[1:].astype(int)).all(), f"{n}: n_errors equals the level in neg_type")
+    nf = k.error_types.apply(lambda s: len(fam(s))); say("INFO", f"{n}: families named per row, by level: " + str({kk: round(float(nf[k.neg_type == kk].mean()), 2) for kk in KS}))
+    wd = np.array([wdiff(a, b) for a, b in zip(k.original_hypothesis, k.hypothesis)])
+    med = {kk: int(np.median(wd[(k.neg_type == kk).values])) for kk in KS}; say("INFO", f"{n}: median changed words per level {med}; max {int(wd.max())}; rows with more than 30 changed words {int((wd > 30).sum())}")
+    check(med["k1"] <= med["k2"] <= med["k3"] <= med["k4"], f"{n}: changed words grow with the number of errors")
+    check((wd > 0).all(), f"{n}: every copy changes at least one word")
+    lr = (k.hypothesis.str.split().str.len() / k.original_hypothesis.str.split().str.len()); say("INFO", f"{n}: length of copy / original: median {lr.median():.3f}, 1st pct {lr.quantile(.01):.2f}, 99th pct {lr.quantile(.99):.2f}")
+# ---------------------------------------------------------------- 3. the three ablation arms differ only in the kind of error
+A1, A2, A3 = L["train_A1_generic"], L["train_A2_morph"], L["train_A3_both"]
+key = lambda d, t: set(zip(d[d.neg_type == t].premise, d[d.neg_type == t].hypothesis))
+for t in ["natural", "faithful"]:
+    check(key(A1, t) == key(A2, t) == key(A3, t), f"ablation: the {t} rows are identical in the three arms")
+f1 = set(sum(A1[A1.neg_type.isin(KS)].error_types.apply(fam).tolist(), [])); f2 = set(sum(A2[A2.neg_type.isin(KS)].error_types.apply(fam).tolist(), []))
+check(f1 <= GENERIC, "ablation A1: only generic families", str(sorted(f1 - GENERIC))); check(not (f2 & GENERIC), "ablation A2: no generic family", str(sorted(f2 & GENERIC)))
+for nm, d in [("A1", A1), ("A2", A2), ("A3", A3)]:
+    k = d[d.neg_type.isin(KS)]; wd = np.array([wdiff(a, b) for a, b in zip(k.original_hypothesis, k.hypothesis)])
+    say("INFO", f"ablation {nm}: sparse negatives {len(k)}, articles {k.doc_id.nunique()}, sources {k.source.value_counts().to_dict()}, median summary words {int(k.hypothesis.str.split().str.len().median())}, mean changed words {wd.mean():.2f}")
+# ---------------------------------------------------------------- 4. leakage between files
+def arts(d): return set(d[d.neg_type != "natural"].premise.astype(str)) if "neg_type" in d else set(d.premise.astype(str))
+H, V = L["eval_balanced_heldout"], L["validation_pairs"]
+for n in TRAIN:
+    check(not (arts(L[n]) & arts(H)), f"{n}: no Hebrew article shared with the held-out file", str(len(arts(L[n]) & arts(H))))
+    check(not (arts(L[n]) & arts(V)), f"{n}: no Hebrew article shared with the validation pairs", str(len(arts(L[n]) & arts(V))))
+    nat = L[n][L[n].neg_type == "natural"]; vn = V[V.neg_type == "natural"]
+    check(not (set(zip(nat.premise, nat.hypothesis)) & set(zip(vn.premise, vn.hypothesis))), f"{n}: no Natural pair shared with the validation pairs")
+check(not (arts(V) & arts(H)), "validation pairs and held-out file share no article", str(len(arts(V) & arts(H))))
+try:
+    import run_eval as R
+    b = R.load_bench(); bi = set(b[b.part == "MAFAT-Aug"].premise.astype(str)); bn = set(zip(b[b.part != "MAFAT-Aug"].premise.astype(str), b[b.part != "MAFAT-Aug"].hypothesis.astype(str))); bna = set(b[b.part != "MAFAT-Aug"].premise.astype(str))
+    for n in TRAIN + ["validation_pairs"]:
+        d = L[n]; ov = arts(d) & bi; check(not ov, f"{n}: no Hebrew article of the benchmark's Injected part", str(len(ov)))
+        nat = d[d.neg_type == "natural"]; check(not (set(zip(nat.premise.astype(str), nat.hypothesis.astype(str))) & bn), f"{n}: no Natural pair of the benchmark")
+        say("INFO", f"{n}: Natural rows whose article is also a benchmark Natural article: {int(nat.premise.astype(str).isin(bna).sum())} of {len(nat)}")
+    say("INFO", f"held-out file: articles also in the benchmark's Injected part: {len(arts(H) & bi)} of {len(arts(H))}")
+    real = pd.read_csv(os.path.join(EV, "real_error_summaries.csv")); ra = set(real.premise.astype(str))
+    for n in L: check(not (set(L[n].premise.astype(str)) & ra), f"{n}: no article of the 333 real erroneous summaries", str(len(set(L[n].premise.astype(str)) & ra)))
+except Exception as e: say("INFO", f"benchmark / real-error checks skipped: {e}")
+te = pd.read_csv(os.path.join(FD, "1_binary_verifier_RELEASED_041225", "test.csv")); tp = set(zip(te.premise.astype(str), te.hypothesis.astype(str))); ta = set(te.premise.astype(str))
+for n in TRAIN:
+    d = L[n]; check(not (set(zip(d.premise.astype(str), d.hypothesis.astype(str))) & tp), f"{n}: no pair of the released test split")
+    say("INFO", f"{n}: Hebrew articles also in the released test split: {len(arts(d) & ta)}")
+for old in ["train_R1", "train_R2", "train_R3"]:
+    f = os.path.join(FD, "4_verifier_retrain_sparse_errors", old + ".csv")
+    if os.path.exists(f):
+        o = pd.read_csv(f, usecols=["premise"]); ov = arts(H) & set(o.premise.astype(str)); say("INFO", f"experiment 1: held-out articles that are in {old} (first-design training): {len(ov)} of {len(arts(H))}")
+ro = pd.read_csv(os.path.join(FD, "1_binary_verifier_RELEASED_041225", "train.csv"), usecols=["premise"]); say("INFO", f"held-out articles that are in the released verifier's training file: {len(arts(H) & set(ro.premise.astype(str)))} of {len(arts(H))}")
+# ---------------------------------------------------------------- 5. wrong-article and dense rows
+B2 = L["train_B2"]; w = B2[B2.neg_type == "wrong_article"]
+check((w.summary_doc_id != w.doc_id).all(), "B2 wrong-article rows: the summary comes from another article")
+fa = B2[B2.neg_type == "faithful"]; fs = set(fa.hypothesis); check((~w.hypothesis.isin(fs)).mean() < 0.01, "B2 wrong-article rows: the summary is a faithful summary of the file (under 1% differ, by text normalization)", str(int((~w.hypothesis.isin(fs)).sum())))
+right = dict(zip(zip(fa.doc_id, fa.hypothesis), fa.premise)); same = sum(1 for d_, h_, p_ in zip(w.summary_doc_id, w.hypothesis, w.premise) if right.get((d_, h_)) == p_); check(same == 0, "B2 wrong-article rows: the article is not the summary's own article", str(same))
+dn = L["train_B1"][L["train_B1"].neg_type == "dense"]; say("INFO", f"B1 dense rows: families per row median {int(dn.error_types.apply(lambda s: len(fam(s))).median())}")
+# ---------------------------------------------------------------- 6. can the files be solved without the article?
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline, make_union
+from sklearn.metrics import roc_auc_score
+def ngram(train, test, name):
+    m = make_pipeline(make_union(TfidfVectorizer(analyzer="word", ngram_range=(1, 2), min_df=2, sublinear_tf=True), TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=3, sublinear_tf=True, max_features=200000)), LogisticRegression(C=10, max_iter=2000))
+    m.fit(train.hypothesis.astype(str), (train.label == "entailment").astype(int)); p = m.predict_proba(test.hypothesis.astype(str))[:, 1]; y = (test.label == "entailment").astype(int).values
+    res = {"all": round(roc_auc_score(y, p), 3)}
+    for kk in KS + ["dense"]:
+        s = (test.neg_type == kk).values | (y == 1)
+        if (test.neg_type == kk).any(): res[kk] = round(roc_auc_score(y[s], p[s]), 3)
+    say("INFO", f"summary-only n-gram classifier, {name}: AUC {res}")
+    return res
+heb = lambda d: d[d.neg_type != "natural"]
+r = ngram(heb(L["train_B1"]), H, "trained on B1 (Hebrew part), tested on the held-out file")
+check(r.get("k1", 0) < 0.75, "held-out one-error pairs are not solvable from the summary alone (n-gram AUC below 0.75)", str(r.get("k1")))
+ngram(heb(L["train_B1"]), heb(V), "trained on B1 (Hebrew part), tested on the validation pairs")
+for nm in ["train_A1_generic", "train_A2_morph"]: ngram(heb(L[nm]), H, f"trained on {nm} (Hebrew part), tested on the held-out file")
+# ---------------------------------------------------------------- 7. held-out file composition
+hk = H[H.neg_type.isin(KS)]; hg = hk.error_types.apply(lambda s: all(x in GENERIC for x in fam(s))); hm = hk.error_types.apply(lambda s: not any(x in GENERIC for x in fam(s)))
+say("INFO", f"held-out file: {H.doc_id.nunique()} articles; one-error rows per family {hk[hk.neg_type == 'k1'].error_types.value_counts().to_dict()}")
+say("INFO", f"held-out file: negatives with only generic families {int(hg.sum())}, only Hebrew-specific {int(hm.sum())}, mixed {int((~hg & ~hm).sum())}; by level generic/specific " + str({kk: (int((hg & (hk.neg_type == kk)).sum()), int((hm & (hk.neg_type == kk)).sum())) for kk in KS}))
+check(H[H.neg_type == "faithful"].doc_id.nunique() >= 50, "held-out file: at least 50 articles with a faithful summary", str(H[H.neg_type == "faithful"].doc_id.nunique()))
+# ---------------------------------------------------------------- 8. token lengths
+try:
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(os.path.expanduser("~/.cache/morphevalheb_models/NLI-hebrew-binary-correctness-metric"), trust_remote_code=True)
+    for n in ["train_B2", "eval_balanced_heldout", "validation_pairs"]:
+        d = heb(L[n]).drop_duplicates(["premise", "hypothesis"]); ua = {a: len(x) for a, x in zip(d.premise.unique(), tok(list(map(str, d.premise.unique())), add_special_tokens=False)["input_ids"])}
+        s = np.array([len(x) for x in tok(list(map(str, d.hypothesis)), add_special_tokens=False)["input_ids"]]); t = d.premise.map(ua).values + s + 3
+        say("INFO", f"{n}: tokens per pair median {int(np.median(t))}, max {int(t.max())}; over 4,096: {int((t > 4096).sum())}; over 3,072: {int((t > 3072).sum())} of {len(t)}")
+except Exception as e: say("INFO", f"token-length check skipped: {e}")
+say("INFO", f"total FAIL lines: {fails}"); open(os.path.join(HERE, "validate_data_report.txt"), "w").write("\n".join(out) + "\n")

@@ -1434,3 +1434,22 @@ Reading: both parts can be largely solved without the article. Number doubling a
 **Truncation check (23 Dec, evening).** Token counts with the verifier's tokenizer, limit 4,096, only the article is truncated. Injected: article median 1,356, max 3,078; summary median 187, max 642; 0 pairs over the limit. Natural: 0 pairs over the limit. The 333 real erroneous summaries: 4 over the limit (1 of 265 older, 3 of 68 newer; newer summaries have a median of 985 tokens); in these the end of the article is cut and no summary is cut. Truncation does not explain the low detection rate.
 
 **A catalog finding that is not an error.** The Qwen3-14B `number_swap` finding on document `food-14088540` ("מיושנת 10-3 חודשים" in the article, "3-10 חודשים" in the summary) is the same range written in the other direction, not a factual error. A reviewer of the optimized copy pointed at it. It is one of the 525 findings and an example row in the appendix table of cross-model examples; the count and the row in the main paper await the author's decision.
+
+## 38. Pairwise-margin pilot on the Mac; validation of the five server experiments (23 Dec 2026, night) — ✅ first positive signal on real errors, with more false alarms; ten design flaws fixed before any server run
+
+**Pilot.** `experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py`, from the released verifier, 600 pairs with one to four errors, 2 epochs, one seed, 86 minutes. Files: `pilot/pairwise_pilot_23dec_training_log.jsonl`, `pilot/pairwise_pilot_23dec_checks.json`, `paper/results/eval/two_sources_summary_pairwise.csv`.
+
+| Measure | Released | Pilot |
+|---|---|---|
+| Benchmark AUC, Injected / Natural | 0.995 / 0.995 | 0.997 / 0.994 |
+| Faithful Injected summaries flagged | 0.5% | 6.1% |
+| Real erroneous summaries flagged (333) | 7.5% | 19.5% |
+| older five (265) / newer ten (68) | 9.1% / 1.5% | 19.3% / 20.6% |
+| Gemini set: erroneous flagged / clean flagged | 0 of 10 / 0 of 32 | 3 of 10 / 5 of 32 |
+| Copy below its original, one / two / three / four errors (150 pairs each) | 31 / 53 / 71 / 78% | 52 / 75 / 86 / 94% |
+| Held-out faithful summaries flagged (105) | 0% | 9.5% |
+| Two-source test AUC | 0.556 | 0.593 |
+
+Caveats: the pilot's training data still held 59 articles of the real erroneous summaries, its checkpoint was picked on held-out pairs, and it is one seed. The rise in real errors flagged comes with a rise in false alarms on faithful summaries, so it is not yet a detection gain at a fixed false-alarm rate.
+
+**Validation of the server experiments.** Full account in `experiments/gpu_queue/VALIDATION.md`. Ten flaws fixed, among them: training files contained 59 real-error articles (dataset 6 rebuilt without them); validation rows on held-out articles; checkpoint selection on held-out pairs in the pairwise script; settings that run out of memory on 24 GB cards; a stage-1 rule that judged the Hebrew-specific arm on generic errors. `experiments/gpu_queue/validate_data.py` reports 0 failures on the rebuilt data. Also found: the released verifier's own training file contains 59 of the 209 real-error articles (93 of the 333 summaries); the real-error test now also reports the rate on the other articles.

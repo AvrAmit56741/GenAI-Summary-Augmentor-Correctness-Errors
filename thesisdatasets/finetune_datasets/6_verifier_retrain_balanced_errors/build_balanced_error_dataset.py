@@ -112,6 +112,13 @@ def main():
     key, norm = B.key, B.norm
     # --- the same exclusions and the same split of the validation articles as the first design
     held_articles = set(te.premise.map(key)) | set(bench.premise.map(key))
+    # Articles of the real erroneous LLM summaries (paper/results/eval/real_error_summaries.csv) are an evaluation set
+    # too: 59 of them are training articles of the released verifier. Keep them out of every file built here, so the
+    # share of real erroneous summaries a new model flags is measured on articles it has never seen (added 23 Dec).
+    real_file = HERE.parents[2] / "paper" / "results" / "eval" / "real_error_summaries.csv"
+    assert real_file.exists(), f"missing {real_file}: build it with paper/results/eval/build_real_error_summaries.py"
+    real_articles = set(pd.read_csv(real_file).premise.map(key))
+    held_articles |= real_articles
     val_articles = set(va.premise.map(key))
     tr_refs, va_refs = B.references(tr), B.references(va)
     ban_tr = {d for d, (a, _, _) in tr_refs.items() if key(a) in held_articles | val_articles}
@@ -146,11 +153,15 @@ def main():
     vpool = cap_negation(usable_claims(cva, va_refs, ban_sel), rng)
     vneg = build_k(vpool, va_refs, V_PER_K, rng)
     vfaith = vat[(vat.neg_type == "faithful") & vat.doc_id.isin(set(vneg.doc_id))]
-    vrest = pd.concat([vat[vat.neg_type == "dense"].sample(n=V_DENSE, random_state=SEED), vat[vat.neg_type == "natural"].sample(n=V_NATURAL, random_state=SEED)])
     erng = np.random.default_rng(SEED + 2)
     eneg = build_k(usable_claims(cva, va_refs, ban_held).sample(frac=1, random_state=SEED).reset_index(drop=True), va_refs, E_PER_K, erng, take_all_k1=True)
     efaith = vat[(vat.neg_type == "faithful") & vat.doc_id.isin(set(eneg.doc_id))]
     assert not (set(eneg.doc_id) & set(vneg.doc_id)), "an evaluation article feeds checkpoint selection"
+    # dense and Natural validation rows: never on an article of the held-out file, of a training file or of the real errors
+    taken = set(efaith.premise.map(key)) | set(eneg.premise.map(key)) | set(rel.premise.map(key)) | held_articles
+    vfree = vat[~vat.premise.map(key).isin(taken)]
+    vrest = pd.concat([vfree[vfree.neg_type == "dense"].sample(n=V_DENSE, random_state=SEED), vfree[vfree.neg_type == "natural"].sample(n=V_NATURAL, random_state=SEED)])
+    vfaith, vneg = vfaith[~vfaith.premise.map(key).isin(set(rel.premise.map(key)))], vneg[~vneg.premise.map(key).isin(set(rel.premise.map(key)))]
 
     files = {"train_B1.csv": finish([faithful, sparse, dense, natural]),
              "train_B2.csv": finish([faithful, sparse, dense, wrong, natural]),

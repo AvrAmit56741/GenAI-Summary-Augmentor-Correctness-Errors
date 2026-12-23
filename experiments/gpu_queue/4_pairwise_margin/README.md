@@ -14,8 +14,9 @@ the title and conclusion may over-generalize a failure of dense cross-entropy tr
 
 `thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/train_B2.csv`:
 4,000 pairs (1,000 for each of one to four errors) with the faithful original in `original_hypothesis`; 10,000
-Natural rows and 1,500 dense negatives used as replay. Held-out: `eval_balanced_heldout.csv` (100 pairs per number
-of errors are scored during training; the evaluation uses the whole file).
+Natural rows and 1,500 dense negatives used as replay. Pairs scored during training and used to pick the saved
+checkpoint: `validation_pairs.csv` (100 per number of errors). `eval_balanced_heldout.csv` is read only by the
+final evaluation.
 
 ## Models
 
@@ -35,8 +36,7 @@ Script: `experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_ru
 
 4,000 pairs, 3 epochs, accumulation 4, warm-up 10% then linear decay, gradient clipping 1.0. The run stops at step
 400 if the training pairs have not improved. The saved model is the checkpoint with the best paired AUC on the
-held-out pairs scored during training, which makes those 400 pairs a selection set: treat the benchmark and the
-real-error numbers as the test.
+400 validation pairs (scored every 1,000 steps). Inputs are truncated at 4,096 tokens, as in the released verifier.
 
 ## Requirements
 
@@ -45,7 +45,8 @@ real-error numbers as the test.
 - The repository at the current commit of branch `updatev1`.
 - The dataset CSV files are not in git. Copy the `thesisdatasets/finetune_datasets/` folders named below to the same path on the server.
 - `paper/results/eval/real_error_summaries.csv` is not in git; the evaluation builds it from repository files when it is missing.
-- The released verifier as a local folder named `NLI-hebrew-binary-correctness-metric` (the evaluation scripts look for that name).
+- The released verifier at `~/.cache/morphevalheb_models/NLI-hebrew-binary-correctness-metric` (the evaluation scripts load it from there).
+- Before the first run: `python ../validate_data.py` must end with `total FAIL lines: 0`.
 
 ## Command
 
@@ -61,18 +62,20 @@ About 6 hours per run (12,000 steps of about five passes each; an estimate, not 
 
 ## Expected results
 
-From the Mac pilot of 23 Dec (600 pairs, 2 epochs, one seed, from the released verifier), held-out pairs where the
-copy scores lower by more than 0.05:
+From the Mac pilot of 23 Dec (600 pairs, 2 epochs, one seed, from the released verifier; full table in `../VALIDATION.md`):
 
-| Errors in the copy | Released | Pilot at step 600 of 1,200 |
+| Measure | Released | Pilot |
 |---|---|---|
-| One | 45% | 65% |
-| Two | 60% | 83% |
-| Three | 80% | 88% |
-| Four | 85% | 98% |
+| Copy scored below its original, one / two / three / four errors | 31 / 53 / 71 / 78% | 52 / 75 / 86 / 94% |
+| Benchmark AUC, Injected / Natural | 0.995 / 0.995 | 0.997 / 0.994 |
+| Real erroneous summaries flagged (333) | 7.5% | 19.5% |
+| Faithful summaries flagged, Injected / held-out | 0.5% / 0% | 6.1% / 9.5% |
+| Two-source test AUC | 0.556 | 0.593 |
 
-So the paired measure should improve clearly. What is not known is the cost on the benchmark and the effect on real
-errors; the pilot's checks were not finished when this file was written (see `docs/experiments.md`).
+So expect: clearly better detection of sparse errors, the benchmark AUC kept, more real errors flagged, and more
+false alarms on faithful summaries. The open questions are whether the full-size run keeps the gain with fewer false
+alarms, and whether the gain on real errors holds on articles the model never saw (the pilot's training data still
+contained 59 real-error articles; the rebuilt data does not).
 
 ## How to read the outcome
 

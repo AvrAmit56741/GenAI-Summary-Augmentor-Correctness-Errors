@@ -12,7 +12,7 @@ Outputs: ../results/acceptance_results.csv (one line per run and seed), ../resul
 import glob, json, os, re, sys
 import numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
-HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "..", "results"); SC = os.path.join(RES, "scores")
+HERE = os.path.dirname(os.path.abspath(__file__)); REHEARSAL = bool(os.environ.get("RESULTS_DIR")) and os.path.abspath(os.environ["RESULTS_DIR"]) != os.path.abspath(os.path.join(HERE, "..", "results")); RES = os.environ.get("RESULTS_DIR") or os.path.join(HERE, "..", "results"); SC = os.path.join(RES, "scores")
 EVAL = os.path.join(HERE, "..", "..", "..", "paper", "results", "eval"); sys.path.insert(0, EVAL)
 import run_eval as R
 b = R.load_bench()[["uid", "part", "y", "method"]]

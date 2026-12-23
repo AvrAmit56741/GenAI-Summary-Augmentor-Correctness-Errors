@@ -13,8 +13,10 @@ REPO="$HERE/../../.."
 EVAL="$REPO/paper/results/eval"
 PYTHON="${PYTHON:-python}"
 OUT_ROOT="${OUT_ROOT:-$HERE/../finetune/outputs}"
-HELD="$REPO/thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/eval_balanced_heldout.csv"
-SC="$HERE/../results/scores"; mkdir -p "$SC"
+HELD="${EVAL_CSV:-$REPO/thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/eval_balanced_heldout.csv}"   # EVAL_CSV: another file, for rehearsals; collect_results.py reads the same variable
+export RESULTS_DIR="${RESULTS_DIR:-$HERE/../results}"   # RESULTS_DIR: another results folder, for rehearsals (no STAGE1_PASSED is written then)
+SC="$RESULTS_DIR/scores"
+mkdir -p "$SC"; export EVAL_CSV="$HELD"
 P=retrain_v2
 if [ ! -f "$SC/sparse_eval_${P}_released_seed0.jsonl" ]; then
   echo "=== released verifier on the held-out file"

@@ -1,52 +1,52 @@
 build_balanced_error_dataset.py, seed 13
-usable one-family claims on training articles: 5149 (588 articles); generic 3190, Hebrew-specific 1959
+usable one-family claims on training articles: 4840 (555 articles); generic 3010, Hebrew-specific 1830
 ablation arms: rows per number of errors {1: 500, 2: 500, 3: 500, 4: 500} (equal in the three arms)
 
-== train_B1.csv: 18941 rows | labels {'contradiction': 10500, 'entailment': 8441}
-   by construction: {'natural': 10000, 'faithful': 3441, 'dense': 1500, 'k1': 1000, 'k2': 1000, 'k3': 1000, 'k4': 1000}
-   Hebrew-article part: 8941 rows, 38.5% faithful, 1563 articles; sparse negatives on 550 articles
+== train_B1.csv: 18766 rows | labels {'contradiction': 10500, 'entailment': 8266}
+   by construction: {'natural': 10000, 'faithful': 3266, 'dense': 1500, 'k3': 1000, 'k1': 1000, 'k2': 1000, 'k4': 1000}
+   Hebrew-article part: 8766 rows, 37.3% faithful, 1490 articles; sparse negatives on 515 articles
    sparse negatives whose own reference is a faithful row of this file: 100.0%
-   pairs also in the test split or the benchmark: 0 | duplicate pairs: 170
-   one-error rows per family: {'sentence_negation': 150, 'construct_state_confusion': 138, 'entity_person_swap': 116, 'hebrew_root_pattern_confusion': 111, 'number_swap': 71, 'entity_organization_swap': 61, 'pronoun_reference_errors': 56, 'entity_location_swap': 45, 'specificity_shift_errors': 35, 'verb_tense_swap': 33, 'entity_event_swap': 30, 'noun_gender_swap': 28, 'verb_gender_swap': 27, 'entity_date_swap': 23, 'entity_title_swap': 23, 'idiom_collocation_corruption': 20, 'morphological_connective_confusion': 13, 'measure_unit_swap': 11, 'directional_preposition_swap': 8, 'homographic_gender_errors': 1}
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 167
+   one-error rows per family: {'sentence_negation': 142, 'construct_state_confusion': 130, 'hebrew_root_pattern_confusion': 125, 'entity_person_swap': 100, 'number_swap': 68, 'pronoun_reference_errors': 66, 'entity_organization_swap': 50, 'specificity_shift_errors': 48, 'verb_tense_swap': 44, 'entity_location_swap': 36, 'verb_gender_swap': 31, 'entity_date_swap': 29, 'entity_event_swap': 23, 'entity_title_swap': 22, 'morphological_connective_confusion': 21, 'noun_gender_swap': 21, 'idiom_collocation_corruption': 17, 'measure_unit_swap': 17, 'directional_preposition_swap': 8, 'homographic_gender_errors': 2}
 
-== train_B2.csv: 19941 rows | labels {'contradiction': 11500, 'entailment': 8441}
-   by construction: {'natural': 10000, 'faithful': 3441, 'dense': 1500, 'k3': 1000, 'k4': 1000, 'wrong_article': 1000, 'k2': 1000, 'k1': 1000}
-   Hebrew-article part: 9941 rows, 34.6% faithful, 1563 articles; sparse negatives on 550 articles
+== train_B2.csv: 19766 rows | labels {'contradiction': 11500, 'entailment': 8266}
+   by construction: {'natural': 10000, 'faithful': 3266, 'dense': 1500, 'k4': 1000, 'wrong_article': 1000, 'k2': 1000, 'k1': 1000, 'k3': 1000}
+   Hebrew-article part: 9766 rows, 33.4% faithful, 1490 articles; sparse negatives on 515 articles
    sparse negatives whose own reference is a faithful row of this file: 100.0%
-   pairs also in the test split or the benchmark: 0 | duplicate pairs: 170
-   one-error rows per family: {'sentence_negation': 150, 'construct_state_confusion': 138, 'entity_person_swap': 116, 'hebrew_root_pattern_confusion': 111, 'number_swap': 71, 'entity_organization_swap': 61, 'pronoun_reference_errors': 56, 'entity_location_swap': 45, 'specificity_shift_errors': 35, 'verb_tense_swap': 33, 'entity_event_swap': 30, 'noun_gender_swap': 28, 'verb_gender_swap': 27, 'entity_date_swap': 23, 'entity_title_swap': 23, 'idiom_collocation_corruption': 20, 'morphological_connective_confusion': 13, 'measure_unit_swap': 11, 'directional_preposition_swap': 8, 'homographic_gender_errors': 1}
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 167
+   one-error rows per family: {'sentence_negation': 142, 'construct_state_confusion': 130, 'hebrew_root_pattern_confusion': 125, 'entity_person_swap': 100, 'number_swap': 68, 'pronoun_reference_errors': 66, 'entity_organization_swap': 50, 'specificity_shift_errors': 48, 'verb_tense_swap': 44, 'entity_location_swap': 36, 'verb_gender_swap': 31, 'entity_date_swap': 29, 'entity_event_swap': 23, 'entity_title_swap': 22, 'morphological_connective_confusion': 21, 'noun_gender_swap': 21, 'idiom_collocation_corruption': 17, 'measure_unit_swap': 17, 'directional_preposition_swap': 8, 'homographic_gender_errors': 2}
 
-== train_A1_generic.csv: 15441 rows | labels {'entailment': 8441, 'contradiction': 7000}
-   by construction: {'natural': 10000, 'faithful': 3441, 'k3': 500, 'k2': 500, 'k4': 500, 'k1': 500}
-   Hebrew-article part: 5441 rows, 63.2% faithful, 1563 articles; sparse negatives on 375 articles
+== train_A1_generic.csv: 15266 rows | labels {'entailment': 8266, 'contradiction': 7000}
+   by construction: {'natural': 10000, 'faithful': 3266, 'k2': 500, 'k3': 500, 'k1': 500, 'k4': 500}
+   Hebrew-article part: 5266 rows, 62.0% faithful, 1490 articles; sparse negatives on 357 articles
    sparse negatives whose own reference is a faithful row of this file: 100.0%
-   pairs also in the test split or the benchmark: 0 | duplicate pairs: 100
-   one-error rows per family: {'entity_person_swap': 135, 'number_swap': 87, 'sentence_negation': 67, 'entity_location_swap': 53, 'entity_organization_swap': 52, 'entity_date_swap': 37, 'entity_event_swap': 34, 'entity_title_swap': 20, 'measure_unit_swap': 15}
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 94
+   one-error rows per family: {'entity_person_swap': 135, 'number_swap': 88, 'sentence_negation': 67, 'entity_organization_swap': 62, 'entity_location_swap': 51, 'entity_date_swap': 30, 'entity_event_swap': 28, 'entity_title_swap': 21, 'measure_unit_swap': 18}
 
-== train_A2_morph.csv: 15441 rows | labels {'entailment': 8441, 'contradiction': 7000}
-   by construction: {'natural': 10000, 'faithful': 3441, 'k3': 500, 'k2': 500, 'k4': 500, 'k1': 500}
-   Hebrew-article part: 5441 rows, 63.2% faithful, 1563 articles; sparse negatives on 401 articles
+== train_A2_morph.csv: 15266 rows | labels {'entailment': 8266, 'contradiction': 7000}
+   by construction: {'natural': 10000, 'faithful': 3266, 'k2': 500, 'k3': 500, 'k1': 500, 'k4': 500}
+   Hebrew-article part: 5266 rows, 62.0% faithful, 1490 articles; sparse negatives on 367 articles
    sparse negatives whose own reference is a faithful row of this file: 100.0%
-   pairs also in the test split or the benchmark: 0 | duplicate pairs: 100
-   one-error rows per family: {'construct_state_confusion': 146, 'hebrew_root_pattern_confusion': 122, 'pronoun_reference_errors': 52, 'specificity_shift_errors': 48, 'verb_tense_swap': 35, 'verb_gender_swap': 31, 'noun_gender_swap': 21, 'idiom_collocation_corruption': 19, 'directional_preposition_swap': 13, 'morphological_connective_confusion': 12, 'homographic_gender_errors': 1}
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 94
+   one-error rows per family: {'construct_state_confusion': 128, 'hebrew_root_pattern_confusion': 127, 'pronoun_reference_errors': 56, 'specificity_shift_errors': 46, 'verb_tense_swap': 42, 'noun_gender_swap': 28, 'verb_gender_swap': 23, 'idiom_collocation_corruption': 20, 'morphological_connective_confusion': 17, 'directional_preposition_swap': 12, 'homographic_gender_errors': 1}
 
-== train_A3_both.csv: 15441 rows | labels {'entailment': 8441, 'contradiction': 7000}
-   by construction: {'natural': 10000, 'faithful': 3441, 'k3': 500, 'k2': 500, 'k4': 500, 'k1': 500}
-   Hebrew-article part: 5441 rows, 63.2% faithful, 1563 articles; sparse negatives on 511 articles
+== train_A3_both.csv: 15266 rows | labels {'entailment': 8266, 'contradiction': 7000}
+   by construction: {'natural': 10000, 'faithful': 3266, 'k2': 500, 'k3': 500, 'k1': 500, 'k4': 500}
+   Hebrew-article part: 5266 rows, 62.0% faithful, 1490 articles; sparse negatives on 480 articles
    sparse negatives whose own reference is a faithful row of this file: 100.0%
-   pairs also in the test split or the benchmark: 0 | duplicate pairs: 100
-   one-error rows per family: {'entity_person_swap': 76, 'construct_state_confusion': 68, 'hebrew_root_pattern_confusion': 64, 'sentence_negation': 48, 'number_swap': 44, 'specificity_shift_errors': 26, 'pronoun_reference_errors': 24, 'entity_location_swap': 23, 'entity_organization_swap': 22, 'verb_tense_swap': 20, 'entity_date_swap': 17, 'verb_gender_swap': 13, 'entity_event_swap': 11, 'noun_gender_swap': 9, 'entity_title_swap': 9, 'idiom_collocation_corruption': 8, 'morphological_connective_confusion': 7, 'directional_preposition_swap': 5, 'measure_unit_swap': 5, 'homographic_gender_errors': 1}
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 94
+   one-error rows per family: {'construct_state_confusion': 73, 'entity_person_swap': 64, 'hebrew_root_pattern_confusion': 52, 'number_swap': 43, 'sentence_negation': 40, 'entity_organization_swap': 29, 'pronoun_reference_errors': 24, 'entity_location_swap': 23, 'specificity_shift_errors': 21, 'entity_date_swap': 20, 'entity_event_swap': 19, 'verb_tense_swap': 18, 'entity_title_swap': 16, 'verb_gender_swap': 15, 'idiom_collocation_corruption': 11, 'noun_gender_swap': 11, 'morphological_connective_confusion': 10, 'measure_unit_swap': 7, 'directional_preposition_swap': 3, 'homographic_gender_errors': 1}
 
-== validation_pairs.csv: 971 rows | labels {'contradiction': 708, 'entailment': 263}
-   by construction: {'natural': 300, 'dense': 200, 'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100, 'faithful': 71}
-   Hebrew-article part: 671 rows, 10.6% faithful, 119 articles; sparse negatives on 49 articles
+== validation_pairs.csv: 972 rows | labels {'contradiction': 708, 'entailment': 264}
+   by construction: {'natural': 300, 'dense': 200, 'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100, 'faithful': 72}
+   Hebrew-article part: 672 rows, 10.7% faithful, 51 articles; sparse negatives on 46 articles
    sparse negatives whose own reference is a faithful row of this file: 100.0%
-   pairs also in the test split or the benchmark: 0 | duplicate pairs: 11
-   one-error rows per family: {'sentence_negation': 19, 'construct_state_confusion': 15, 'entity_person_swap': 13, 'hebrew_root_pattern_confusion': 8, 'entity_date_swap': 7, 'entity_title_swap': 6, 'pronoun_reference_errors': 6, 'number_swap': 5, 'noun_gender_swap': 4, 'verb_tense_swap': 3, 'entity_location_swap': 3, 'specificity_shift_errors': 3, 'directional_preposition_swap': 2, 'entity_organization_swap': 2, 'verb_gender_swap': 1, 'morphological_connective_confusion': 1, 'idiom_collocation_corruption': 1, 'entity_event_swap': 1}
+   pairs also in the test split or the benchmark: 0 | duplicate pairs: 10
+   one-error rows per family: {'sentence_negation': 17, 'construct_state_confusion': 16, 'hebrew_root_pattern_confusion': 11, 'entity_person_swap': 10, 'entity_organization_swap': 10, 'number_swap': 9, 'specificity_shift_errors': 5, 'pronoun_reference_errors': 4, 'entity_title_swap': 4, 'verb_tense_swap': 3, 'entity_location_swap': 3, 'entity_date_swap': 3, 'verb_gender_swap': 2, 'measure_unit_swap': 2, 'morphological_connective_confusion': 1}
 
-== eval_balanced_heldout.csv: 1344 rows | labels {'contradiction': 1228, 'entailment': 116}
-   by construction: {'k1': 628, 'k2': 200, 'k3': 200, 'k4': 200, 'faithful': 116}
-   Hebrew-article part: 1344 rows, 8.6% faithful, 78 articles; sparse negatives on 78 articles
+== eval_balanced_heldout.csv: 1304 rows | labels {'contradiction': 1199, 'entailment': 105}
+   by construction: {'k1': 599, 'k2': 200, 'k3': 200, 'k4': 200, 'faithful': 105}
+   Hebrew-article part: 1304 rows, 8.1% faithful, 75 articles; sparse negatives on 75 articles
    sparse negatives whose own reference is a faithful row of this file: 100.0%
    pairs also in the test split or the benchmark: 0 | duplicate pairs: 0
-   one-error rows per family: {'sentence_negation': 203, 'construct_state_confusion': 95, 'hebrew_root_pattern_confusion': 54, 'entity_person_swap': 45, 'number_swap': 40, 'entity_date_swap': 35, 'verb_tense_swap': 23, 'entity_organization_swap': 23, 'verb_gender_swap': 21, 'pronoun_reference_errors': 21, 'specificity_shift_errors': 16, 'entity_location_swap': 13, 'entity_title_swap': 10, 'noun_gender_swap': 8, 'morphological_connective_confusion': 7, 'entity_event_swap': 6, 'idiom_collocation_corruption': 5, 'measure_unit_swap': 2, 'directional_preposition_swap': 1}
+   one-error rows per family: {'sentence_negation': 182, 'construct_state_confusion': 97, 'hebrew_root_pattern_confusion': 57, 'entity_person_swap': 37, 'number_swap': 35, 'verb_tense_swap': 28, 'entity_date_swap': 28, 'entity_title_swap': 24, 'specificity_shift_errors': 17, 'pronoun_reference_errors': 17, 'verb_gender_swap': 16, 'entity_organization_swap': 14, 'noun_gender_swap': 13, 'entity_location_swap': 12, 'idiom_collocation_corruption': 6, 'morphological_connective_confusion': 6, 'entity_event_swap': 5, 'measure_unit_swap': 3, 'directional_preposition_swap': 2}

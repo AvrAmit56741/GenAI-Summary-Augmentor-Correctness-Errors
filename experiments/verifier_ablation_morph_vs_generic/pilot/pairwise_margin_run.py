@@ -15,8 +15,9 @@ Environment: PW_INIT=<model dir> (default: the released verifier in ~/.cache/mor
              in which a linear head on the encoder's last layer marks the summary tokens that differ from the faithful
              original (found by a diff of the two token sequences). The head is saved as token_head.pt and is not
              needed for scoring: the saved model is an ordinary sequence classifier.
-Writes <out_dir>/log.jsonl (paired measure on training and held-out pairs), <out_dir>/model (last step) and
-<out_dir>/model_best (best held-out paired AUC over one to four errors).
+Writes <out_dir>/log.jsonl (paired measure on training pairs and on selection pairs from validation_pairs.csv; the
+keys are named held_k1..held_k4), <out_dir>/model (last step) and <out_dir>/model_best (best paired AUC on the
+selection pairs, mean over one to four errors). eval_balanced_heldout.csv is not read by this script.
 """
 import json, os, sys, time
 import numpy as np, pandas as pd, torch
@@ -38,11 +39,18 @@ def take(d, n, seed):
 train = take(t, N, 0)
 nat = t[t.neg_type == "natural"].sample(frac=1, random_state=0)[["premise", "hypothesis", "label"]].values.tolist()
 dense = t[t.neg_type == "dense"].sample(frac=1, random_state=0)[["premise", "hypothesis"]].values.tolist()
-h = pd.read_csv(os.path.join(D, "eval_balanced_heldout.csv")); held = {k: take(h[h.neg_type == k], 160, 1)[:int(os.environ.get("PW_HELD", 40))] for k in KS}   # PW_HELD: held-out pairs per number of errors
-print("train pairs", len(train), "held-out pairs", {k: len(v) for k, v in held.items()}, "device", dev, "init", os.path.basename(INIT), flush=True)
+# Pairs scored during training, also used to pick model_best: from validation_pairs.csv, whose articles are in no
+# training file and not in eval_balanced_heldout.csv, so the held-out file stays untouched until the final evaluation.
+# PW_HELD = pairs per number of errors (the file has 100). PW_SELECT_FILE overrides the file.
+h = pd.read_csv(os.environ.get("PW_SELECT_FILE") or os.path.join(D, "validation_pairs.csv")); NH = int(os.environ.get("PW_HELD", 40))
+held = {k: take(h[h.neg_type == k], 4 * NH, 1)[:NH] for k in KS}
+assert not ({p for v in held.values() for p, *_ in v} & {p for p, *_ in train}), "a selection article is a training article"
+assert set(t[t.neg_type == "dense"].label) == {"contradiction"} and set(t[t.neg_type.isin(KS)].label) == {"contradiction"}
+print("train pairs", len(train), "selection pairs", {k: len(v) for k, v in held.items()}, "device", dev, "init", os.path.basename(INIT), flush=True)
 tok = AutoTokenizer.from_pretrained(INIT, trust_remote_code=True)
 model = AutoModelForSequenceClassification.from_pretrained(INIT, trust_remote_code=True, torch_dtype=torch.float32).to(dev)
-enc = lambda a, s: tok(str(a), str(s), return_tensors="pt", truncation="only_first", max_length=3072).to(dev)
+MAXLEN = int(os.environ.get("PW_MAXLEN", 3072))   # 3072 fits the Mac; use 4096 on the server (201 training pairs are longer than 3,072 tokens)
+enc = lambda a, s: tok(str(a), str(s), return_tensors="pt", truncation="only_first", max_length=MAXLEN).to(dev)
 z = lambda lg: lg[0, 1] - lg[0, 0]
 ce = lambda lg, y: torch.nn.functional.cross_entropy(lg.float(), torch.tensor([y], device=dev))
 head = torch.nn.Linear(model.config.hidden_size, 2).to(dev) if TOKW else None; last = {}
@@ -109,7 +117,7 @@ for ep in range(EPOCHS):
             if g["train"]["auc"] < start["train"]["auc"] + 0.03 and g["train"]["lower_005"] < start["train"]["lower_005"] + 0.05:
                 print("GATE FAILED: the training pairs did not improve; stopping.", flush=True); sys.exit(2)
             print("GATE PASSED", flush=True)
-        elif step % 300 == 0 or step == EPOCHS * len(train):
+        elif step % int(os.environ.get("PW_EVAL_EVERY", 300)) == 0 or step == EPOCHS * len(train):
             report(step, round(float(np.mean(tot)), 3)); tot = []
 model.save_pretrained(os.path.join(OUT, "model")); tok.save_pretrained(os.path.join(OUT, "model"))
 if TOKW: torch.save(head.state_dict(), os.path.join(OUT, "token_head.pt"))

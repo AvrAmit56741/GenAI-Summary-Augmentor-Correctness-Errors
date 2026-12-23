@@ -16,10 +16,10 @@ Reviews: "all retraining runs keep the same one-epoch setup and two stopped righ
 
 | File | Rows | Content |
 |---|---|---|
-| `train_B1.csv` | 18,941 | 10,000 Natural, 3,441 faithful, 1,500 dense negatives, 1,000 copies each with one, two, three and four errors |
-| `train_B2.csv` | 19,941 | B1 + 1,000 faithful summaries paired with a wrong article |
-| `validation_pairs.csv` | 971 | paired validation |
-| `eval_balanced_heldout.csv` | 1,344 | held-out test |
+| `train_B1.csv` | 18,766 | 10,000 Natural, 3,266 faithful, 1,500 dense negatives, 1,000 copies each with one, two, three and four errors |
+| `train_B2.csv` | 19,766 | B1 + 1,000 faithful summaries paired with a wrong article |
+| `validation_pairs.csv` | 972 | paired validation |
+| `eval_balanced_heldout.csv` | 1,304 | held-out test |
 
 Every sparse negative has its own faithful original in the same file.
 
@@ -30,7 +30,8 @@ Base encoder `dicta-il/neodictabert`. B1 with seeds 42, 13, 7; B2 with seed 42.
 ## Design
 
 Settings `experiments/verifier_retrain_sparse_errors/finetune/hyperparameters_v2.args`: 3 epochs, warm-up 10%,
-learning rate 2e-5, checkpoint by paired AUC. Stage 1 is B1 seed 42; the other runs are refused until it passes.
+learning rate 2e-5, batch 1 with accumulation 16, no padding to the maximum length, checkpoint by paired AUC on
+`validation_pairs.csv`. Stage 1 is B1 seed 42; the other runs are refused until it passes.
 The evaluation then runs the full set of tests on each model.
 
 ## Requirements
@@ -40,7 +41,8 @@ The evaluation then runs the full set of tests on each model.
 - The repository at the current commit of branch `updatev1`.
 - The dataset CSV files are not in git. Copy the `thesisdatasets/finetune_datasets/` folders named below to the same path on the server.
 - `paper/results/eval/real_error_summaries.csv` is not in git; the evaluation builds it from repository files when it is missing.
-- The released verifier as a local folder named `NLI-hebrew-binary-correctness-metric` (the evaluation scripts look for that name).
+- The released verifier at `~/.cache/morphevalheb_models/NLI-hebrew-binary-correctness-metric` (the evaluation scripts load it from there).
+- Before the first run: `python ../validate_data.py` must end with `total FAIL lines: 0`.
 
 ## Command
 

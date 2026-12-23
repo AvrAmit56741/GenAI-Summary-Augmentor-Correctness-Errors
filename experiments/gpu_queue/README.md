@@ -11,7 +11,8 @@ data, models, design, requirements, command, expected results, how to read the o
 | 4 | `4_pairwise_margin` | 3 runs | about 6 hours each | yes; start after the Mac pilot is read |
 | 5 | `5_token_level_supervision` | 6 runs | about 6 hours each | yes; code smoke-tested on four pairs only |
 
-Experiments 1, 2 and 3 can start at once and in parallel. Every model is scored by the same evaluation
+Experiment 1 and stage 1 of experiment 3 can start at once. Stage 1 of experiment 2 follows stage 1 of experiment 3.
+Before anything: `python validate_data.py` must end with `total FAIL lines: 0` on the server's copy of the data. Every model is scored by the same evaluation
 (`experiments/verifier_retrain_sparse_errors/evaluate/run_evaluation.sh`): held-out pairs with one to four errors,
 the benchmark, the edit curve, the two-source test, article dependence and the 333 real erroneous summaries.
 

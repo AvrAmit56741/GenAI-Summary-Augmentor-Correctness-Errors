@@ -19,7 +19,7 @@ Intervals: 95%, 2,000 bootstrap resamples of articles.
 import glob, json, os, re
 import numpy as np, pandas as pd
 from scipy.stats import rankdata
-HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "..", "results"); REPO = os.path.join(HERE, "..", "..", "..")
+HERE = os.path.dirname(os.path.abspath(__file__)); REHEARSAL = bool(os.environ.get("RESULTS_DIR")) and os.path.abspath(os.environ["RESULTS_DIR"]) != os.path.abspath(os.path.join(HERE, "..", "results")); RES = os.environ.get("RESULTS_DIR") or os.path.join(HERE, "..", "results"); REPO = os.path.join(HERE, "..", "..", "..")
 DATA = os.path.join(REPO, "thesisdatasets", "finetune_datasets")
 CSV = os.environ.get("EVAL_CSV", os.path.join(DATA, "6_verifier_retrain_balanced_errors", "eval_balanced_heldout.csv"))
 PREFIX = "retrain_v2"; STAGE1 = ("B1", 42)
@@ -98,6 +98,8 @@ for kind, title in [("pm", "Primary: copy scored lower than its own original by 
 out += ["## Sanity checks per model", "", "| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |", "|---|---|---|---|"]
 out += [f"| {r.run} | {r.seed} | {r.injected_test_auc:.3f} | {r.article_share_of_variance:.3f} |" for r in t.itertuples()]
 out += ["", "## Planned comparisons (difference between two runs)", "", "| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |", "|---|---|---|---|---|---|---|"]
+# every other run against the released verifier too (runs of experiments/gpu_queue: R0-R3, PW, TK, ...)
+COMPARISONS = COMPARISONS + [(a, "released", k) for a in sorted(P) if a != "released" for k in ("all", "k1", "hebrew_specific") if (a, "released", k) not in COMPARISONS]
 for a, b, k in COMPARISONS:
     if a not in P or b not in P or k not in G: continue
     cell = []
@@ -117,8 +119,8 @@ if len(s1) and len(rel):
     out += ["| criterion | value | result |", "|---|---|---|"] + [f"| {c} | {v} | {'pass' if ok else 'FAIL'} |" for c, ok, v in checks]
     passed = all(bool(ok) for _, ok, _ in checks)
     out.append(""); out.append("**Stage 1 passed: the other runs may start.**" if passed else "**Stage 1 failed: do not start the other runs.**")
-    if passed: open(flag, "w").write(f"{STAGE1[0]} seed {STAGE1[1]} passed; see results/{PREFIX}_summary.md\n")
-    elif os.path.exists(flag): os.remove(flag)
+    if passed and not REHEARSAL: open(flag, "w").write(f"{STAGE1[0]} seed {STAGE1[1]} passed; see results/{PREFIX}_summary.md\n")
+    elif os.path.exists(flag) and not REHEARSAL: os.remove(flag)
 else:
     out.append("Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).")
 open(os.path.join(RES, f"{PREFIX}_summary.md"), "w").write("\n".join(out) + "\n"); print("\n".join(out))

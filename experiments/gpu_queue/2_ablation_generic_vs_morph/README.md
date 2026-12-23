@@ -17,13 +17,13 @@ warm-up and had not learned the edit (`experiments/verifier_ablation_morph_vs_ge
 
 | File | Rows | Negatives |
 |---|---|---|
-| `train_A1_generic.csv` | 15,441 | 2,000 copies with one to four generic errors (500 each) + 5,000 Natural |
-| `train_A2_morph.csv` | 15,441 | the same numbers with Hebrew-specific errors |
-| `train_A3_both.csv` | 15,441 | the same numbers, both kinds |
-| `validation_pairs.csv` | 971 | paired validation, used to pick the checkpoint |
-| `eval_balanced_heldout.csv` | 1,344 | held-out test; no shared article with the training files |
+| `train_A1_generic.csv` | 15,266 | 2,000 copies with one to four generic errors (500 each) + 5,000 Natural |
+| `train_A2_morph.csv` | 15,266 | the same numbers with Hebrew-specific errors |
+| `train_A3_both.csv` | 15,266 | the same numbers, both kinds |
+| `validation_pairs.csv` | 972 | paired validation, used to pick the checkpoint |
+| `eval_balanced_heldout.csv` | 1,304 | held-out test; no shared article with the training files |
 
-All three arms share the same 3,441 faithful and 10,000 Natural rows.
+All three arms share the same 3,266 faithful and 10,000 Natural rows.
 
 ## Models
 
@@ -32,10 +32,12 @@ Base encoder `dicta-il/neodictabert`. Nine runs: A1, A2, A3 with seeds 42, 13 an
 ## Design
 
 Settings of the second design (`experiments/verifier_ablation_morph_vs_generic/finetune/hyperparameters_v2.args`):
-3 epochs, warm-up 10%, learning rate 2e-5, batch 2 with accumulation 8, evaluation every 250 steps, checkpoint
+3 epochs, warm-up 10%, learning rate 2e-5, batch 1 with accumulation 16, no padding to the maximum length, evaluation every 250 steps, checkpoint
 chosen by paired AUC on the validation pairs.
 
-Two stages. Stage 1 is A2 seed 42 alone. The other eight runs are refused until stage 1 has passed, so a design that
+Two stages. Stage 1 is A2 seed 42 alone; it passes if the share of one-error Hebrew-specific pairs whose copy scores
+below its original is at least 0.10 above the released verifier's, and the article explains less than 90% of the
+score variance. Start it after stage 1 of experiment 3 has passed, since that run tests the same recipe with more data. The other eight runs are refused until stage 1 has passed, so a design that
 does not learn costs one run and not nine.
 
 ## Requirements
@@ -45,7 +47,8 @@ does not learn costs one run and not nine.
 - The repository at the current commit of branch `updatev1`.
 - The dataset CSV files are not in git. Copy the `thesisdatasets/finetune_datasets/` folders named below to the same path on the server.
 - `paper/results/eval/real_error_summaries.csv` is not in git; the evaluation builds it from repository files when it is missing.
-- The released verifier as a local folder named `NLI-hebrew-binary-correctness-metric` (the evaluation scripts look for that name).
+- The released verifier at `~/.cache/morphevalheb_models/NLI-hebrew-binary-correctness-metric` (the evaluation scripts load it from there).
+- Before the first run: `python ../validate_data.py` must end with `total FAIL lines: 0`.
 
 ## Command
 
@@ -62,6 +65,15 @@ About 3 to 4 hours per run.
 
 Unknown, and both outcomes are usable. Known from the Mac gate tests of 23 Dec: the base encoder did not learn
 one-error pairs from 240 pairs; this design has 2,000 sparse negatives and three epochs, which is why stage 1 exists.
+
+## Known differences between the arms
+
+The arms cannot be made identical in everything but the kind of error: generic negatives sit more on Knesset text
+and Hebrew-specific ones more on Weizmann text, the generic arm's summaries are longer (median 176 words against
+156), its edits change more words (4.0 against 3.3 on average), and a summary-only n-gram classifier separates its
+negatives a little better (AUC 0.67 against 0.61). The comparison is therefore made on the paired measure (each copy
+against its own original on the same article), which these differences do not enter, and negation is reported
+separately from the other generic families because it is 30% of the held-out one-error pairs.
 
 ## How to read the outcome
 

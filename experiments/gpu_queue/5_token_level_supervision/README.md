@@ -45,7 +45,8 @@ is split, and an edit that moves words marks both positions.
 - The repository at the current commit of branch `updatev1`.
 - The dataset CSV files are not in git. Copy the `thesisdatasets/finetune_datasets/` folders named below to the same path on the server.
 - `paper/results/eval/real_error_summaries.csv` is not in git; the evaluation builds it from repository files when it is missing.
-- The released verifier as a local folder named `NLI-hebrew-binary-correctness-metric` (the evaluation scripts look for that name).
+- The released verifier at `~/.cache/morphevalheb_models/NLI-hebrew-binary-correctness-metric` (the evaluation scripts load it from there).
+- Before the first run: `python ../validate_data.py` must end with `total FAIL lines: 0`.
 
 ## Command
 

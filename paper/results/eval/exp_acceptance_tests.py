@@ -47,4 +47,11 @@ for cond in ["true", "empty", "mismatch"]:
 real["p"] = [done.get(f"real|{i}") for i in range(len(real))]; r = real.dropna(subset=["p"])
 for g, x in [("all", r), ("older", r[r.group == "older"]), ("newer", r[r.group == "newer"])]:
     res[f"real_flagged_{g}"] = float((x.p < 0.5).mean()) if len(x) else None; res[f"real_n_{g}"] = len(x)
+# The released verifier's training file contains 59 of the real-error articles (93 of the 333 summaries), each with its
+# faithful reference. Report the rate on the other articles too, so "seen the article in training" is not a confound.
+_rt = os.path.join(HERE, "..", "..", "..", "thesisdatasets", "finetune_datasets", "1_binary_verifier_RELEASED_041225", "train.csv")
+if os.path.exists(_rt):
+    seen = r.premise.astype(str).isin(set(pd.read_csv(_rt, usecols=["premise"]).premise.astype(str)))
+    for g, x in [("article_in_released_training", r[seen]), ("article_not_in_released_training", r[~seen])]:
+        res[f"real_flagged_{g}"] = float((x.p < 0.5).mean()) if len(x) else None; res[f"real_n_{g}"] = len(x)
 json.dump(res, open(os.path.join(HERE, f"acceptance_{tag}.json"), "w"), indent=1); print(json.dumps(res, indent=1))

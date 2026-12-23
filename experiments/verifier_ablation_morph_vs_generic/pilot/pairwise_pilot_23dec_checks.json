@@ -1,0 +1,70 @@
+{
+ "Injected": {
+  "n": 1889,
+  "auc_released": 0.9952,
+  "auc_new": 0.9968,
+  "faithful_flagged_released": 0.0047,
+  "faithful_flagged_new": 0.061,
+  "unfaithful_flagged_released": 0.9584,
+  "unfaithful_flagged_new": 0.984
+ },
+ "Natural": {
+  "n": 2135,
+  "auc_released": 0.9948,
+  "auc_new": 0.9941,
+  "faithful_flagged_released": 0.0344,
+  "faithful_flagged_new": 0.0371,
+  "unfaithful_flagged_released": 0.9688,
+  "unfaithful_flagged_new": 0.9679
+ },
+ "real_older": {
+  "n": 265,
+  "flagged_released": 0.0906,
+  "flagged_new": 0.1925
+ },
+ "real_newer": {
+  "n": 68,
+  "flagged_released": 0.0147,
+  "flagged_new": 0.2059
+ },
+ "real_all": {
+  "n": 333,
+  "flagged_released": 0.0751,
+  "flagged_new": 0.1952
+ },
+ "gemini_today": {
+  "with_findings": 10,
+  "clean": 32,
+  "flagged_err_released": 0,
+  "flagged_err_new": 3,
+  "flagged_clean_released": 0,
+  "flagged_clean_new": 5,
+  "auc_released": 0.559,
+  "auc_new": 0.597
+ },
+ "pairs_k1": {
+  "n": 150,
+  "margin_released": 0.307,
+  "margin_new": 0.52
+ },
+ "pairs_k2": {
+  "n": 150,
+  "margin_released": 0.533,
+  "margin_new": 0.753
+ },
+ "pairs_k3": {
+  "n": 150,
+  "margin_released": 0.713,
+  "margin_new": 0.86
+ },
+ "pairs_k4": {
+  "n": 150,
+  "margin_released": 0.78,
+  "margin_new": 0.94
+ },
+ "heldout_faithful_flagged": {
+  "n": 105,
+  "released": 0.0,
+  "new": 0.0952
+ }
+}
