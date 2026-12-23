@@ -1355,3 +1355,41 @@ score rests largely on the summary alone. The earlier run's tau (0.529) is repro
 Limits: one seed; the 500-step warmup covers most of the 625 steps; a first launch failed on a data-loading bug
 (fixed, see `docs/paper_gaps.md`). Scoring: `paper/results/eval/exp_mfact_he.py`.
 
+
+## 36. Gemini error finder on newer-model summaries; gate tests for the retraining (23 Dec 2026) — ⚠️ new real errors found, the verifier catches none; fine-tuning from the released verifier does not help
+
+**Error finder.** `summary_augmentation/correctness_errors_finder.py` with `google/gemini-4-carbon` through OpenRouter, on summaries of the newer generating models that had no judgement yet. The prompt now lists the 16 known Hebrew-specific families, requires the quoted word pair (`summary_word`, `article_word`), and tells the judge to skip a garbled word that leaves the fact intact.
+
+| Run | Prompt | Asked | Judged | Summaries with findings | Findings | File |
+|---|---|---|---|---|---|---|
+| Pilot | old | 10 | 9 | 1 | 1 | `paper/results/eval/finder_20261223_pilot10_gemini_openrouter.json` |
+| Main | new | 50 | 42 | 10 | 18 | `paper/results/eval/finder_20261223_run50_gemini_openrouter.json` |
+| Fix test | new, skip rule added | 20 | 4 | 1 | 1 | `paper/results/eval/finder_20261223_fixtest20_gemini_openrouter.json` |
+
+Total: 55 summaries judged, 20 findings in 12 summaries. The fix test stopped after 4 summaries when the API credit ran out. The 8 failures of the main run were empty or cut-off answers.
+
+**Review of the 20 findings** (`paper/results/eval/finder_20261223_all_findings_review.csv`; read by the assistant against the article and the summary, not yet by the author): the quoted words are in the summary and the article in every structured finding; 13 are clear factual errors and 7 are weak (garbled forms or changes a reader recovers); the family label fits in 16, is borderline in 3, and one is a factual error with no morphological mechanism. By family label: root-pattern confusion 13, verb tense 2, pronoun reference 1, idiom 1, construct state 1, double-verb dependency 1, one without a label (old prompt). These findings are not in the paper and count only after the author's review.
+
+**Released verifier on the main run** (`paper/results/eval/finder_20261223_run50_verifier_scores.json`): none of the 10 summaries with findings is flagged at 0.5 (nine score 0.997–0.999, one 0.69). The pilot error is not detected either (0.9983 against 0.9982 for the corrected summary).
+
+**Gate tests** (`experiments/verifier_ablation_morph_vs_generic/pilot/gate_can_it_learn.py`, results in `pilot/gate_results_23dec/`): 240 training pairs of a faithful summary and its erroneous copy, 6 passes, on the Mac.
+
+| Test | Input | Start | Training-pair AUC | Held-out one-error AUC |
+|---|---|---|---|---|
+| 1 | one sentence | base encoder | 0.50 | 0.50 |
+| 2 | summary, 1–4 errors | base encoder | 0.50 | 0.50 |
+| 3 | summary, one error | released verifier | 0.67 → 0.87–0.89 | 0.70 → 0.75–0.76 |
+
+Test 3 was rerun with the model saved and checked with `pilot/check_gate_model.py` (`gate_results_23dec/test3_rerun_side_effect_checks.json`):
+
+| Check | Released | Fine-tuned |
+|---|---|---|
+| Erroneous copy lower by more than 0.05, one error (150 pairs) | 40.0% | 42.7% |
+| Two / three / four errors | 58.7 / 69.3 / 81.3% | 66.0 / 74.7 / 83.3% |
+| Benchmark AUC, Injected / Natural | 0.995 / 0.995 | 0.990 / 0.987 |
+| Natural erroneous summaries flagged | 96.9% | 78.4% |
+| Injected faithful summaries flagged | 0.5% | 1.4% |
+| Real erroneous summaries flagged (333) | 7.5% | 5.1% |
+| Gemini main run, erroneous summaries flagged (10) | 0 | 0 |
+
+Reading: the base encoder learns nothing from 240 pairs. Starting from the released verifier, the gain on one error is within noise, and the model loses detection on the Natural part and on real errors. This recipe should not replace the planned server run.

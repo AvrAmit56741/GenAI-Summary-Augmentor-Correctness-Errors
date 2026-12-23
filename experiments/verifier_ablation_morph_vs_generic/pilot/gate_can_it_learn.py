@@ -13,6 +13,7 @@ Environment: GATE_MIX=1   training pairs in equal shares with one, two, three an
                           the held-out pairs stay one-error pairs
              GATE_ACC=<n>   rows per optimizer update (default 4; the first run on 23 Dec used 16, which gave only
                           180 updates in 6 epochs, fewer than the failed long runs had, so it was restarted)
+             GATE_SAVE=<dir>   save the trained model there
              GATE_INIT=<model dir>   start from that model (for example the released verifier), not the base encoder
 """
 import json, os, re, sys, time
@@ -78,3 +79,5 @@ for ep in range(1, EPOCHS + 1):
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step(); opt.zero_grad()
         if dev == "mps": torch.mps.empty_cache()
     report(ep, tot / len(rows))
+if os.environ.get("GATE_SAVE"):          # keep the trained model for the side-effect checks
+    model.save_pretrained(os.environ["GATE_SAVE"]); tok.save_pretrained(os.environ["GATE_SAVE"])
