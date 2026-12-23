@@ -145,3 +145,103 @@ secondary: its Injected part is dense corruption, which these models were not tr
   negatives, so H1 leans on a family whose injections are often lexical. The A2b/A1b pair and the
   `hebrew_specific_no_construct` measure (n = 156) address this.
 - Three seeds give a range, not a variance estimate.
+
+## Failed first run (23 Dec) and what it showed
+
+A2 and A1 (seed 42) were trained on the Mac overnight and scored on the held-out file. **The result is void and
+nothing from it is used.** A3 was stopped at step 810 because it could only repeat the failure.
+
+### What was measured
+
+| Check | A2 (Hebrew-specific) | A1 (generic) | Released verifier |
+|---|---|---|---|
+| Own training pairs (150): AUC, original summary vs. its one-error copy | 0.500 | 0.503 | not applicable |
+| Own training pairs: copy scored lower by more than 0.05 | 0% | 1% | not applicable |
+| Natural training rows: AUC | 0.991 | 0.988 | not applicable |
+| Held-out pairs (628): copy scored lower than its original | 60% | 57% | 85% |
+| Held-out pairs: lower by more than 0.05 | 0% | 0% | 36% (negation 82%, Hebrew-specific 10%, generic 20%) |
+| Share of held-out score variance explained by the article alone | 100% | 99.9% | not computed |
+| Held-out AUC, one corrupted claim vs. faithful summaries | 0.531 | 0.466 | 0.737 |
+
+Both models learned the Natural rows and nothing about the edit: a summary and its one-error copy get the same
+score, on training rows too. Their scores on long articles depend on the article only.
+
+### Flaws, each with its evidence
+
+1. **The saved model is the half-way checkpoint.** With 992 steps and evaluation every 500, step 500 is the only
+   evaluated checkpoint, so it is kept as "best". Step 500 is also the end of the 500-step warm-up, so the saved
+   model never trained at the full learning rate. Training loss was still falling (0.39 at step 500, 0.27 to 0.30 at
+   the end). `trainer_state.json`: `best_model_checkpoint = checkpoint-500` in A1, A2 and M1.
+2. **The settings were copied from the released run without checking that they fit a shorter run.** The released
+   run had 1,140 steps on dense errors, which are learned early; these arms have 992 steps on a much harder signal.
+3. **The checkpoint is selected on the wrong data.** `eval_f1` on `validation_sparse.csv`, where 71% of the rows are
+   Natural or dense-error rows and 11% are one-error rows.
+4. **The training mix is dominated by easy rows.** 63% Natural rows (learned to AUC 0.99) and 15% sparse-error
+   negatives, each a near copy of a faithful row of the same file.
+5. **The planned measure was confounded.** AUC of a family group against the faithful summaries compares scores
+   across articles. Since the models score by article, the A2 minus A1 differences reported on the morning of 23 Dec
+   (+0.102 on Hebrew-specific, -0.111 on generic) came from which articles carry which families, not from detecting
+   errors. **Those differences are withdrawn.**
+6. **No learning check before the long runs.** The smoke tests showed only that training runs and how fast.
+
+Not flaws: the scores and tables were computed correctly (one labelling bug in the table script, no effect on
+numbers); data files have no leakage; the arms are matched in size.
+
+### Redesign
+
+- **Gate before any long run** (`pilot/gate_can_it_learn.py`): train on 240 pairs for several epochs and check the
+  paired measure on training pairs and on held-out pairs. Two input formats are tested: article + whole summary, and
+  article + the one sentence that differs. No arm is trained until one format passes.
+- **Primary measure: paired.** For each one-error summary, is its score lower than the score of its own original,
+  same article (share lower by more than 0.05, and paired AUC), per family group, bootstrap over articles. It cannot
+  be produced by article-level differences.
+- **Recipe:** warm-up 10% of the steps; evaluation several times per epoch and at the end; checkpoint chosen by the
+  paired measure on validation pairs; number of epochs set by the gate.
+- **Order:** gate, then one arm as a pilot with a pass criterion, then three arms with three seeds.
+
+Files: `pilot/diagnose_failed_runs.py`, `results/failed_run_23dec/` (row scores of the two failed models and of the
+diagnosis).
+
+## Second design (23 Dec)
+
+Replaces the runs above. Hypotheses H1 to H3 are unchanged; the data, the recipe and the measure change.
+
+| | First design | Second design |
+|---|---|---|
+| Errors per sparse negative | 68% one, 16% two, 16% three | 25% each: one, two, three, four |
+| Epochs | 1 | 3 |
+| Warm-up | 500 steps (36 to 50% of the run) | 10% of the steps |
+| Evaluation and checkpoints | every 500 steps; the last steps were discarded | every 250 steps |
+| Checkpoint chosen by | F1 on a file dominated by Natural and dense rows | paired AUC on one-to-four-error pairs (`eval_paired_auc`) |
+| Primary measure | scores compared across articles | paired: each erroneous summary against its own original |
+| Launch | all runs at once | one model, evaluated, then the rest; the launcher refuses the rest until stage 1 passes |
+
+**Not validated yet:** that this recipe learns. The small learning tests (`experiments/verifier_ablation_morph_vs_generic/pilot/gate_can_it_learn.py`)
+were still running when this was written; the settings (3 epochs, lr 2e-5) may change with their result. What is
+tested: the data builder and its leakage checks, the training script with the paired metric and checkpoint choice
+(4-step run on the Mac), and the result tables (on simulated scores).
+
+### Runs (`finetune/runs_v2.tsv`, settings `finetune/hyperparameters_v2.args`)
+
+| Arm | Train file | Negatives | Seeds |
+|---|---|---|---|
+| A2 | `6_verifier_retrain_balanced_errors/train_A2_morph.csv` | 500 each with 1-4 errors, Hebrew-specific families | 42, 13, 7 |
+| A1 | `train_A1_generic.csv` | 500 each with 1-4 errors, generic families (negation capped at 15%) | 42, 13, 7 |
+| A3 | `train_A3_both.csv` | 500 each with 1-4 errors, both kinds | 42, 13, 7 |
+
+The arms are equal in size (15,441 rows), share the faithful and Natural rows, and have no dense rows.
+
+```
+cd finetune && PYTHON=<python> ./run_v2.sh A2 42      # stage 1: one arm
+cd ../evaluate && PYTHON=<python> ./run_evaluation.sh   # verdict in results/ablation_v2_summary.md
+cd ../finetune && ./run_v2.sh priority 1              # the rest; refused until stage 1 passed
+```
+
+**Order:** this experiment should start only after the retraining experiment's stage 1 (B1) has passed, since B1
+tests the same recipe with more data. Stage 1 here (A2 seed 42) passes if its primary measure on all pairs is at
+least 0.10 above the released verifier's and the article explains less than 90% of its score variance.
+
+**Measure for H1 to H3:** the paired primary measure on one-error pairs of the tested kind
+(`hebrew_specific`, `generic`), difference between arms with a 95% interval over articles; supported only if the
+interval excludes zero. Comparisons are read only between arms that each pass the "sees the error" check.
+

@@ -1,0 +1,4 @@
+run	train_file	validation_file	seeds	priority	purpose
+A2	6_verifier_retrain_balanced_errors/train_A2_morph.csv	6_verifier_retrain_balanced_errors/validation_pairs.csv	42 13 7	1	Hebrew-specific negatives, one to four errors. Seed 42 is stage 1 and must pass before anything else
+A1	6_verifier_retrain_balanced_errors/train_A1_generic.csv	6_verifier_retrain_balanced_errors/validation_pairs.csv	42 13 7	1	generic negatives
+A3	6_verifier_retrain_balanced_errors/train_A3_both.csv	6_verifier_retrain_balanced_errors/validation_pairs.csv	42 13 7	1	both kinds

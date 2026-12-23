@@ -2,9 +2,9 @@
 
 Inputs in ../results/scores, written by run_evaluation.sh:
   retrain_bench_<run>_seed<s>.jsonl            benchmark scores (uid, p)
-  k_sensitivity_summary_retrain_<run>_seed<s>.csv, two_sources_summary_retrain_<run>_seed<s>.csv
-  acceptance_retrain_<run>_seed<s>.json        article dependence and real erroneous summaries
-  ../retrain_results.csv                        held-out sparse-error file (collect_results.py)
+  k_sensitivity_summary_retrain_v2_<run>_seed<s>.csv, two_sources_summary_retrain_v2_<run>_seed<s>.csv
+  acceptance_retrain_v2_<run>_seed<s>.json        article dependence and real erroneous summaries
+  ../retrain_v2_results.csv                     held-out file with 1-4 errors (collect_results.py)
 Released values are read from paper/results/eval (scores.csv, k_sensitivity_summary.csv, two_sources_summary.csv,
 summary_only.csv) so the two columns come from the same scripts.
 Outputs: ../results/acceptance_results.csv (one line per run and seed), ../results/acceptance_summary.md
@@ -34,17 +34,18 @@ TESTS = [("Benchmark AUC, Injected", "auc_injected", "at least 0.98", lambda v: 
          ("Real erroneous summaries flagged, all 333", "real_all", "reported", None),
          ("Real erroneous summaries flagged, newer models (68)", "real_newer", "reported", None),
          ("False alarms on faithful Injected summaries (threshold 0.5)", "false_alarms_faithful", "at most 0.05", lambda v: v <= 0.05),
-         ("One corrupted claim flagged, held-out articles, 5% false alarms", "single_all", "reported", None),
-         ("  Hebrew-specific families", "hebrew_specific", "reported", None),
-         ("  AUC, one corrupted claim", "auc_single_all", "reported", None)]
+         ("Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05", "pm_all", "above the released model", None),
+         ("  one error", "pm_k1", "reported", None), ("  two errors", "pm_k2", "reported", None), ("  three errors", "pm_k3", "reported", None),
+         ("  four errors", "pm_k4", "reported", None), ("  one error, Hebrew-specific families", "pm_hebrew_specific", "reported", None),
+         ("  paired AUC, 1-4 errors", "pauc_all", "reported", None)]
 rel = bench(pd.read_csv(os.path.join(EVAL, "scores.csv"))[["uid", "MorphEvalHeb"]].rename(columns={"MorphEvalHeb": "p"}))
 so = pd.read_csv(os.path.join(EVAL, "summary_only.csv")); so = so[(so.part == "Injected") & (so.scope == "mismatch sample")].set_index("article").auc
 rel.update(k1=k1(os.path.join(EVAL, "k_sensitivity_summary.csv")), two_sources_auc=two(os.path.join(EVAL, "two_sources_summary.csv")),
            wrong_article_auc=float(so["mismatch"]), no_article_auc=float(so["empty"]), real_all=25 / 333, real_newer=1 / 68)
-held = pd.read_csv(os.path.join(RES, "retrain_results.csv")) if os.path.exists(os.path.join(RES, "retrain_results.csv")) else pd.DataFrame(columns=["run", "seed"])
+held = pd.read_csv(os.path.join(RES, "retrain_v2_results.csv")) if os.path.exists(os.path.join(RES, "retrain_v2_results.csv")) else pd.DataFrame(columns=["run", "seed"])
 rows = [dict(run="released", seed=0, **rel)]
-for f in sorted(glob.glob(os.path.join(SC, "sparse_eval_retrain_*_seed*.jsonl"))):
-    m = re.search(r"retrain_(.+)_seed(\d+)\.jsonl$", f); run, seed = m.group(1), int(m.group(2)); tag = f"retrain_{run}_seed{seed}"
+for f in sorted(glob.glob(os.path.join(SC, "sparse_eval_retrain_v2_*_seed*.jsonl"))):
+    m = re.search(r"^sparse_eval_retrain_v2_(.+)_seed(\d+)\.jsonl$", os.path.basename(f)); run, seed = m.group(1), int(m.group(2)); tag = f"retrain_v2_{run}_seed{seed}"
     if run == "released": continue
     r = dict(run=run, seed=seed); g = lambda n: os.path.join(SC, n)
     if os.path.exists(g(f"retrain_bench_{run}_seed{seed}.jsonl")): r.update(bench(pd.DataFrame(map(json.loads, open(g(f"retrain_bench_{run}_seed{seed}.jsonl")))).drop_duplicates("uid")))
@@ -55,7 +56,8 @@ for f in sorted(glob.glob(os.path.join(SC, "sparse_eval_retrain_*_seed*.jsonl"))
         r.update(wrong_article_auc=a["injected_auc_mismatch_article"], no_article_auc=a["injected_auc_empty_article"], real_all=a["real_flagged_all"], real_newer=a["real_flagged_newer"])
     rows.append(r)
 t = pd.DataFrame(rows)
-if len(held): t = t.merge(held[["run", "seed", "single_all", "hebrew_specific", "auc_single_all"]], on=["run", "seed"], how="left")
+HK = ["pm_all", "pm_k1", "pm_k2", "pm_k3", "pm_k4", "pm_hebrew_specific", "pauc_all"]
+if len(held): t = t.merge(held[["run", "seed"] + [c for c in HK if c in held]], on=["run", "seed"], how="left")
 t.to_csv(os.path.join(RES, "acceptance_results.csv"), index=False)
 runs = [r for r in t.run.unique()]
 out = ["# Acceptance tests", "", "Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.",

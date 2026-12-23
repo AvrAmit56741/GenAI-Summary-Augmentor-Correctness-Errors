@@ -29,3 +29,11 @@ Same method and columns as `experiments/verifier_ablation_morph_vs_generic/resul
 
 Released-model values in the first column are recomputed from the stored scores of the paper
 (0.995 / 0.995, 0.179, 0.556, 0.960, 7.5%, 1.5%), so both columns come from the same scripts.
+
+## Second design (23 Dec)
+
+`run_evaluation.sh` now writes `retrain_v2_summary.md` and `retrain_v2_results.csv`: per run and seed, for the groups
+k1, k2, k3, k4, all, hebrew_specific, generic, negation, the columns `pm_<group>` (primary: copy scored more than
+0.05 below its own original), `pauc_<group>` (paired AUC), `auc_<group>` and `rate_<group>` (unpaired, secondary),
+plus `injected_test_auc` and `article_share_of_variance`. The summary ends with the stage-1 verdict.
+`acceptance_summary.md` shows the held-out rows with the paired measure. `results/training/` holds the first design's runs.

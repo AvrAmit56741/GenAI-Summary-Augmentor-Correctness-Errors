@@ -482,10 +482,37 @@ def main():
 
     # You can define your custom compute_metrics function. It takes an `EvalPrediction` object (a namedtuple with a
     # predictions and label_ids field) and has to return a dictionary string to float.
+    # Paired metric (second design, 23 Dec). If the validation file gives, for a negative, the faithful summary it was
+    # made from (columns doc_id and original_hypothesis), every evaluation also reports whether the negative gets a
+    # lower P(faithful) than its own original on the same article. F1 on a mixed validation file cannot see a model
+    # that scores a summary and its one-error copy the same; this metric can, and v2 selects the checkpoint by it.
+    _pairs = None
+    if training_args.do_eval and data_args.validation_file:
+        import pandas as _pd2
+        _v = _pd2.read_csv(data_args.validation_file)
+        if {"doc_id", "original_hypothesis"} <= set(_v.columns):
+            _pos = {(d, h): i for i, (d, h, l) in enumerate(zip(_v.doc_id, _v.hypothesis, _v.label)) if l == "entailment"}
+            _pairs = [(i, _pos[(d, o)], str(k)) for i, (d, o, l, k) in enumerate(zip(_v.doc_id, _v.original_hypothesis, _v.label, _v.get("neg_type", _v.label)))
+                      if l != "entailment" and (d, o) in _pos]
+            _n_val = len(_v)
+            print(f"Paired metric: {len(_pairs)} negatives of the validation file have their own original in it")
+    _ent = label_list.index("entailment") if "entailment" in label_list else 1
+
     def compute_metrics(p: EvalPrediction):
-        preds = p.predictions[0] if isinstance(p.predictions, tuple) else p.predictions
-        preds = np.argmax(preds, axis=1)
-        return metric.compute(predictions=preds, references=p.label_ids)
+        logits = p.predictions[0] if isinstance(p.predictions, tuple) else p.predictions
+        preds = np.argmax(logits, axis=1)
+        out = metric.compute(predictions=preds, references=p.label_ids)
+        if _pairs and len(logits) == _n_val:          # only on the validation file itself, not on the test file
+            z = logits - logits.max(axis=1, keepdims=True); pf = (np.exp(z) / np.exp(z).sum(axis=1, keepdims=True))[:, _ent]
+            neg = np.array([pf[i] for i, _, _ in _pairs]); orig = np.array([pf[j] for _, j, _ in _pairs]); kind = np.array([k for _, _, k in _pairs])
+            def _auc(o, n):
+                from scipy.stats import rankdata
+                r = rankdata(np.r_[o, n]); return float((r[:len(o)].sum() - len(o) * (len(o) + 1) / 2) / (len(o) * len(n)))
+            out["paired_auc"] = _auc(orig, neg)                               # original vs. its erroneous copies
+            out["paired_margin"] = float(np.mean(orig - neg > 0.05))          # copy lower by more than 0.05
+            for k in sorted(set(kind)):
+                out[f"paired_margin_{k}"] = float(np.mean((orig - neg > 0.05)[kind == k]))
+        return out
 
     # Data collator will default to DataCollatorWithPadding, so we change it if we already did the padding.
     if data_args.pad_to_max_length:

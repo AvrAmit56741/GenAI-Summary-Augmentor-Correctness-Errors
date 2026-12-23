@@ -1,0 +1,2585 @@
+hello
+12/23/2026 00:21:55 - WARNING - __main__ - Process rank: 0, device: mps, n_gpu: 1distributed training: True, 16-bits training: False
+
+Stringifying the column:   0%|          | 0/15857 [00:00<?, ? examples/s]
+Stringifying the column: 100%|██████████| 15857/15857 [00:00<00:00, 682228.36 examples/s]
+
+Casting to class labels:   0%|          | 0/15857 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 15857/15857 [00:00<00:00, 1049983.08 examples/s]
+
+Stringifying the column:   0%|          | 0/2758 [00:00<?, ? examples/s]
+Stringifying the column: 100%|██████████| 2758/2758 [00:00<00:00, 1045070.96 examples/s]
+
+Casting to class labels:   0%|          | 0/2758 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 2758/2758 [00:00<00:00, 962066.74 examples/s]
+
+Stringifying the column:   0%|          | 0/2918 [00:00<?, ? examples/s]
+Stringifying the column: 100%|██████████| 2918/2918 [00:00<00:00, 1518107.05 examples/s]
+
+Casting to class labels:   0%|          | 0/2918 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 2918/2918 [00:00<00:00, 1540656.98 examples/s]
+[WARNING|modeling_utils.py:5386] 2026-12-23 00:21:57,498 >> Some weights of NeoBERTForSequenceClassification were not initialized from the model checkpoint at dicta-il/neodictabert and are newly initialized: ['classifier.bias', 'classifier.weight', 'dense.bias', 'dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+The label list is ['contradiction', 'entailment']
+
+==================================================
+TRAINING CONFIGURATION
+==================================================
+Model: dicta-il/neodictabert
+Output dir: experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A2_seed42
+Batch size: 1
+Learning rate: 2e-05
+Epochs: 1.0
+Max seq length: 3072
+Labels: ['contradiction', 'entailment']
+==================================================
+
+✅ Arguments saved to experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A2_seed42/training_info_args.json
+
+
+Running tokenizer on train dataset:   0%|          | 0/15857 [00:00<?, ? examples/s]
+Running tokenizer on train dataset:   6%|▋         | 1000/15857 [00:01<00:18, 821.56 examples/s]
+Running tokenizer on train dataset:  13%|█▎        | 2000/15857 [00:02<00:16, 849.35 examples/s]
+Running tokenizer on train dataset:  19%|█▉        | 3000/15857 [00:03<00:14, 873.41 examples/s]
+Running tokenizer on train dataset:  25%|██▌       | 4000/15857 [00:04<00:13, 896.67 examples/s]
+Running tokenizer on train dataset:  32%|███▏      | 5000/15857 [00:05<00:12, 892.16 examples/s]
+Running tokenizer on train dataset:  38%|███▊      | 6000/15857 [00:06<00:11, 893.81 examples/s]
+Running tokenizer on train dataset:  44%|████▍     | 7000/15857 [00:08<00:10, 865.73 examples/s]
+Running tokenizer on train dataset:  50%|█████     | 8000/15857 [00:09<00:09, 862.93 examples/s]
+Running tokenizer on train dataset:  57%|█████▋    | 9000/15857 [00:10<00:08, 853.15 examples/s]
+Running tokenizer on train dataset:  63%|██████▎   | 10000/15857 [00:11<00:07, 835.09 examples/s]
+Running tokenizer on train dataset:  69%|██████▉   | 11000/15857 [00:12<00:05, 830.18 examples/s]
+Running tokenizer on train dataset:  76%|███████▌  | 12000/15857 [00:13<00:04, 854.03 examples/s]
+Running tokenizer on train dataset:  82%|████████▏ | 13000/15857 [00:15<00:03, 865.48 examples/s]
+Running tokenizer on train dataset:  88%|████████▊ | 14000/15857 [00:16<00:02, 874.23 examples/s]
+Running tokenizer on train dataset:  95%|█████████▍| 15000/15857 [00:17<00:00, 866.63 examples/s]
+Running tokenizer on train dataset: 100%|██████████| 15857/15857 [00:18<00:00, 878.20 examples/s]
+Running tokenizer on train dataset: 100%|██████████| 15857/15857 [00:18<00:00, 865.80 examples/s]
+WARNING: Example 1 exceeds max_seq_length! Length: 3477, Max: 3072
+WARNING: Example 138 exceeds max_seq_length! Length: 3354, Max: 3072
+WARNING: Example 306 exceeds max_seq_length! Length: 3196, Max: 3072
+WARNING: Example 535 exceeds max_seq_length! Length: 3324, Max: 3072
+WARNING: Example 640 exceeds max_seq_length! Length: 3169, Max: 3072
+WARNING: Example 743 exceeds max_seq_length! Length: 3793, Max: 3072
+WARNING: Example 899 exceeds max_seq_length! Length: 3551, Max: 3072
+WARNING: Example 993 exceeds max_seq_length! Length: 3245, Max: 3072
+WARNING: Example 303 exceeds max_seq_length! Length: 3232, Max: 3072
+WARNING: Example 392 exceeds max_seq_length! Length: 3265, Max: 3072
+WARNING: Example 570 exceeds max_seq_length! Length: 3269, Max: 3072
+WARNING: Example 688 exceeds max_seq_length! Length: 3361, Max: 3072
+WARNING: Example 246 exceeds max_seq_length! Length: 3079, Max: 3072
+WARNING: Example 469 exceeds max_seq_length! Length: 3541, Max: 3072
+WARNING: Example 791 exceeds max_seq_length! Length: 3351, Max: 3072
+WARNING: Example 34 exceeds max_seq_length! Length: 3526, Max: 3072
+WARNING: Example 752 exceeds max_seq_length! Length: 3347, Max: 3072
+WARNING: Example 975 exceeds max_seq_length! Length: 3576, Max: 3072
+WARNING: Example 15 exceeds max_seq_length! Length: 3193, Max: 3072
+WARNING: Example 124 exceeds max_seq_length! Length: 3329, Max: 3072
+WARNING: Example 215 exceeds max_seq_length! Length: 3364, Max: 3072
+WARNING: Example 300 exceeds max_seq_length! Length: 3263, Max: 3072
+WARNING: Example 309 exceeds max_seq_length! Length: 3298, Max: 3072
+WARNING: Example 446 exceeds max_seq_length! Length: 3751, Max: 3072
+WARNING: Example 478 exceeds max_seq_length! Length: 3693, Max: 3072
+WARNING: Example 670 exceeds max_seq_length! Length: 3209, Max: 3072
+WARNING: Example 671 exceeds max_seq_length! Length: 3115, Max: 3072
+WARNING: Example 755 exceeds max_seq_length! Length: 3449, Max: 3072
+WARNING: Example 837 exceeds max_seq_length! Length: 3135, Max: 3072
+WARNING: Example 882 exceeds max_seq_length! Length: 3197, Max: 3072
+WARNING: Example 899 exceeds max_seq_length! Length: 3259, Max: 3072
+WARNING: Example 94 exceeds max_seq_length! Length: 3111, Max: 3072
+WARNING: Example 207 exceeds max_seq_length! Length: 3079, Max: 3072
+WARNING: Example 436 exceeds max_seq_length! Length: 3332, Max: 3072
+WARNING: Example 463 exceeds max_seq_length! Length: 3208, Max: 3072
+WARNING: Example 666 exceeds max_seq_length! Length: 3364, Max: 3072
+WARNING: Example 811 exceeds max_seq_length! Length: 3222, Max: 3072
+WARNING: Example 209 exceeds max_seq_length! Length: 3690, Max: 3072
+WARNING: Example 771 exceeds max_seq_length! Length: 3079, Max: 3072
+WARNING: Example 232 exceeds max_seq_length! Length: 3351, Max: 3072
+WARNING: Example 320 exceeds max_seq_length! Length: 3115, Max: 3072
+WARNING: Example 430 exceeds max_seq_length! Length: 3373, Max: 3072
+WARNING: Example 503 exceeds max_seq_length! Length: 3407, Max: 3072
+WARNING: Example 540 exceeds max_seq_length! Length: 3755, Max: 3072
+WARNING: Example 578 exceeds max_seq_length! Length: 3298, Max: 3072
+WARNING: Example 652 exceeds max_seq_length! Length: 3541, Max: 3072
+WARNING: Example 706 exceeds max_seq_length! Length: 3249, Max: 3072
+WARNING: Example 820 exceeds max_seq_length! Length: 3836, Max: 3072
+WARNING: Example 166 exceeds max_seq_length! Length: 3684, Max: 3072
+WARNING: Example 178 exceeds max_seq_length! Length: 3281, Max: 3072
+WARNING: Example 388 exceeds max_seq_length! Length: 3148, Max: 3072
+WARNING: Example 813 exceeds max_seq_length! Length: 3455, Max: 3072
+WARNING: Example 840 exceeds max_seq_length! Length: 3118, Max: 3072
+WARNING: Example 858 exceeds max_seq_length! Length: 3079, Max: 3072
+WARNING: Example 925 exceeds max_seq_length! Length: 3245, Max: 3072
+WARNING: Example 954 exceeds max_seq_length! Length: 3351, Max: 3072
+WARNING: Example 177 exceeds max_seq_length! Length: 3793, Max: 3072
+WARNING: Example 395 exceeds max_seq_length! Length: 3218, Max: 3072
+WARNING: Example 623 exceeds max_seq_length! Length: 3200, Max: 3072
+WARNING: Example 813 exceeds max_seq_length! Length: 3793, Max: 3072
+WARNING: Example 68 exceeds max_seq_length! Length: 3609, Max: 3072
+WARNING: Example 110 exceeds max_seq_length! Length: 3471, Max: 3072
+WARNING: Example 303 exceeds max_seq_length! Length: 3282, Max: 3072
+WARNING: Example 565 exceeds max_seq_length! Length: 3415, Max: 3072
+WARNING: Example 566 exceeds max_seq_length! Length: 3542, Max: 3072
+WARNING: Example 58 exceeds max_seq_length! Length: 3205, Max: 3072
+WARNING: Example 359 exceeds max_seq_length! Length: 3279, Max: 3072
+WARNING: Example 883 exceeds max_seq_length! Length: 3351, Max: 3072
+WARNING: Example 912 exceeds max_seq_length! Length: 3268, Max: 3072
+WARNING: Example 933 exceeds max_seq_length! Length: 3165, Max: 3072
+WARNING: Example 936 exceeds max_seq_length! Length: 3494, Max: 3072
+WARNING: Example 167 exceeds max_seq_length! Length: 3732, Max: 3072
+WARNING: Example 328 exceeds max_seq_length! Length: 3298, Max: 3072
+WARNING: Example 526 exceeds max_seq_length! Length: 3249, Max: 3072
+WARNING: Example 637 exceeds max_seq_length! Length: 3168, Max: 3072
+WARNING: Example 80 exceeds max_seq_length! Length: 3115, Max: 3072
+WARNING: Example 168 exceeds max_seq_length! Length: 3685, Max: 3072
+WARNING: Example 296 exceeds max_seq_length! Length: 3244, Max: 3072
+WARNING: Example 445 exceeds max_seq_length! Length: 3496, Max: 3072
+WARNING: Example 571 exceeds max_seq_length! Length: 3085, Max: 3072
+WARNING: Example 913 exceeds max_seq_length! Length: 3166, Max: 3072
+WARNING: Example 135 exceeds max_seq_length! Length: 3840, Max: 3072
+WARNING: Example 139 exceeds max_seq_length! Length: 3320, Max: 3072
+WARNING: Example 282 exceeds max_seq_length! Length: 3204, Max: 3072
+WARNING: Example 857 exceeds max_seq_length! Length: 3164, Max: 3072
+WARNING: Example 59 exceeds max_seq_length! Length: 3581, Max: 3072
+WARNING: Example 102 exceeds max_seq_length! Length: 3117, Max: 3072
+WARNING: Example 445 exceeds max_seq_length! Length: 3221, Max: 3072
+WARNING: Example 501 exceeds max_seq_length! Length: 3205, Max: 3072
+WARNING: Example 664 exceeds max_seq_length! Length: 3304, Max: 3072
+Sample 10476 of the training set: {'premise': 'רכבי משא כבדים (HGVs) חייבים כעת להיות מצוידים במגני צד כדי למנוע גרירת רוכבי אופניים מתחתיהם. כמו כן, על רכבי המשא להיות מצוידים בסוג מסוים של מראה כדי להעניק לנהגים ראות טובה יותר של רוכבי אופניים והולכי רגל. אך מובילים מתחו ביקורת על המהלך כ"כלי רגולטורי גס" ואמרו שיש לעשות יותר כדי למקד את המיעוט של מפרי הכללים בכבישי לונדון. ראש העיר בוריס ג\'ונסון אמר כי התוכנית היא "מצילת חיים". כל הפרה של האיסור נושאת קנס מקסימלי של £1,000 ועבריינים חוזרים מסתכנים באובדן רישיונות ההפעלה שלהם. הכללים החדשים, המכסים את כל הכבישים בלונדון למעט כבישים מהירים, ופועלים 24 שעות ביממה, הוכרזו לאחר שמספר רוכבי אופניים נהרגו בתאונות דרכים בלונדון. שבעה מתוך שמונת מקרי המוות של רוכבי אופניים בבירה השנה היו מעורבים ברכבי משא כבדים. צ\'רלי לויד מקמפיין רכיבת האופניים של לונדון אמר: "מערכת המראות החדשה היא חדשות טובות מאוד אבל רוב המשאיות כבר עומדות בדרישות. מה שהיינו רוצים לראות זה עיצוב מחדש מוחלט של תא הנהג... הנהג יורד לרמת רכב מסחרי קטן, הוא יכול לראות הכל סביבו, זה פותר את רוב הבעיות." מר ג\'ונסון אמר כי חלק "לא פרופורציונלי" מההרוגים והפציעות הקשות נגרם על ידי משאיות. "אנחנו מקדימים כל חלק אחר בבריטניה בסגירת הפרצות החוקיות שאפשרו לרבים מרכבי המשא הכבדים לפעול ללא ציוד בטיחות בסיסי," הוא אמר. "אני שמח שבמהלך 18 החודשים מאז שהכרזנו על תוכנית המשאיות הבטוחות, הרוב המכריע של המפעילים קיבלו את המסר וציידו את כלי הרכב שלהם בציוד בטיחות כהכנה לאיסור." נטלי צ\'פמן, מאיגוד התחבורה במשאיות, אמרה כי הכספים שהושקעו בהשקת התוכנית היו יכולים להיות מושקעים טוב יותר במיקוד "חלק קטן מהמשאיות שאינן עומדות בתקנות הקיימות". "יש דרכים טובות יותר להשיג כבישים בטוחים יותר לכל המשתמשים," היא אמרה.', 'hypothesis': 'איסור על "משאיות לא בטוחות" בלונדון, שהוכנס כחלק ממאמצים להגן על רוכבי אופניים, נכנס לתוקף.', 'label': 1, 'input_ids': [1, 19114, 3550, 11756, 41, 79, 822, 868, 823, 42, 4455, 3073, 1626, 29900, 4411, 1286, 2876, 1565, 3593, 65294, 30130, 8433, 64860, 849, 47, 1516, 1745, 45, 1303, 19114, 10749, 1626, 29900, 9564, 3804, 1287, 4200, 1565, 5730, 37318, 29375, 2660, 1459, 1287, 30130, 8433, 97419, 4814, 47, 1594, 9755, 42025, 4442, 1303, 8240, 187, 35, 2936, 67345, 18260, 35, 13733, 1768, 1853, 1459, 1565, 21449, 1292, 17798, 1287, 10725, 13835, 51669, 9259, 47, 1763, 2075, 24260, 1825, 14029, 1816, 1373, 4215, 1420, 35, 121727, 2093, 35, 47, 1351, 10703, 1287, 13681, 18017, 14091, 30298, 1287, 0, 45, 2573, 14657, 3470, 7885, 80815, 49671, 27087, 10300, 1927, 47, 13835, 5836, 45, 44804, 1292, 1351, 21842, 8073, 6712, 16000, 18799, 45, 31829, 3066, 2536, 9311, 45, 51741, 1605, 14948, 30130, 8433, 8693, 25793, 4918, 8073, 47, 7649, 2287, 40909, 7215, 7772, 1287, 30130, 8433, 24178, 2315, 1595, 10327, 59275, 3550, 11756, 47, 2862, 30527, 44929, 84199, 63707, 14507, 1287, 9259, 1816, 59, 35, 2442, 25764, 3287, 1420, 3423, 5335, 1667, 1489, 2268, 42841, 1679, 15499, 17312, 47, 1338, 15232, 2688, 2253, 1363, 3862, 3117, 5034, 1287, 2302, 7984, 47, 47, 47, 7984, 10004, 12332, 3297, 10208, 2840, 45, 1353, 1525, 2253, 1714, 14167, 45, 1363, 35070, 1292, 2268, 8155, 47, 35, 1660, 1825, 14029, 1816, 1373, 1722, 35, 1302, 78897, 35, 95844, 122627, 3344, 15556, 13148, 1303, 1608, 20089, 47, 35, 1769, 45511, 1351, 1722, 1501, 9366, 60241, 95272, 43062, 48136, 18230, 118420, 10749, 28677, 4148, 1846, 5594, 6209, 10205, 45, 35, 1353, 1816, 47, 35, 1482, 3505, 22533, 2205, 9135, 2202, 57559, 30668, 1303, 3343, 42841, 70163, 45, 7563, 15503, 1287, 36060, 5652, 1292, 8943, 17974, 2984, 1292, 2936, 3217, 1927, 21521, 6209, 43525, 30799, 47, 35, 26686, 2862, 76913, 45, 90025, 6764, 74654, 45, 3610, 1373, 6303, 56929, 81142, 4215, 1595, 2240, 1626, 35966, 1741, 1459, 94100, 35, 1722, 2840, 7177, 5628, 8448, 15499, 21202, 11758, 35, 47, 35, 1408, 4918, 5335, 1459, 3807, 16000, 7484, 1459, 1758, 9682, 45, 35, 1420, 3610, 47, 2, 6543, 1303, 35, 20089, 1302, 32552, 35, 8073, 45, 90621, 4701, 122971, 849, 5721, 1303, 30130, 8433, 45, 2958, 14046, 47, 2], 'token_type_ids': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}.
+Sample 1824 of the training set: {'premise': 'קווין מקגיר, בן 40, הואשם בגניבת העותק הנדיר של "הארי פוטר ואבן החכמים". הספר, ששוויו כ-6,000 ליש"ט, נעלם מגלריית האמנות היצירתית בוודסטוק, אוקספורדשייר, באוקטובר. מקגיר, מרחוב אוקספורד בקידלינגטון, נידון לשישה שבועות מאסר לאחר ששינה את טענתו לאשמה בבית משפט השלום בבנברי מוקדם יותר. הוא גם חויב לשלם פיצויים בסך 250 ליש"ט ו-400 ליש"ט בהוצאות משפט. הספר של ג\'יי קיי רולינג נמצא עטוף בשקית פלסטיק מחוץ לחנות בוטס באבינגדון ב-15 בנובמבר. "הארי פוטר ואבן החכמים", הרומן הראשון בסדרה, פורסם לראשונה ב-1997. מאוחר יותר הוא עובד לסרט קולנוע בכיכובו של דניאל רדקליף כקוסם הצעיר.', 'hypothesis': 'גבר נשלח למאסר לאחר שהודה בגניבת מהדורה ראשונה מוגבלת של ספר הארי פוטר מגלריה לאמנות.', 'label': 1, 'input_ids': [1, 16436, 62214, 1291, 45, 1855, 3220, 45, 27571, 73686, 74508, 46948, 1287, 35, 7752, 14213, 44372, 17477, 35, 47, 1951, 45, 81791, 187, 46, 55, 45, 2573, 17319, 45, 11243, 14573, 19171, 6450, 52339, 127344, 41014, 45, 36597, 25626, 45, 5803, 47, 62214, 1291, 45, 41912, 36597, 40324, 100877, 45, 26084, 36476, 4777, 6898, 1605, 39338, 1292, 21721, 108814, 1868, 2761, 5147, 1531, 112723, 5048, 1459, 47, 1353, 1393, 50543, 3656, 12024, 3870, 8158, 17319, 181, 46, 5910, 17319, 10778, 2761, 47, 1951, 1287, 1825, 4186, 2393, 46227, 2657, 33458, 46375, 11138, 3584, 12947, 117727, 42425, 26956, 852, 177, 46, 2186, 5931, 47, 35, 7752, 14213, 44372, 17477, 35, 45, 14038, 1983, 7475, 45, 7316, 3856, 177, 46, 10504, 47, 3773, 1459, 1353, 3069, 7613, 7219, 32431, 1287, 7299, 107400, 64083, 2922, 5427, 47, 2, 4945, 10787, 30065, 1605, 50346, 73686, 21816, 5262, 10497, 1287, 1977, 7752, 14213, 14573, 3808, 10231, 47, 2], 'token_type_ids': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}.
+Sample 409 of the training set: {'premise': 'ריצ\'רד פירסון, בן 56 מסנדרלנד, העביר 14 ציורים ותמונות לגלריה בנורת\'מברלנד, והשאיר אותה עם חוב של יותר מ-£50,000. הוא הודה באשמות של הונאה וזיוף בבית המשפט של ניוקאסל ונידון לשלוש שנים ושבעה חודשי מאסר. קורניש היה ידוע בציוריו על חיי התעשייה בצפון מזרח. בבית המשפט נאמר כי פירסון נתפס לאחר שעשה "טעות של תלמיד בית ספר" כשהשתמש במחירים שלאחר הדצימליזציה על קבלה מזויפת שטען שהיא משנות ה-60. התובע, מארק ג\'וליאני, אמר: "מה שהיה ברור ומיידי היה שבמקום להיות בלירות, שילינגים ופנס, זה היה בלירות דצימליות ופנס." מספר הטלפון שבו השתמש היה גם ארוך מדי מכדי להיות אמיתי. ארבעה מהזיופים נמכרו לאספנים פרטיים, שהגלריה בקורברידג\' נאלצה להחזיר להם את הכסף. בעבר הודה פירסון באשמה בתשע עבירות של הונאה, שתי עבירות של זיוף ושתי עבירות של שימוש במסמך מזויף בכוונה בין דצמבר 2011 לפברואר 2014. בעת גזר הדין, השופט אדוארד בינדלוס אמר שהזיופים היו "משכנעים" וגרמו לירידה באמון בשוק האמנות. משפחתו של מר קורניש נכחה בבית המשפט ובמסמך שהוכן מראש אמרו שהם מקווים שההרשעה והשמדת הזיופים יחזירו את האמון בשוק. פול קרר, הסנגור, אמר שפירסון רוצה להתנצל על התנהגותו וישלם את הכסף באמצעות צי רכבים שקיבל בירושה. התובעים אמרו שישתמשו בחוק רווחי הפשע כדי להשיב את הכסף שהוא חייב. קורניש, שנפטר באוגוסט 2014, היה כורה לשעבר שלמד את מלאכתו בקורס אמנות שנערך עבור כורים בספנימור סיטלמנט במחוז דרהאם. יצירותיו נמכרו בסכומים של חמש ספרות.', 'hypothesis': 'נוכל ערער את שוק האמנות הבינלאומי על ידי מכירת יצירות מזויפות של הצייר המכונה "הצייר הפיטמן" נורמן קורניש, כך נמסר בבית המשפט.', 'label': 0, 'input_ids': [1, 6957, 40, 6550, 83072, 45, 1855, 9480, 1384, 3145, 6395, 45, 10795, 2556, 17169, 29079, 74223, 85735, 40, 4698, 6395, 45, 37637, 1828, 1364, 3920, 1287, 1459, 190, 46, 0, 45, 2573, 47, 1353, 9881, 6127, 1479, 1287, 25200, 111117, 1868, 2001, 1287, 53618, 62377, 13300, 1788, 42647, 8984, 6898, 47, 59588, 1387, 1445, 3227, 81780, 1303, 2932, 7617, 4456, 4298, 47, 1868, 2001, 4885, 1373, 83072, 8456, 1605, 8010, 35, 6786, 1287, 6308, 1620, 1977, 35, 64865, 1414, 9034, 6521, 1435, 1670, 87717, 1303, 10607, 50918, 24757, 2036, 13414, 180, 46, 3747, 47, 3232, 45, 13200, 1825, 77871, 45, 1816, 59, 35, 1338, 2298, 2659, 63341, 1445, 16780, 1626, 1918, 1563, 45, 97469, 1284, 90254, 45, 1363, 1445, 1918, 1563, 67768, 99734, 1283, 90254, 47, 35, 1811, 7035, 2050, 9681, 1445, 1393, 4305, 1716, 19165, 1626, 4959, 47, 4401, 12580, 47964, 16829, 110027, 5929, 45, 73889, 3808, 10227, 86160, 40, 17299, 5877, 1834, 1292, 4510, 47, 2672, 9881, 83072, 43676, 39807, 7055, 1287, 25200, 45, 2196, 7055, 1287, 29132, 12306, 7055, 1287, 2645, 18021, 33484, 13070, 1505, 11848, 4179, 58665, 4121, 47, 2627, 11119, 2383, 45, 4587, 17486, 49749, 25380, 835, 1816, 7718, 47964, 1595, 35, 49443, 35, 32016, 12908, 32668, 3050, 6450, 47, 6394, 1287, 1660, 59588, 1387, 68189, 1868, 2001, 18396, 2550, 48333, 3349, 4227, 2026, 12733, 71513, 18854, 108180, 103908, 58739, 1292, 13197, 3050, 47, 2368, 1690, 828, 45, 37659, 45, 1816, 121186, 1305, 2193, 26248, 1303, 22018, 95477, 1292, 4510, 2031, 4655, 11492, 5966, 32549, 47, 8210, 4227, 85400, 5543, 16191, 17763, 1565, 9278, 1292, 4510, 1678, 3360, 47, 59588, 1387, 45, 27363, 6031, 4121, 45, 1445, 109918, 3652, 13291, 1292, 44840, 12951, 5020, 7269, 1832, 57940, 103099, 1286, 1857, 21526, 7312, 9268, 47756, 3685, 47, 29435, 16829, 24774, 1287, 4158, 7190, 47, 2, 5529, 49324, 1292, 2789, 6450, 6399, 1303, 1608, 7835, 7901, 54024, 1287, 27457, 7593, 35, 27457, 88061, 1448, 35, 42411, 59588, 1387, 45, 1517, 5388, 1868, 2001, 47, 2], 'token_type_ids': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}.
+
+Running tokenizer on validation dataset:   0%|          | 0/2758 [00:00<?, ? examples/s]
+Running tokenizer on validation dataset:  36%|███▋      | 1000/2758 [00:02<00:04, 358.99 examples/s]
+Running tokenizer on validation dataset:  73%|███████▎  | 2000/2758 [00:03<00:01, 601.43 examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 2758/2758 [00:04<00:00, 593.15 examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 2758/2758 [00:04<00:00, 554.48 examples/s]
+WARNING: Example 52 exceeds max_seq_length! Length: 3289, Max: 3072
+WARNING: Example 53 exceeds max_seq_length! Length: 3296, Max: 3072
+WARNING: Example 214 exceeds max_seq_length! Length: 3634, Max: 3072
+WARNING: Example 764 exceeds max_seq_length! Length: 3642, Max: 3072
+WARNING: Example 765 exceeds max_seq_length! Length: 3641, Max: 3072
+WARNING: Example 766 exceeds max_seq_length! Length: 3640, Max: 3072
+WARNING: Example 767 exceeds max_seq_length! Length: 3640, Max: 3072
+WARNING: Example 768 exceeds max_seq_length! Length: 3642, Max: 3072
+WARNING: Example 769 exceeds max_seq_length! Length: 3641, Max: 3072
+WARNING: Example 770 exceeds max_seq_length! Length: 3642, Max: 3072
+
+Running tokenizer on prediction dataset:   0%|          | 0/2918 [00:00<?, ? examples/s]
+Running tokenizer on prediction dataset:  34%|███▍      | 1000/2918 [00:02<00:05, 383.54 examples/s]
+Running tokenizer on prediction dataset:  69%|██████▊   | 2000/2918 [00:04<00:02, 453.69 examples/s]
+Running tokenizer on prediction dataset: 100%|██████████| 2918/2918 [00:05<00:00, 650.66 examples/s]
+Running tokenizer on prediction dataset: 100%|██████████| 2918/2918 [00:05<00:00, 565.43 examples/s]
+experiments/verifier_ablation_morph_vs_generic/finetune/finetune_binary_verifier.py:499: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+WARNING: Example 68 exceeds max_seq_length! Length: 3213, Max: 3072
+WARNING: Example 69 exceeds max_seq_length! Length: 3215, Max: 3072
+WARNING: Example 277 exceeds max_seq_length! Length: 3218, Max: 3072
+WARNING: Example 389 exceeds max_seq_length! Length: 3280, Max: 3072
+WARNING: Example 845 exceeds max_seq_length! Length: 3224, Max: 3072
+WARNING: Example 846 exceeds max_seq_length! Length: 3224, Max: 3072
+WARNING: Example 847 exceeds max_seq_length! Length: 3224, Max: 3072
+WARNING: Example 848 exceeds max_seq_length! Length: 3224, Max: 3072
+WARNING: Example 849 exceeds max_seq_length! Length: 3224, Max: 3072
+WARNING: Example 850 exceeds max_seq_length! Length: 3224, Max: 3072
+WARNING: Example 851 exceeds max_seq_length! Length: 3224, Max: 3072
+WARNING: Example 584 exceeds max_seq_length! Length: 3278, Max: 3072
+WARNING: Example 585 exceeds max_seq_length! Length: 3280, Max: 3072
+WARNING: Example 586 exceeds max_seq_length! Length: 3279, Max: 3072
+WARNING: Example 587 exceeds max_seq_length! Length: 3278, Max: 3072
+WARNING: Example 588 exceeds max_seq_length! Length: 3277, Max: 3072
+WARNING: Example 589 exceeds max_seq_length! Length: 3279, Max: 3072
+WARNING: Example 590 exceeds max_seq_length! Length: 3278, Max: 3072
+Dataset sizes - Train: 15857, Val: 2758, Test: 2918
+Train file: experiments/verifier_ablation_morph_vs_generic/finetune/../../../thesisdatasets/finetune_datasets/5_verifier_ablation_generalization/train_A2_morph.csv
+Val file: experiments/verifier_ablation_morph_vs_generic/finetune/../../../thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/validation_sparse.csv
+Test file: experiments/verifier_ablation_morph_vs_generic/finetune/../../../thesisdatasets/finetune_datasets/1_binary_verifier_RELEASED_041225/test.csv
+
+
+  super().__init__(loader)
+
+                                                  
+
+                                                  
+
+                                                  
+
+                                                  
+
+                                                  
+
+                                                  
+
+                                                  
+
+                                                  
+
+                                                  
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                     
+
+                                                     
+
+                                                     
+
+                                                     
+
+                                                     
+
+                                                     
+
+                                                     
+
+{'loss': 0.7303, 'grad_norm': 17.49164581298828, 'learning_rate': 7.6e-07, 'epoch': 0.02}
+{'loss': 0.7012, 'grad_norm': 36.1159782409668, 'learning_rate': 1.1600000000000001e-06, 'epoch': 0.03}
+{'loss': 0.6313, 'grad_norm': 11.771134376525879, 'learning_rate': 1.56e-06, 'epoch': 0.04}
+{'loss': 0.6513, 'grad_norm': 11.792543411254883, 'learning_rate': 1.9600000000000003e-06, 'epoch': 0.05}
+{'loss': 0.6136, 'grad_norm': 22.435075759887695, 'learning_rate': 2.3600000000000003e-06, 'epoch': 0.06}
+{'loss': 0.5426, 'grad_norm': 13.695775032043457, 'learning_rate': 2.7600000000000003e-06, 'epoch': 0.07}
+{'loss': 0.5785, 'grad_norm': 11.561610221862793, 'learning_rate': 3.1600000000000002e-06, 'epoch': 0.08}
+{'loss': 0.588, 'grad_norm': 10.367534637451172, 'learning_rate': 3.5600000000000002e-06, 'epoch': 0.09}
+{'loss': 0.5963, 'grad_norm': 17.88556671142578, 'learning_rate': 3.96e-06, 'epoch': 0.1}
+{'loss': 0.5505, 'grad_norm': 16.063732147216797, 'learning_rate': 4.360000000000001e-06, 'epoch': 0.11}
+{'loss': 0.5345, 'grad_norm': 13.455842018127441, 'learning_rate': 4.76e-06, 'epoch': 0.12}
+{'loss': 0.6084, 'grad_norm': 17.503732681274414, 'learning_rate': 5.1600000000000006e-06, 'epoch': 0.13}
+{'loss': 0.5938, 'grad_norm': 14.647481918334961, 'learning_rate': 5.560000000000001e-06, 'epoch': 0.14}
+{'loss': 0.5759, 'grad_norm': 10.26932144165039, 'learning_rate': 5.9600000000000005e-06, 'epoch': 0.15}
+{'loss': 0.5423, 'grad_norm': 8.105466842651367, 'learning_rate': 6.360000000000001e-06, 'epoch': 0.16}
+{'loss': 0.5434, 'grad_norm': 8.484780311584473, 'learning_rate': 6.760000000000001e-06, 'epoch': 0.17}
+{'loss': 0.4528, 'grad_norm': 8.031683921813965, 'learning_rate': 7.16e-06, 'epoch': 0.18}
+{'loss': 0.6113, 'grad_norm': 14.468308448791504, 'learning_rate': 7.5600000000000005e-06, 'epoch': 0.19}
+{'loss': 0.4951, 'grad_norm': 17.713891983032227, 'learning_rate': 7.960000000000002e-06, 'epoch': 0.2}
+{'loss': 0.4848, 'grad_norm': 14.55936336517334, 'learning_rate': 8.36e-06, 'epoch': 0.21}
+{'loss': 0.6056, 'grad_norm': 14.032393455505371, 'learning_rate': 8.76e-06, 'epoch': 0.22}
+{'loss': 0.5557, 'grad_norm': 11.380535125732422, 'learning_rate': 9.16e-06, 'epoch': 0.23}
+{'loss': 0.5404, 'grad_norm': 14.32065486907959, 'learning_rate': 9.56e-06, 'epoch': 0.24}
+{'loss': 0.5072, 'grad_norm': 8.533205032348633, 'learning_rate': 9.960000000000001e-06, 'epoch': 0.25}
+{'loss': 0.5163, 'grad_norm': 7.774805068969727, 'learning_rate': 1.036e-05, 'epoch': 0.26}
+{'loss': 0.5197, 'grad_norm': 10.077214241027832, 'learning_rate': 1.0760000000000002e-05, 'epoch': 0.27}
+{'loss': 0.4953, 'grad_norm': 6.88985538482666, 'learning_rate': 1.1160000000000002e-05, 'epoch': 0.28}
+{'loss': 0.4237, 'grad_norm': 8.400094985961914, 'learning_rate': 1.156e-05, 'epoch': 0.29}
+{'loss': 0.5866, 'grad_norm': 7.684930324554443, 'learning_rate': 1.196e-05, 'epoch': 0.3}
+{'loss': 0.448, 'grad_norm': 7.543705463409424, 'learning_rate': 1.236e-05, 'epoch': 0.31}
+{'loss': 0.5216, 'grad_norm': 13.351930618286133, 'learning_rate': 1.2760000000000001e-05, 'epoch': 0.32}
+{'loss': 0.5366, 'grad_norm': 7.638847827911377, 'learning_rate': 1.3160000000000001e-05, 'epoch': 0.33}
+{'loss': 0.4889, 'grad_norm': 9.300396919250488, 'learning_rate': 1.3560000000000002e-05, 'epoch': 0.34}
+{'loss': 0.439, 'grad_norm': 9.41657543182373, 'learning_rate': 1.396e-05, 'epoch': 0.35}
+{'loss': 0.535, 'grad_norm': 15.970714569091797, 'learning_rate': 1.4360000000000001e-05, 'epoch': 0.36}
+{'loss': 0.6204, 'grad_norm': 22.8626651763916, 'learning_rate': 1.4760000000000001e-05, 'epoch': 0.37}
+{'loss': 0.488, 'grad_norm': 8.038414001464844, 'learning_rate': 1.516e-05, 'epoch': 0.38}
+{'loss': 0.3951, 'grad_norm': 8.015117645263672, 'learning_rate': 1.556e-05, 'epoch': 0.39}
+{'loss': 0.501, 'grad_norm': 16.73562240600586, 'learning_rate': 1.5960000000000003e-05, 'epoch': 0.4}
+{'loss': 0.4023, 'grad_norm': 9.804884910583496, 'learning_rate': 1.636e-05, 'epoch': 0.41}
+{'loss': 0.4835, 'grad_norm': 8.462967872619629, 'learning_rate': 1.6760000000000002e-05, 'epoch': 0.42}
+{'loss': 0.3604, 'grad_norm': 4.397937774658203, 'learning_rate': 1.7160000000000002e-05, 'epoch': 0.43}
+{'loss': 0.3515, 'grad_norm': 10.359521865844727, 'learning_rate': 1.756e-05, 'epoch': 0.44}
+{'loss': 0.3562, 'grad_norm': 7.849606990814209, 'learning_rate': 1.796e-05, 'epoch': 0.45}
+{'loss': 0.3312, 'grad_norm': 17.46647834777832, 'learning_rate': 1.8360000000000004e-05, 'epoch': 0.46}
+{'loss': 0.3435, 'grad_norm': 10.628321647644043, 'learning_rate': 1.876e-05, 'epoch': 0.47}
+{'loss': 0.3758, 'grad_norm': 7.045714378356934, 'learning_rate': 1.916e-05, 'epoch': 0.48}
+{'loss': 0.3759, 'grad_norm': 5.680310249328613, 'learning_rate': 1.9560000000000002e-05, 'epoch': 0.49}
+{'loss': 0.4533, 'grad_norm': 8.453851699829102, 'learning_rate': 1.9960000000000002e-05, 'epoch': 0.5}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     
+
+
+                                                   
+[A
+
+
+                                                   [A/private/tmp/claude-502/s/963377836516/scratchpad/dryvenv/lib/python3.12/site-packages/transformers/configuration_utils.py:407: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+
+                                                     
+
+                                                     
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                     
+
+                                                   
+
+                                                     
+
+                                                   
+
+                                                   
+
+                                                     
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+
+                                                   
+
+/private/tmp/claude-502/s/963377836516/scratchpad/dryvenv/lib/python3.12/site-packages/transformers/configuration_utils.py:407: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+/private/tmp/claude-502/s/963377836516/scratchpad/dryvenv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+{'eval_loss': 0.6442763805389404, 'eval_accuracy': 0.5416968817984047, 'eval_f1': 0.5746971736204576, 'eval_precision': 0.4173998044965787, 'eval_recall': 0.9222462203023758, 'eval_runtime': 448.6114, 'eval_samples_per_second': 6.148, 'eval_steps_per_second': 6.148, 'epoch': 0.5}
+{'loss': 0.3547, 'grad_norm': 43.01043701171875, 'learning_rate': 1.9634146341463414e-05, 'epoch': 0.51}
+{'loss': 0.4416, 'grad_norm': 5.743841648101807, 'learning_rate': 1.9227642276422765e-05, 'epoch': 0.52}
+{'loss': 0.3465, 'grad_norm': 4.896417140960693, 'learning_rate': 1.8821138211382116e-05, 'epoch': 0.53}
+{'loss': 0.3552, 'grad_norm': 24.869930267333984, 'learning_rate': 1.8414634146341467e-05, 'epoch': 0.54}
+{'loss': 0.3013, 'grad_norm': 3.827155351638794, 'learning_rate': 1.8008130081300814e-05, 'epoch': 0.55}
+{'loss': 0.367, 'grad_norm': 12.412121772766113, 'learning_rate': 1.7601626016260165e-05, 'epoch': 0.57}
+{'loss': 0.3368, 'grad_norm': 11.090052604675293, 'learning_rate': 1.7195121951219512e-05, 'epoch': 0.58}
+{'loss': 0.4637, 'grad_norm': 7.040860176086426, 'learning_rate': 1.6788617886178863e-05, 'epoch': 0.59}
+{'loss': 0.4302, 'grad_norm': 13.290841102600098, 'learning_rate': 1.6382113821138214e-05, 'epoch': 0.6}
+{'loss': 0.3631, 'grad_norm': 2.6984498500823975, 'learning_rate': 1.597560975609756e-05, 'epoch': 0.61}
+{'loss': 0.3259, 'grad_norm': 25.06785011291504, 'learning_rate': 1.5569105691056912e-05, 'epoch': 0.62}
+{'loss': 0.2995, 'grad_norm': 5.0215911865234375, 'learning_rate': 1.5162601626016263e-05, 'epoch': 0.63}
+{'loss': 0.2843, 'grad_norm': 4.527717113494873, 'learning_rate': 1.475609756097561e-05, 'epoch': 0.64}
+{'loss': 0.3418, 'grad_norm': 4.775716781616211, 'learning_rate': 1.4349593495934961e-05, 'epoch': 0.65}
+{'loss': 0.3552, 'grad_norm': 9.09394359588623, 'learning_rate': 1.394308943089431e-05, 'epoch': 0.66}
+{'loss': 0.3431, 'grad_norm': 2.270982027053833, 'learning_rate': 1.3536585365853661e-05, 'epoch': 0.67}
+{'loss': 0.3642, 'grad_norm': 8.899078369140625, 'learning_rate': 1.3130081300813009e-05, 'epoch': 0.68}
+{'loss': 0.3172, 'grad_norm': 2.8325788974761963, 'learning_rate': 1.272357723577236e-05, 'epoch': 0.69}
+{'loss': 0.3589, 'grad_norm': 15.926031112670898, 'learning_rate': 1.2317073170731709e-05, 'epoch': 0.7}
+{'loss': 0.3839, 'grad_norm': 1.8046510219573975, 'learning_rate': 1.191056910569106e-05, 'epoch': 0.71}
+{'loss': 0.297, 'grad_norm': 3.4628148078918457, 'learning_rate': 1.1504065040650407e-05, 'epoch': 0.72}
+{'loss': 0.3326, 'grad_norm': 4.564934253692627, 'learning_rate': 1.1097560975609758e-05, 'epoch': 0.73}
+{'loss': 0.3928, 'grad_norm': 8.68846321105957, 'learning_rate': 1.0691056910569107e-05, 'epoch': 0.74}
+{'loss': 0.3291, 'grad_norm': 6.290091037750244, 'learning_rate': 1.0284552845528458e-05, 'epoch': 0.75}
+{'loss': 0.252, 'grad_norm': 3.2343649864196777, 'learning_rate': 9.878048780487805e-06, 'epoch': 0.76}
+{'loss': 0.3185, 'grad_norm': 18.706274032592773, 'learning_rate': 9.471544715447156e-06, 'epoch': 0.77}
+{'loss': 0.324, 'grad_norm': 8.956939697265625, 'learning_rate': 9.065040650406505e-06, 'epoch': 0.78}
+{'loss': 0.4056, 'grad_norm': 5.598179340362549, 'learning_rate': 8.658536585365854e-06, 'epoch': 0.79}
+{'loss': 0.3073, 'grad_norm': 3.5485599040985107, 'learning_rate': 8.252032520325203e-06, 'epoch': 0.8}
+{'loss': 0.2381, 'grad_norm': 3.6608479022979736, 'learning_rate': 7.845528455284554e-06, 'epoch': 0.81}
+{'loss': 0.2772, 'grad_norm': 1.8126736879348755, 'learning_rate': 7.439024390243903e-06, 'epoch': 0.82}
+{'loss': 0.4308, 'grad_norm': 4.81093168258667, 'learning_rate': 7.032520325203252e-06, 'epoch': 0.83}
+{'loss': 0.3427, 'grad_norm': 4.992262840270996, 'learning_rate': 6.626016260162602e-06, 'epoch': 0.84}
+{'loss': 0.3361, 'grad_norm': 3.1295619010925293, 'learning_rate': 6.219512195121951e-06, 'epoch': 0.85}
+{'loss': 0.3133, 'grad_norm': 16.133729934692383, 'learning_rate': 5.813008130081301e-06, 'epoch': 0.86}
+{'loss': 0.3026, 'grad_norm': 6.979780197143555, 'learning_rate': 5.4065040650406504e-06, 'epoch': 0.87}
+{'loss': 0.3262, 'grad_norm': 13.205720901489258, 'learning_rate': 5e-06, 'epoch': 0.88}
+{'loss': 0.2462, 'grad_norm': 7.049193859100342, 'learning_rate': 4.59349593495935e-06, 'epoch': 0.89}
+{'loss': 0.3337, 'grad_norm': 2.3396971225738525, 'learning_rate': 4.1869918699186995e-06, 'epoch': 0.9}
+{'loss': 0.3197, 'grad_norm': 7.256612300872803, 'learning_rate': 3.780487804878049e-06, 'epoch': 0.91}
+{'loss': 0.277, 'grad_norm': 2.4483184814453125, 'learning_rate': 3.3739837398373986e-06, 'epoch': 0.92}
+{'loss': 0.2864, 'grad_norm': 4.216008186340332, 'learning_rate': 2.967479674796748e-06, 'epoch': 0.93}
+{'loss': 0.284, 'grad_norm': 3.8401718139648438, 'learning_rate': 2.5609756097560977e-06, 'epoch': 0.94}
+{'loss': 0.3113, 'grad_norm': 4.123266220092773, 'learning_rate': 2.154471544715447e-06, 'epoch': 0.95}
+{'loss': 0.3018, 'grad_norm': 8.902938842773438, 'learning_rate': 1.747967479674797e-06, 'epoch': 0.96}
+{'loss': 0.2719, 'grad_norm': 5.6859636306762695, 'learning_rate': 1.3414634146341465e-06, 'epoch': 0.97}
+{'loss': 0.3205, 'grad_norm': 4.260873794555664, 'learning_rate': 9.349593495934959e-07, 'epoch': 0.98}
+{'loss': 0.3106, 'grad_norm': 3.7060751914978027, 'learning_rate': 5.284552845528456e-07, 'epoch': 0.99}
+{'loss': 0.3195, 'grad_norm': 4.943413257598877, 'learning_rate': 1.2195121951219514e-07, 'epoch': 1.0}
+{'train_runtime': 8709.8671, 'train_samples_per_second': 1.821, 'train_steps_per_second': 0.114, 'train_loss': 0.4249782687083127, 'epoch': 1.0}
+***** train metrics *****
+  epoch                    =        1.0
+  total_flos               = 18760458GF
+  train_loss               =      0.425
+  train_runtime            = 2:25:09.86
+  train_samples            =      15857
+  train_samples_per_second =      1.821
+  train_steps_per_second   =      0.114
+
+/private/tmp/claude-502/s/963377836516/scratchpad/dryvenv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+***** eval metrics *****
+  epoch                   =        1.0
+  eval_accuracy           =     0.5417
+  eval_f1                 =     0.5747
+  eval_loss               =     0.6443
+  eval_precision          =     0.4174
+  eval_recall             =     0.9222
+  eval_runtime            = 0:07:28.47
+  eval_samples            =       2758
+  eval_samples_per_second =       6.15
+  eval_steps_per_second   =       6.15
+
+/private/tmp/claude-502/s/963377836516/scratchpad/dryvenv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+***** predict metrics *****
+  predict_accuracy           =     0.5881
+  predict_f1                 =     0.6508
+  predict_loss               =     0.5852
+  predict_precision          =     0.5036
+  predict_recall             =     0.9195
+  predict_runtime            = 0:07:47.70
+  predict_samples            =       2918
+  predict_samples_per_second =      6.239
+  predict_steps_per_second   =      6.239
+
+✅ Predictions saved to experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A2_seed42/predictions.txt
+✅ Predictions CSV saved to experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A2_seed42/predictions.csv
+
+✅ Training info saved to experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A2_seed42/training_info.txt

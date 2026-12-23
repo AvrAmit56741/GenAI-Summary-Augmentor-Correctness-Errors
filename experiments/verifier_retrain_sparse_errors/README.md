@@ -232,3 +232,65 @@ The model itself (`finetune/outputs/verifier_M1_seed42/`) is on the Mac only, no
 
 ### R0, R1, R2, R3 and the generalization runs — not run yet
 
+### Warning for R0-R3 (23 Dec)
+
+The ablation arms trained with this folder's settings failed (see
+`experiments/verifier_ablation_morph_vs_generic/README.md`, "Failed first run"). The same settings apply here: R2 has
+1,383 steps, so only steps 500 and 1,000 are evaluated, the last 383 steps are discarded, the warm-up is 500 steps,
+and the checkpoint is chosen by F1 on a validation file dominated by Natural and dense-error rows. A returned R2
+must pass the paired test (one-error copy scored below its own original) before any other number is read.
+
+## Second design (23 Dec): one to four errors
+
+The first design failed (results in `results/training/`; per-part analysis in `docs/paper_gaps.md` row 32): R2 and
+R3 score faithful and erroneous Hebrew-article summaries the same. This section replaces the runs above.
+
+| | First design | Second design |
+|---|---|---|
+| Errors per sparse negative | 68% one, 16% two, 16% three | 25% each: one, two, three, four |
+| Epochs | 1 | 3 |
+| Warm-up | 500 steps (36 to 50% of the run) | 10% of the steps |
+| Evaluation and checkpoints | every 500 steps; the last steps were discarded | every 250 steps |
+| Checkpoint chosen by | F1 on a file dominated by Natural and dense rows | paired AUC on one-to-four-error pairs (`eval_paired_auc`) |
+| Primary measure | scores compared across articles | paired: each erroneous summary against its own original |
+| Launch | all runs at once | one model, evaluated, then the rest; the launcher refuses the rest until stage 1 passes |
+
+**Not validated yet:** that this recipe learns. The small learning tests (`experiments/verifier_ablation_morph_vs_generic/pilot/gate_can_it_learn.py`)
+were still running when this was written; the settings (3 epochs, lr 2e-5) may change with their result. What is
+tested: the data builder and its leakage checks, the training script with the paired metric and checkpoint choice
+(4-step run on the Mac), and the result tables (on simulated scores).
+
+### Runs (`finetune/runs_v2.tsv`, settings `finetune/hyperparameters_v2.args`)
+
+| Stage | Run | Train file | Seeds | Starts when |
+|---|---|---|---|---|
+| 1 | B1 | `6_verifier_retrain_balanced_errors/train_B1.csv` | 42 | first |
+| 2 | B1 | the same | 13, 7 | stage 1 passed |
+| 3 | B2 | `train_B2.csv` (B1 + wrong-article rows) | 42 | stage 2 done |
+
+```
+cd finetune && PYTHON=<python> ./run_v2.sh B1 42            # stage 1, about 3,550 steps
+cd ../evaluate && PYTHON=<python> QUICK=1 ./run_evaluation.sh   # verdict in results/retrain_v2_summary.md
+cd ../finetune && ./run_v2.sh priority 2                    # refused until stage 1 passed
+```
+
+Time: three epochs over 8,941 long rows is about 2.2 times the long-row work of an R2 run (which took about
+3 hours on an RTX 4090), so expect 6 to 7 hours per model. Not measured.
+
+### Stage 1 pass criteria (fixed 23 Dec, before any run; provisional numbers)
+
+All three, on `eval_balanced_heldout.csv`, computed by `evaluate/collect_results.py`:
+
+1. **Not collapsed:** AUC on the Hebrew-article part of the released test split at least 0.95 (R2 had 0.54).
+2. **Sees the error:** share of pairs in which the erroneous copy scores more than 0.05 below its own original is
+   at least 0.10 higher than for the released verifier on the same pairs.
+3. **Not article-only:** the article explains less than 90% of the score variance (the failed models: 100%).
+
+If stage 1 fails, nothing else runs; the result is reported as it is.
+
+### What the paper can claim from it
+
+- B1 passes and beats the released verifier on 1-4 errors: the retraining request of the reviews is answered; then
+  run the full acceptance tests (benchmark, two-source, real erroneous summaries).
+- B1 fails: together with the first design, two recipes failed; reported as a negative result.
+

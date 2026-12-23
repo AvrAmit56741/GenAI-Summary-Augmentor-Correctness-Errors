@@ -1,0 +1,22 @@
+
+==================================================
+TRAINING CONFIGURATION
+==================================================
+Model: dicta-il/neodictabert
+Output dir: experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A1_seed42
+Batch size: 1
+Learning rate: 2e-05
+Epochs: 1.0
+Max seq length: 3072
+Labels: ['contradiction', 'entailment']
+==================================================
+
+✅ Arguments saved to experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A1_seed42/training_info_args.json
+
+Dataset sizes - Train: 15857, Val: 2758, Test: 2918
+Train file: experiments/verifier_ablation_morph_vs_generic/finetune/../../../thesisdatasets/finetune_datasets/5_verifier_ablation_generalization/train_A1_generic.csv
+Val file: experiments/verifier_ablation_morph_vs_generic/finetune/../../../thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/validation_sparse.csv
+Test file: experiments/verifier_ablation_morph_vs_generic/finetune/../../../thesisdatasets/finetune_datasets/1_binary_verifier_RELEASED_041225/test.csv
+
+✅ Predictions saved to experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A1_seed42/predictions.txt
+✅ Predictions CSV saved to experiments/verifier_ablation_morph_vs_generic/finetune/outputs/verifier_A1_seed42/predictions.csv

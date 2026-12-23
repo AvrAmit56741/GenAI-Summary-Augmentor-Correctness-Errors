@@ -1,35 +1,35 @@
 #!/usr/bin/env bash
-# Run the acceptance tests on every finished model, then build the result tables.
-#   ./run_evaluation.sh                 all finished models under ../finetune/outputs
-#   ./run_evaluation.sh R2              only runs whose name starts with R2
+# Evaluate every finished model of the second design, then build the tables and the stage-1 verdict.
+#   ./run_evaluation.sh            all finished models under ../finetune/outputs
+#   ./run_evaluation.sh B1         only runs whose name starts with B1
 # PYTHON   = interpreter with torch + transformers (default: python)
-# OUT_ROOT = where the models are (default: ../finetune/outputs). A model copied from the server goes there as
-#            verifier_<run>_seed<seed>/ and must contain all_results.json.
-# QUICK=1  only the held-out sparse-error file (about 20 minutes per model on the Mac); the default also scores
-#          the benchmark, the K-edit curve, the two-source test, article dependence and the real erroneous summaries.
-# Every step is resumable: scores are appended to .jsonl files and finished rows are skipped.
+# OUT_ROOT = where the models are (default: ../finetune/outputs); a model folder must contain all_results.json
+# QUICK=1  only the held-out file and the stage-1 verdict (about 10 minutes per model). The default also runs the
+#          acceptance tests: benchmark, K-edit curve, two-source test, article dependence, real erroneous summaries.
+# Every step is resumable. The released verifier is scored once on the same file as the reference.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$HERE/../../.."
 EVAL="$REPO/paper/results/eval"
 PYTHON="${PYTHON:-python}"
 OUT_ROOT="${OUT_ROOT:-$HERE/../finetune/outputs}"
-HELD="$REPO/thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/eval_sparse_heldout.csv"
+HELD="$REPO/thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/eval_balanced_heldout.csv"
 SC="$HERE/../results/scores"; mkdir -p "$SC"
-[ -f "$EVAL/real_error_summaries.csv" ] || "$PYTHON" "$EVAL/build_real_error_summaries.py"   # not in git; built from repo files
-# the released verifier on the held-out file, once (baseline of the comparisons)
-if [ ! -f "$SC/sparse_eval_retrain_released_seed0.jsonl" ]; then
+P=retrain_v2
+if [ ! -f "$SC/sparse_eval_${P}_released_seed0.jsonl" ]; then
   echo "=== released verifier on the held-out file"
-  "$PYTHON" "$EVAL/exp_sparse_eval.py" "$HELD" NLI-hebrew-binary-correctness-metric retrain_released_seed0 > /dev/null
-  cp "$EVAL"/sparse_eval_retrain_released_seed0.jsonl "$EVAL"/sparse_eval_retrain_released_seed0_by_family.csv "$SC/"
+  "$PYTHON" "$EVAL/exp_sparse_eval.py" "$HELD" NLI-hebrew-binary-correctness-metric "${P}_released_seed0" > /dev/null
+  cp "$EVAL/sparse_eval_${P}_released_seed0.jsonl" "$SC/"
 fi
 for d in "$OUT_ROOT"/verifier_"${1:-}"*_seed*; do
   [ -f "$d/all_results.json" ] || continue
-  name="$(basename "$d" | sed 's/^verifier_//')"; tag="retrain_$name"
+  name="$(basename "$d" | sed 's/^verifier_//')"; tag="${P}_$name"
   echo "=== $name"
   "$PYTHON" "$EVAL/exp_sparse_eval.py" "$HELD" "$d" "$tag" > /dev/null
-  cp "$EVAL/sparse_eval_${tag}.jsonl" "$EVAL/sparse_eval_${tag}_by_family.csv" "$SC/"
+  cp "$EVAL/sparse_eval_${tag}.jsonl" "$SC/"
+  [ -f "$d/predictions.csv" ] && cp "$d/predictions.csv" "$SC/test_predictions_${tag}.csv"
   [ "${QUICK:-0}" = "1" ] && continue
+  [ -f "$EVAL/real_error_summaries.csv" ] || "$PYTHON" "$EVAL/build_real_error_summaries.py"   # not in git; built from repo files
   "$PYTHON" "$EVAL/exp_mfact_he.py" "$d" "$name" retrain_bench "$name" > /dev/null
   export VERIFIER_MODEL="$d" VERIFIER_TAG="$tag"
   "$PYTHON" "$EVAL/exp_k_sensitivity.py" > /dev/null
