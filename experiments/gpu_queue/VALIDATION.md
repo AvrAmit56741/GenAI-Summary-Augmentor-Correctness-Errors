@@ -69,3 +69,10 @@ real-error articles were in its training data, and its saved checkpoint was pick
 Reading: the pairwise loss raises detection of sparse errors and of real errors without lowering the benchmark AUC,
 and it also raises false alarms on faithful summaries from near 0 to 6 to 10%. Experiment 4 must therefore be read
 with the false-alarm rate beside every detection rate.
+
+Checked the same night at a matched false-alarm rate (`paper/results/eval/exp_real_errors_matched_fpr.py`): with each
+model's threshold set to 5% false alarms on faithful Injected summaries, the released verifier flags 18.0% of the real
+erroneous summaries and the pilot 18.3%; with the threshold set on the 209 human references, 11.1% and 15.0%. So most
+of the pilot's rise at threshold 0.5 is a moved operating point. **Experiments 1 to 5 must report real errors at a
+matched false-alarm rate with this script, not only at threshold 0.5.** The same check shows that the released
+verifier's rate does not depend on having seen the article: 6.5% on the 93 seen, 7.9% on the 240 unseen.

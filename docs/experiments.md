@@ -1453,3 +1453,18 @@ Reading: both parts can be largely solved without the article. Number doubling a
 Caveats: the pilot's training data still held 59 articles of the real erroneous summaries, its checkpoint was picked on held-out pairs, and it is one seed. The rise in real errors flagged comes with a rise in false alarms on faithful summaries, so it is not yet a detection gain at a fixed false-alarm rate.
 
 **Validation of the server experiments.** Full account in `experiments/gpu_queue/VALIDATION.md`. Ten flaws fixed, among them: training files contained 59 real-error articles (dataset 6 rebuilt without them); validation rows on held-out articles; checkpoint selection on held-out pairs in the pairwise script; settings that run out of memory on 24 GB cards; a stage-1 rule that judged the Hebrew-specific arm on generic errors. `experiments/gpu_queue/validate_data.py` reports 0 failures on the rebuilt data. Also found: the released verifier's own training file contains 59 of the 209 real-error articles (93 of the 333 summaries); the real-error test now also reports the rate on the other articles.
+
+**Follow-up, same night: the pilot at a matched false-alarm rate, and the seen-article question** (`paper/results/eval/exp_real_errors_matched_fpr.py`, `real_errors_matched_fpr_pairwise_pilot.{csv,txt}`).
+
+Seen articles: the released verifier flags 6.5% of the 93 real erroneous summaries whose article was in its training file and 7.9% of the 240 whose article was not. The overlap does not explain the low rate; the 7.5% stands.
+
+Matched false alarms: the threshold of each model is set on faithful Injected summaries of the benchmark, and the real erroneous summaries are counted at that threshold.
+
+| False alarms | Control: all 639 faithful Injected | | Control: the 209 original references | |
+|---|---|---|---|---|
+| | Released | Pilot | Released | Pilot |
+| 1% | 9.9% | 5.7% | 5.7% | 7.8% |
+| 5% | 18.0% | 18.3% | 11.1% | 15.0% |
+| 10% | 24.9% | 23.4% | 17.1% | 20.4% |
+
+AUC of faithful summaries against the real erroneous ones: 0.634 → 0.643 (all faithful), 0.570 → 0.614 (references). Reading: most of the pilot's rise from 7.5% to 19.5% at threshold 0.5 is a shift of the operating point, not better separation. A small gain remains against human references (4 points at 5% false alarms) and none against all faithful summaries. The paired gain on injected errors (31% → 52% on one-error pairs) is real; its transfer to real errors is small. The faithful controls are on other articles and by other writers, so these are not clean discrimination figures.

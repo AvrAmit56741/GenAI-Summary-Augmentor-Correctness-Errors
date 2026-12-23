@@ -77,6 +77,11 @@ false alarms on faithful summaries. The open questions are whether the full-size
 alarms, and whether the gain on real errors holds on articles the model never saw (the pilot's training data still
 contained 59 real-error articles; the rebuilt data does not).
 
+At a matched false-alarm rate the pilot's gain on real errors mostly disappears (5% false alarms: released 18.0%,
+pilot 18.3%; on human references 11.1% and 15.0%). After the evaluation, run for each model
+`python paper/results/eval/exp_real_errors_matched_fpr.py <model dir> <tag> paper/results/eval/retrain_bench_<run>_seed<seed>.jsonl` and judge the
+real-error result on that table.
+
 ## How to read the outcome
 
 - Paired detection up, benchmark AUC within 0.01, faithful false alarms at most 5%, and more real errors flagged:
