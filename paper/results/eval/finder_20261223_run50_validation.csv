@@ -1,0 +1,19 @@
+n,generating_model,doc_id,error_family,summary_word,article_word,quotes_found,factual_error,family_fit
+1,qwen.qwen3-32b-v1:0,business-13160054,hebrew_root_pattern_confusion,שמכירות,שמוכרות,yes,weak,fits
+2,qwen.qwen3-32b-v1:0,business-13160054,hebrew_root_pattern_confusion,לא מוציאות,לא מוצאת,yes,clear,fits
+3,mistral.ministral-3-14b-instruct,news-3418430,hebrew_root_pattern_confusion,שראיין,התראיין,yes,clear,fits
+4,mistral.ministral-3-14b-instruct,news-3418430,hebrew_root_pattern_confusion,האמין לשירותי,העמיד את שירותיו,yes,clear,fits
+5,zai.glm-4.7-flash,culture-8587384,pronoun_reference_errors,לאפשר לה,לאפשר למשפחה,yes,clear,fits
+6,qwen.qwen3-32b-v1:0,business-13383132,hebrew_root_pattern_confusion,מוכרים,נמכרים,yes,weak,fits
+7,qwen.qwen3-32b-v1:0,business-13383132,hebrew_root_pattern_confusion,להשקה,להשקות,yes,weak,fits
+8,qwen.qwen3-32b-v1:0,business-13383132,hebrew_root_pattern_confusion,השקת,ההשקעה,yes,weak,fits
+9,qwen.qwen3-32b-v1:0,business-13383132,hebrew_root_pattern_confusion,כחפיפת קרקע,חיפויי קרקע,yes,weak,fits
+10,us.anthropic.claude-haiku-4-5-20251001-v1:0,celebrities-8575484,hebrew_root_pattern_confusion,וסתרו את העניין,וכי הסתירו את העניין,yes,clear,fits
+11,us.anthropic.claude-haiku-4-5-20251001-v1:0,celebrities-8575484,hebrew_root_pattern_confusion,קילח את ראשו,קרחת,yes,clear,borderline
+12,us.anthropic.claude-haiku-4-5-20251001-v1:0,celebrities-8575484,verb_tense_swap,תכננו,מתכננים,yes,weak,fits
+13,qwen.qwen3-32b-v1:0,magazine-13161714,idiom_collocation_corruption,חוצן של הטרור הגלובלי,חוד החנית של הטרור הגלובלי,yes,clear,fits
+14,zai.glm-4.7-flash,news-3418430,construct_state_confusion,עורכו,עורך דינו,yes,clear,fits
+15,us.anthropic.claude-haiku-4-5-20251001-v1:0,general-9098692,verb_tense_swap,היא שמחה לחזור,הייתי שמחה לחזור,yes,weak,borderline
+16,us.anthropic.claude-haiku-4-5-20251001-v1:0,general-9098692,hebrew_root_pattern_confusion,מחירים שרירותיים,מחיר שערורייתי,yes,clear,fits
+17,zai.glm-4.7-flash,celebrities-8575484,hebrew_root_pattern_confusion,החוקרים,שנחקרו,yes,clear,fits
+18,deepseek/deepseek-v4-pro-0813,culture-8587384,hebrew_root_pattern_confusion,מתרחש,קודם כשיצא,yes,clear,no_other_mechanism

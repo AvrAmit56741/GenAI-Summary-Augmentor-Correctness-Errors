@@ -362,9 +362,9 @@ def llm_query_to_gemini_openrouter(system_message, user_message, output_object: 
                     {"role": "user", "content": enhanced_user_message},
                 ],
                 "temperature": 0.1,
-                "max_tokens": 8000,
+                "max_tokens": 16000,
             },
-            timeout=180,
+            timeout=300,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -635,6 +635,9 @@ def correctness_error_finder(source_article, summary, model="claude"):
     """
     class CorrectnessError(BaseModel):
         correctness_error_name: str = Field(description="HEBREW unique MRL error name")
+        error_family: str = Field(description="exactly one family name from the list of known families in the instructions (e.g. construct_state_confusion)")
+        summary_word: str = Field(description="the exact word or short phrase in the summary that carries the error, copied verbatim")
+        article_word: str = Field(description="the exact corresponding word or short phrase in the source article, copied verbatim")
         correctness_error_reasoning: str = Field(description="Reasoning step by step explanation of the unique Hebrew morphology of this error, the HEBREW factuality inconsistency between the source article and summary")
         mrl_unique_hebrew_features: str = Field(description="List of the key Hebrew unique MRL features based on Hebrew MRL rules and characteristics: בניינים, פעלים, מגדר, סמיכות ועוד")
         why_its_factual_error: str =Field(description="Explain why it factual error, how this error break the fact from the article")
