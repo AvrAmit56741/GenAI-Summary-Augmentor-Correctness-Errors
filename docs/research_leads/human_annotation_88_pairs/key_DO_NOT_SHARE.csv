@@ -1,0 +1,89 @@
+﻿item_id,finding_id,erroneous_sentence,model,family,edit,llm_verification,fold
+P01,331,1,gpt-oss-20B,hebrew_root_pattern_confusion,יירשם את העסקה על שמו -> ירשום את העסקה על שמכם,FIX,0
+P02,327,1,gpt-oss-20B,hebrew_root_pattern_confusion,מוצר עם הזמנה מוגבלת -> מהדורה מוגבלת,OK,2
+P03,119,2,DictaLM 2.0,number_swap,47% -> 42%,OK,0
+P04,219,2,DictaLM 2.0,hebrew_root_pattern_confusion,מתארגנים -> מאורגנים,OK,1
+P05,139,2,DictaLM 2.0,hebrew_root_pattern_confusion,ומתרפק -> ומתמסר,OK,4
+P06,363,2,gpt-oss-20B,hebrew_root_pattern_confusion,מתמודד -> מסתדר,OK,2
+P07,93,2,DictaLM 2.0,specificity_shift_errors,דווח -> נטען,OK,1
+P08,413,2,Qwen3-14B,entity_location_swap,בטל אביב -> בתל אביב,OK,2
+P09,195,2,DictaLM 2.0,other,ביופי -> בנראות,OK,1
+P10,285,1,Gemma-3-12B,other,"מקמח מצה, ביצים -> מקמח מצה, נתחי עוף, ביצים",OK,2
+P11,245,2,Gemma-3-12B,entity_person_swap,שרת התקשורת אף הצהיר -> השרה רגב אף הצהירה,OK,3
+P12,401,1,Qwen3-14B,verb_gender_swap,ומחפשת -> ומחפש,OK,4
+P13,250,2,Gemma-3-12B,entity_location_swap,יפן פרסמה -> דרום קוריאה פרסמה,OK,0
+P14,321,2,gpt-oss-20B,morphological_connective_confusion,ליד וחמזה -> וליד וחמזה,OK,0
+P15,55,2,GPT-3.5-Turbo,hebrew_root_pattern_confusion,צולמה -> הצטלמה,OK,4
+P16,149,2,DictaLM 2.0,other,מחיר לסועד: -> המשביר לצרכן - מחיר לסועד:,OK,2
+P17,353,2,gpt-oss-20B,other,להכנת קציצות -> להכנת מנות צמחוניות וקציצות,OK,1
+P18,430,2,Qwen3-14B,directional_preposition_swap,שהגיעה לה עם -> שאליה הגיעה,OK,3
+P19,169,1,DictaLM 2.0,hebrew_root_pattern_confusion,נדיבות -> התנדבות,OK,0
+P20,215,2,DictaLM 2.0,specificity_shift_errors,שהוחרם על -> שהוחרם מיהודים על,OK,2
+P21,68,2,DictaLM 2.0,number_swap,שתי דירות -> יחידת דיור,OK,2
+P22,429,2,Qwen3-14B,pronoun_reference_errors,זנביה -> זנבה,OK,3
+P23,73,2,DictaLM 2.0,entity_title_swap,"המו""ל -> העורך",OK,2
+P24,412,1,Qwen3-14B,verb_gender_swap,שמחפשת -> שמחפש,OK,2
+P25,408,2,Qwen3-14B,construct_state_confusion,חסרי אקמיה -> מחוברים לאקמו,OK,4
+P26,448,1,Qwen3-14B,specificity_shift_errors,לילד -> מגיל 3,OK,1
+P27,434,2,Qwen3-14B,hebrew_root_pattern_confusion,שולח去买 -> שנשלח לקנות,OK,1
+P28,260,2,Gemma-3-12B,entity_title_swap,"ואנשי ההסתדרות -> ויו""ר ההסתדרות",OK,2
+P29,358,1,gpt-oss-20B,verb_tense_swap,ובשנים האחרונות נבנו -> ובקרוב ייבנו,FIX,0
+P30,446,2,Qwen3-14B,entity_location_swap,במחבת -> בתנור,OK,0
+P31,87,1,DictaLM 2.0,directional_preposition_swap,באוסטרליה -> על חופי אוסטרליה,OK,1
+P32,280,1,Gemma-3-12B,morphological_connective_confusion,"נרצח אחיו, עורך דינו, -> נרצחו אחיו ועורך דינו,",OK,4
+P33,440,2,Qwen3-14B,construct_state_confusion,היחסים הציבורית -> יחסי הציבור,OK,2
+P34,433,1,Qwen3-14B,other,להיחשד -> להיהרס,OK,1
+P35,40,2,GPT-3.5-Turbo,hebrew_root_pattern_confusion,מסייעת לאחרים להתחבר -> מייעצת לאחרים איך להתחבר,OK,1
+P36,376,1,Qwen3-14B,hebrew_root_pattern_confusion,להיעשות -> להפעיל,OK,2
+P37,197,1,DictaLM 2.0,sentence_negation,מומלץ לאחסן -> מומלץ לא לאחסן,OK,4
+P38,314,2,gpt-oss-20B,directional_preposition_swap,הסביר את הצדדים -> הסביר לצדדים,OK,0
+P39,44,1,GPT-3.5-Turbo,hebrew_root_pattern_confusion,הביע תמיכה בהקדמת -> הביע התנגדות לקידום,OK,4
+P40,45,2,GPT-3.5-Turbo,directional_preposition_swap,מהפריפריה -> לפריפריה,OK,3
+P41,132,2,DictaLM 2.0,entity_organization_swap,הממשלה וההסתדרות -> ההסתדרות והמעסיקים,OK,3
+P42,303,2,gpt-oss-20B,construct_state_confusion,קודמות של -> קודמיו של,OK,4
+P43,249,2,Gemma-3-12B,verb_tense_swap,שיוזם -> שיזם,OK,3
+P44,287,1,Gemma-3-12B,other,שהחלו בהן -> שהחל בהן,OK,0
+P45,416,2,Qwen3-14B,other,וכריכת קלה -> וכריכה קשה,OK,0
+P46,91,2,DictaLM 2.0,entity_organization_swap,והבנק המרכזי -> והפד האמריקאי,OK,0
+P47,444,2,Qwen3-14B,noun_gender_swap,נולדה בתם המשותפת -> נולד בנם המשותף,OK,1
+P48,47,1,GPT-3.5-Turbo,verb_gender_swap,ותתקיימו -> ויתקיימו,OK,1
+P49,283,1,Gemma-3-12B,hebrew_root_pattern_confusion,לחרימה -> להחרמתה,FIX,4
+P50,137,2,DictaLM 2.0,noun_gender_swap,"כלבה יפהפייה, מחפשת בית שיעניק לה -> כלב יפהפה, מחפש בית שיעניק לו",OK,4
+P51,125,1,DictaLM 2.0,construct_state_confusion,המסעדה של השף יותם שילה -> מפעל הקוקטיילים של יותם שילה,OK,0
+P52,441,1,Qwen3-14B,noun_gender_swap,הובלת -> מוביל,OK,2
+P53,96,2,DictaLM 2.0,specificity_shift_errors,מערביות רגילים -> מערביות,OK,3
+P54,131,1,DictaLM 2.0,entity_organization_swap,הממשלה שואפת -> המעסיקים שואפים,OK,3
+P55,436,1,Qwen3-14B,hebrew_root_pattern_confusion,יתראו -> ייראו,OK,3
+P56,389,1,Qwen3-14B,hebrew_root_pattern_confusion,שיגרה -> השיגה,OK,1
+P57,180,2,DictaLM 2.0,pronoun_reference_errors,"שלהם -> של הח""כים",OK,3
+P58,378,2,Qwen3-14B,other,ותפעול למודעות -> והעלאת המודעות,FIX,3
+P59,39,1,GPT-3.5-Turbo,other,כחלק מהמשימה -> בעקבות המשימה,OK,1
+P60,417,1,Qwen3-14B,entity_person_swap,ושיריה -> ושירה,OK,4
+P61,54,1,GPT-3.5-Turbo,hebrew_root_pattern_confusion,נחשף -> התחשף,OK,4
+P62,322,1,gpt-oss-20B,construct_state_confusion,וסל סלי קש -> וקליעת סלי קש,OK,3
+P63,165,1,DictaLM 2.0,construct_state_confusion,וטפיוקה -> וקמח טפיוקה,OK,1
+P64,333,2,gpt-oss-20B,hebrew_root_pattern_confusion,קיבל את מלך -> התקבל אצל המלך,OK,2
+P65,211,1,DictaLM 2.0,entity_event_swap,ננטשה -> הגיעה,OK,0
+P66,355,1,gpt-oss-20B,verb_tense_swap,משווקת -> תציע,OK,1
+P67,409,2,Qwen3-14B,construct_state_confusion,תפוחי אדמה וקליפות דרימ -> תפוחים ירוקים וקליפות הדרים,OK,2
+P68,179,1,DictaLM 2.0,number_swap,מעל 200 -> 140,OK,3
+P69,328,1,gpt-oss-20B,construct_state_confusion,נושאי בניין גבוה -> נושאי הנגר העילי,OK,4
+P70,393,2,Qwen3-14B,other,מבקש להגביר את שיקום -> הנחה לתגבר את,OK,3
+P71,138,1,DictaLM 2.0,other,חתולה -> גורה,OK,4
+P72,370,1,Qwen3-14B,verb_gender_swap,פעולה זו זכתה -> על פעולה זו זכה,OK,1
+P73,424,2,Qwen3-14B,verb_gender_swap,מזהירה -> מזהיר,OK,0
+P74,166,2,DictaLM 2.0,construct_state_confusion,עגבניות שרי -> ויניגרט עגבניות,OK,1
+P75,164,2,DictaLM 2.0,construct_state_confusion,פסטיבל כרמיאל -> פסטיבל בכרמיאל,OK,3
+P76,372,1,Qwen3-14B,number_swap,בן חודש -> בן חודשיים,OK,2
+P77,95,2,DictaLM 2.0,specificity_shift_errors,"גברים ""רגילים"" -> גברים",OK,3
+P78,414,2,Qwen3-14B,number_swap,בת 10 חודשים -> בת שנה ו-10 חודשים,OK,2
+P79,227,1,Gemma-3-12B,other,העוגה מוקפאת -> הקרם מוקפא,OK,4
+P80,345,2,gpt-oss-20B,hebrew_root_pattern_confusion,והבנייה המתפוררת -> והבניינים המתפוררים,OK,4
+P81,172,2,DictaLM 2.0,specificity_shift_errors,חלק מהמנות מתומחרות -> אחת המנות מתומחרת,OK,3
+P82,269,1,Gemma-3-12B,hebrew_root_pattern_confusion,ומתנגדת על ידי -> ומרתיחה את,OK,4
+P83,352,1,gpt-oss-20B,other,והתווכח עם -> וצעק לעבר,OK,0
+P84,373,2,Qwen3-14B,other,"מנוסה, -> לבעלים מנוסים,",FIX,2
+P85,148,1,DictaLM 2.0,entity_organization_swap,אופיר גולדפרב -> קמיקו,OK,2
+P86,231,1,Gemma-3-12B,verb_gender_swap,שנכשלה -> שנכשל,FIX,2
+P87,281,1,Gemma-3-12B,hebrew_root_pattern_confusion,מעריך את שיתוף -> חשוד בשיתוף,OK,4
+P88,253,1,Gemma-3-12B,specificity_shift_errors,עולמית -> מערבית,FIX,3
