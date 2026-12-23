@@ -1,0 +1,2 @@
+run	train_file	validation_file	seeds	priority	purpose
+CS	7_verifier_released_recipe_clean/train_CJ_summary_only.csv	7_verifier_released_recipe_clean/validation_CJ_summary_only.csv	42	1	summary-only encoder: the released recipe with every article replaced by "-"

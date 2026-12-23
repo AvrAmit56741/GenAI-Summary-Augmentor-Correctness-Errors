@@ -25,7 +25,13 @@ for _, uid, wrong, summ in mis:
     jobs += [(f"true|{uid}", b.premise[uid], summ), (f"empty|{uid}", "", summ), (f"mismatch|{uid}", wrong, summ)]
 real = pd.read_csv(os.path.join(HERE, "real_error_summaries.csv"))
 jobs += [(f"real|{i}", r.premise, r.summary) for i, r in enumerate(real.itertuples())]
+# The 88 real error/correction pairs (dataset 8): the LLM summary with a verified error, and the same summary with that
+# sentence corrected. Skipped when the file is not built. No model of experiments 1-8 trains on these pairs.
+_pf = os.path.join(HERE, "..", "..", "..", "thesisdatasets", "finetune_datasets", "8_real_error_pairs", "real_pairs.csv")
+pairs8 = pd.read_csv(_pf) if os.path.exists(_pf) else None
 if LIMIT: jobs = jobs[:LIMIT] + jobs[-LIMIT:]
+if pairs8 is not None and not LIMIT:
+    for x in pairs8.itertuples(): jobs += [(f"pair|{x.finding_id}|err", x.premise, x.hypothesis), (f"pair|{x.finding_id}|cor", x.premise, x.original_hypothesis)]
 done = {}
 if os.path.exists(OUT):
     for l in open(OUT): j = json.loads(l); done[j["k"]] = j["p"]
@@ -55,4 +61,8 @@ if os.path.exists(_rt):
     seen = r.premise.map(_n).isin(set(pd.read_csv(_rt, usecols=["premise"]).premise.map(_n)))
     for g, x in [("article_in_released_training", r[seen]), ("article_not_in_released_training", r[~seen])]:
         res[f"real_flagged_{g}"] = float((x.p < 0.5).mean()) if len(x) else None; res[f"real_n_{g}"] = len(x)
+if pairs8 is not None and not LIMIT:
+    e = np.array([done[f"pair|{x}|err"] for x in pairs8.finding_id]); c = np.array([done[f"pair|{x}|cor"] for x in pairs8.finding_id])
+    res.update(real_pairs_n=len(e), real_pairs_error_below_correction_005=float((c - e > 0.05).mean()), real_pairs_error_below_correction=float((c > e).mean()),
+               real_pairs_error_flagged=float((e < 0.5).mean()), real_pairs_correction_flagged=float((c < 0.5).mean()))
 json.dump(res, open(os.path.join(HERE, f"acceptance_{tag}.json"), "w"), indent=1); print(json.dumps(res, indent=1))

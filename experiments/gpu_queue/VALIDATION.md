@@ -196,3 +196,24 @@ erroneous summaries and the pilot 18.3%; with the threshold set on the 209 human
 of the pilot's rise at threshold 0.5 is a moved operating point. **Experiments 1 to 5 must report real errors at a
 matched false-alarm rate with this script, not only at threshold 0.5.** The same check shows that the released
 verifier's rate does not depend on having seen the article: 4.7% on the 128 seen, 9.3% on the 205 unseen (corrected in the third pass; first reported as 6.5% of 93 and 7.9% of 240).
+
+## Sixth pass (23 Dec 2026, late night): experiments 10 to 12 and the real pairs in the common evaluation
+
+What was missing, found on the user's request to recheck the plan: the 88 real pairs were not in the evaluation of
+experiments 1 to 8; no baseline, open judge or summary-only encoder was scored on the real errors; and all nine
+experiments kept the same model (the encoder) and the same unit (the whole summary).
+
+| # | Finding | Action |
+|---|---|---|
+| 36 | The common evaluation did not score the 88 real pairs | Added to `exp_acceptance_tests.py` and to the acceptance table (two rows). Tested on the pilot from its cached scores |
+| 37 | First reading on the pilot (injected pairs only): erroneous summary below its correction by more than 0.05 in 5.7% of 88, by any margin in 56.8%; erroneous flagged 23.9%, corrections flagged 22.7% | Recorded: the pilot's rise on real summaries is not tied to the error. Supports running 9, 10 and 12 |
+| 38 | Sentence data for experiment 10: every one of the 88 real pairs yields a changed sentence (92 sentence pairs); 3,991 of 4,000 injected summary pairs do (9,947 sentence pairs; the number of changed sentences equals the number of errors) | Dataset 9 with builder and six checks in `validate_data.py` (186 PASS, 0 FAIL) |
+| 39 | Lowest-sentence scoring favours long summaries: real summaries have a median of 14 scored sentences, faithful references 9. In the tiny rehearsal the released verifier flagged 9 of 10 real summaries and 1 of 3 references | Stated as the first risk in the README of experiment 10; the paired measures and the 22 clean corrected summaries are the controls |
+| 40 | With transformers 5.27 the released verifier returned NaN for every score (81 of 81 in the rehearsal), silently reported as 0 | The evaluation now stops on a score that is not a number. Experiment 12 retested with transformers 4.53.3 and peft 0.22.0: training, saving, loading and evaluation run with the encoder in the same table |
+| 41 | Article length in the LLM's tokens: median 2,369, 2 of 209 real articles over 6,144; "yes" and "no" are single, different first tokens | Article limit 6,144 for experiment 12 |
+| 42 | The LLM arm computed the vocabulary projection for every position | Projected for the last position only |
+
+Rehearsals on the Mac at tiny size, all end to end: experiment 10 arm `SRPI` fold 0 (85 pairs, 1 epoch) and its
+evaluation with both scorings; experiment 12 arms `LZS` and `LRPI` fold 0 (16 and 12 steps) and the evaluation, in
+two library versions; experiment 11 `baselines` (HEntailment) and `judges`. Experiment 11 `summary-only` runs at full
+size on the Mac. Not rehearsed: a larger LLM base; experiment 12 at full article length.

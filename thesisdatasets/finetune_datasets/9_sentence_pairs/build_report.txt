@@ -1,0 +1,5 @@
+sent_train.csv: 9947 sentence pairs from 4000 summary pairs (9 without an aligned changed sentence); per number of errors in the summary {'k1': 995, 'k2': 1989, 'k3': 2982, 'k4': 3981}
+sent_validation.csv: 1000 sentence pairs (0 summary pairs without one), 72 faithful and 300 Natural rows unchanged
+sent_real_pairs.csv: 92 sentence pairs from 88 real pairs; per fold {0: 15, 1: 17, 2: 22, 3: 20, 4: 18}
+words per sentence, median: injected faithful 16, injected erroneous 16, real corrected 17, real erroneous 16
+identical sentence pairs: injected 0, real 0

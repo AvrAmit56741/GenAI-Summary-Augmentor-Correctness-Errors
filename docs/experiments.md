@@ -1490,3 +1490,22 @@ Full evaluation rehearsal on the pairwise pilot (the whole common evaluation on 
 ## 40. Server experiment 9: training on real errors (23 Dec 2026)
 
 `experiments/gpu_queue/9_train_on_real_errors/`; data `thesisdatasets/finetune_datasets/8_real_error_pairs/` (88 pairs of a real LLM summary with a verified error and the same summary with that sentence corrected; 74 summaries, 70 articles, five older LLMs; 22 pairs from summaries with no other recorded error; five folds by article over the 207 article ids of the 333 real erroneous summaries). Arms: `RPI` (600 injected pairs + real pairs), `RP` (real pairs only), `INJ` (injected only, control), from the released verifier with the pairwise margin and faithful replay. Evaluation out of fold: every pair and every one of the 333 summaries is scored by a model that did not see its article; controls with no article and with a summary-only n-gram classifier. Not run yet at full size.
+
+## 41. Server experiments 10 to 12 and the real pairs in the common evaluation (23 Dec 2026, late night)
+
+Reason: the user pointed out that training on the real errors (experiment 9) had been missing from the first plan,
+and asked for a recheck of what else was missing.
+
+- **Common evaluation**: every model of experiments 1 to 8 is now also scored on the 88 real pairs
+  (`paper/results/eval/exp_acceptance_tests.py`, two rows in the acceptance table).
+- **Result (pairwise pilot, injected pairs only)**: erroneous summary scored below its correction by more than 0.05
+  in 5.7% of the 88 pairs, by any margin in 56.8% (chance 50%); erroneous summaries flagged 23.9%, their corrections
+  22.7%. The pilot flags more real summaries than the released verifier but not because of the error.
+- **Experiment 10** (`experiments/gpu_queue/10_sentence_level_verifier`): sentence-level training and scoring; dataset 9
+  (`thesisdatasets/finetune_datasets/9_sentence_pairs`, 9,947 injected and 92 real sentence pairs).
+- **Experiment 11** (`11_baselines_on_real_errors`): HEntailment and HebNLI, open LLMs as yes/no judges, and a
+  summary-only encoder, all on the table of experiment 9.
+- **Experiment 12** (`12_llm_verifier`): DictaLM 3.0 1.7B with low-rank adapters as the verifier, same pairs and folds.
+- Validation: `experiments/gpu_queue/VALIDATION.md`, sixth pass (findings 36 to 42). All rehearsed at tiny size on
+  the Mac; no full-size result yet except the pilot reading above.
+- Library note: the NeoDictaBERT models return NaN under transformers 5.27; use 4.x (tested 4.53.3, with peft 0.22.0).

@@ -15,6 +15,8 @@ Environment: PW_INIT=<model dir> (default: the released verifier in ~/.cache/mor
              in which a linear head on the encoder's last layer marks the summary tokens that differ from the faithful
              original (found by a diff of the two token sequences). The head is saved as token_head.pt and is not
              needed for scoring: the saved model is an ordinary sequence classifier.
+             PW_BACKEND=llm trains a causal LLM with adapters instead of the encoder (gpu_queue/common/llm_verifier.py).
+             PW_TRAIN_FILE, PW_SELECT_FILE, PW_EXTRA_PAIRS may hold single sentences in place of summaries (experiment 10).
 Writes <out_dir>/log.jsonl (paired measure on training pairs and on selection pairs from validation_pairs.csv; the
 keys are named held_k1..held_k4), <out_dir>/model (last step) and <out_dir>/model_best (best paired AUC on the
 selection pairs, mean over one to four errors). eval_balanced_heldout.csv is not read by this script.
@@ -77,10 +79,16 @@ def watch():
 assert not ({p for v in held.values() for p, *_ in v} & {p for p, *_ in train}), "a selection article is a training article"
 assert set(t[t.neg_type == "dense"].label) == {"contradiction"} and set(t[t.neg_type.isin(KS)].label) == {"contradiction"}
 print("train pairs", len(train), "selection pairs", {k: len(v) for k, v in held.items()}, "device", dev, "init", os.path.basename(INIT), "extra pairs", n_extra, "x", REP, "without fold", FOLD, "faithful replay every", FAITH, "steps from", len(faith), "rows", flush=True)
-tok = AutoTokenizer.from_pretrained(INIT, trust_remote_code=True)
-model = AutoModelForSequenceClassification.from_pretrained(INIT, trust_remote_code=True, torch_dtype=torch.float32).to(dev)
 MAXLEN = int(os.environ.get("PW_MAXLEN", 3072))   # 3072 fits the Mac; use 4096 on the server (201 training pairs are longer than 3,072 tokens)
-enc = lambda a, s: tok(str(a), str(s), return_tensors="pt", truncation="only_first", max_length=MAXLEN).to(dev)
+if os.environ.get("PW_BACKEND") == "llm":      # experiment 12: a causal LLM with low-rank adapters; PW_INIT = base model name, PW_MAXLEN = article tokens
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "gpu_queue", "common"))
+    from llm_verifier import load_for_training
+    assert not TOKW, "the token-level loss is for the encoder only"
+    tok, model, enc = load_for_training(INIT, dev, MAXLEN)
+else:
+    tok = AutoTokenizer.from_pretrained(INIT, trust_remote_code=True)
+    model = AutoModelForSequenceClassification.from_pretrained(INIT, trust_remote_code=True, torch_dtype=torch.float32).to(dev)
+    enc = lambda a, s: tok(str(a), str(s), return_tensors="pt", truncation="only_first", max_length=MAXLEN).to(dev)
 z = lambda lg: lg[0, 1] - lg[0, 0]
 ce = lambda lg, y: torch.nn.functional.cross_entropy(lg.float(), torch.tensor([y], device=dev))
 head = torch.nn.Linear(model.config.hidden_size, 2).to(dev) if TOKW else None; last = {}
@@ -102,7 +110,7 @@ def token_loss(e, s_orig):
             elif tag == "delete" and ids: lab[min(j1, len(ids) - 1)] = 1          # a deletion marks the token after the gap
     lg = head(last["h"][0, pos].float())
     return TOKW * torch.nn.functional.cross_entropy(lg, torch.tensor(lab, device=dev), weight=torch.tensor([1.0, 5.0], device=dev))
-opt = torch.optim.AdamW(list(model.parameters()) + (list(head.parameters()) if TOKW else []), lr=LR, weight_decay=0.01)
+opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad] + (list(head.parameters()) if TOKW else []), lr=LR, weight_decay=0.01)
 total = EPOCHS * len(train) // ACC; warm = max(1, int(0.1 * total))
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / warm if s < warm else max(0.0, (total - s) / max(1, total - warm)))
 def paired(ps):

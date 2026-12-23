@@ -33,6 +33,8 @@ TESTS = [("Benchmark AUC, Injected", "auc_injected", "at least 0.98", lambda v: 
          ("Injected AUC with no article (600 pairs)", "no_article_auc", "reported", None),
          ("Real erroneous summaries flagged, all 333", "real_all", "reported", None),
          ("Real erroneous summaries flagged, newer models (68)", "real_newer", "reported", None),
+         ("88 real pairs: erroneous summary scored below its correction by more than 0.05", "real_pairs_005", "reported", None),
+         ("88 real pairs: erroneous summary scored below its correction (any margin)", "real_pairs_any", "0.5 = chance", None),
          ("False alarms on faithful Injected summaries (threshold 0.5)", "false_alarms_faithful", "at most 0.05", lambda v: v <= 0.05),
          ("Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05", "pm_all", "above the released model", None),
          ("  one error", "pm_k1", "reported", None), ("  two errors", "pm_k2", "reported", None), ("  three errors", "pm_k3", "reported", None),
@@ -42,6 +44,9 @@ rel = bench(pd.read_csv(os.path.join(EVAL, "scores.csv"))[["uid", "MorphEvalHeb"
 so = pd.read_csv(os.path.join(EVAL, "summary_only.csv")); so = so[(so.part == "Injected") & (so.scope == "mismatch sample")].set_index("article").auc
 rel.update(k1=k1(os.path.join(EVAL, "k_sensitivity_summary.csv")), two_sources_auc=two(os.path.join(EVAL, "two_sources_summary.csv")),
            wrong_article_auc=float(so["mismatch"]), no_article_auc=float(so["empty"]), real_all=25 / 333, real_newer=1 / 68)
+if os.path.exists(os.path.join(EVAL, "acceptance_released.json")):      # written by: python paper/results/eval/exp_acceptance_tests.py (no VERIFIER_MODEL)
+    _a = json.load(open(os.path.join(EVAL, "acceptance_released.json")))
+    if "real_pairs_n" in _a: rel.update(real_pairs_005=_a["real_pairs_error_below_correction_005"], real_pairs_any=_a["real_pairs_error_below_correction"])
 held = pd.read_csv(os.path.join(RES, "retrain_v2_results.csv")) if os.path.exists(os.path.join(RES, "retrain_v2_results.csv")) else pd.DataFrame(columns=["run", "seed"])
 rows = [dict(run="released", seed=0, **rel)]
 for f in sorted(glob.glob(os.path.join(SC, "sparse_eval_retrain_v2_*_seed*.jsonl"))):
@@ -54,6 +59,7 @@ for f in sorted(glob.glob(os.path.join(SC, "sparse_eval_retrain_v2_*_seed*.jsonl
     if os.path.exists(g(f"acceptance_{tag}.json")):
         a = json.load(open(g(f"acceptance_{tag}.json")))
         r.update(wrong_article_auc=a["injected_auc_mismatch_article"], no_article_auc=a["injected_auc_empty_article"], real_all=a["real_flagged_all"], real_newer=a["real_flagged_newer"])
+        if "real_pairs_n" in a: r.update(real_pairs_005=a["real_pairs_error_below_correction_005"], real_pairs_any=a["real_pairs_error_below_correction"])
     rows.append(r)
 t = pd.DataFrame(rows)
 HK = ["pm_all", "pm_k1", "pm_k2", "pm_k3", "pm_k4", "pm_hebrew_specific", "pauc_all"]

@@ -160,4 +160,17 @@ else:
     wd8 = np.array([wdiff(a_, b_) for a_, b_ in zip(rp.original_hypothesis, rp.hypothesis)]); check((wd8 > 0).all() and np.median(wd8) <= 5, "real pairs: every correction changes at least one word, median at most 5", f"median {int(np.median(wd8))}, max {int(wd8.max())}")
     lr8 = rp.hypothesis.str.split().str.len() / rp.original_hypothesis.str.split().str.len(); say("INFO", f"real pairs: length error / correction median {lr8.median():.3f}, min {lr8.min():.3f}, max {lr8.max():.3f}; clean_original {int(rp.clean_original.sum())}; per model {rp.model.value_counts().to_dict()}")
     say("INFO", f"real pairs: the corrected summary of {int(rp.original_hypothesis.isin(set(rp.hypothesis)).sum())} pairs is the erroneous summary of another pair; summaries with more than one pair {int((rp.hypothesis.value_counts() > 1).sum())}")
+# ---- dataset 9: sentence pairs (experiment 10)
+D9 = os.path.join(FD, "9_sentence_pairs")
+if not os.path.exists(os.path.join(D9, "sent_train.csv")): say("INFO", "dataset 9 not built (needed only for experiment 10): python " + os.path.join("thesisdatasets", "finetune_datasets", "9_sentence_pairs", "build_sentence_pairs.py"))
+else:
+    s9 = pd.read_csv(os.path.join(D9, "sent_train.csv")); v9 = pd.read_csv(os.path.join(D9, "sent_validation.csv")); r9 = pd.read_csv(os.path.join(D9, "sent_real_pairs.csv"))
+    check(len(s9) >= 9000 and set(s9.neg_type) == {"k1", "k2", "k3", "k4"} and set(s9.label) == {"contradiction"}, "sentence pairs: at least 9,000 injected training pairs, all labelled unfaithful", f"{len(s9)}")
+    check(not (s9.hypothesis == s9.original_hypothesis).any() and not (r9.hypothesis == r9.original_hypothesis).any(), "sentence pairs: no pair with two identical sentences")
+    check(set(s9.premise) <= set(L["train_B2"].premise) and not (set(s9.premise) & set(v9.premise)), "sentence pairs: training articles are training articles of dataset 6; none is a validation article")
+    check(s9.hypothesis.str.split().str.len().median() <= 40 and (s9.hypothesis.str.split().str.len() < 150).mean() > 0.99, "sentence pairs: the texts are single sentences (median at most 40 words)", f"median {s9.hypothesis.str.split().str.len().median():.0f} words")
+    if os.path.exists(os.path.join(D8, "real_pairs.csv")):
+        rp9 = pd.read_csv(os.path.join(D8, "real_pairs.csv")); f8 = dict(zip(rp9.finding_id, rp9.fold))
+        check(set(r9.finding_id) == set(rp9.finding_id) and all(f8[a_] == b_ for a_, b_ in zip(r9.finding_id, r9.fold)), "real sentence pairs: every real pair is present, with the fold of dataset 8", f"{len(r9)} sentence pairs from {r9.finding_id.nunique()} pairs")
+        check(not (set(r9.premise) & set(L["train_B2"].premise)), "real sentence pairs: no article is in the injected training file")
 say("INFO", f"total FAIL lines: {fails}"); open(os.path.join(HERE, "validate_data_report.txt"), "w").write("\n".join(out) + "\n")

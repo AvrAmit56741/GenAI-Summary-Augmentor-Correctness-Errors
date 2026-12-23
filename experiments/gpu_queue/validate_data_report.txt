@@ -241,4 +241,10 @@ PASS no article of the real pairs or of the 333 summaries is in train_B2 (the in
 PASS real pairs: every correction changes at least one word, median at most 5 [median 2, max 9]
 INFO real pairs: length error / correction median 1.000, min 0.943, max 1.019; clean_original 22; per model {'DictaLM 2.0': 28, 'Qwen3-14B': 26, 'gpt-oss-20B': 14, 'Gemma-3-12B': 13, 'GPT-3.5-Turbo': 7}
 INFO real pairs: the corrected summary of 0 pairs is the erroneous summary of another pair; summaries with more than one pair 13
+PASS sentence pairs: at least 9,000 injected training pairs, all labelled unfaithful [9947]
+PASS sentence pairs: no pair with two identical sentences
+PASS sentence pairs: training articles are training articles of dataset 6; none is a validation article
+PASS sentence pairs: the texts are single sentences (median at most 40 words) [median 16 words]
+PASS real sentence pairs: every real pair is present, with the fold of dataset 8 [92 sentence pairs from 88 pairs]
+PASS real sentence pairs: no article is in the injected training file
 INFO total FAIL lines: 0
