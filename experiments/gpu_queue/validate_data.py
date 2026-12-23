@@ -1,4 +1,4 @@
-"""Checks of dataset 6 before the server runs. Prints PASS / FAIL / INFO lines and writes validate_data_report.txt.
+"""Checks of datasets 6 and 7 before the server runs. Prints PASS / FAIL / INFO lines and writes validate_data_report.txt.
     python validate_data.py        (needs pandas, scikit-learn; the tokenizer check needs transformers and the released verifier)
 """
 import difflib, os, sys, numpy as np, pandas as pd
@@ -113,4 +113,35 @@ try:
         s = np.array([len(x) for x in tok(list(map(str, d.hypothesis)), add_special_tokens=False)["input_ids"]]); t = d.premise.map(ua).values + s + 3
         say("INFO", f"{n}: tokens per pair median {int(np.median(t))}, max {int(t.max())}; over 4,096: {int((t > 4096).sum())}; over 3,072: {int((t > 3072).sum())} of {len(t)}")
 except Exception as e: say("INFO", f"token-length check skipped: {e}")
+# ---------------------------------------------------------------- 9. dataset 7 (experiments 7 and 8)
+D7 = os.path.join(FD, "7_verifier_released_recipe_clean"); nrm = lambda x: " ".join(str(x).split())
+if not os.path.exists(os.path.join(D7, "train_CJ.csv")): say("INFO", "dataset 7 not built (needed only for experiments 7 and 8): python " + os.path.join("thesisdatasets", "finetune_datasets", "7_verifier_released_recipe_clean", "build_clean_released_dataset.py"))
+else:
+    C = {n: pd.read_csv(os.path.join(D7, n + ".csv")) for n in ["train_CJ", "train_CI", "train_CN", "validation_CJ", "validation_CI", "validation_CN"]}
+    A7 = {n: set(d.premise.map(nrm)) for n, d in C.items()}; R1 = os.path.join(FD, "1_binary_verifier_RELEASED_041225")
+    rel = pd.read_csv(os.path.join(R1, "train.csv")); tst = set(pd.read_csv(os.path.join(R1, "test.csv")).premise.map(nrm))
+    cwd = os.getcwd(); os.chdir(EV)
+    from run_eval import load_bench
+    bn = load_bench(); os.chdir(cwd)
+    ev_sets = {"the 333 real erroneous summaries": set(pd.read_csv(os.path.join(EV, "real_error_summaries.csv")).premise.map(nrm)), "the benchmark": set(bn.premise.map(nrm)),
+               "the released test split": tst, "the held-out pairs of dataset 6": set(L["eval_balanced_heldout"].premise.map(nrm))}
+    for n in C:
+        d = C[n]; check(d[["premise", "hypothesis", "label"]].notna().all().all() and set(d.label) == {"entailment", "contradiction"}, f"{n}: no empty field, both labels present", str(d.label.value_counts().to_dict()))
+        for en, es in ev_sets.items(): check(not (A7[n] & es), f"{n}: no article of {en}", f"{len(A7[n] & es)} shared")
+        g = d.groupby(["premise", "hypothesis"]).label.nunique(); check((g == 1).all(), f"{n}: no pair appears with two different labels", f"{int((g > 1).sum())} conflicting")
+    for n in ["train_CJ", "train_CI", "train_CN"]: check(not (A7[n] & set(L["validation_pairs"].premise.map(nrm))), f"{n}: no article of dataset 6's validation pairs")
+    for a_, b_ in [("train_CJ", "validation_CJ"), ("train_CI", "validation_CI"), ("train_CN", "validation_CN"), ("train_CJ", "validation_CI"), ("train_CJ", "validation_CN")]: check(not (A7[a_] & A7[b_]), f"{a_} and {b_} share no article")
+    check(C["train_CI"].source.notna().all() and C["train_CN"].source.isna().all(), "train_CI has only Hebrew-article rows and train_CN only translated rows")
+    check(len(C["train_CI"]) + len(C["train_CN"]) == len(C["train_CJ"]) and not (A7["train_CI"] & A7["train_CN"]), "train_CI and train_CN split train_CJ exactly, with no shared article", f"{len(C['train_CI'])} + {len(C['train_CN'])} = {len(C['train_CJ'])}")
+    k7 = lambda d: set(zip(d.premise, d.hypothesis, d.label)); check(k7(C["train_CJ"]) <= k7(rel), "every row of train_CJ is a row of the released training file")
+    lost = rel[~rel.premise.map(nrm).isin(A7["train_CJ"])]; check(lost.premise.map(nrm).isin(set().union(*ev_sets.values())).all(), "every removed row is on an article of an evaluation set", f"{len(lost)} rows removed")
+    for n in ["train_CJ", "train_CI", "train_CN"]:
+        d = C[n]; sh = (d.label == "entailment").mean(); say("INFO", f"{n}: {len(d)} rows, faithful share {sh:.3f}, steps per epoch at batch 16: {len(d) // 16}, epochs in 1,140 steps: {1140 * 16 / len(d):.2f}")
+    relh = rel[rel.source.notna()]; say("INFO", f"Hebrew-article rows, faithful share: released {((relh.label == 'entailment').mean()):.3f}, train_CI {((C['train_CI'].label == 'entailment').mean()):.3f}; sources released {relh.source.value_counts().to_dict()}, train_CI {C['train_CI'].source.value_counts().to_dict()}")
+    for n in ["validation_CI", "validation_CN"]: check(C[n].label.value_counts().min() >= 100, f"{n}: at least 100 rows of each label for checkpoint selection", str(C[n].label.value_counts().to_dict()))
+    # the faithful-replay rows of experiments 4 and 6
+    b2 = L["train_B2"]; kk = b2[b2.neg_type.isin(KS)]; kk = pd.concat([g.sample(min(len(g), 1000), random_state=0) for _, g in kk.groupby("neg_type")])
+    used = set(zip(kk.premise, kk.original_hypothesis)); f2 = b2[b2.neg_type == "faithful"]; free = f2[[(a_, h_) not in used for a_, h_ in zip(f2.premise, f2.hypothesis)]]
+    check(len(free) >= 2000 and (free.label == "entailment").all(), "faithful replay: at least 2,000 faithful rows that are not the original of a training pair", f"{len(free)}: {free.method.fillna('reference').value_counts().to_dict()}")
+    check(not (set(free.premise.map(nrm)) & set(L["eval_balanced_heldout"].premise.map(nrm))), "faithful replay rows share no article with the held-out pairs")
 say("INFO", f"total FAIL lines: {fails}"); open(os.path.join(HERE, "validate_data_report.txt"), "w").write("\n".join(out) + "\n")

@@ -174,4 +174,60 @@ PASS held-out file: at least 50 articles with a faithful summary [75]
 INFO train_B2: tokens per pair median 1556, max 3840; over 4,096: 0; over 3,072: 201 of 9599
 INFO eval_balanced_heldout: tokens per pair median 1463, max 3635; over 4,096: 0; over 3,072: 13 of 1304
 INFO validation_pairs: tokens per pair median 1565, max 2765; over 4,096: 0; over 3,072: 0 of 662
+PASS train_CJ: no empty field, both labels present [{'contradiction': 9499, 'entailment': 8268}]
+PASS train_CJ: no article of the 333 real erroneous summaries [0 shared]
+PASS train_CJ: no article of the benchmark [0 shared]
+PASS train_CJ: no article of the released test split [0 shared]
+PASS train_CJ: no article of the held-out pairs of dataset 6 [0 shared]
+PASS train_CJ: no pair appears with two different labels [0 conflicting]
+PASS train_CI: no empty field, both labels present [{'contradiction': 4499, 'entailment': 3268}]
+PASS train_CI: no article of the 333 real erroneous summaries [0 shared]
+PASS train_CI: no article of the benchmark [0 shared]
+PASS train_CI: no article of the released test split [0 shared]
+PASS train_CI: no article of the held-out pairs of dataset 6 [0 shared]
+PASS train_CI: no pair appears with two different labels [0 conflicting]
+PASS train_CN: no empty field, both labels present [{'entailment': 5000, 'contradiction': 5000}]
+PASS train_CN: no article of the 333 real erroneous summaries [0 shared]
+PASS train_CN: no article of the benchmark [0 shared]
+PASS train_CN: no article of the released test split [0 shared]
+PASS train_CN: no article of the held-out pairs of dataset 6 [0 shared]
+PASS train_CN: no pair appears with two different labels [0 conflicting]
+PASS validation_CJ: no empty field, both labels present [{'entailment': 802, 'contradiction': 744}]
+PASS validation_CJ: no article of the 333 real erroneous summaries [0 shared]
+PASS validation_CJ: no article of the benchmark [0 shared]
+PASS validation_CJ: no article of the released test split [0 shared]
+PASS validation_CJ: no article of the held-out pairs of dataset 6 [0 shared]
+PASS validation_CJ: no pair appears with two different labels [0 conflicting]
+PASS validation_CI: no empty field, both labels present [{'contradiction': 344, 'entailment': 152}]
+PASS validation_CI: no article of the 333 real erroneous summaries [0 shared]
+PASS validation_CI: no article of the benchmark [0 shared]
+PASS validation_CI: no article of the released test split [0 shared]
+PASS validation_CI: no article of the held-out pairs of dataset 6 [0 shared]
+PASS validation_CI: no pair appears with two different labels [0 conflicting]
+PASS validation_CN: no empty field, both labels present [{'entailment': 650, 'contradiction': 400}]
+PASS validation_CN: no article of the 333 real erroneous summaries [0 shared]
+PASS validation_CN: no article of the benchmark [0 shared]
+PASS validation_CN: no article of the released test split [0 shared]
+PASS validation_CN: no article of the held-out pairs of dataset 6 [0 shared]
+PASS validation_CN: no pair appears with two different labels [0 conflicting]
+PASS train_CJ: no article of dataset 6's validation pairs
+PASS train_CI: no article of dataset 6's validation pairs
+PASS train_CN: no article of dataset 6's validation pairs
+PASS train_CJ and validation_CJ share no article
+PASS train_CI and validation_CI share no article
+PASS train_CN and validation_CN share no article
+PASS train_CJ and validation_CI share no article
+PASS train_CJ and validation_CN share no article
+PASS train_CI has only Hebrew-article rows and train_CN only translated rows
+PASS train_CI and train_CN split train_CJ exactly, with no shared article [7767 + 10000 = 17767]
+PASS every row of train_CJ is a row of the released training file
+PASS every removed row is on an article of an evaluation set [471 rows removed]
+INFO train_CJ: 17767 rows, faithful share 0.465, steps per epoch at batch 16: 1110, epochs in 1,140 steps: 1.03
+INFO train_CI: 7767 rows, faithful share 0.421, steps per epoch at batch 16: 485, epochs in 1,140 steps: 2.35
+INFO train_CN: 10000 rows, faithful share 0.500, steps per epoch at batch 16: 625, epochs in 1,140 steps: 1.82
+INFO Hebrew-article rows, faithful share: released 0.419, train_CI 0.421; sources released {'Israel_Hayom': 3745, 'Wikipedia': 2731, 'Weizmann': 1098, 'Knesset': 664}, train_CI {'Israel_Hayom': 3292, 'Wikipedia': 2721, 'Weizmann': 1098, 'Knesset': 656}
+PASS validation_CI: at least 100 rows of each label for checkpoint selection [{'contradiction': 344, 'entailment': 152}]
+PASS validation_CN: at least 100 rows of each label for checkpoint selection [{'entailment': 650, 'contradiction': 400}]
+PASS faithful replay: at least 2,000 faithful rows that are not the original of a training pair [2661: {'paraphrasing': 1295, 'back_translation': 1295, 'reference': 71}]
+PASS faithful replay rows share no article with the held-out pairs
 INFO total FAIL lines: 0

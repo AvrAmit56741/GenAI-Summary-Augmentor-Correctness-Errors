@@ -1,0 +1,19 @@
+Dataset 7 build report
+
+released train 18238 rows / 11570 articles; validation 2239 / 1224
+  removed because of real erroneous summaries: train 453 rows / 74 articles; validation 40 rows / 7 articles
+  removed because of benchmark, Injected part: train 18 rows / 6 articles; validation 8 rows / 1 articles
+  removed because of benchmark, Natural part: train 0 rows / 0 articles; validation 0 rows / 0 articles
+  removed because of released test split: train 6 rows / 3 articles; validation 8 rows / 1 articles
+  removed because of dataset 6 held-out pairs: train 0 rows / 0 articles; validation 617 rows / 75 articles
+  removed because of dataset 6 validation pairs: train 0 rows / 0 articles; validation 707 rows / 351 articles
+  validation rows on articles still in train: 28 rows / 3 articles (removed from validation)
+
+train_CJ.csv: 17767 rows, 11490 articles, labels {'contradiction': 9499, 'entailment': 8268}, Hebrew-article rows 7767, translated rows 10000
+train_CI.csv: 7767 rows, 1490 articles, labels {'contradiction': 4499, 'entailment': 3268}, Hebrew-article rows 7767, translated rows 0
+train_CN.csv: 10000 rows, 10000 articles, labels {'entailment': 5000, 'contradiction': 5000}, Hebrew-article rows 0, translated rows 10000
+validation_CJ.csv: 1546 rows, 1138 articles, labels {'entailment': 802, 'contradiction': 744}, Hebrew-article rows 496, translated rows 1050
+validation_CI.csv: 496 rows, 88 articles, labels {'contradiction': 344, 'entailment': 152}, Hebrew-article rows 496, translated rows 0
+validation_CN.csv: 1050 rows, 1050 articles, labels {'entailment': 650, 'contradiction': 400}, Hebrew-article rows 0, translated rows 1050
+
+removed in total: train 471 rows (2.6%), validation 693 rows

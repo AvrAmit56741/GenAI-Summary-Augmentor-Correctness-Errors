@@ -33,7 +33,7 @@ reference is a faithful row of the same file (100% in every file). This is what 
 
 Three changes to the builder, then a rebuild (the numbers above are the new ones):
 
-1. **No article of the real erroneous summaries.** 59 articles of the 333 real erroneous LLM summaries
+1. **No article of the real erroneous summaries.** 74 articles (59 by exact text; 74 when whitespace differences are ignored) of the 333 real erroneous LLM summaries
    (`paper/results/eval/real_error_summaries.csv`) are training articles of the released verifier and were in every
    training file here (457 rows of `train_B2.csv`). They are now excluded from every file, so the share of real
    erroneous summaries that a new model flags is measured on unseen articles.

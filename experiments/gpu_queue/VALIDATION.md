@@ -7,7 +7,7 @@ output of the data checks.
 
 | # | Flaw | Effect if it had run | Fix |
 |---|---|---|---|
-| 1 | Every training file held 59 articles of the 333 real erroneous summaries (457 rows of `train_B2.csv`), inherited from the released verifier's training file | "Real erroneous summaries flagged", the main outcome, would be measured partly on articles the model saw in training with a faithful summary | Builder now excludes these articles from every file; dataset 6 rebuilt |
+| 1 | Every training file held 59 articles of the 333 real erroneous summaries (74 when whitespace differences are ignored; see the third pass) (457 rows of `train_B2.csv`), inherited from the released verifier's training file | "Real erroneous summaries flagged", the main outcome, would be measured partly on articles the model saw in training with a faithful summary | Builder now excludes these articles from every file; dataset 6 rebuilt |
 | 2 | 103 dense rows of `validation_pairs.csv` sat on 62 articles of the held-out file; 3 training articles were in the validation file | Checkpoint selection would touch held-out articles | Builder now draws those rows from other articles |
 | 3 | The pairwise script picked its saved checkpoint on pairs of the held-out file | The held-out numbers of experiments 4 and 5 would be selected on themselves | Selection now uses `validation_pairs.csv`; the script no longer reads the held-out file |
 | 4 | `PW_HELD=100` gave only 40 pairs per level (a cap inside the sampling) | Noisier checkpoint selection than documented | Fixed; 100 per level |
@@ -35,6 +35,40 @@ one-error pairs from 240 pairs with cross-entropy): the real training script and
 rows of `train_B1.csv` (300 pairs with one to four errors, their originals, dense and Natural rows), 3 epochs, on the
 Mac. Result in `docs/experiments.md` when it finishes. A pass is strong evidence that the design learns; a fail at this
 size does not prove the full-size run fails.
+
+## Third pass: experiments 6, 7 and 8 added (23 Dec, late)
+
+| # | Finding | Fix |
+|---|---|---|
+| 15 | The seen-article count was too low. Matching article text exactly finds 59 real-error articles in the released training file; ignoring whitespace differences finds 74 (128 of the 333 summaries, not 93) | `exp_acceptance_tests.py` and `exp_real_errors_matched_fpr.py` now normalise whitespace. Corrected result: the released verifier flags 4.7% of the 128 seen and 9.3% of the 205 unseen (older unseen 11.6%, newer unseen 0%). Dataset 6 was already built with normalised matching and has no such article |
+| 16 | A first clean validation file for experiments 7 and 8 kept only 89 Hebrew-article rows (16 unfaithful), too few to choose a checkpoint, because dataset 6's validation articles were removed from it | Those articles are selection data in dataset 6 too, so they stay: 496 Hebrew-article validation rows (344 / 152) |
+| 17 | With the released settings unchanged, the Hebrew-article-only arm would train for 485 steps, all of them inside the 500-step warm-up (the flaw of two earlier runs) | Every arm of experiments 7 and 8 runs a fixed 1,140 optimizer steps (the released run had 1,139) with the same warm-up |
+| 18 | The pairwise pilot flags 6.1% of the benchmark's faithful summaries (references 8.6%, paraphrases 5.6%, back-translations 4.2%; released 0.5%) and nothing in experiments 4 to 6 addressed it | `PW_FAITHFUL` in the training script; arms `PWF` (experiment 4), `SPWF` and `STKPWF` (experiment 6) |
+| 19 | A model starting from the base encoder scores everything near 0.5 at first, so the gate at step 400 of experiments 4 and 5 could stop a healthy run | Experiment 6 has its gate at step 2,000 (500 updates, after the warm-up of 300) and refuses to package a run without a saved model |
+| 20 | The Mac's disk filled up during the rehearsals (tiny models of earlier rehearsals, 55 GB) and one copy step failed | My rehearsal models deleted; the step was repeated and passed. On the server: each run of experiments 4 to 6 keeps two copies of the model (about 3 GB), each run of 7 and 8 one model and one checkpoint |
+
+Checks of the third pass:
+
+- `validate_data.py` now covers dataset 7 and the faithful-replay rows: 171 PASS, 0 FAIL. Among them: no training or
+  validation row of dataset 7 on an article of the real erroneous summaries, the benchmark, the released test split or
+  dataset 6's held-out pairs; train and validation share no article; `train_CI` + `train_CN` = `train_CJ`; every row
+  of `train_CJ` is a row of the released training file; every removed row is on an evaluation article.
+- The Hebrew-article rows keep their label balance after cleaning (faithful share 0.419 before, 0.421 after); the rows
+  removed are mostly Israel Hayom (3,745 to 3,292), the source of the real-error articles.
+- Rehearsals at tiny size on the CPU, all completed: `7_single_part_training/run.sh CI 42` and
+  `8_released_recipe_clean_seeds/run.sh CJ 7` (the real settings file with `--max_steps` overridden; the step limit is
+  honoured), their evaluation and both result tables; `6_from_scratch_pairwise_token/run.sh` arms `SCE` and `STKPWF`
+  from the base encoder (margin, faithful replay and token loss together), packaging, evaluation and tables.
+- The full-size evaluation rehearsal on the pilot model finished: every step of the common evaluation ran end to end
+  on a real model and both tables were written. New numbers from it for the pilot (released in parentheses):
+  Injected AUC with another article 0.949 (0.960) and with no article 0.946 (0.946); flagged at one edit at 5% false
+  alarms 30.3% (17.9%). So the wrong-article term of the pairwise loss did not make the pilot depend on the article
+  on Injected. Experiment 6 uses the same term from the base encoder; read its wrong-article AUC first.
+
+Not verified for 6 to 8: run time and memory on the server; whether a from-scratch model with only 1,500 dense
+negatives reaches 0.95 on the benchmark's Injected part (experiment 6 states this risk); the learning gate of
+experiment 6 on the Mac (base encoder, margin loss and faithful replay, 300 pairs, 3 epochs) was started after the
+gate of experiments 2 and 3 and its result is added to `docs/experiments.md` when it ends.
 
 ## Checks that passed
 
@@ -93,4 +127,4 @@ model's threshold set to 5% false alarms on faithful Injected summaries, the rel
 erroneous summaries and the pilot 18.3%; with the threshold set on the 209 human references, 11.1% and 15.0%. So most
 of the pilot's rise at threshold 0.5 is a moved operating point. **Experiments 1 to 5 must report real errors at a
 matched false-alarm rate with this script, not only at threshold 0.5.** The same check shows that the released
-verifier's rate does not depend on having seen the article: 6.5% on the 93 seen, 7.9% on the 240 unseen.
+verifier's rate does not depend on having seen the article: 4.7% on the 128 seen, 9.3% on the 205 unseen (corrected in the third pass; first reported as 6.5% of 93 and 7.9% of 240).

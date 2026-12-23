@@ -1,0 +1,4 @@
+run	train_file	validation_file	seeds	priority	purpose
+CJ	7_verifier_released_recipe_clean/train_CJ.csv	7_verifier_released_recipe_clean/validation_CJ.csv	42 13 7	1	released training data without evaluation articles (experiment 8)
+CI	7_verifier_released_recipe_clean/train_CI.csv	7_verifier_released_recipe_clean/validation_CI.csv	42 13 7	2	Hebrew-article rows only (experiment 7)
+CN	7_verifier_released_recipe_clean/train_CN.csv	7_verifier_released_recipe_clean/validation_CN.csv	42	2	translated rows only (experiment 7)

@@ -22,8 +22,8 @@ Already on the server, from `experiments/verifier_retrain_sparse_errors/finetune
 - `thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/eval_balanced_heldout.csv` (1,304 rows: 599
   one-error, 200 each of two, three and four errors, 105 faithful; 75 articles; no article shared with any training file of dataset 6).
   Checked: no article of this file is in `train_R1`, `train_R2`, `train_R3` or the released training file.
-  Caution on real errors: the released training file, and so the six models' data, contains 59 of the 209 real-error
-  articles (93 of the 333 summaries). The evaluation therefore also reports the flagged rate on the other articles
+  Caution on real errors: the released training file, and so the six models' data, contains 74 of the 209 real-error
+  articles (128 of the 333 summaries). The evaluation therefore also reports the flagged rate on the other articles
   (`real_flagged_article_not_in_released_training`); use that number when comparing with models of experiments 2 to 5,
   whose data excludes all of them.
 - The benchmark (4,024 pairs), the edit-curve and two-source test files, and the 333 real erroneous summaries, all

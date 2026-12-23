@@ -39,6 +39,12 @@ def take(d, n, seed):
 train = take(t, N, 0)
 nat = t[t.neg_type == "natural"].sample(frac=1, random_state=0)[["premise", "hypothesis", "label"]].values.tolist()
 dense = t[t.neg_type == "dense"].sample(frac=1, random_state=0)[["premise", "hypothesis"]].values.tolist()
+# PW_FAITHFUL = n: every n-th step adds cross-entropy on one more faithful summary (label faithful), taken from the
+# faithful rows that are not the original of a training pair: mostly paraphrases and back-translations. 0 = off.
+# Reason: the pilot of 23 Dec flagged 6.1% of the benchmark's faithful summaries (released verifier: 0.5%).
+FAITH = int(os.environ.get("PW_FAITHFUL", 0)); _used = {(a, o) for a, o, _, _ in train}
+faith = [r for r in t[t.neg_type == "faithful"].sample(frac=1, random_state=0)[["premise", "hypothesis"]].values.tolist() if (r[0], r[1]) not in _used]
+assert set(t[t.neg_type == "faithful"].label) == {"entailment"} and (not FAITH or len(faith) >= 100), "too few faithful rows for PW_FAITHFUL"
 # Pairs scored during training, also used to pick model_best: from validation_pairs.csv, whose articles are in no
 # training file and not in eval_balanced_heldout.csv, so the held-out file stays untouched until the final evaluation.
 # PW_HELD = pairs per number of errors (the file has 100). PW_SELECT_FILE overrides the file.
@@ -46,7 +52,7 @@ h = pd.read_csv(os.environ.get("PW_SELECT_FILE") or os.path.join(D, "validation_
 held = {k: take(h[h.neg_type == k], 4 * NH, 1)[:NH] for k in KS}
 assert not ({p for v in held.values() for p, *_ in v} & {p for p, *_ in train}), "a selection article is a training article"
 assert set(t[t.neg_type == "dense"].label) == {"contradiction"} and set(t[t.neg_type.isin(KS)].label) == {"contradiction"}
-print("train pairs", len(train), "selection pairs", {k: len(v) for k, v in held.items()}, "device", dev, "init", os.path.basename(INIT), flush=True)
+print("train pairs", len(train), "selection pairs", {k: len(v) for k, v in held.items()}, "device", dev, "init", os.path.basename(INIT), "faithful replay every", FAITH, "steps from", len(faith), "rows", flush=True)
 tok = AutoTokenizer.from_pretrained(INIT, trust_remote_code=True)
 model = AutoModelForSequenceClassification.from_pretrained(INIT, trust_remote_code=True, torch_dtype=torch.float32).to(dev)
 MAXLEN = int(os.environ.get("PW_MAXLEN", 3072))   # 3072 fits the Mac; use 4096 on the server (201 training pairs are longer than 3,072 tokens)
@@ -109,6 +115,7 @@ for ep in range(EPOCHS):
         if a2 != a: back(ce(model(**enc(a2, sp)).logits, 0))                      # the right summary under the wrong article
         p, hy, lab = nat[step % len(nat)]; back(ce(model(**enc(p, hy)).logits, int(lab == "entailment")))
         if step % 4 == 0: p, hy = dense[(step // 4) % len(dense)]; back(ce(model(**enc(p, hy)).logits, 0))
+        if FAITH and step % FAITH == 0: p, hy = faith[(step // FAITH) % len(faith)]; back(ce(model(**enc(p, hy)).logits, 1))
         step += 1
         if step % ACC == 0:
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step(); opt.zero_grad()

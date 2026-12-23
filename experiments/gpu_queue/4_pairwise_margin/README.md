@@ -23,7 +23,13 @@ final evaluation.
 | Arm | Starts from | Learning rate | Seeds |
 |---|---|---|---|
 | `PW` | the released verifier | 1e-5 | 42, 13, 7 |
-| `PWbase` (optional) | `dicta-il/neodictabert` | 2e-5 | 42 |
+| `PWF` | the released verifier; `PW` plus one more faithful summary per step | 1e-5 | 42, 13, 7 |
+| `PWbase` (optional; experiment 6 runs it in full) | `dicta-il/neodictabert` | 2e-5 | 42 |
+
+`PWF` exists because the pilot of `PW` flagged 6.1% of the benchmark's faithful summaries (released verifier: 0.5%;
+references 8.6%, paraphrases 5.6%, back-translations 4.2%), and at the same false-alarm rate it flagged no more real
+errors than the released verifier. Each step of `PWF` adds cross-entropy on one faithful summary that is not the
+original of a training pair (2,661 rows: 1,295 paraphrases, 1,295 back-translations, 71 references).
 
 ## Design
 
@@ -54,6 +60,7 @@ Script: `experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_ru
 RELEASED=/path/to/NLI-hebrew-binary-correctness-metric GPU=0 ./run.sh PW 42
 RELEASED=... GPU=1 ./run.sh PW 13
 RELEASED=... GPU=2 ./run.sh PW 7
+RELEASED=... GPU=3 ./run.sh PWF 42      # then seeds 13 and 7
 ./run.sh evaluate
 ```
 
@@ -75,7 +82,7 @@ From the Mac pilot of 23 Dec (600 pairs, 2 epochs, one seed, from the released v
 So expect: clearly better detection of sparse errors, the benchmark AUC kept, more real errors flagged, and more
 false alarms on faithful summaries. The open questions are whether the full-size run keeps the gain with fewer false
 alarms, and whether the gain on real errors holds on articles the model never saw (the pilot's training data still
-contained 59 real-error articles; the rebuilt data does not).
+contained 74 real-error articles; the rebuilt data does not).
 
 At a matched false-alarm rate the pilot's gain on real errors mostly disappears (5% false alarms: released 18.0%,
 pilot 18.3%; on human references 11.1% and 15.0%). After the evaluation, run for each model

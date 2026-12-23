@@ -113,7 +113,7 @@ def main():
     # --- the same exclusions and the same split of the validation articles as the first design
     held_articles = set(te.premise.map(key)) | set(bench.premise.map(key))
     # Articles of the real erroneous LLM summaries (paper/results/eval/real_error_summaries.csv) are an evaluation set
-    # too: 59 of them are training articles of the released verifier. Keep them out of every file built here, so the
+    # too: 74 of them (59 by exact text) are training articles of the released verifier. Keep them out of every file built here, so the
     # share of real erroneous summaries a new model flags is measured on articles it has never seen (added 23 Dec).
     real_file = HERE.parents[2] / "paper" / "results" / "eval" / "real_error_summaries.csv"
     assert real_file.exists(), f"missing {real_file}: build it with paper/results/eval/build_real_error_summaries.py"

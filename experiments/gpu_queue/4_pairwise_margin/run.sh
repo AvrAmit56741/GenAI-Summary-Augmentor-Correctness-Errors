@@ -3,7 +3,7 @@
 #   RELEASED=/path/to/NLI-hebrew-binary-correctness-metric ./run.sh <arm> <seed>     (GPU=<id> to choose a GPU)
 #   ./run.sh evaluate                                                               score every finished model
 # Rehearsal on a small machine: PAIRS=8 EPOCHS=1 PW_HELD=2 PW_GATE_STEP=99 PW_MAXLEN=3072 ./run.sh <arm> <seed>
-# Arms: PW (from the released verifier), PWbase (from the base encoder)
+# Arms: PW (from the released verifier), PWF (PW + one more faithful summary per step), PWbase (from the base encoder; experiment 6 covers it in full)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$HERE/../../.."; PYTHON="${PYTHON:-python}"
 OUT_ROOT="${OUT_ROOT:-$HERE/outputs}"; mkdir -p "$OUT_ROOT"
@@ -14,6 +14,7 @@ fi
 ARM="${1:?arm}"; SEED="${2:?seed}"; : "${RELEASED:?set RELEASED to the folder of the released verifier}"
 case "$ARM" in
   PW)     INIT="$RELEASED"; LR=1e-5; PAIRWISE=1; TOKEN=0 ;;
+  PWF)    INIT="$RELEASED"; LR=1e-5; PAIRWISE=1; TOKEN=0; export PW_FAITHFUL="${PW_FAITHFUL:-1}" ;;
   PWbase) INIT="dicta-il/neodictabert"; LR=2e-5; PAIRWISE=1; TOKEN=0 ;;
   *) echo "unknown arm: $ARM" >&2; exit 1 ;;
 esac

@@ -1470,3 +1470,19 @@ Matched false alarms: the threshold of each model is set on faithful Injected su
 AUC of faithful summaries against the real erroneous ones: 0.634 → 0.643 (all faithful), 0.570 → 0.614 (references). Reading: most of the pilot's rise from 7.5% to 19.5% at threshold 0.5 is a shift of the operating point, not better separation. A small gain remains against human references (4 points at 5% false alarms) and none against all faithful summaries. The paired gain on injected errors (31% → 52% on one-error pairs) is real; its transfer to real errors is small. The faithful controls are on other articles and by other writers, so these are not clean discrimination figures.
 
 **Second validation pass of the server experiments (23 Dec, night).** Details in `experiments/gpu_queue/VALIDATION.md`. A summary-only n-gram classifier scores the copy below its original in 75% of one-error negation pairs of the held-out file (other generic families 6%, Hebrew-specific 2%), so the result tables now have groups without negation and the retraining's stage-1 rule uses them. The ablation's nine models now get the common evaluation too (`./run.sh full`). Pilot re-read on the full held-out file (1,199 pairs; checkpoint was picked on pairs from these articles): copy below its original in 49% of pairs without negation (released 25%), one-error Hebrew-specific 29% (9%), one-error generic without negation 45% (17%).
+
+**Correction to the seen-article check (23 Dec, late).** The count above used exact article text. Ignoring whitespace differences, the released training file contains 74 of the 209 real-error articles (128 of the 333 summaries), not 59 (93). Corrected rates for the released verifier: 4.7% of the 128 seen, 9.3% of the 205 unseen (older unseen 11.6% of 164, newer unseen 0% of 41); pilot 12.5% and 23.9%. At 5% false alarms on articles not seen: released 19.5%, pilot 22.0% (threshold on all faithful Injected); 13.7% and 18.5% (threshold on references). The conclusion is unchanged: having seen the article does not explain the low rate; it is lower on seen articles. Both scripts now normalise whitespace.
+
+## 39. Server experiments 6 to 8: training from the base encoder (23 Dec 2026)
+
+Folders in `experiments/gpu_queue/`; validation record in its `VALIDATION.md` (third pass).
+
+| # | What | Runs | Closes |
+|---|---|---|---|
+| 6 | Pairwise margin, faithful replay and token loss from `dicta-il/neodictabert`, with a cross-entropy control in the same loop (`SCE`, `SPW`, `SPWF`, `STKPWF`) | 4 arms x 3 seeds, about 6 h each | "no properly trained contrastive baseline"; experiments 4 and 5 start from the released verifier |
+| 7 | Released recipe on Hebrew-article rows only (`CI`) and translated rows only (`CN`) | 3 + 1 runs, about 2.5 h each | "joint training on two distributions induced a routing shortcut" |
+| 8 | Released recipe on clean data (`CJ`), three seeds | 3 runs | training/evaluation overlap in the headline numbers; one seed |
+
+New data: `thesisdatasets/finetune_datasets/7_verifier_released_recipe_clean/` (released training file minus 471 rows on evaluation articles). New option in the pairwise script: `PW_FAITHFUL`. `validate_data.py`: 171 PASS, 0 FAIL.
+
+Full evaluation rehearsal on the pairwise pilot (the whole common evaluation on a real model, 23 Dec): completed. Pilot against released: Injected AUC with another article 0.949 / 0.960, with no article 0.946 / 0.946; flagged at one edit at 5% false alarms 30.3% / 17.9%; false alarms on faithful Injected 6.1% / 0.5% (references 8.6%, paraphrases 5.6%, back-translations 4.2%). The pilot does not depend on the article on Injected any more than the released verifier does.

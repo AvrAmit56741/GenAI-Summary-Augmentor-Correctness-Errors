@@ -22,10 +22,11 @@ def score(path):
         if R.device() == "mps": torch.mps.empty_cache()
     return np.array(out)
 if os.path.exists(OUT): sc = pd.read_csv(OUT)
-else:
-    sc = real[["group", "model", "doc_id"]].copy(); sc["p_released"] = score(OLD); sc["p_new"] = score(NEW)
-    tr = set(pd.read_csv(os.path.join(HERE, "..", "..", "..", "thesisdatasets", "finetune_datasets", "1_binary_verifier_RELEASED_041225", "train.csv"), usecols=["premise"]).premise.astype(str))
-    sc["article_in_released_training"] = real.premise.astype(str).isin(tr).values; sc.to_csv(OUT, index=False)
+else: sc = real[["group", "model", "doc_id"]].copy(); sc["p_released"] = score(OLD); sc["p_new"] = score(NEW)
+_n = lambda x: " ".join(str(x).split())       # articles are matched after normalising whitespace (74 articles; 59 with exact text)
+_rt = os.path.join(HERE, "..", "..", "..", "thesisdatasets", "finetune_datasets", "1_binary_verifier_RELEASED_041225", "train.csv")
+if os.path.exists(_rt): sc["article_in_released_training"] = real.premise.map(_n).isin(set(pd.read_csv(_rt, usecols=["premise"]).premise.map(_n))).values
+sc.to_csv(OUT, index=False)
 b = R.load_bench(); po = pd.read_csv(os.path.join(HERE, "scores.csv")).set_index("uid").MorphEvalHeb.reindex(b.uid).values; pn = np.load(NPY) if NPY.endswith(".npy") else pd.read_json(NPY, lines=True).drop_duplicates("uid").set_index("uid").p.reindex(b.uid).values   # .npy in load_bench order, or the .jsonl (uid, p) that exp_mfact_he.py writes
 assert not np.isnan(pn).any(), "benchmark scores are incomplete"
 inj = (b.part == "MAFAT-Aug").values & (b.y == 1).values; refs = inj & b.method.isna().values
