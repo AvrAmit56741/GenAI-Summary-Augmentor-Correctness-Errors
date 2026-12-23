@@ -72,7 +72,8 @@ with open(OUT, "a") as fh:
         fh.write(json.dumps(r, ensure_ascii=False) + "\n"); fh.flush(); done[key] = r
         if (i + 1) % 100 == 0: print(f"  {i + 1}/{len(jobs)}", flush=True)
 d = pd.DataFrame(done.values()); gold = d[d.version == "gold"]; gold = gold[gold.p >= 0.5]      # references the verifier accepts
-d = d[d.doc.isin(gold.doc)]; thr = float(np.quantile(gold.p, 0.05))
+if len(gold): d = d[d.doc.isin(gold.doc)]; thr = float(np.quantile(gold.p, 0.05))
+else: thr = float("nan"); print("no unedited reference scored >= 0.5: the 5%-false-alarm threshold is undefined, flagged_5fa = NaN", flush=True)
 def wil(k, n, z=1.96):
     if n == 0: return (np.nan, np.nan)
     p = k / n; c = (p + z * z / (2 * n)) / (1 + z * z / n); h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n); return (c - h, c + h)
@@ -81,10 +82,10 @@ for name, sel in [("all articles", d), ("articles with 9+ edits", d[d.doc.isin(f
     for v in ["gold", "single"] + [f"k{k}" for k in KS] + ["multi"]:
         x = sel[sel.version == v]
         if not len(x): continue
-        f5, f50 = int((x.p < thr).sum()), int((x.p < 0.5).sum()); lo, hi = wil(f5, len(x))
-        rows.append(dict(set=name, version=v, n=len(x), articles=x.doc.nunique(), flagged_5fa=f5 / len(x), ci_lo=lo, ci_hi=hi, flagged_05=f50 / len(x), median_p=x.p.median()))
+        f5, f50 = int((x.p < thr).sum()), int((x.p < 0.5).sum()); lo, hi = wil(f5, len(x)) if thr == thr else (np.nan, np.nan)
+        rows.append(dict(set=name, version=v, n=len(x), articles=x.doc.nunique(), flagged_5fa=f5 / len(x) if thr == thr else np.nan, ci_lo=lo, ci_hi=hi, flagged_05=f50 / len(x), median_p=x.p.median()))
 s = pd.DataFrame(rows); s.to_csv(os.path.join(HERE, f"k_sensitivity_summary{R.verifier_suffix()}.csv"), index=False)
-x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean(), flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
 bk.to_csv(os.path.join(HERE, f"k_sensitivity_by_kind{R.verifier_suffix()}.csv"), index=False)
 txt = f"threshold (5% false alarms on {len(gold)} accepted references): P(faithful) < {thr:.4f}\n\n" + s.round(3).to_string(index=False) + "\n\nsingle edits by kind\n" + bk.round(3).to_string(index=False) + "\n"
 open(os.path.join(HERE, f"k_sensitivity{R.verifier_suffix()}.txt"), "w").write(txt); print(txt)
