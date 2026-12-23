@@ -1,0 +1,78 @@
+# 2. Generic-only against Hebrew-specific against both: does morphology-aware injection add anything?
+
+## Goal
+
+Train the same encoder three times on data that differs only in the kind of injected error: generic families (A1),
+Hebrew-specific families (A2), both (A3). Three seeds each.
+
+## Gap it closes
+
+Reviews: "the contribution of morphology-aware supervision is not isolated"; the mFACT-He comparison changes size,
+domain, length and error density at once. The first attempt (23 Dec) is void: those models stopped at the end of
+warm-up and had not learned the edit (`experiments/verifier_ablation_morph_vs_generic/results/failed_run_23dec`).
+
+## Data
+
+`thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/`:
+
+| File | Rows | Negatives |
+|---|---|---|
+| `train_A1_generic.csv` | 15,441 | 2,000 copies with one to four generic errors (500 each) + 5,000 Natural |
+| `train_A2_morph.csv` | 15,441 | the same numbers with Hebrew-specific errors |
+| `train_A3_both.csv` | 15,441 | the same numbers, both kinds |
+| `validation_pairs.csv` | 971 | paired validation, used to pick the checkpoint |
+| `eval_balanced_heldout.csv` | 1,344 | held-out test; no shared article with the training files |
+
+All three arms share the same 3,441 faithful and 10,000 Natural rows.
+
+## Models
+
+Base encoder `dicta-il/neodictabert`. Nine runs: A1, A2, A3 with seeds 42, 13 and 7.
+
+## Design
+
+Settings of the second design (`experiments/verifier_ablation_morph_vs_generic/finetune/hyperparameters_v2.args`):
+3 epochs, warm-up 10%, learning rate 2e-5, batch 2 with accumulation 8, evaluation every 250 steps, checkpoint
+chosen by paired AUC on the validation pairs.
+
+Two stages. Stage 1 is A2 seed 42 alone. The other eight runs are refused until stage 1 has passed, so a design that
+does not learn costs one run and not nine.
+
+## Requirements
+
+- One GPU with 24 GB or more per run (RTX 4090 or RTX 6000 Ada were used before). Runs are independent, so use one GPU per run.
+- The Python environment of the earlier server runs (torch, transformers, datasets, pandas, scikit-learn, scipy).
+- The repository at the current commit of branch `updatev1`.
+- The dataset CSV files are not in git. Copy the `thesisdatasets/finetune_datasets/` folders named below to the same path on the server.
+- `paper/results/eval/real_error_summaries.csv` is not in git; the evaluation builds it from repository files when it is missing.
+- The released verifier as a local folder named `NLI-hebrew-binary-correctness-metric` (the evaluation scripts look for that name).
+
+## Command
+
+```bash
+./run.sh stage1        # A2 seed 42, then its evaluation; writes STAGE1_PASSED when it passes
+./run.sh rest          # the other eight runs, then evaluation
+```
+
+To use several GPUs for the eight runs, start single runs by hand, one per GPU:
+`CUDA_VISIBLE_DEVICES=1 ../../verifier_ablation_morph_vs_generic/finetune/run_v2.sh A1 42`, and so on.
+About 3 to 4 hours per run.
+
+## Expected results
+
+Unknown, and both outcomes are usable. Known from the Mac gate tests of 23 Dec: the base encoder did not learn
+one-error pairs from 240 pairs; this design has 2,000 sparse negatives and three epochs, which is why stage 1 exists.
+
+## How to read the outcome
+
+Compare on the held-out file, split by generic and Hebrew-specific errors, with the seed spread as noise:
+
+- A2 or A3 clearly above A1 on Hebrew-specific errors, and not below it on generic ones: morphology-aware injection
+  adds something; the paper can say so with a controlled result.
+- No difference beyond the seed spread: the paper must say that morphology-aware injection gave no measurable
+  benefit over generic injection.
+- Stage 1 fails: report that the encoder does not learn sparse errors with this recipe; go to experiments 4 and 5.
+
+## What to send back
+
+`experiments/verifier_ablation_morph_vs_generic/results/` and `finetune/outputs/*/train.log`.

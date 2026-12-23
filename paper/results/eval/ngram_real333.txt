@@ -1,0 +1,4 @@
+training rows 17868
+real erroneous flagged (p<0.5): 16.8% of 333 (older 16.6%, newer 17.6%)
+faithful references flagged: 11.5% of 209
+AUC, faithful references against real erroneous summaries: 0.489 (different articles and writers: reflects style as well as errors)

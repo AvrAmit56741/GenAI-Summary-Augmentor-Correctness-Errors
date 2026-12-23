@@ -11,6 +11,10 @@ memory need is that of one sequence.
     python pairwise_margin_run.py <out_dir> [n_pairs=600] [epochs=2] [lr=1e-5]
 Environment: PW_INIT=<model dir> (default: the released verifier in ~/.cache/morphevalheb_models), PW_MARGIN (2.0),
              PW_GATE_STEP (200): at that step the training pairs must have improved, or the run stops.
+             PW_SEED (42); PW_PAIRWISE (1; 0 switches the margin term off); PW_TOKEN (0): weight of a token-level loss,
+             in which a linear head on the encoder's last layer marks the summary tokens that differ from the faithful
+             original (found by a diff of the two token sequences). The head is saved as token_head.pt and is not
+             needed for scoring: the saved model is an ordinary sequence classifier.
 Writes <out_dir>/log.jsonl (paired measure on training and held-out pairs), <out_dir>/model (last step) and
 <out_dir>/model_best (best held-out paired AUC over one to four errors).
 """
@@ -23,8 +27,9 @@ M = float(os.environ.get("PW_MARGIN", 2.0)); GATE = int(os.environ.get("PW_GATE_
 INIT = os.environ.get("PW_INIT", os.path.expanduser("~/.cache/morphevalheb_models/NLI-hebrew-binary-correctness-metric"))
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, "..", "..", "..", "thesisdatasets", "finetune_datasets", "6_verifier_retrain_balanced_errors")
 os.makedirs(OUT, exist_ok=True); LOG = os.path.join(OUT, "log.jsonl")
-dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-torch.manual_seed(42); rng = np.random.default_rng(42)
+dev = os.environ.get("PW_DEVICE") or ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+SEED = int(os.environ.get("PW_SEED", 42)); PAIRW = float(os.environ.get("PW_PAIRWISE", 1)); TOKW = float(os.environ.get("PW_TOKEN", 0))
+torch.manual_seed(SEED); rng = np.random.default_rng(SEED)
 t = pd.read_csv(os.path.join(D, "train_B2.csv")); KS = ["k1", "k2", "k3", "k4"]
 def take(d, n, seed):
     d = d[d.neg_type.isin(KS) & d.original_hypothesis.notna()]
@@ -40,7 +45,26 @@ model = AutoModelForSequenceClassification.from_pretrained(INIT, trust_remote_co
 enc = lambda a, s: tok(str(a), str(s), return_tensors="pt", truncation="only_first", max_length=3072).to(dev)
 z = lambda lg: lg[0, 1] - lg[0, 0]
 ce = lambda lg, y: torch.nn.functional.cross_entropy(lg.float(), torch.tensor([y], device=dev))
-opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.01)
+head = torch.nn.Linear(model.config.hidden_size, 2).to(dev) if TOKW else None; last = {}
+if TOKW:      # the classifier calls its encoder's forward directly, so hooks do not fire: wrap the method instead
+    _enc_forward = model.model.forward
+    def _keep(*a, **k):
+        o = _enc_forward(*a, **k); last["h"] = o.last_hidden_state; return o
+    model.model.forward = _keep
+def token_loss(e, s_orig):
+    """Cross-entropy of the token head on the summary tokens of the last forward pass; label 1 = token not in the faithful original."""
+    import difflib
+    pos = [k for k, q in enumerate(e.sequence_ids(0)) if q == 1]
+    if not pos: return 0.0
+    ids = e["input_ids"][0, pos].tolist(); lab = [0] * len(ids)
+    if s_orig is not None:
+        ref = tok(str(s_orig), add_special_tokens=False)["input_ids"]
+        for tag, _, _, j1, j2 in difflib.SequenceMatcher(None, ref, ids, autojunk=False).get_opcodes():
+            if tag in ("replace", "insert"): lab[j1:j2] = [1] * (j2 - j1)
+            elif tag == "delete" and ids: lab[min(j1, len(ids) - 1)] = 1          # a deletion marks the token after the gap
+    lg = head(last["h"][0, pos].float())
+    return TOKW * torch.nn.functional.cross_entropy(lg, torch.tensor(lab, device=dev), weight=torch.tensor([1.0, 5.0], device=dev))
+opt = torch.optim.AdamW(list(model.parameters()) + (list(head.parameters()) if TOKW else []), lr=LR, weight_decay=0.01)
 total = EPOCHS * len(train) // ACC; warm = max(1, int(0.1 * total))
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / warm if s < warm else max(0.0, (total - s) / max(1, total - warm)))
 def paired(ps):
@@ -70,10 +94,10 @@ for ep in range(EPOCHS):
     for j in rng.permutation(len(train)):
         a, sp, sn, _ = train[j]; a2 = train[(j + 1 + int(rng.integers(len(train) - 1))) % len(train)][0]
         with torch.no_grad(): zn0 = float(z(model(**enc(a, sn)).logits.float()))
-        lg = model(**enc(a, sp)).logits; zp = z(lg.float()); zp0 = float(zp)
-        back(ce(lg, 1) + torch.relu(M - (zp - zn0)))
-        lg = model(**enc(a, sn)).logits
-        back(ce(lg, 0) + torch.relu(M - (zp0 - z(lg.float()))))
+        e = enc(a, sp); lg = model(**e).logits; zp = z(lg.float()); zp0 = float(zp)
+        back(ce(lg, 1) + PAIRW * torch.relu(M - (zp - zn0)) + (token_loss(e, None) if TOKW else 0.0))
+        e = enc(a, sn); lg = model(**e).logits
+        back(ce(lg, 0) + PAIRW * torch.relu(M - (zp0 - z(lg.float()))) + (token_loss(e, sp) if TOKW else 0.0))
         if a2 != a: back(ce(model(**enc(a2, sp)).logits, 0))                      # the right summary under the wrong article
         p, hy, lab = nat[step % len(nat)]; back(ce(model(**enc(p, hy)).logits, int(lab == "entailment")))
         if step % 4 == 0: p, hy = dense[(step // 4) % len(dense)]; back(ce(model(**enc(p, hy)).logits, 0))
@@ -87,4 +111,6 @@ for ep in range(EPOCHS):
             print("GATE PASSED", flush=True)
         elif step % 300 == 0 or step == EPOCHS * len(train):
             report(step, round(float(np.mean(tot)), 3)); tot = []
-model.save_pretrained(os.path.join(OUT, "model")); tok.save_pretrained(os.path.join(OUT, "model")); print("done", flush=True)
+model.save_pretrained(os.path.join(OUT, "model")); tok.save_pretrained(os.path.join(OUT, "model"))
+if TOKW: torch.save(head.state_dict(), os.path.join(OUT, "token_head.pt"))
+print("done", flush=True)
