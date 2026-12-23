@@ -18,6 +18,24 @@ output of the data checks.
 | 9 | The result tables compared only runs named B1 and B2 with the released verifier | No comparison rows for R0 to R3, PW, TK | Every run is now compared with the released verifier |
 | 10 | Real-error rate of the released verifier and of R0 to R3 includes 93 summaries on training articles | Unfair comparison with the new models | The test now also reports the rate on articles outside the released training file |
 
+## Second pass (same night)
+
+| # | Finding | Fix |
+|---|---|---|
+| 11 | The paired measure can be gamed on inserted negation without the article: a summary-only n-gram classifier scores the copy below its original in 75% of one-error negation pairs (generic 6%, Hebrew-specific 2%); negation is 30% of the held-out one-error pairs | Result tables now have the groups `all_no_negation` and `k1_no_negation`; the retraining's stage-1 rule and the comparisons with the released verifier use them |
+| 12 | A model that flags more of everything looks better on real errors at threshold 0.5 (seen in the pilot) | New script `exp_real_errors_matched_fpr.py`; required for every experiment |
+| 13 | The ablation's evaluation did not run the real-error and source-use tests on its nine models | `./run.sh full` in experiment 2 runs the common evaluation on them |
+| 14 | Stage 1 of the retraining requires AUC 0.95 on the dense test split, while its file has only 1,500 dense rows | Kept as written before the runs; the risk and the manual override are now stated in the README |
+
+Checked and found clean in the second pass: no copy differs from its original only in punctuation or whitespace; no
+double spaces or other splice marks; every copy is made from a reference summary that is itself a faithful row.
+
+Local learning gate for experiments 2 and 3 (their one untested risk: on 23 Dec the base encoder did not learn
+one-error pairs from 240 pairs with cross-entropy): the real training script and second-design settings on 1,367
+rows of `train_B1.csv` (300 pairs with one to four errors, their originals, dense and Natural rows), 3 epochs, on the
+Mac. Result in `docs/experiments.md` when it finishes. A pass is strong evidence that the design learns; a fail at this
+size does not prove the full-size run fails.
+
 ## Checks that passed
 
 Data (`validate_data.py`, 0 failures after the rebuild):

@@ -37,7 +37,12 @@ pos = {(a, b): i for a, b, i in zip(d.doc_id[faithful], d.hypothesis[faithful], 
 orig = np.array([pos.get((a, b), -1) if not f else -1 for a, b, f in zip(d.doc_id, d.original_hypothesis, faithful)])
 k1 = (d.neg_type == "k1").values; morph = d.error_types.isin(MORPH).values; negation = (d.error_types == "sentence_negation").values
 G = {**{f"k{k}": (d.neg_type == f"k{k}").values for k in (1, 2, 3, 4)}, "all": d.neg_type.isin(["k1", "k2", "k3", "k4"]).values,
-     "hebrew_specific": k1 & morph, "generic": k1 & ~morph & ~negation, "negation": k1 & negation}
+     "hebrew_specific": k1 & morph, "generic": k1 & ~morph & ~negation, "negation": k1 & negation,
+     # Inserted negation can be spotted without the article: a summary-only n-gram classifier scores the copy below its
+     # original in 75% of one-error negation pairs, against 6% (generic) and 2% (Hebrew-specific). So the groups
+     # without negation are the ones that show whether a model compares the summary with the article.
+     "all_no_negation": d.neg_type.isin(["k1", "k2", "k3", "k4"]).values & ~d.error_types.astype(str).str.contains("sentence_negation").values,
+     "k1_no_negation": k1 & ~negation}
 G = {k: v & (orig >= 0) for k, v in G.items() if (v & (orig >= 0)).sum() >= 5}
 
 def auc(a, b):
@@ -99,7 +104,7 @@ out += ["## Sanity checks per model", "", "| run | seed | AUC on the Hebrew-arti
 out += [f"| {r.run} | {r.seed} | {r.injected_test_auc:.3f} | {r.article_share_of_variance:.3f} |" for r in t.itertuples()]
 out += ["", "## Planned comparisons (difference between two runs)", "", "| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |", "|---|---|---|---|---|---|---|"]
 # every other run against the released verifier too (runs of experiments/gpu_queue: R0-R3, PW, TK, ...)
-COMPARISONS = COMPARISONS + [(a, "released", k) for a in sorted(P) if a != "released" for k in ("all", "k1", "hebrew_specific") if (a, "released", k) not in COMPARISONS]
+COMPARISONS = COMPARISONS + [(a, "released", k) for a in sorted(P) if a != "released" for k in ("all_no_negation", "k1_no_negation", "hebrew_specific", "all") if (a, "released", k) not in COMPARISONS]
 for a, b, k in COMPARISONS:
     if a not in P or b not in P or k not in G: continue
     cell = []
@@ -113,7 +118,7 @@ flag = os.path.join(HERE, "..", "finetune", "STAGE1_PASSED")
 if len(s1) and len(rel):
     s, r0 = s1.iloc[0], rel.iloc[0]
     checks = [(f"not collapsed: AUC on the Hebrew-article test part at least {MIN_TEST_AUC}", s.injected_test_auc >= MIN_TEST_AUC, f"{s.injected_test_auc:.3f}"),
-              (f"sees the error: primary measure on all pairs at least {MIN_PM_GAIN} above the released verifier ({r0.pm_all:.3f})", s.pm_all >= r0.pm_all + MIN_PM_GAIN, f"{s.pm_all:.3f}"),
+              (f"sees the error: primary measure on all pairs without inserted negation at least {MIN_PM_GAIN} above the released verifier ({r0.pm_all_no_negation:.3f})", s.pm_all_no_negation >= r0.pm_all_no_negation + MIN_PM_GAIN, f"{s.pm_all_no_negation:.3f}"),
               ("not article-only: article explains less than 90% of the score variance", s.article_share_of_variance < 0.90, f"{s.article_share_of_variance:.3f}")]
     if MIN_TEST_AUC <= 0: checks = checks[1:]
     out += ["| criterion | value | result |", "|---|---|---|"] + [f"| {c} | {v} | {'pass' if ok else 'FAIL'} |" for c, ok, v in checks]

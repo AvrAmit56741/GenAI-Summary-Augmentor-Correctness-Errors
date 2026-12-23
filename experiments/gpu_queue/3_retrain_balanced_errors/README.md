@@ -31,7 +31,12 @@ Base encoder `dicta-il/neodictabert`. B1 with seeds 42, 13, 7; B2 with seed 42.
 
 Settings `experiments/verifier_retrain_sparse_errors/finetune/hyperparameters_v2.args`: 3 epochs, warm-up 10%,
 learning rate 2e-5, batch 1 with accumulation 16, no padding to the maximum length, checkpoint by paired AUC on
-`validation_pairs.csv`. Stage 1 is B1 seed 42; the other runs are refused until it passes.
+`validation_pairs.csv`. Stage 1 is B1 seed 42; the other runs are refused until it passes. It passes when (a) its AUC on the Hebrew-article
+part of the released test split is at least 0.95, (b) the share of held-out pairs without inserted negation whose copy
+scores below its original is at least 0.10 above the released verifier's, and (c) the article explains less than 90%
+of its score variance. Rule (a) is the riskiest: this file has only 1,500 dense negatives, so a model that learned the
+sparse errors could still miss 0.95 on the dense test split. If only (a) fails, read the summary table and decide by
+hand (`touch experiments/verifier_retrain_sparse_errors/finetune/STAGE1_PASSED`).
 The evaluation then runs the full set of tests on each model.
 
 ## Requirements
@@ -58,6 +63,18 @@ About 4 hours per run, plus about 1 hour of evaluation per model.
 Unknown. Reference points from the Mac on 23 Dec, fine-tuning the released verifier on 240 one-error pairs:
 one-error copies scored lower 43% (from 40%), but Natural errors flagged fell from 96.9% to 78.4% and real errors
 from 7.5% to 5.1%. So a gain on synthetic pairs does not by itself mean a gain on real errors.
+
+## Two rules for reading the results
+
+1. **Real errors are judged at a matched false-alarm rate**, not only at threshold 0.5. A model that distrusts
+   everything flags more real errors and more faithful summaries alike: the Mac pilot of experiment 4 went from 7.5%
+   to 19.5% at threshold 0.5, and from 18.0% to 18.3% at 5% false alarms. After the evaluation run, for each model,
+   `python paper/results/eval/exp_real_errors_matched_fpr.py <model dir> <tag> paper/results/eval/retrain_bench_<run>_seed<seed>.jsonl`.
+2. **Paired results are read on the groups without inserted negation** (`all_no_negation`, `k1_no_negation`,
+   `hebrew_specific`, `generic`). A summary-only n-gram classifier, which never sees the article, scores the copy below
+   its original in 75% of one-error negation pairs, against 6% for the other generic families and 2% for
+   Hebrew-specific ones. Negation is 30% of the held-out one-error pairs, so the groups `all` and `k1` overstate use of
+   the article.
 
 ## How to read the outcome
 

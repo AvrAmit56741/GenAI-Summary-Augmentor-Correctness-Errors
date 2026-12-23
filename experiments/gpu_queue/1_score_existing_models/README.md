@@ -66,9 +66,21 @@ rate on real errors will probably rise together with its false alarms. The relea
 | AUC with no article, Injected | 0.950 |
 | One-error copies scored lower by more than 0.05 (150 held-out pairs) | 31% |
 
+## Two rules for reading the results
+
+1. **Real errors are judged at a matched false-alarm rate**, not only at threshold 0.5. A model that distrusts
+   everything flags more real errors and more faithful summaries alike: the Mac pilot of experiment 4 went from 7.5%
+   to 19.5% at threshold 0.5, and from 18.0% to 18.3% at 5% false alarms. After the evaluation run, for each model,
+   `python paper/results/eval/exp_real_errors_matched_fpr.py <model dir> <tag> paper/results/eval/retrain_bench_<run>_seed<seed>.jsonl`.
+2. **Paired results are read on the groups without inserted negation** (`all_no_negation`, `k1_no_negation`,
+   `hebrew_specific`, `generic`). A summary-only n-gram classifier, which never sees the article, scores the copy below
+   its original in 75% of one-error negation pairs, against 6% for the other generic families and 2% for
+   Hebrew-specific ones. Negation is 30% of the held-out one-error pairs, so the groups `all` and `k1` overstate use of
+   the article.
+
 ## How to read the outcome
 
-- A model flags clearly more real errors (say above 20%) with false alarms on faithful rewrites below 5%: a positive
+- A model flags clearly more real errors than the released verifier at the same false-alarm rate (5%): a positive
   result; the paper's "retraining did not help" must change.
 - Real-error rate rises only together with false alarms: the model distrusts everything; the paper's claim stands and
   is now measured.
