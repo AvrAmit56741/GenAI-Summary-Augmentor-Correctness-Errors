@@ -1,0 +1,6 @@
+model NLI-hebrew-binary-correctness-metric | file eval_balanced_heldout.csv | 105 faithful summaries, threshold P(faithful) < 0.9958 (5% false alarms)
+macro average over families (single errors): nan over 0 families; nan over the 0 families with n >= 30
+
+set family   n  articles  flagged_5fa  ci_lo  ci_hi  flagged_05   auc
+ k2    all 200        68         0.64  0.571  0.703        0.50 0.834
+ k3    all 200        60         0.80  0.739  0.850        0.68 0.899
