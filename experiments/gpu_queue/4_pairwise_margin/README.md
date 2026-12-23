@@ -22,9 +22,13 @@ final evaluation.
 
 | Arm | Starts from | Learning rate | Seeds |
 |---|---|---|---|
-| `PW` | the released verifier | 1e-5 | 42, 13, 7 |
+| `PW` | the released verifier | 1e-5 | 42 (then 13, 7 if it beats `PWF` on any measure) |
 | `PWF` | the released verifier; `PW` plus one more faithful summary per step | 1e-5 | 42, 13, 7 |
 | `PWbase` (optional; experiment 6 runs it in full) | `dicta-il/neodictabert` | 2e-5 | 42 |
+
+Run `PWF` first: it is the primary arm. In `PW` each step has 1.5 faithful examples against 2.75 unfaithful ones
+(faithful summary, half a Natural row; against the erroneous copy, the summary under a wrong article, half a
+Natural row and a quarter of a dense negative), which pushes every score down. `PWF` has 2.5 against 2.75.
 
 `PWF` exists because the pilot of `PW` flagged 6.1% of the benchmark's faithful summaries (released verifier: 0.5%;
 references 8.6%, paraphrases 5.6%, back-translations 4.2%), and at the same false-alarm rate it flagged no more real

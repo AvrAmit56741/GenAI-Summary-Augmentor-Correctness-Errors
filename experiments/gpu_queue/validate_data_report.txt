@@ -230,4 +230,15 @@ PASS validation_CI: at least 100 rows of each label for checkpoint selection [{'
 PASS validation_CN: at least 100 rows of each label for checkpoint selection [{'entailment': 650, 'contradiction': 400}]
 PASS faithful replay: at least 2,000 faithful rows that are not the original of a training pair [2661: {'paraphrasing': 1295, 'back_translation': 1295, 'reference': 71}]
 PASS faithful replay rows share no article with the held-out pairs
+PASS real pairs: 88 pairs, none empty, error and correction differ
+PASS real pairs: every erroneous summary is one of the 333 real erroneous summaries
+PASS real pairs: all pairs of an article are in one fold
+PASS real folds: every article of the 333 summaries has exactly one fold [207]
+PASS real pairs and real folds agree on the fold of every article
+PASS real folds: no article text is in two folds
+PASS real folds: at least 12 pairs and 50 erroneous summaries in every fold [pairs {0: 15, 1: 17, 2: 20, 3: 18, 4: 18}, summaries {0: 61, 1: 67, 2: 74, 3: 69, 4: 62}]
+PASS no article of the real pairs or of the 333 summaries is in train_B2 (the injected pairs and replay rows of experiment 9)
+PASS real pairs: every correction changes at least one word, median at most 5 [median 2, max 9]
+INFO real pairs: length error / correction median 1.000, min 0.943, max 1.019; clean_original 22; per model {'DictaLM 2.0': 28, 'Qwen3-14B': 26, 'gpt-oss-20B': 14, 'Gemma-3-12B': 13, 'GPT-3.5-Turbo': 7}
+INFO real pairs: the corrected summary of 0 pairs is the erroneous summary of another pair; summaries with more than one pair 13
 INFO total FAIL lines: 0

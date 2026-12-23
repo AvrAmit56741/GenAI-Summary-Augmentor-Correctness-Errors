@@ -342,3 +342,4 @@ against the server copy (`…/01122025/datasets/classifiers/mafat_json/parse_org
 | Joint training as a cause of ignoring the article | ready for the server, 23 Dec | `experiments/gpu_queue/7_single_part_training`: Hebrew-article rows only against the joint model. |
 | Headline numbers on clean data, three seeds | ready for the server, 23 Dec | `experiments/gpu_queue/8_released_recipe_clean_seeds`; data in `thesisdatasets/finetune_datasets/7_verifier_released_recipe_clean`. |
 | Seen-article count | corrected 23 Dec | 74 real-error articles (128 summaries) in the released training file, not 59 (93). Released verifier: 4.7% flagged on seen, 9.3% on unseen. |
+| A model that detects the real errors | ready for the server, 23 Dec | `experiments/gpu_queue/9_train_on_real_errors`: the only experiment that trains on real errors (88 error/correction pairs, five folds by article). Experiments 1 to 8 train on injected errors and are not expected to produce a detector. |

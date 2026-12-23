@@ -39,6 +39,15 @@ sparse errors could still miss 0.95 on the dense test split. If only (a) fails, 
 hand (`touch experiments/verifier_retrain_sparse_errors/finetune/STAGE1_PASSED`).
 The evaluation then runs the full set of tests on each model.
 
+## Chance of success, stated before the run
+
+Low to moderate. Evidence: R1, the closest earlier run (same kind of file, one epoch), reached AUC 0.957 on the dense
+test split and rejected 22.5% of faithful summaries; the first-design ablation models, also cross-entropy from the
+base encoder, learned nothing about the edit. This design changes the number of epochs (3), the warm-up and the
+checkpoint rule, and balances the number of errors; whether that is enough is what stage 1 tests. Sparse negatives
+are 21% of `train_B1.csv`. Experiment 1 scores R1 on the paired measure and on real errors: read that result before
+starting stage 1 here. The pairwise experiments (4, 6, and the pairwise arms of 2) are the better-supported route.
+
 ## Requirements
 
 - One GPU with 24 GB or more per run (RTX 4090 or RTX 6000 Ada were used before). Runs are independent, so use one GPU per run.

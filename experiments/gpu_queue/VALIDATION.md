@@ -84,6 +84,60 @@ back to index 1); the four arms of experiment 6 draw their pairs, order and wron
 by the seed only, so they differ in loss terms alone; no row of dataset 7 or of the released test split is longer than
 4,096 tokens; all nine `run.sh` files and all changed Python files parse.
 
+## Experiment 9 added: training on real errors (23 Dec, night)
+
+Why: none of experiments 1 to 8 trains on a real LLM error, so none can be expected to produce a model that detects
+them. Experiment 9 trains on the 88 real error/correction pairs with five folds by article.
+
+Flaws found while building it:
+
+| # | Finding | Fix |
+|---|---|---|
+| 24 | 66 of the 88 corrected summaries still contain one or two other recorded errors; labelling them faithful would teach the wrong thing | Those pairs get the margin term only; the label "faithful" is used for the 22 pairs whose summary has no other recorded error |
+| 25 | Two article ids are stored with two slightly different texts; folds by text could put one article in two folds | Folds are by article id; checked that no text is in two folds |
+| 26 | Scoring a summary with no article failed when the summary alone is longer than the token limit | The evaluation script falls back to cutting the summary |
+| 27 | Choosing the saved model on injected validation pairs, or stopping at a gate, would let something other than the real pairs decide the model | No gate and no selection: the model after the last step is evaluated |
+| 28 | Corrections were written by an LLM, so a model can learn what a corrected sentence looks like | Two controls in the evaluation: the same pairs with no article, and a summary-only n-gram classifier trained on the other folds |
+
+Checks: `validate_data.py` 180 PASS, 0 FAIL (nine new checks on dataset 8: every erroneous summary is one of the
+333, folds by article, pairs and folds agree, no article of the pairs or the 333 in `train_B2.csv`, every correction
+changes at least one word, median 2). Rehearsal at tiny size on the CPU: arms `RPI`, `RP` and `INJ` trained and
+packaged; wrong arguments are refused; the evaluation wrote its tables with a partial arm marked as partial.
+
+Local GPU test: arm `RPI`, fold 3 (18 test pairs, 8 of them with no other recorded error) at full recipe on the Mac,
+with the pilot of experiment 4 standing in for the `INJ` control (the pilot's training data still held real-error
+articles, without their LLM summaries). Started after the two learning gates; result in `docs/experiments.md`.
+
+## Fifth pass: designs compared with the runs that succeeded (23 Dec, night)
+
+Sources read: `results/training/all_runs_summary.csv` and its README (R0 to R3), the diagnosis of the failed
+first-design ablation, the pilot's training log, and tonight's learning gate.
+
+What the record shows:
+
+- The released recipe learns late: R0 had accuracy 0.82 at step 500 (8,000 examples) and 0.97 at step 1,000 (16,000).
+- Cross-entropy from the base encoder on sparse errors: no run learned the edit (first-design A1 and A2: 0% of pairs
+  scored lower by more than 0.05; R3 accuracy 0.68). R1 and R2 are unscored on pairs.
+- Pairwise margin from the released verifier: learned the edit in 1,200 steps (pilot).
+
+| # | Finding | Fix |
+|---|---|---|
+| 29 | The ablation's cross-entropy files keep the "dominated by easy rows" flaw recorded for the first design: 66% Natural rows, 13% sparse negatives (first design: 63% and 15%) | Pairwise arms `PA1`, `PA2`, `PA3` in experiment 2: same pairs, the recipe that learned; `PW_TRAIN_FILE` in the script; arm-against-arm rows in the result table |
+| 30 | In `PW` each step has 1.5 faithful examples against 2.75 unfaithful ones; this explains the pilot's false alarms | `PWF` (2.5 against 2.75) is now the primary arm of experiment 4 |
+| 31 | No experiment combined clean data with a starting point that already has the dense skill | Arm `CPWF` in experiment 6: starts from `CJ` of experiment 8 |
+| 32 | From-scratch arms of experiment 6 saw 3,000 dense negatives over the run; the released run saw 4,784 | A dense negative every second step for those arms (6,000) |
+| 33 | The learning gates I ran on the Mac were too small to tell anything: about 4,000 examples, while the released recipe needs about 16,000 before the easier dense task is learned. Result of the gate for experiments 2 and 3 at step 600 of 1,026: accuracy 0.64, paired AUC 0.51 | The planned gate for experiment 6 (900 steps) was cancelled and replaced by a quarter-size run (3,000 steps, about 16,000 examples) in the night queue |
+| 34 | Nothing in the training log showed a model starting to reject faithful summaries | `faithful_flagged` and `natural_accuracy` on validation rows in every report (logged only) |
+| 35 | Experiment 3's chance of success was not stated | Stated in its README with the evidence; experiment 1 (R1 on pairs) is to be read first |
+
+Rehearsed at tiny size after these changes: `2_ablation_generic_vs_morph/run.sh pairwise PA2 42` and
+`6_from_scratch_pairwise_token/run.sh CPWF 42` (both completed; `CPWF` without `CLEAN_INIT` is refused). Checked: the
+three A files give 2,000 pairs each, all generic / none generic / mixed, and every original is a faithful row of
+`train_B2.csv`.
+
+Night queue on the Mac (results go to `docs/experiments.md`): experiment 9 arm `RPI` fold 3 with its evaluation, then
+experiment 6 arm `SPWF` from the base encoder at quarter size.
+
 ## Checks that passed
 
 Data (`validate_data.py`, 0 failures after the rebuild):

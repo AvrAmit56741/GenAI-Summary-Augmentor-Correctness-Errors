@@ -26,6 +26,9 @@ PREFIX = "retrain_v2"; STAGE1 = ("B1", 42)
 MIN_TEST_AUC, MIN_PM_GAIN = 0.95, 0.10        # provisional pass criteria, fixed on 23 Dec before any v2 run
 COMPARISONS = [("B1", "released", "all"), ("B1", "released", "k1"), ("B1", "released", "k2"), ("B1", "released", "k3"), ("B1", "released", "k4"),
                ("B1", "released", "hebrew_specific"), ("B2", "B1", "all")]
+# arm against arm, for the experiments of experiments/gpu_queue (a pair is skipped when one of its runs is missing)
+for _a, _b in [("PA2", "PA1"), ("PA3", "PA1"), ("PA3", "PA2"), ("SPW", "SCE"), ("SPWF", "SPW"), ("STKPWF", "SPWF"), ("CPWF", "SPWF"), ("PWF", "PW"), ("TKPW", "PW"), ("CI", "CJ")]:
+    COMPARISONS += [(_a, _b, _g) for _g in ("hebrew_specific", "generic", "all_no_negation", "k1_no_negation")]
 MORPH = {"construct_state_confusion", "hebrew_root_pattern_confusion", "pronoun_reference_errors", "specificity_shift_errors",
          "verb_tense_swap", "verb_gender_swap", "noun_gender_swap", "idiom_collocation_corruption",
          "morphological_connective_confusion", "directional_preposition_swap", "homographic_gender_errors"}

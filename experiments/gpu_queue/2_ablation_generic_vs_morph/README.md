@@ -40,6 +40,34 @@ below its original is at least 0.10 above the released verifier's, and the artic
 score variance. Start it after stage 1 of experiment 3 has passed, since that run tests the same recipe with more data. The other eight runs are refused until stage 1 has passed, so a design that
 does not learn costs one run and not nine.
 
+## Pairwise design (added 23 Dec, night; run this first)
+
+The cross-entropy arms above keep a flaw that was documented for the first design: the training mix is dominated by
+easy rows. Each A file has 10,000 Natural rows (66%), 3,266 faithful Hebrew-article rows and only 2,000 sparse
+negatives (13%); the failed first design had 63% and 15%. Every run that has been seen to learn sparse errors used
+the pairwise loss from the released verifier (pilot of experiment 4: copies scored below their original 25% to 49%).
+So the ablation is also defined with that recipe:
+
+| Arm | Pairs (2,000 each, 500 per number of errors) | Starts from | Seeds |
+|---|---|---|---|
+| `PA1` | `train_A1_generic.csv`: generic families only (499 pairs contain an inserted negation) | released verifier | 42, 13, 7 |
+| `PA2` | `train_A2_morph.csv`: Hebrew-specific families only | released verifier | 42, 13, 7 |
+| `PA3` | `train_A3_both.csv`: both (617 generic only, 740 Hebrew-specific only, 643 mixed) | released verifier | 42, 13, 7 |
+
+Same script, loss, replay rows (Natural, dense and faithful rows of `train_B2.csv`), learning rate 1e-5, 3 epochs and
+selection rule for the three arms; they differ only in which file the pairs come from. The released verifier has seen
+both kinds of error in dense form, so the question this design answers is: which kind of sparse pair, added by
+pairwise training, improves detection of Hebrew-specific and of generic errors, and of real errors.
+
+```bash
+RELEASED=~/.cache/morphevalheb_models/NLI-hebrew-binary-correctness-metric GPU=0 ./run.sh pairwise PA1 42   # PA2, PA3; seeds 13, 7
+./run.sh pairwise-evaluate          # tables in ./results, with PA2 minus PA1 and PA3 minus PA1 per family group
+```
+
+About 3 hours per run (6,000 steps; an estimate). Read `PA2 minus PA1` on `hebrew_specific` and on `generic`, and the
+333 real erroneous summaries at a matched false-alarm rate. H1 (morphology-specific pairs help Hebrew-specific
+errors) holds when `PA2 minus PA1` on `hebrew_specific` has an interval above zero in the table.
+
 ## Requirements
 
 - One GPU with 24 GB or more per run (RTX 4090 or RTX 6000 Ada were used before). Runs are independent, so use one GPU per run.

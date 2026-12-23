@@ -31,6 +31,11 @@ without the token-level loss and the faithful replay, next to a cross-entropy co
 | `SPW` | `SCE` + margin max(0, 2 - (z(faithful) - z(copy))) | 42, 13, 7 |
 | `SPWF` | `SPW` + cross-entropy on one more faithful summary | 42, 13, 7 |
 | `STKPWF` | `SPWF` + token-level loss (which summary tokens are not in the faithful original; edited tokens weighted 5:1) | 42, 13, 7 |
+| `CPWF` | two stages: start from `verifier_CJ_seed42` of experiment 8 (released recipe on clean data), then the `SPWF` loss at learning rate 1e-5 | 42, 13, 7 |
+
+`CPWF` is the arm with the best chance: every run that learned sparse errors so far started from a model that
+already had the dense skill, and `CJ` is that model without any evaluation article in its data. It needs
+`CLEAN_INIT=<path to verifier_CJ_seed42>`, so experiment 8 seed 42 runs first (2.5 hours).
 
 The four arms see the same pairs in the same order for a given seed; only the loss terms differ. `SCE` against the
 others isolates the objective. `SPW` against `SPWF` isolates the faithful replay.
@@ -40,6 +45,11 @@ others isolates the objective. `SPW` against `SPWF` isolates the faithful replay
 Script: `experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py` with `PW_INIT=dicta-il/neodictabert`.
 4,000 pairs, 3 epochs (12,000 steps, 3,000 updates of 4 steps), learning rate 2e-5 (the rate of the released run),
 warm-up 10% then linear decay, weight decay 0.01, gradient clipping 1.0, inputs truncated at 4,096 tokens.
+The from-scratch arms take a dense negative every second step (6,000 over the run; experiments 4 and 5 every fourth),
+because the released run needed about 16,000 examples before it had learned the dense task (accuracy 0.82 at step
+500, 0.97 at step 1,000).
+Every report in the training log also has `faithful_flagged` and `natural_accuracy` on validation rows; they are
+logged only and do not choose the model.
 The run stops at step 2,000 if the training pairs have not improved (paired AUC +0.03 or share scored lower +0.05).
 The saved model is the checkpoint with the best paired AUC on the 400 validation pairs, scored every 1,000 steps.
 That rule looks only at the pairs, as in experiments 4 and 5; it does not look at Natural rows or false alarms, so
@@ -47,6 +57,7 @@ the benchmark AUC and the false-alarm rate of the saved model must be read from 
 
 Order of runs (each run is about 6 hours, so start with the gate):
 
+0. `CPWF` seed 42 as soon as `CJ` seed 42 of experiment 8 exists.
 1. `SPW` seed 42 alone. If it stops at the gate or its benchmark AUC on Injected is below 0.95, stop and read the log.
 2. `SCE`, `SPWF`, `STKPWF` seed 42.
 3. Seeds 13 and 7 of all four arms.
@@ -67,6 +78,7 @@ the reference row of the result tables, never as a starting point.
 ## Command
 
 ```bash
+CLEAN_INIT=../released_recipe/outputs/verifier_CJ_seed42 GPU=3 ./run.sh CPWF 42
 GPU=0 ./run.sh SPW 42
 GPU=0 ./run.sh SCE 42;  GPU=1 ./run.sh SPWF 42;  GPU=2 ./run.sh STKPWF 42
 # then seeds 13 and 7
@@ -74,7 +86,7 @@ GPU=0 ./run.sh SCE 42;  GPU=1 ./run.sh SPWF 42;  GPU=2 ./run.sh STKPWF 42
 ```
 
 About 6 hours per run (an estimate from the step count, not measured on the server) plus about 1 hour of evaluation
-per model: 12 runs, about 85 GPU-hours in total.
+per model: 15 runs, about 105 GPU-hours in total.
 
 ## Expected results
 

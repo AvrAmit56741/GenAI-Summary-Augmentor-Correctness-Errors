@@ -1,0 +1,8 @@
+Dataset 8 build report
+
+pairs 88; distinct summaries 74; articles 70; models {'DictaLM 2.0': 28, 'Qwen3-14B': 26, 'gpt-oss-20B': 14, 'Gemma-3-12B': 13, 'GPT-3.5-Turbo': 7}
+pairs whose summary has no other recorded error (clean_original) 22; other recorded errors in the summary: {1: 22, 2: 54, 3: 12}
+pairs per fold {0: 15, 1: 17, 2: 20, 3: 18, 4: 18}; clean pairs per fold {0: 1, 1: 4, 2: 3, 3: 8, 4: 6}
+real erroneous summaries per fold {0: 61, 1: 67, 2: 74, 3: 69, 4: 62} on 209 articles; articles per fold {0: 42, 1: 42, 2: 42, 3: 42, 4: 41}
+families {'hebrew_root_pattern_confusion': 19, 'other': 14, 'construct_state_confusion': 10, 'specificity_shift_errors': 7, 'verb_gender_swap': 6, 'number_swap': 5, 'directional_preposition_swap': 4, 'entity_organization_swap': 4, 'noun_gender_swap': 3, 'verb_tense_swap': 3, 'entity_location_swap': 3, 'entity_title_swap': 2, 'pronoun_reference_errors': 2, 'entity_person_swap': 2, 'morphological_connective_confusion': 2, 'sentence_negation': 1, 'entity_event_swap': 1}
+changed words per pair (median) 2; summary words median 272
