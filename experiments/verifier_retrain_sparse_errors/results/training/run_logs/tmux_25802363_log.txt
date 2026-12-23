@@ -1,0 +1,15 @@
+2026-12-23 00:51:02 [ise-4090-12] START R1 seed 42 -> ~/verifier_retrain_sparse/outputs/verifier_R1_seed42 
+2026-12-23 00:51:23 [ise-4090-12] FAILED R1 seed 42 (exit 1), see ~/verifier_retrain_sparse/outputs/verifier_R1_seed42/train.log
+2026-12-23 00:51:24 [ise-4090-12] START R3 seed 42 -> ~/verifier_retrain_sparse/outputs/verifier_R3_seed42 
+2026-12-23 00:51:34 [ise-4090-12] FAILED R3 seed 42 (exit 1), see ~/verifier_retrain_sparse/outputs/verifier_R3_seed42/train.log
+2026-12-23 00:51:34 [ise-4090-12] queue finished: R1:42 R3:42
+2026-12-23 00:59:15 [ise-4090-12] START R1 seed 42 -> ~/verifier_retrain_sparse/outputs/verifier_R1_seed42 
+2026-12-23 00:59:27 [ise-4090-12] FAILED R1 seed 42 (exit 1), see ~/verifier_retrain_sparse/outputs/verifier_R1_seed42/train.log
+2026-12-23 00:59:27 [ise-4090-12] START R3 seed 42 -> ~/verifier_retrain_sparse/outputs/verifier_R3_seed42 
+2026-12-23 00:59:36 [ise-4090-12] FAILED R3 seed 42 (exit 1), see ~/verifier_retrain_sparse/outputs/verifier_R3_seed42/train.log
+2026-12-23 00:59:36 [ise-4090-12] queue finished: R1:42 R3:42
+2026-12-23 01:05:23 [ise-4090-12] START R1 seed 42 -> ~/verifier_retrain_sparse/outputs/verifier_R1_seed42 
+2026-12-23 04:33:16 [ise-4090-12] DONE R1 seed 42
+2026-12-23 04:33:16 [ise-4090-12] START R3 seed 42 -> ~/verifier_retrain_sparse/outputs/verifier_R3_seed42 
+2026-12-23 07:33:20 [ise-4090-12] DONE R3 seed 42
+2026-12-23 07:33:20 [ise-4090-12] queue finished: R1:42 R3:42

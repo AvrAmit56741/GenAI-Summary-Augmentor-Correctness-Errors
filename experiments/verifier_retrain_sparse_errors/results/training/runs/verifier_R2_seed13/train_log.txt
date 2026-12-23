@@ -1,0 +1,201 @@
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/training_args.py:1594: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+hello
+12/23/2026 00:51:43 - WARNING - __main__ - Process rank: 0, device: cuda:0, n_gpu: 1distributed training: True, 16-bits training: False
+The label list is ['contradiction', 'entailment']
+The repository for dicta-il/neodictabert contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/dicta-il/neodictabert.
+You can avoid this prompt in future by passing the argument `trust_remote_code=True`.
+Do you wish to run the custom code? [y/N] The repository for dicta-il/neodictabert contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/dicta-il/neodictabert.
+You can avoid this prompt in future by passing the argument `trust_remote_code=True`.
+Do you wish to run the custom code? [y/N] [WARNING|modeling_utils.py:4972] 2026-12-23 00:51:50,738 >> Some weights of NeoBERTForSequenceClassification were not initialized from the model checkpoint at dicta-il/neodictabert and are newly initialized: ['classifier.bias', 'classifier.weight', 'dense.bias', 'dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+==================================================
+TRAINING CONFIGURATION
+==================================================
+GPU: NVIDIA RTX 6000 Ada Generation
+Model: dicta-il/neodictabert
+Output dir: ~/verifier_retrain_sparse/outputs/verifier_R2_seed13
+Batch size: 2
+Learning rate: 2e-05
+Epochs: 1.0
+Max seq length: 4096
+Labels: ['contradiction', 'entailment']
+==================================================
+✅ Arguments saved to ~/verifier_retrain_sparse/outputs/verifier_R2_seed13/training_info_args.json
+Sample 8487 of the training set: [row text removed]
+Sample 9527 of the training set: [row text removed]
+Sample 6085 of the training set: [row text removed]
+Running tokenizer on prediction dataset: 100%|██████████| 2918/2918 [00:16<00:00, 198.28 examples/s]
+Running tokenizer on prediction dataset: 100%|██████████| 2918/2918 [00:16<00:00, 176.98 examples/s]
+~/verifier_retrain_sparse/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py:494: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+wandb: WARNING The `run_name` is currently set to the same value as `TrainingArguments.output_dir`. If this was not intended, please specify a different run name by setting the `TrainingArguments.run_name` parameter.
+wandb: Currently logged in as: <wandb-user> (<wandb-entity>) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.23.0
+wandb: Run data is saved locally in ~/verifier_retrain_sparse/wandb/run-20261223_005232-iyk2wvk6
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run ~/verifier_retrain_sparse/outputs/verifier_R2_seed13
+wandb: ⭐️ View project at https://wandb.ai/<wandb-entity>/huggingface
+wandb: 🚀 View run at https://wandb.ai/<wandb-entity>/huggingface/runs/iyk2wvk6
+wandb: Detected [huggingface_hub.inference] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Dataset sizes - Train: 22125, Val: 2758, Test: 2918
+Train file: ~/verifier_retrain_sparse/thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/train_R2.csv
+Val file: ~/verifier_retrain_sparse/thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/validation_sparse.csv
+Test file: ~/verifier_retrain_sparse/thesisdatasets/finetune_datasets/1_binary_verifier_RELEASED_041225/test.csv
+{'loss': 0.5289, 'grad_norm': 5.354339122772217, 'learning_rate': 1.9546485260770977e-05, 'epoch': 0.38}
+{'loss': 0.4666, 'grad_norm': 12.598846435546875, 'learning_rate': 1.9319727891156463e-05, 'epoch': 0.38}
+{'loss': 0.482, 'grad_norm': 3.0229392051696777, 'learning_rate': 1.9092970521541953e-05, 'epoch': 0.39}
+{'loss': 0.4336, 'grad_norm': 6.14459228515625, 'learning_rate': 1.886621315192744e-05, 'epoch': 0.4}
+{'loss': 0.4355, 'grad_norm': 5.55586051940918, 'learning_rate': 1.863945578231293e-05, 'epoch': 0.4}
+{'loss': 0.4793, 'grad_norm': 7.255454063415527, 'learning_rate': 1.8412698412698415e-05, 'epoch': 0.41}
+{'loss': 0.3921, 'grad_norm': 3.7009143829345703, 'learning_rate': 1.81859410430839e-05, 'epoch': 0.42}
+{'loss': 0.3646, 'grad_norm': 8.4318265914917, 'learning_rate': 1.795918367346939e-05, 'epoch': 0.43}
+{'loss': 0.3978, 'grad_norm': 13.335356712341309, 'learning_rate': 1.7732426303854877e-05, 'epoch': 0.43}
+{'loss': 0.5021, 'grad_norm': 13.896413803100586, 'learning_rate': 1.7505668934240366e-05, 'epoch': 0.44}
+{'loss': 0.4788, 'grad_norm': 3.785061836242676, 'learning_rate': 1.7278911564625852e-05, 'epoch': 0.45}
+{'loss': 0.4803, 'grad_norm': 9.70201587677002, 'learning_rate': 1.705215419501134e-05, 'epoch': 0.46}
+{'loss': 0.4579, 'grad_norm': 5.038918495178223, 'learning_rate': 1.6825396825396828e-05, 'epoch': 0.46}
+{'loss': 0.506, 'grad_norm': 3.382525682449341, 'learning_rate': 1.6598639455782314e-05, 'epoch': 0.47}
+{'loss': 0.4869, 'grad_norm': 8.018843650817871, 'learning_rate': 1.63718820861678e-05, 'epoch': 0.48}
+{'loss': 0.4314, 'grad_norm': 2.9662656784057617, 'learning_rate': 1.614512471655329e-05, 'epoch': 0.48}
+{'loss': 0.3481, 'grad_norm': 7.431865692138672, 'learning_rate': 1.5918367346938776e-05, 'epoch': 0.49}
+{'loss': 0.5945, 'grad_norm': 5.11240291595459, 'learning_rate': 1.5691609977324265e-05, 'epoch': 0.5}
+{'loss': 0.3446, 'grad_norm': 2.3782083988189697, 'learning_rate': 1.546485260770975e-05, 'epoch': 0.51}
+{'loss': 0.4343, 'grad_norm': 10.477800369262695, 'learning_rate': 1.523809523809524e-05, 'epoch': 0.51}
+{'loss': 0.4715, 'grad_norm': 6.545873641967773, 'learning_rate': 1.5011337868480727e-05, 'epoch': 0.52}
+{'loss': 0.4426, 'grad_norm': 14.936190605163574, 'learning_rate': 1.4784580498866215e-05, 'epoch': 0.53}
+{'loss': 0.4002, 'grad_norm': 4.430323600769043, 'learning_rate': 1.4557823129251703e-05, 'epoch': 0.54}
+{'loss': 0.4278, 'grad_norm': 11.530098915100098, 'learning_rate': 1.433106575963719e-05, 'epoch': 0.54}
+{'loss': 0.3697, 'grad_norm': 3.8452672958374023, 'learning_rate': 1.4104308390022677e-05, 'epoch': 0.55}
+{'loss': 0.3651, 'grad_norm': 2.5513038635253906, 'learning_rate': 1.3877551020408165e-05, 'epoch': 0.56}
+{'loss': 0.4469, 'grad_norm': 4.3338165283203125, 'learning_rate': 1.3650793650793652e-05, 'epoch': 0.56}
+{'loss': 0.4463, 'grad_norm': 5.262331485748291, 'learning_rate': 1.342403628117914e-05, 'epoch': 0.57}
+{'loss': 0.3706, 'grad_norm': 4.555915355682373, 'learning_rate': 1.3197278911564626e-05, 'epoch': 0.58}
+{'loss': 0.4758, 'grad_norm': 2.781993865966797, 'learning_rate': 1.2970521541950114e-05, 'epoch': 0.59}
+{'loss': 0.3803, 'grad_norm': 5.809699535369873, 'learning_rate': 1.2743764172335602e-05, 'epoch': 0.59}
+{'loss': 0.4884, 'grad_norm': 14.649179458618164, 'learning_rate': 1.251700680272109e-05, 'epoch': 0.6}
+{'loss': 0.3204, 'grad_norm': 10.789289474487305, 'learning_rate': 1.2290249433106578e-05, 'epoch': 0.61}
+{'loss': 0.4333, 'grad_norm': 7.212073802947998, 'learning_rate': 1.2063492063492064e-05, 'epoch': 0.61}
+{'loss': 0.4145, 'grad_norm': 6.2312726974487305, 'learning_rate': 1.1836734693877552e-05, 'epoch': 0.62}
+{'loss': 0.4801, 'grad_norm': 4.495644569396973, 'learning_rate': 1.160997732426304e-05, 'epoch': 0.63}
+{'loss': 0.4022, 'grad_norm': 2.225860834121704, 'learning_rate': 1.1383219954648527e-05, 'epoch': 0.64}
+{'loss': 0.4064, 'grad_norm': 6.582325458526611, 'learning_rate': 1.1156462585034013e-05, 'epoch': 0.64}
+{'loss': 0.4375, 'grad_norm': 5.072323799133301, 'learning_rate': 1.0929705215419501e-05, 'epoch': 0.65}
+{'loss': 0.3679, 'grad_norm': 1.8311915397644043, 'learning_rate': 1.0702947845804989e-05, 'epoch': 0.66}
+{'loss': 0.427, 'grad_norm': 8.95250415802002, 'learning_rate': 1.0476190476190477e-05, 'epoch': 0.67}
+{'loss': 0.3505, 'grad_norm': 4.201356887817383, 'learning_rate': 1.0249433106575966e-05, 'epoch': 0.67}
+{'loss': 0.4585, 'grad_norm': 13.447639465332031, 'learning_rate': 1.0022675736961451e-05, 'epoch': 0.68}
+{'loss': 0.4239, 'grad_norm': 3.6177890300750732, 'learning_rate': 9.795918367346939e-06, 'epoch': 0.69}
+{'loss': 0.4193, 'grad_norm': 4.180164813995361, 'learning_rate': 9.569160997732427e-06, 'epoch': 0.69}
+{'loss': 0.3434, 'grad_norm': 2.474296808242798, 'learning_rate': 9.342403628117914e-06, 'epoch': 0.7}
+{'loss': 0.3131, 'grad_norm': 2.8110785484313965, 'learning_rate': 9.115646258503402e-06, 'epoch': 0.71}
+{'loss': 0.441, 'grad_norm': 3.673077344894409, 'learning_rate': 8.888888888888888e-06, 'epoch': 0.72}
+{'loss': 0.3953, 'grad_norm': 5.373954772949219, 'learning_rate': 8.662131519274378e-06, 'epoch': 0.72}
+100%|█████████▉| 344/345 [08:29<00:01,  1.49s/it][A
+100%|██████████| 345/345 [08:30<00:00,  1.38s/it][A
+[A
+100%|██████████| 345/345 [08:30<00:00,  1.38s/it][A
+                                                 [A~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+100%|█████████▉| 1376/1382 [2:00:22<00:45,  7.66s/it]
+100%|█████████▉| 1377/1382 [2:00:30<00:38,  7.68s/it]
+100%|█████████▉| 1378/1382 [2:00:38<00:30,  7.69s/it]
+100%|█████████▉| 1379/1382 [2:00:45<00:22,  7.65s/it]
+100%|█████████▉| 1380/1382 [2:00:53<00:15,  7.65s/it]
+100%|█████████▉| 1380/1382 [2:00:53<00:15,  7.65s/it]
+100%|█████████▉| 1381/1382 [2:01:00<00:07,  7.65s/it]
+100%|██████████| 1382/1382 [2:01:08<00:00,  7.65s/it]~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+100%|██████████| 1382/1382 [2:01:24<00:00,  7.65s/it]
+100%|██████████| 1382/1382 [2:01:24<00:00,  5.27s/it]
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{'eval_loss': 0.3393235206604004, 'eval_accuracy': 0.8846990572878898, 'eval_f1': 0.7987341772151899, 'eval_precision': 0.9648318042813455, 'eval_recall': 0.6814254859611231, 'eval_runtime': 512.2891, 'eval_samples_per_second': 5.384, 'eval_steps_per_second': 0.673, 'epoch': 0.72}
+{'loss': 0.3999, 'grad_norm': 2.52626633644104, 'learning_rate': 8.435374149659866e-06, 'epoch': 0.73}
+{'loss': 0.3916, 'grad_norm': 6.266290664672852, 'learning_rate': 8.208616780045352e-06, 'epoch': 0.74}
+{'loss': 0.4064, 'grad_norm': 2.9428791999816895, 'learning_rate': 7.98185941043084e-06, 'epoch': 0.74}
+{'loss': 0.3432, 'grad_norm': 3.4053637981414795, 'learning_rate': 7.755102040816327e-06, 'epoch': 0.75}
+{'loss': 0.3535, 'grad_norm': 3.1014974117279053, 'learning_rate': 7.528344671201815e-06, 'epoch': 0.76}
+{'loss': 0.4279, 'grad_norm': 6.228009223937988, 'learning_rate': 7.301587301587301e-06, 'epoch': 0.77}
+{'loss': 0.4137, 'grad_norm': 13.658211708068848, 'learning_rate': 7.07482993197279e-06, 'epoch': 0.77}
+{'loss': 0.3451, 'grad_norm': 2.30751371383667, 'learning_rate': 6.848072562358277e-06, 'epoch': 0.78}
+{'loss': 0.4514, 'grad_norm': 3.2419350147247314, 'learning_rate': 6.621315192743765e-06, 'epoch': 0.79}
+{'loss': 0.4227, 'grad_norm': 4.135979652404785, 'learning_rate': 6.394557823129253e-06, 'epoch': 0.8}
+{'loss': 0.4434, 'grad_norm': 3.702704668045044, 'learning_rate': 6.16780045351474e-06, 'epoch': 0.8}
+{'loss': 0.3994, 'grad_norm': 10.480669975280762, 'learning_rate': 5.9410430839002275e-06, 'epoch': 0.81}
+{'loss': 0.5044, 'grad_norm': 6.170159339904785, 'learning_rate': 5.7142857142857145e-06, 'epoch': 0.82}
+{'loss': 0.4212, 'grad_norm': 5.391385078430176, 'learning_rate': 5.487528344671202e-06, 'epoch': 0.82}
+{'loss': 0.3341, 'grad_norm': 3.138014793395996, 'learning_rate': 5.260770975056689e-06, 'epoch': 0.83}
+{'loss': 0.376, 'grad_norm': 3.580751657485962, 'learning_rate': 5.034013605442177e-06, 'epoch': 0.84}
+{'loss': 0.3266, 'grad_norm': 4.001937389373779, 'learning_rate': 4.807256235827665e-06, 'epoch': 0.85}
+{'loss': 0.3515, 'grad_norm': 5.423480987548828, 'learning_rate': 4.580498866213152e-06, 'epoch': 0.85}
+{'loss': 0.3889, 'grad_norm': 8.869744300842285, 'learning_rate': 4.35374149659864e-06, 'epoch': 0.86}
+{'loss': 0.4265, 'grad_norm': 5.724903106689453, 'learning_rate': 4.126984126984127e-06, 'epoch': 0.87}
+{'loss': 0.304, 'grad_norm': 6.151395797729492, 'learning_rate': 3.9002267573696154e-06, 'epoch': 0.87}
+{'loss': 0.3731, 'grad_norm': 8.218852996826172, 'learning_rate': 3.6734693877551024e-06, 'epoch': 0.88}
+{'loss': 0.3286, 'grad_norm': 14.504663467407227, 'learning_rate': 3.44671201814059e-06, 'epoch': 0.89}
+{'loss': 0.3498, 'grad_norm': 3.8418052196502686, 'learning_rate': 3.2199546485260772e-06, 'epoch': 0.9}
+{'loss': 0.3042, 'grad_norm': 6.782946586608887, 'learning_rate': 2.993197278911565e-06, 'epoch': 0.9}
+{'loss': 0.3575, 'grad_norm': 3.111741065979004, 'learning_rate': 2.7664399092970525e-06, 'epoch': 0.91}
+{'loss': 0.3578, 'grad_norm': 2.551691770553589, 'learning_rate': 2.53968253968254e-06, 'epoch': 0.92}
+{'loss': 0.3303, 'grad_norm': 9.420401573181152, 'learning_rate': 2.3129251700680273e-06, 'epoch': 0.93}
+{'loss': 0.3255, 'grad_norm': 16.65683364868164, 'learning_rate': 2.086167800453515e-06, 'epoch': 0.93}
+{'loss': 0.2836, 'grad_norm': 3.8645341396331787, 'learning_rate': 1.8594104308390023e-06, 'epoch': 0.94}
+{'loss': 0.366, 'grad_norm': 12.029165267944336, 'learning_rate': 1.6326530612244897e-06, 'epoch': 0.95}
+{'loss': 0.4068, 'grad_norm': 7.50966215133667, 'learning_rate': 1.4058956916099775e-06, 'epoch': 0.95}
+{'loss': 0.3002, 'grad_norm': 2.7372052669525146, 'learning_rate': 1.179138321995465e-06, 'epoch': 0.96}
+{'loss': 0.3889, 'grad_norm': 9.532833099365234, 'learning_rate': 9.523809523809525e-07, 'epoch': 0.97}
+{'loss': 0.4271, 'grad_norm': 2.275167226791382, 'learning_rate': 7.2562358276644e-07, 'epoch': 0.98}
+{'loss': 0.3696, 'grad_norm': 4.374303817749023, 'learning_rate': 4.988662131519275e-07, 'epoch': 0.98}
+{'loss': 0.3823, 'grad_norm': 3.760828971862793, 'learning_rate': 2.72108843537415e-07, 'epoch': 0.99}
+{'loss': 0.3722, 'grad_norm': 4.665523529052734, 'learning_rate': 4.53514739229025e-08, 'epoch': 1.0}
+{'train_runtime': 7286.8296, 'train_samples_per_second': 3.036, 'train_steps_per_second': 0.19, 'train_loss': 0.2596229838393359, 'epoch': 1.0}
+***** train metrics *****
+  epoch                    =      0.9994
+  total_flos               = 134055210GF
+  train_loss               =      0.2596
+  train_runtime            =  2:01:26.82
+  train_samples            =       22125
+  train_samples_per_second =       3.036
+  train_steps_per_second   =        0.19
+100%|█████████▉| 344/345 [08:26<00:01,  1.48s/it]
+100%|██████████| 345/345 [08:27<00:00,  1.38s/it]
+100%|██████████| 345/345 [08:27<00:00,  1.47s/it]
+***** eval metrics *****
+  epoch                   =     0.9994
+  eval_accuracy           =     0.8847
+  eval_f1                 =     0.7987
+  eval_loss               =     0.3393
+  eval_precision          =     0.9648
+  eval_recall             =     0.6814
+  eval_runtime            = 0:08:29.24
+  eval_samples            =       2758
+  eval_samples_per_second =      5.416
+  eval_steps_per_second   =      0.677
+100%|█████████▉| 364/365 [08:56<00:01,  1.46s/it]
+100%|██████████| 365/365 [08:57<00:00,  1.36s/it]
+100%|██████████| 365/365 [08:57<00:00,  1.47s/it]
+***** predict metrics *****
+  predict_accuracy           =      0.841
+  predict_f1                 =      0.768
+  predict_loss               =     0.3794
+  predict_precision          =     0.9821
+  predict_recall             =     0.6305
+  predict_runtime            = 0:08:59.37
+  predict_samples            =       2918
+  predict_samples_per_second =       5.41
+  predict_steps_per_second   =      0.677
+100%|█████████▉| 364/365 [08:56<00:01,  1.46s/it]
+100%|██████████| 365/365 [08:58<00:00,  1.36s/it]
+100%|██████████| 365/365 [08:58<00:00,  1.47s/it]
+✅ Predictions saved to ~/verifier_retrain_sparse/outputs/verifier_R2_seed13/predictions.txt
+✅ Predictions CSV saved to ~/verifier_retrain_sparse/outputs/verifier_R2_seed13/predictions.csv
+✅ Training info saved to ~/verifier_retrain_sparse/outputs/verifier_R2_seed13/training_info.txt
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33m~/verifier_retrain_sparse/outputs/verifier_R2_seed13[0m at: [34m[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20261223_005232-iyk2wvk6/logs[0m

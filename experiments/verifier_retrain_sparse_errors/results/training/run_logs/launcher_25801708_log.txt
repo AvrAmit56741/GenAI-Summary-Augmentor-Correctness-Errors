@@ -1,0 +1,13 @@
+------------------------------------
+Tue 22 Dec 2026 22:46:07 IST
+SLURM_JOBID:		25801708
+SLURM_JOB_NODELIST:	ee-l40s-01
+SLURM_SCRATCH_DIR:	/scratch/<user>/25801708
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	5
+Running as <user> from <account> account with  QOS
+------------------------------------
+tmux started on ee-l40s-01 socket /tmp/vr-<user>-25801708 at Tue 22 Dec 2026 22:46:07 IST
+[2026-12-23T00:06:53.056] error: *** STEP 25801708.1 ON ee-l40s-01 CANCELLED AT 2026-12-23T00:06:53 DUE TO PREEMPTION ***
+srun: Job step aborted: Waiting up to 302 seconds for job step to finish.
+srun: error: ee-l40s-01: task 0: Terminated

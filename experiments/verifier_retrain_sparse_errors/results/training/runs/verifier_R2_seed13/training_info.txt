@@ -1,0 +1,23 @@
+
+==================================================
+TRAINING CONFIGURATION
+==================================================
+GPU: NVIDIA RTX 6000 Ada Generation
+Model: dicta-il/neodictabert
+Output dir: ~/verifier_retrain_sparse/outputs/verifier_R2_seed13
+Batch size: 2
+Learning rate: 2e-05
+Epochs: 1.0
+Max seq length: 4096
+Labels: ['contradiction', 'entailment']
+==================================================
+
+✅ Arguments saved to ~/verifier_retrain_sparse/outputs/verifier_R2_seed13/training_info_args.json
+
+Dataset sizes - Train: 22125, Val: 2758, Test: 2918
+Train file: ~/verifier_retrain_sparse/thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/train_R2.csv
+Val file: ~/verifier_retrain_sparse/thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/validation_sparse.csv
+Test file: ~/verifier_retrain_sparse/thesisdatasets/finetune_datasets/1_binary_verifier_RELEASED_041225/test.csv
+
+✅ Predictions saved to ~/verifier_retrain_sparse/outputs/verifier_R2_seed13/predictions.txt
+✅ Predictions CSV saved to ~/verifier_retrain_sparse/outputs/verifier_R2_seed13/predictions.csv

@@ -1,0 +1,5 @@
+2026-12-22 22:33:40 [ise-4090-07] START R2 seed 42 -> ~/verifier_retrain_sparse/outputs/verifier_R2_seed42
+2026-12-23 02:03:36 [ise-4090-07] DONE R2 seed 42
+2026-12-23 02:03:36 [ise-4090-07] START R0 seed 13 -> ~/verifier_retrain_sparse/outputs/verifier_R0_seed13
+2026-12-23 04:58:55 [ise-4090-07] DONE R0 seed 13
+2026-12-23 04:58:55 [ise-4090-07] queue finished: R2:42 R0:13

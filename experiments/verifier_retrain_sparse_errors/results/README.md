@@ -2,6 +2,9 @@
 
 Written by `../evaluate/run_evaluation.sh`. No retrained model has been evaluated yet.
 
+The six training runs (R0–R3) finished on 23 Dec 2026: training metrics, curves, logs and test-split predictions
+are in `training/README.md`.
+
 **`acceptance_summary.md`**: the table to read first. One row per acceptance test, one column per run (mean over
 seeds, range in parentheses), the released verifier first, with pass or fail where a target was fixed.
 

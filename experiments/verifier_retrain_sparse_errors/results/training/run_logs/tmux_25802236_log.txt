@@ -1,0 +1,5 @@
+2026-12-23 00:51:05 [ise-6000-04] START R2 seed 13 -> ~/verifier_retrain_sparse/outputs/verifier_R2_seed13 --resume_from_checkpoint ~/verifier_retrain_sparse/outputs/verifier_R2_seed13/checkpoint-500
+2026-12-23 03:20:52 [ise-6000-04] DONE R2 seed 13
+2026-12-23 03:20:52 [ise-6000-04] START R2 seed 7 -> ~/verifier_retrain_sparse/outputs/verifier_R2_seed7 
+2026-12-23 07:01:23 [ise-6000-04] DONE R2 seed 7
+2026-12-23 07:01:23 [ise-6000-04] queue finished: R2:13 R2:7

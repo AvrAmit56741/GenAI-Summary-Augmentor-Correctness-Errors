@@ -1,7 +1,7 @@
 # Experiment: retrain the verifier on sparse errors
 
-Status (22 Dec 2026): data built, training not started. Closes reviewer gaps A2, A3 and A4 in
-`docs/paper_gaps.md`.
+Status (23 Dec 2026): all six runs trained; results in `results/training/README.md`. Acceptance tests not run yet.
+Closes reviewer gaps A2, A3 and A4 in `docs/paper_gaps.md`.
 
 ## Why
 
@@ -187,7 +187,9 @@ experiments/verifier_retrain_sparse_errors/
   evaluate/run_evaluation.sh        all acceptance tests for every finished model
   evaluate/collect_results.py       held-out sparse-error tables
   evaluate/acceptance_table.py      acceptance table
-  results/README.md                 result format
+  results/README.md                 result format of the acceptance tests
+  results/training/README.md        training results: per-model metrics, conclusions, caveats
+  results/training/runs/            per-run metrics, training curves, logs, test predictions
 thesisdatasets/finetune_datasets/4_verifier_retrain_sparse_errors/
   build_sparse_error_dataset.py     data builder
   build_report.txt                  counts and leakage checks
