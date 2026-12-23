@@ -1,0 +1,7 @@
+training rows 18220 (benchmark articles removed)
+Injected: AUC 0.845 [0.82, 0.869]
+Natural: AUC 0.900 [0.888, 0.913]
+Injected negatives, no number edit and no negation (n=272): AUC 0.684
+Injected negatives, one family (n=45): AUC 0.967
+Injected negatives, 2-3 families (n=117): AUC 0.874
+Injected negatives, 10+ families (n=303): AUC 0.801

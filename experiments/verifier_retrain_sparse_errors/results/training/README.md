@@ -1,5 +1,12 @@
 # Results: retrain the verifier on sparse errors
 
+> **Status, 23 Dec 2026 (evening).** The acceptance tests were never run on these six models, so they have test-split
+> numbers only and their effect on real errors and on the diagnostic tests is unknown. Later analysis of the ablation
+> runs that share these settings (one epoch, 500 warm-up steps, checkpoint by F1) found that those models did not learn
+> the edit (`experiments/verifier_ablation_morph_vs_generic/README.md`), so these runs may be under-trained too. A second
+> design exists (`../../finetune/run_v2.sh`) and has not been run. To settle the question, score R1 to R3 with
+> `../../evaluate/run_evaluation.sh`; reviewers of 23 Dec ask for exactly this.
+
 Trained 22–23 Dec 2026. All six runs in `../../README.md` finished one full epoch. The acceptance tests
 (`../../evaluate/run_evaluation.sh`) have **not** been run yet, so this file reports training-time results only: the
 validation set of each run and the released test split (`1_binary_verifier_RELEASED_041225/test.csv`, 2,918
@@ -69,7 +76,7 @@ The full loss, learning-rate and gradient-norm curves (every 10 steps) are in ea
    0.667 accuracy on its own validation set.
 5. **R1 (no wrong-article rows) sits between R0 and R2.** It has fewer false alarms than R2 (22.5% vs 35.6%) and a
    higher test AUC (0.957 vs 0.862). That points to the wrong-article rows as a main cause of R2's false alarms.
-6. **The hypothesis is not decided yet.** It concerns single-edit sensitivity, use of the article and benchmark
+6. **The hypothesis is not decided (still true on 23 Dec; see the status note at the top).** It concerns single-edit sensitivity, use of the article and benchmark
    AUC, and those are measured by the acceptance tests (`../../evaluate/run_evaluation.sh`), which still need to be run on these
    six models.
 

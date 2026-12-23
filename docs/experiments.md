@@ -1393,3 +1393,38 @@ Test 3 was rerun with the model saved and checked with `pilot/check_gate_model.p
 | Gemini main run, erroneous summaries flagged (10) | 0 | 0 |
 
 Reading: the base encoder learns nothing from 240 pairs. Starting from the released verifier, the gain on one error is within noise, and the model loses detection on the Natural part and on real errors. This recipe should not replace the planned server run.
+
+## 37. mFACT-He rerun, summary-only checks, clean benchmark split (23 Dec 2026, evening) — ⚠️ MorphEvalHeb no longer beats mFACT-He on Natural; the benchmark has strong summary-only signal
+
+**mFACT-He rerun with a 10% warm-up** (run M1 again; 63 warm-up steps instead of 500 of 625; evaluation every 125 steps; final checkpoint). Validation: accuracy 0.968, F1 0.974 (first run 0.950, 0.960). Files: `paper/results/eval/mfact_he_M1b.jsonl`, `mfact_he_M1b.txt`, `mfact_he_M1b_parts.json`.
+
+| | First run | Rerun | MorphEvalHeb |
+|---|---|---|---|
+| Injected AUC | 0.547 | 0.575 [0.54, 0.61] | 0.995 |
+| Natural AUC | 0.990 | 0.995 [0.993, 0.997] | 0.995 |
+| Pooled AUC | 0.880 | 0.897 [0.88, 0.91] | 0.992 |
+| Balanced accuracy, pooled | 0.779 | 0.797 | 0.969 |
+
+Reading: the conclusion on Injected holds (near chance). On Natural the two models are tied (Holm p = 0.71), so the paper's claim that MorphEvalHeb beats every baseline on each part (p < 0.001) is no longer true for mFACT-He on Natural. The main LaTeX still has the first run's numbers and that claim.
+
+**No-article score by kind of edit** (`exp_noarticle_subsets.py`, `noarticle_injected_scores.csv`): all 1,889 Injected summaries scored with an empty article, against the same 639 faithful summaries.
+
+| Negatives | n | AUC with no article |
+|---|---|---|
+| All | 1,250 | 0.950 |
+| No number edit | 567 | 0.950 |
+| No inserted negation | 584 | 0.921 |
+| Neither | 272 | 0.912 |
+| One family | 45 | 0.890 |
+| Two or three families | 117 | 0.870 |
+| Ten or more families | 303 | 0.976 |
+
+**Summary-only n-gram classifier** (`exp_summary_only_ngram.py`, `summary_only_ngram.txt`): logistic regression on TF-IDF word and character n-grams of the summary, trained on the verifier's training pairs with every benchmark article removed (18,220 rows). Injected AUC 0.845 [0.82, 0.87], Natural 0.900 [0.89, 0.91]; on the 272 negatives with neither a number edit nor a negation 0.684.
+
+Reading: both parts can be largely solved without the article. Number doubling and negation add to the signal but do not create it; the verifier uses cues beyond plain wording.
+
+**Clean benchmark split** (`benchmark_clean_split_auc.csv`, `benchmark_clean_uids.csv`): 34 benchmark pairs of 6 Injected articles have their article in the training file. Without them (3,990 pairs) no metric's Injected AUC changes by more than 0.003; MorphEvalHeb stays at 0.995.
+
+**Edit curve on a fixed set** (from `k_sensitivity_summary.csv`): on the 12 articles that allow nine edits, the flagged rate is 0%, 17%, 50%, 58%, 58% and 83% for one, two, three, five, seven and nine edits.
+
+**Pairwise-margin run** (`experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py`): started 18:35 from the released verifier, 600 pairs with one to four errors, two passes; passed its gate at step 200 (training pairs: margin share 0.52 to 0.77). Results to be added.
