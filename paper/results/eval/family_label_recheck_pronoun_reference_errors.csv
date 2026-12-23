@@ -1,0 +1,33 @@
+n,row_id,label,alt_family,note
+1,8,B,entity_person_swap,Ben Ari's adviser link attributed to Katz; no pronoun involved
+2,48,B,specificity_shift_errors,one arrested DJ generalized to the youths; accuser also shifted
+3,60,C,,evidence shows a song about the rhyme; change not shown
+4,61,C,,customers' fear versus Erdan's proposal; evidence sentences not aligned
+5,68,C,,prevent the causes in both; meaning unchanged
+6,73,C,,masculine pronoun agrees with film; directors' gender not misstated
+7,105,C,,Greeks versus Greece is metonymy; no clear factual change
+8,118,C,,stand inside branches versus branches; still true
+9,132,B,evidentiality_source_attribution_collapse,one union chair's quote attributed to residents collectively
+10,146,B,entity_person_swap,honeymoon couples swapped; summary uses names not a pronoun
+11,151,C,,summary pronoun can still refer to the MKs; ambiguous
+12,158,B,entity_person_swap,Ofra's story given to Yamit; wrong named person
+13,172,B,entity_person_swap,character Paul's conclusion attributed to author Barnes
+14,189,A,,possessor changed from his family story to grandmother's
+15,217,B,other,personal remark became invented famous quote; pronoun referent correct
+16,261,A,,first-person pronoun kept as a participant; Maya Darin lost
+17,264,B,entity_person_swap,Gantz's demand attributed to Edelstein; no pronoun in summary
+18,270,C,,his comparisons readable as comparisons of him; no factual change
+19,272,C,,partners joined versus their partners; same fact
+20,274,B,hebrew_root_pattern_confusion,predecessors read as Trump's previous methods; referent unchanged
+21,314,B,noun_gender_swap,husband written in feminine noun form; suffix itself correct
+22,331,A,,author's first-person actions assigned to Maria via third-person pronouns
+23,332,A,,me changed to her; Maria becomes the one taught
+24,337,A,,his death instead of her death; wrong gender suffix
+25,339,A,,me changed to her; Maria becomes the one taught
+26,351,C,,garbled phrase; agreement slip not a clear factual change
+27,353,A,,feminine possessive suffix used for a man
+28,377,C,,omission of detail only; nothing contradicts the source
+29,388,C,,misspelled name; no pronoun and no factual change
+30,400,C,,malformed suffix spelling; owner of tail unchanged
+31,414,C,,no summary text shown; only a loss of first person
+32,421,C,,brand omitted; price matches; no wrong reference shown

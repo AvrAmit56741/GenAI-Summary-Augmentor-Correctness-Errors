@@ -1,0 +1,78 @@
+n,row_id,label,alt_family,note
+1,3,A,,gibush to giyus; same pattern close-sounding different root
+2,6,B,other,omission of tour and harvester; no word pair
+3,9,B,other,invented inference; got used to simple life
+4,11,C,,gives advice paraphrased as helps; no real change
+5,15,B,sentence_negation,stance reversed; will not be advanced became supports
+6,20,A,,bekavod to mitkabedet; same root wrong binyan; marginal impact
+7,29,B,other,contradiction; Baratz acceded but summary says he quit
+8,42,B,specificity_shift_errors,blaming Israel generalized to raised the issue
+9,44,B,entity_title_swap,editor translator critic became publisher
+10,45,B,other,invented suicide attempts; source denies wish to die
+11,46,B,entity_title_swap,performer inflated to star; unrelated words
+12,47,B,entity_person_swap,party participants replaced by worshippers
+13,49,B,other,SUV wrongly listed among family cars; category error
+14,70,C,,said versus declared; no factual change
+15,78,B,other,invented thanking of Netanyahu
+16,79,B,other,acceded to request became thanked for request
+17,82,B,other,exemption ruling weakened to take into account
+18,88,C,,faithful wording; only omits the spraying detail
+19,99,B,other,invented support for a committee decision
+20,109,B,other,puppy became cat; unrelated lexical substitution
+21,110,B,entity_person_swap,trait of another dog attributed to Uzi
+22,112,C,,source itself says coated; no clear error
+23,125,A,,chili to tsaluy; orthographically close forms
+24,129,A,,handasaim to handasa; same root different pattern
+25,140,A,,hitnadvut to nedivut; same root different pattern; link speculative
+26,147,B,other,recommendation reversed; reduce reality became diversify reality
+27,148,C,,downplaying called denial; mild intensification
+28,152,C,,supplies infrastructure is faithful to source
+29,156,C,,for honey avoiders versus without honey; no real change
+30,159,C,,garbled sentence; no clear factual change
+31,160,B,other,lodging complex miscategorised as restaurant
+32,161,C,,some venues do include lodging; claim roughly supported
+33,166,C,,appearance versus beauty; mild unrelated paraphrase
+34,193,B,impersonal_to_personal_verb_errors,impersonal one can find attributed to toy chains
+35,200,B,other,failed goal presented as continuation of operation
+36,214,A,,metofefim to tupim; same root different pattern
+37,224,B,specificity_shift_errors,Western countries finding generalised to global trend
+38,232,B,other,inserted word osher; no source counterpart in that passage
+39,233,C,,nominalisation of same verb; meaning unchanged
+40,235,C,,hosting paraphrased as offering meals; weak
+41,237,B,other,grinding replaced by unrelated wrong action
+42,238,A,,neetsar to nikhla; same nifal pattern different root
+43,242,B,other,invented causal claim about American reaction
+44,243,A,,holel to huhala; close-sounding different root and binyan
+45,250,B,other,traditional pit method misattributed to the restaurant
+46,252,B,evidentiality_source_attribution_collapse,authorities estimate became cartel appreciates; attribution lost
+47,257,B,incremental_temporal_state_mutations,fava added at serving reported as cooked in
+48,266,A,,mahlim to mahala and mithasen to hisun
+49,267,B,other,invented for various structures; link to street name speculative
+50,275,C,,titafsher to efsharit; meaning unchanged
+51,279,B,incremental_temporal_state_mutations,malls struggling reported as disappeared; unrelated words
+52,284,B,other,verb misparsed as list item; syntactic misreading
+53,296,C,,longer look versus enlarges look; weak
+54,298,A,,zmana to hazmana; same root different pattern
+55,301,A,,neshiya to noshim; same root different pattern
+56,309,B,number_swap,one manuscript became his books; verb unchanged
+57,313,B,other,initiates replaced by operated; unrelated words
+58,316,A,,binyanim to bniya; same root different pattern; marginal impact
+59,325,A,,bakalpi to kafe; close-sounding forms
+60,330,A,,meshiva to mahzika; same hifil pattern different root
+61,334,A,,mistader to mitmoded; same hitpael pattern different root
+62,336,A,,holim to mahalot; same root different pattern
+63,347,B,other,distorted claim about sovereignty; no word pair
+64,360,A,,hesiga to shigra; close-sounding different root
+65,361,A,,misolelot to meshulalot; one-letter change
+66,362,A,,pgiatan to pigua; same root different pattern
+67,364,B,other,instructed became requests; rehabilitation inserted
+68,367,B,other,blind Isaac described as observing; contradiction
+69,368,B,entity_person_swap,deal proposer swapped from Jacob to Esau
+70,379,A,,mehusarim to hasrei; same root different pattern
+71,380,A,,tapuhim to tapuhei adama and hadarim to drim; close forms
+72,382,B,other,aroma replaced by taste; unrelated words
+73,387,A,,kasha to kala; one-letter different root antonym
+74,391,C,,code-switch garbage token; no source counterpart
+75,396,C,,garbled word; no clear factual change
+76,405,B,verb_template_agency_reversal,was sent became sends; plus foreign token
+77,416,A,,parashat to perek; close-sounding forms

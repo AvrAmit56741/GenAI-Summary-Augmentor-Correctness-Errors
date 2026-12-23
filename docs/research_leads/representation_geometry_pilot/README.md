@@ -1,5 +1,8 @@
 # Pilot: error-family geometry in DictaLM-3.0-1.7B-Instruct activations
 
+> **Family count (23 Dec 2026).** The paper now counts 25 families: `verb_template_agency_reversal` is treated as a sub-case of `hebrew_root_pattern_confusion`. The code, the data files and the analyses in this folder keep the original 26 names; nothing here was renamed.
+
+
 Status: pilot (started 2026-11-21, expanded 2026-11-21), N=27. Not a full paper result yet — the
 paper would still want cross-model replication and more N per family before this goes in as a
 headline claim (see "If this becomes a real chapter" below) — but the within/between family gap is

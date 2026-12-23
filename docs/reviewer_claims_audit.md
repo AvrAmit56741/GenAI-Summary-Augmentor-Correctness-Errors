@@ -976,7 +976,7 @@ conclusions softened; the 7.5% stated as a detection rate without precision; the
 | P9 | 86% of the real-error findings come from an earlier, less strict protocol | 6 (W2) | — | True and disclosed (450 of 525). The re-check sheets await the author's review. | Open (author). |
 | P10 | How do GPT-5.4-mini, G-Eval and Jev do on the 333 real erroneous summaries? | 6 (Q1) | M | Not available. | Needs API credit. |
 | P11 | Does the failure of synthetic supervision extend to another morphologically rich language? | 6 (Q5) | R | Not tested; out of scope. The paper did not say so. | **Fixed (wording)**: Limitations now says the study is Hebrew only and the question is untested. |
-| P12 | "15 LLMs from nine laboratories" | 6 (S4) | I | The paper does not use this phrase; not checked further. | None. |
+| P12 | "15 LLMs from nine laboratories" | 6 (S4) | I | **Corrected 23 Dec (§14 Q9):** the paper does say "9 labs" (three places); my search had looked for "nine". The claim is true. | None. |
 | P13 | Appendices too long; limited modelling novelty | 5 (W4), 6 (W5, W6) | J | Author decision (kept). | None. |
 
 ### 13c. Paper changes in this pass
@@ -989,3 +989,35 @@ Build: 39 pages, Conclusion ends on page 8.
 1. A verifier trained on single-error, source-dependent negatives, compared with the released one (R2, running).
 2. Evaluation on independently annotated native Hebrew summaries, with agreement.
 3. The controlled morphological vs. generic ablation (running, one seed).
+
+## 14. Review 7 (received 23 Dec): third reader of the 39-page version, 2.5/5
+
+Harsher than Reviews 5 and 6 (3.5/5) on the same paper. It reads the work as a metric that does not work and a
+diagnosis that stops before the fix. Its path to acceptance: (1) a retrained variant, "even if a gap remains,
+knowing how much closes is crucial"; (2) inject agency reversal or justify leaving it out; (3) a small
+human-annotated set; (4) shorter appendices, Tables 9-10 in the main text.
+
+| # | Claim | Kind | Verdict and evidence | Action |
+|---|---|---|---|---|
+| Q1 | The verifier ignores the article on Injected (0.960 wrong article, 0.556 two sources, 0% restoration) and flags 7.5% of real erroneous summaries | R | **True**, all from the paper. | Research gap (retraining). |
+| Q2 | Retraining on single-error, source-contrastive negatives is a ~3-hour run and was left to future work | R | **True as written in the paper.** In fact it was tried on 22-23 Dec (six runs) and failed: the proposed model is at chance on Hebrew articles. The paper does not say so. | Author decision whether to report the failed attempt; the reviewer says a partial or negative answer would count. Second design is ready, not run. |
+| Q3 | Agency reversal, the second most frequent real family (74 of 422), is excluded "without explanation" | W | **True**: the paper says the six families are "defined but not yet used for generation" and gives no reason. | Injection was dropped from the to-do list by the author (23 Dec). A one-sentence reason in the paper would answer the "justify" half; not done, needs the author's approval. |
+| Q4 | No human faithfulness labels; 43 of 209 references are unedited LLM drafts; Natural is translated and labelled by four English metrics; 450 of 525 findings from the earlier pass, an LLM audit judged 6 of 94 not to be errors | R | **True**, all disclosed (dataset section; Limitations line on the 94). | Annotators. |
+| Q5 | Precision on real faithful summaries is not measured | R | **True**, stated in Limitations. | Annotators. |
+| Q6 | Translation erases "19-37%" of injected negations | I | **Not true**: the paper says 19-27% in both places. | None. |
+| Q7 | Missing cross-reference "(Appendix )" on page 6, line 433 | I | **Not true**: the PDF line reads "(Appendix H)"; no empty reference anywhere on pages 1-9, 0 undefined references in the build. | None. |
+| Q8 | Table 2 has the Injected and Natural columns inverted for the zero-shot judge, G-Eval and FactCG | I | **Not true**: Table 2 gives G-Eval 0.987 / 0.720, FactCG 0.534 / 0.893, zero-shot 0.943 / 0.845, the same as Table 5. The reviewer suspects its own text extraction. | None. |
+| Q9 | "15 LLMs from 9 labs" | I | **True**: the paper says "9 labs" three times. This corrects §13 P12, where I wrote that the paper does not use the phrase (I had searched for "nine"). | Corrected here. |
+| Q10 | The article-level detector predicts 4.4 families on every faithful summary | W | **True**, stated in the main text ("it types errors and cannot detect them"). | None. |
+| Q11 | mFACT-He: 625 steps, 500 warm-up, step-500 checkpoint, possibly undertrained | W | **True**, disclosed in the table footnote. Stronger now: we know this schedule keeps a half-way checkpoint. Its Natural score (0.990) shows it trained; the Injected score (0.547) could move. | Rerun with the corrected schedule (35 minutes on the Mac, queued after the learning tests). |
+| Q12 | Tables 9 and 10 (article dependence, one-word edits) belong in the main text | J | Reasonable; the main text cites their numbers but not the tables. No free line on page 8, so it needs an equal cut. | Author decision. |
+| Q13 | Appendices J, K, M are tangential; 39 pages | J | Fourth reviewer to say so. Author decision so far: keep. | Author decision. |
+| Q14 | Number doubling (2010 to 4020) and 35% lexical substitutions in construct state are surface artifacts | R | **True**, both disclosed by us. | Part of the retraining data question. |
+
+**New compared with Reviews 5-6:** Q3 (no reason given for the six families), Q12 (tables to the main text), and a
+lower score for the same content. **Reviewer errors:** Q6, Q7, Q8. **My error:** Q9.
+
+**What it changes:** the retraining result is now the stated condition of three reviewers, and this one says that a
+negative or partial answer would still count. We have a negative answer in the repo and not in the paper.
+
+**Follow-up to Q3 (23 Dec):** the author asked for a re-check of the 74. Result and paper change: `docs/paper_gaps.md`, row "Agency reversal merged into root-pattern confusion". Single reading by the assistant, not by a linguist.

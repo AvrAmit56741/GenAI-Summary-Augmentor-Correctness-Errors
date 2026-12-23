@@ -1,0 +1,43 @@
+n,row_id,label,alt_family,note
+1,2,B,other,film topic replaced by filming location; main subject omitted
+2,4,A,,construct head dropped: workers committees and union become the workers
+3,17,A,,construct head yor dropped creating fused Histadrut Nissenkorn
+4,21,C,,summary phrase copied verbatim from source; no clear change
+5,24,B,other,invented entity Moroccan-Dutch rule; adjective not construct
+6,27,B,other,chicken listed beside dumplings and omitted from their ingredients
+7,33,A,,levy head dropped: betterment levy becomes betterment the article's key distinction
+8,34,C,,recipe name loses cardamom; list boundary unclear in evidence
+9,35,B,other,cardamom flavour omitted from ingredient names; omission
+10,40,B,other,ingredient taken from a different recipe; cross-item mix-up
+11,59,B,other,origin of one rhyme attributed to a different rhyme
+12,80,B,specificity_shift_errors,condition with the beer dropped; donation scope widened
+13,84,C,,hyphenated ingredient list; no clear factual change
+14,96,B,entity_organization_swap,cocktail factory Spicehaus replaced by a chef's restaurant
+15,101,B,specificity_shift_errors,children's dishes generalised to any meals
+16,113,A,,head igud wrongly attached to 012 creating a non-existent body
+17,119,C,,company affiliation omitted; not a clear factual error
+18,133,C,,workers rights is loose paraphrase of fair employment demands
+19,134,B,entity_event_swap,Yavne festival name attached to the Binyamina festival
+20,135,C,,festival in Karmiel vs Karmiel festival; negligible change
+21,136,C,,tapioca flour shortened to tapioca; minor role blur
+22,137,B,other,tomato vinaigrette reduced to raw cherry tomatoes; preparation omitted
+23,142,C,,summary keeps same ambiguous coordination as the source
+24,154,C,,lack of beauty equals beauty you lack; same meaning
+25,197,B,other,descriptions of two recipes swapped; cross-item mix-up
+26,205,B,entity_location_swap,born in Crimea reported as native of Kiryat Shmona
+27,225,C,,group of men vs men; no factual change
+28,231,B,entity_event_swap,two separate meetings merged into one; evidence truncated
+29,239,B,entity_person_swap,record owner Asquith replaced by De Pecol; borderline possessive misattachment
+30,256,B,other,chicken omitted from dumpling ingredients; omission
+31,262,C,,summary matches source: deduct all costs from the levy
+32,276,B,hebrew_root_pattern_confusion,place name Havat Shalem turned into havaya (experience)
+33,293,C,,garbled disfluent phrase; no factual change
+34,299,B,other,runoff topic replaced by high-rise topic from another speaker
+35,305,A,,his ambassador in Tel Aviv became ambassador of Israel
+36,308,B,other,spoke without accent turned into title thanks to accent
+37,312,C,,garbled phrase; twenty years in Edinburgh preserved
+38,318,B,other,sunburn hazard conflated with hot-car hazard
+39,322,B,entity_event_swap,shooting attack described as an explosion
+40,335,C,,evidence shows only a merged name list; no attribution claim
+41,355,A,,organisation name chain split into two separate entities
+42,420,C,,North Face sleeping bag at 999 matches source

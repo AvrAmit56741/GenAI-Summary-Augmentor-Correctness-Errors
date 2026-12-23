@@ -1,5 +1,8 @@
 # Research guideline center: why Hebrew summarization models err, and how to fix it
 
+> **Family count (23 Dec 2026).** The paper now counts 25 families: `verb_template_agency_reversal` is treated as a sub-case of `hebrew_root_pattern_confusion`. The code, the data files and the analyses in this folder keep the original 26 names; nothing here was renamed.
+
+
 **This is the central index for this research thread.** It consolidates every conclusion, every
 research lead, and every paper read so far into one place, so a reader doesn't have to reconstruct
 the history from six separate READMEs and a chat log.
