@@ -1509,3 +1509,67 @@ and asked for a recheck of what else was missing.
 - Validation: `experiments/gpu_queue/VALIDATION.md`, sixth pass (findings 36 to 42). All rehearsed at tiny size on
   the Mac; no full-size result yet except the pilot reading above.
 - Library note: the NeoDictaBERT models return NaN under transformers 5.27; use 4.x (tested 4.53.3, with peft 0.22.0).
+
+## 42. Mac results of 24 Dec 2026: summary-only encoder, experiment 9 on one fold, experiment 6 at quarter size — ⚠️ three negative results
+
+All three are single runs on the Mac (seed 42). Files: `experiments/gpu_queue/11_baselines_on_real_errors/results/summary_only/`,
+`experiments/gpu_queue/9_train_on_real_errors/results/mac_fold3/`,
+`experiments/gpu_queue/6_from_scratch_pairwise_token/mac_quarter_size_gate_failed_log.jsonl`.
+
+### Summary-only encoder (experiment 11, arm `CS`, full size)
+
+The released recipe on the clean data, with the article replaced by "-". Validation: accuracy 0.885, F1 0.881.
+Leak check: no benchmark Injected article or summary, no held-out pair and no real-error article or summary is in its
+training file (3 of 2,135 mFACT-He summary texts are).
+
+| Test | Released verifier | Summary-only |
+|---|---|---|
+| Benchmark sample, AUC Injected (639 faithful, 400 unfaithful) | 0.995 | 0.996 |
+| Benchmark sample, AUC Natural (400) | 0.996 | 0.963 |
+| Faithful Injected flagged | 0.5% | 2.2% |
+| Held-out injected pairs (200): copy below its original by more than 0.05 | 65.0% | 69.5% |
+| 88 real pairs: erroneous below its correction by more than 0.05 | 1.1% | 4.5% |
+| 88 real pairs: erroneous below its correction, any margin | 61.4% | 67.0% |
+| 333 real erroneous summaries flagged at 0.5 | 7.5% | 16.2% |
+| The same at 1% / 5% / 10% false alarms on faithful Injected | 9.9 / 18.0 / 24.9% | 5.4 / 22.8 / 39.9% |
+| Changed sentence alone: erroneous / corrected flagged | 9.1 / 5.7% | 62.5 / 63.6% |
+
+Reading: a model that never reads the article reaches the verifier's score on the Injected part and on the paired
+test over injected errors. Both tests can be solved from the look of the injected edit. A gain on the paired measure
+in experiments 2 to 6 therefore counts only if the summary-only model does not show it too. On real errors the
+summary-only model is no detector: it flags corrected sentences as often as erroneous ones.
+Limits: one seed; a benchmark sample, not all 4,024 pairs.
+
+### Experiment 9, arm `RPI`, fold 3 (full recipe, 1,760 steps, 225 minutes)
+
+Trained from the released verifier on 70 real pairs (4 repeats) plus injected pairs; tested on fold 3, whose articles
+it did not see (18 pairs, 69 real erroneous summaries). All three columns below are on fold 3 only.
+
+| Fold 3 only | Released | Pilot (injected pairs only) | `RPI` (real + injected pairs) |
+|---|---|---|---|
+| Erroneous below its correction by more than 0.05 | 0 of 18 | 1 of 18 | 0 of 18 |
+| Erroneous below its correction, any margin | 13 of 18 | 12 of 18 | 14 of 18 |
+| Erroneous summary flagged at 0.5 | 11.1% | 27.8% | 33.3% |
+| Corrected summary flagged at 0.5 | 11.1% | 27.8% | 33.3% |
+| Mean score gap, correction minus error | 0.000 | 0.008 | 0.003 |
+| Real erroneous summaries flagged at 0.5 (69) | 8.7% | 23.2% | 27.5% |
+
+Benchmark sample for `RPI`: AUC Injected 0.998, Natural 0.995, faithful Injected flagged 4.4%, held-out injected pairs 81.0%.
+Reading: training on 70 real pairs did not teach the encoder to separate an error from its correction on new
+articles. It flags more real summaries and flags their corrections equally often. One fold and 18 pairs: a first
+reading; the five-fold server run is still required.
+
+Script fix: the result table printed n = 88 and 333 for an arm with one fold. Cells of such an arm now carry their own
+`(n=...)`.
+
+### Experiment 6, arm `SPWF` at quarter size (1,000 pairs, 3 epochs)
+
+Stopped by its learning gate at step 1,500 (137 minutes): paired AUC on the training pairs 0.50, loss 1.43 to 1.35,
+held-out paired AUC 0.50. From the base encoder the pairwise loss with replay did not start to learn at this size.
+The gate of experiments 2 and 3 (`gateB`) was also uninformative: accuracy 0.60 to 0.64, paired AUC 0.50 to 0.51.
+
+### What follows
+
+- The whole-summary encoder has now failed on real errors three ways: more injected pairs, real pairs, and from scratch.
+- Remaining candidates: sentence-level scoring (experiment 10), an LLM as the verifier (experiment 12), more real pairs.
+- For the paper: the benchmark is solvable without the article, and neither kind of training transfers to real errors.

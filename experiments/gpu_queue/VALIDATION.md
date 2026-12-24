@@ -217,3 +217,15 @@ Rehearsals on the Mac at tiny size, all end to end: experiment 10 arm `SRPI` fol
 evaluation with both scorings; experiment 12 arms `LZS` and `LRPI` fold 0 (16 and 12 steps) and the evaluation, in
 two library versions; experiment 11 `baselines` (HEntailment) and `judges`. Experiment 11 `summary-only` runs at full
 size on the Mac. Not rehearsed: a larger LLM base; experiment 12 at full article length.
+
+## Mac results of 24 Dec 2026
+
+Details and tables: `docs/experiments.md`, section 42.
+
+- Summary-only encoder (experiment 11, arm `CS`): AUC 0.996 on Injected and 0.963 on Natural without the article;
+  69.5% on the held-out injected pairs (released 65.0%). Consequence for experiments 2 to 6: a gain on the paired
+  measure counts only if it exceeds the summary-only model's value on the same pairs.
+- Experiment 9, arm `RPI`, fold 3: 0 of 18 unseen real pairs separated by more than 0.05; corrections flagged as
+  often as errors (33.3%). Benchmark unharmed.
+- Experiment 6, arm `SPWF`, quarter size: stopped by the learning gate (paired AUC 0.50 at step 1,500).
+- Finding 43: `evaluate_real_cv.py` printed the full n for an arm with missing folds. Fixed: such cells show `(n=...)`.

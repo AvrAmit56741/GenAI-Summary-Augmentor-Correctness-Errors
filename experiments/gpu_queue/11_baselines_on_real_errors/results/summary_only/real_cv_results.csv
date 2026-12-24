@@ -1,0 +1,31 @@
+arm,fold,kind,faithful_injected_flagged,auc_injected,auc_natural,held_pairs_lower,measure,n,value,ci,partial
+released,all,sanity,0.004694835680751174,0.995481220657277,0.99585,0.65,,,,,
+released,,result,,,,,pairs: erroneous scored below its correction by more than 0.05,88.0,0.011363636363636364,"[0.000, 0.037]",False
+released,,result,,,,,pairs: erroneous scored below its correction (any margin),88.0,0.6136363636363636,"[0.506, 0.723]",False
+released,,result,,,,,pairs: the same with NO article (should stay near the released value),88.0,0.0,"[0.000, 0.000]",False
+released,,result,,,,,pairs: erroneous flagged at 0.5,88.0,0.06818181818181818,"[0.022, 0.128]",False
+released,,result,,,,,changed sentence alone: erroneous sentence scored below the corrected one by more than 0.05,88.0,0.10227272727272728,"[0.043, 0.177]",False
+released,,result,,,,,changed sentence alone: erroneous sentence flagged at 0.5,88.0,0.09090909090909091,"[0.034, 0.158]",False
+released,,result,,,,,changed sentence alone: corrected sentence flagged at 0.5,88.0,0.056818181818181816,"[0.011, 0.113]",False
+released,,result,,,,,"pairs: correction flagged at 0.5, summaries with no other recorded error",22.0,0.045454545454545456,"[0.000, 0.150]",False
+released,,result,,,,,"pairs: correction flagged at the 5% threshold, summaries with no other recorded error",22.0,0.18181818181818182,"[0.000, 0.364]",False
+released,,result,,,,,real erroneous summaries flagged at 0.5,333.0,0.07507507507507508,"[0.049, 0.106]",False
+released,,result,,,,,real erroneous summaries flagged at 1% false alarms on faithful Injected,333.0,0.0990990990990991,"[0.067, 0.134]",False
+released,,result,,,,,real erroneous summaries flagged at 5% false alarms,333.0,0.18018018018018017,"[0.135, 0.230]",False
+released,,result,,,,,real erroneous summaries flagged at 10% false alarms,333.0,0.24924924924924924,"[0.194, 0.309]",False
+released,,result,,,,,"real erroneous summaries flagged at 5% false alarms, without the articles of the pairs",204.0,0.16176470588235295,"[0.114, 0.212]",False
+summary-only,all,sanity,0.02190923317683881,0.9964143192488263,0.963325,0.695,,,,,
+summary-only,,result,,,,,pairs: erroneous scored below its correction by more than 0.05,88.0,0.045454545454545456,"[0.011, 0.094]",False
+summary-only,,result,,,,,pairs: erroneous scored below its correction (any margin),88.0,0.6704545454545454,"[0.560, 0.780]",False
+summary-only,,result,,,,,pairs: the same with NO article (should stay near the released value),88.0,0.045454545454545456,"[0.011, 0.094]",False
+summary-only,,result,,,,,pairs: erroneous flagged at 0.5,88.0,0.19318181818181818,"[0.104, 0.298]",False
+summary-only,,result,,,,,changed sentence alone: erroneous sentence scored below the corrected one by more than 0.05,88.0,0.125,"[0.060, 0.202]",False
+summary-only,,result,,,,,changed sentence alone: erroneous sentence flagged at 0.5,88.0,0.625,"[0.518, 0.724]",False
+summary-only,,result,,,,,changed sentence alone: corrected sentence flagged at 0.5,88.0,0.6363636363636364,"[0.531, 0.734]",False
+summary-only,,result,,,,,"pairs: correction flagged at 0.5, summaries with no other recorded error",22.0,0.13636363636363635,"[0.000, 0.308]",False
+summary-only,,result,,,,,"pairs: correction flagged at the 5% threshold, summaries with no other recorded error",22.0,0.18181818181818182,"[0.000, 0.346]",False
+summary-only,,result,,,,,real erroneous summaries flagged at 0.5,333.0,0.16216216216216217,"[0.123, 0.204]",False
+summary-only,,result,,,,,real erroneous summaries flagged at 1% false alarms on faithful Injected,333.0,0.05405405405405406,"[0.032, 0.079]",False
+summary-only,,result,,,,,real erroneous summaries flagged at 5% false alarms,333.0,0.22822822822822822,"[0.182, 0.277]",False
+summary-only,,result,,,,,real erroneous summaries flagged at 10% false alarms,333.0,0.3993993993993994,"[0.340, 0.460]",False
+summary-only,,result,,,,,"real erroneous summaries flagged at 5% false alarms, without the articles of the pairs",204.0,0.23529411764705882,"[0.177, 0.297]",False

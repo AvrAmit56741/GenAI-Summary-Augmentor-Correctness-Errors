@@ -154,12 +154,13 @@ for k in range(5):
 out = ["# " + os.environ.get("TITLE", "Experiment 9: training on real errors, out-of-fold results"), "",
        f"88 real pairs (erroneous LLM summary, the same summary with one sentence corrected) and the 333 real erroneous summaries. Token limit {MAXLEN}.",
        "Scoring: " + ("the whole summary at once." if SCORER == "summary" else "each sentence of the summary against the article; the summary's score is its lowest sentence score (sentences under four words are skipped)."),
-       "Intervals: bootstrap over articles. Every item is scored by a model that did not see its article.", ""]
+       "Intervals: bootstrap over articles. Every item is scored by a model that did not see its article.",
+       "The n column is the full count; a cell with its own (n=...) covers fewer items, because not all folds of that arm were found.", ""]
 r = res[res.kind == "result"]; names = list(dict.fromkeys(r.arm))
 if len(r):
     out += ["| Measure | n | " + " | ".join(n + (" (PARTIAL)" if r[r.arm == n].partial.any() else "") for n in names) + " |", "|---|---|" + "---|" * len(names)]
     for m in dict.fromkeys(r.measure):
-        x = r[r.measure == m]; out.append(f"| {m} | {int(x.n.iloc[0])} | " + " | ".join((lambda y: f"{y.value.iloc[0]:.3f} {y.ci.iloc[0]}" if len(y) else "")(x[x.arm == n]) for n in names) + " |")
+        x = r[r.measure == m]; out.append(f"| {m} | {int(x.n.iloc[0])} | " + " | ".join((lambda y: (f"{y.value.iloc[0]:.3f} {y.ci.iloc[0]}" + (f" (n={int(y.n.iloc[0])})" if y.n.iloc[0] != x.n.iloc[0] else "")) if len(y) else "")(x[x.arm == n]) for n in names) + " |")
 out += ["", f"Summary-only control (n-gram classifier, no article, trained on the other folds): correction ranked above the erroneous summary in {np.mean(ng):.3f} of {len(ng)} pairs (0.5 = chance).", "",
         "## Benchmark sanity per model (639 faithful Injected, 400 unfaithful Injected, 400 Natural)", "", f"| arm | fold | faithful Injected flagged | AUC Injected | AUC Natural | held-out injected pairs ({len(HELD)}): copy below its original by more than 0.05 |", "|---|---|---|---|---|---|"]
 for x in res[res.kind == "sanity"].itertuples(): out.append(f"| {x.arm} | {x.fold} | {x.faithful_injected_flagged:.3f} | {x.auc_injected:.3f} | {x.auc_natural:.3f} | {x.held_pairs_lower:.3f} |")

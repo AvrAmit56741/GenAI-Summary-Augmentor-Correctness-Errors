@@ -23,4 +23,4 @@ Not covered here: SummaC-ZS, FactCG, ENFS and BERTScore on the real errors exist
 ## Status
 
 - All three commands rehearsed at tiny size on the Mac.
-- The summary-only encoder is training on the Mac at full size (started 23 Dec, 23:50).
+- The summary-only encoder is trained and scored (24 Dec, seed 42): `results/summary_only/`. AUC 0.996 on Injected and 0.963 on Natural without the article; no detector on real errors.
