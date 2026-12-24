@@ -19,6 +19,8 @@ already exist; not yet run on the server.
 | 4 | `clean_cj_real_pairs` | The headline real-pairs result from the clean start. | 5 folds |
 | 5 | `real_pairs` with `SEED=13` and `SEED=7` | Two more seeds of the runs with real pairs (rows `real_pairs_s13`, `real_pairs_s7`). | 5 folds each |
 | 5 | `./run.sh reworded` | Does the verifier need the exact words of the article? An LLM rewrites the evidence of the held-out four-row items and of the real pairs in other words; the verifier is scored on both versions, and separately on the items whose key words are no longer verbatim. **A Hebrew reader must check `data/reworded_sample_to_read.csv` first**: the LLM may change a fact while rewording. Result in `results/REWORDED.md`. | 1 run |
+| 2 | `evidence_only` | Could the edited evidence be recognised by itself (broken agreement after the word replacement)? The sentence is hidden in training, so only a difference between the evidence and its edited copy can be learned. A two-sources AUC near 0.5 means no such cue. | 1 seed |
+| 5 | `./run.sh retrieval` | Does better retrieval raise detection on the real pairs? The evidence is retrieved with a dense retriever (BGE-M3; set `DENSE=`) and with dense and lexical ranks combined; no training. Result in `results/RETRIEVAL.md`. Needs `data/real_pairs_articles.csv` (in the data bundle). | 1 run |
 | 5 | `./run.sh speed` | Sentences per second and peak GPU memory of the encoder and of Qwen3 8B on the same input. Result in `results/SPEED.md`. | 1 run |
 | 5 | `clean_base_two_row` | The ablation repeated from the base encoder. | 3 seeds |
 | 5 | `qwen_zero`, `qwen_four_row` | Qwen3 8B with the same input, as it is and with four-row training of adapters. **Untested on a GPU**: run `./run.sh smoke_qwen` first. Needs `peft`. | 1 + 3 seeds |
@@ -53,6 +55,16 @@ Time: a 3,000-step run took about 25 minutes on the Mac GPU; the base-encoder ar
 | `real_folds.csv` | the article folds of the real errors | dataset `8_real_error_pairs` |
 
 Either run `./run.sh prepare` on a machine that has those datasets, or copy the five files into `data/`.
+
+## Controls logged by every run
+
+Every evaluation now writes three controls into `log.jsonl`, and `./run.sh aggregate` prints them in a second table:
+
+- **Two-sources AUC by kind of edit:** name, number and negation edits (which cannot break agreement in the edited evidence) against Hebrew-specific edits.
+- **Evidence alone:** the model scores the evidence and its edited copy with the sentence hidden; 0.5 means it cannot tell them apart.
+- **Same evidence for both versions of a real pair:** the erroneous and the corrected sentence are scored against one passage, so a difference cannot come from retrieval.
+
+For the start checkpoint (no four-row training) these are 0.77 and 0.59 by kind of edit, 0.55 for the evidence alone, and 48% against 41% flagged with the same evidence (AUC 0.53).
 
 ## Checked before the run (24 Dec)
 

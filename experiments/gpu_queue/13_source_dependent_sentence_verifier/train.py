@@ -42,6 +42,10 @@ def score(E, S, bs=16):
 tr = pd.read_csv("evq_train.csv"); va = pd.read_csv("evq_validation.csv"); real = pd.read_csv("evq_real_pairs.csv")
 vq = va[va.E_cf.notna()].head(200); vp = va[va.E_cf.isna()].head(200)
 vqu = va[va.E_cf.notna()].drop_duplicates(["doc_id", "s_plus", "s_minus"])      # every distinct four-row validation item
+_GEN = {"sentence_negation", "number_swap", "measure_unit_swap", "entity_person_swap", "entity_location_swap", "entity_organization_swap", "entity_title_swap", "entity_event_swap", "entity_date_swap"}
+_vf = va.assign(g=va.family.fillna("").str.split(",").apply(lambda f: set(f) <= _GEN), h=va.family.fillna("").str.split(",").apply(lambda f: not (set(f) & _GEN))).groupby(["doc_id", "s_plus", "s_minus"])[["g", "h"]].any().reset_index()
+vqu = vqu.merge(_vf, on=["doc_id", "s_plus", "s_minus"], how="left")      # g: the edit is a name, number or negation (cannot break agreement in the edited evidence); h: a Hebrew-specific family
+EVIDENCE_ONLY = os.environ.get("EVIDENCE_ONLY") == "1"                      # probe: the sentence is hidden, so only a difference between E and its edited copy can be learned
 REAL_SENT = int(os.environ.get("REAL_SENT", 0))
 if REAL_SENT:
     rs = pd.read_csv("real_sent_test.csv"); rs["doc_id"] = rs.doc_id.astype(str)
@@ -54,6 +58,13 @@ def evaluate(step):
     r["val_quads"] = dict(acc=float(np.mean(np.r_[a >= .5, b < .5, c >= .5, d < .5])), same_sentence_two_sources_auc=auc(np.r_[a, c], np.r_[d, b]), plus_no_evidence=float(score(["-"] * 50, list(vq.s_plus[:50])).mean()))
     ua, ub, uc, ud = score(list(vqu.E), list(vqu.s_plus)), score(list(vqu.E), list(vqu.s_minus)), score(list(vqu.E_cf), list(vqu.s_minus)), score(list(vqu.E_cf), list(vqu.s_plus))
     r["val_quads_distinct"] = dict(n=len(vqu), same_sentence_two_sources_auc=auc(np.r_[ua, uc], np.r_[ud, ub]), all_four_right=float(np.mean((ua >= .5) & (ub < .5) & (uc >= .5) & (ud < .5))))
+    four = lambda m: auc(np.r_[ua[m], uc[m]], np.r_[ud[m], ub[m]]) if m.sum() >= 5 else None
+    r["val_quads_distinct"].update(n_generic=int(vqu.g.sum()), auc_generic_edits=four(vqu.g.values), n_hebrew=int(vqu.h.sum()), auc_hebrew_specific_edits=four(vqu.h.values))
+    e0, e1 = score(list(vqu.E), ["-"] * len(vqu)), score(list(vqu.E_cf), ["-"] * len(vqu)); r["evidence_only_original_above_edited_auc"] = auc(e0, e1)      # 0.5 = the evidence alone says nothing
+    sc_, se_ = score(list(real.E), list(real.s_plus)), score(list(real.E), list(real.s_minus)); sc2, se2 = score(list(real.E_minus), list(real.s_plus)), score(list(real.E_minus), list(real.s_minus))
+    same = lambda c, e: dict(corrected_flagged=float((c < .5).mean()), erroneous_flagged=float((e < .5).mean()), auc=auc(c, e), err_below_cor=float((e < c).mean()))
+    r["real_same_evidence"] = dict(evidence_of_corrected=same(sc_, se_), evidence_of_erroneous=same(sc2, se2))      # both versions read the same passage, so retrieval cannot differ between them
+    pd.DataFrame(dict(fid=real.fid, fold=real.fold, cor_E=sc_, err_E=se_, cor_Eminus=sc2, err_Eminus=se2)).to_csv(f"{OUT}/real_same_evidence_step{step}.csv", index=False)
     a, b = score(list(vp.E), list(vp.s_plus)), score(list(vp.E_minus), list(vp.s_minus)); r["val_pairs"] = dict(faithful_flagged=float((a < .5).mean()), erroneous_flagged=float((b < .5).mean()), auc=auc(a, b))
     for name, d_ in (("real_all", real), ("real_heldout_fold", real[real.fold == HOLD_FOLD])):
         if not len(d_): continue
@@ -99,6 +110,7 @@ for step in range(1, STEPS + 1):
     elif kind == "q": E, S, y, pairs = [r.E, r.E, r.E_cf, r.E_cf], [r.s_plus, r.s_minus, r.s_minus, r.s_plus], [1, 0, 1, 0], [(0, 1), (2, 3)]
     else: E, S, y, pairs = [r.E, r.E_minus if kind == "p" else r.E], [r.s_plus, r.s_minus], [1, 0], [(0, 1)]
     if step % 4 == 0 and kind != "s" and os.environ.get("NO_UNRELATED") != "1": E, S, y = E + [random.choice(allE)], S + [r.s_plus], y + [0]                    # unrelated evidence: not supported
+    if EVIDENCE_ONLY: S = ["-"] * len(S)
     lg = logits(E, S); zz = z(lg)
     loss = torch.nn.functional.cross_entropy(lg, torch.tensor(y, device=dev)) + (sum(torch.relu(M - (zz[i] - zz[j])) for i, j in pairs) / len(pairs) if pairs and os.environ.get("NO_PAIR_LOSS") != "1" else 0.0)
     for g in opt.param_groups: g["lr"] = LR * min(1.0, step / 200) * max(0.1, 1 - step / STEPS)
