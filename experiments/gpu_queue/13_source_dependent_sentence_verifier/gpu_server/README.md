@@ -2,7 +2,30 @@
 
 One script, `run.sh`, runs every arm of the source-dependent sentence verifier (`../train.py`) and collects the results.
 Written on 24 Dec 2026. Tested on the Mac with a 20-step run (`./run.sh smoke`) and with the collector on the runs that
-already exist; not yet run on the server.
+already exist. Every encoder arm was also run for a few steps on a data sample on 24 Dec (second validation pass).
+
+## Requirements before starting on the server (updated 24 Dec, evening)
+
+The code changed several times on 24 Dec after the first server run started (14:41). A run from an older copy lacks the
+controls, the one-wrong-word test and the summary-level score, and still holds the base-encoder runs that do not learn.
+
+1. **Use the current code.** `git pull` on branch `updatev1`; the last commit must be `0f3b0f7` or later.
+2. **Rebuild the data.** `./run.sh prepare`. It must end with three extra lines: 92 real pairs with articles, 201 faithful
+   summaries (1,962 sentences) and 200 single edits. If one of them prints "failed", only that test is skipped.
+3. **Set both checkpoints.** `RELEASED=<folder of NLI-hebrew-binary-correctness-metric>` and
+   `CLEAN=<folder of verifier_CJ_seed42>`. Without `CLEAN` the clean-start runs are skipped with a warning.
+4. **Delete the output folders of runs that finished from older code** (for example `outputs/four_row_seed42`,
+   `outputs/real_pairs_fold*`, `outputs/base_*`). The queue skips a run that has a `done` file, so an old run would stay
+   without the new tests.
+5. **Smoke test first.** `./run.sh smoke` must end with "done"; before the Qwen arms also `./run.sh smoke_qwen`.
+6. **Start the queue.** `./run.sh queue all`. A failed run does not stop the queue.
+7. **Check each run's `console.log`.** It starts with `labels of the start checkpoint`. No line
+   `WARNING: before training the start checkpoint scores injected sentences ABOVE faithful ones` may follow; if it does
+   (most likely in a `clean_cj` run), stop: the checkpoint's class order is reversed.
+8. **Give the GPU to this folder first.** The older whole-summary runs (experiments 2, 4 and 9) answer questions the
+   reviews no longer ask; the reviews of the current paper ask for the runs of this folder.
+9. **When it ends, push `results/`.** `RESULTS.md`, `SUMMARY_LEVEL.md`, `RETRIEVAL.md`, and the `outputs/*/log.jsonl` and
+   score CSV files (no weights).
 
 ## What each arm answers
 
