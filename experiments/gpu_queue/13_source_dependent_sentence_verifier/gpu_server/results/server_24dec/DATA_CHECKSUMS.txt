@@ -5,6 +5,12 @@ db7cc46db14504a5f5e3027debf88aac  faithful_sent_test.csv
 b91dbcd315d8a0831d82977e7b7c72ad  real_folds.csv
 64942d8e73be5b0693b223ecbaafe9a7  real_pairs_articles.csv
 a558bca087357e7a3b783ad282c2c982  real_sent_test.csv
+f75f7b0a6c677f35c428ec107b0ef213  retrieval_Doc_sentence_input_char.csv
+abe068ef048373ac897f8c367d8ec9ac  retrieval_Doc_sentence_input_dense.csv
+cbdc30638a7dc8d66d64160f0d592500  retrieval_Doc_sentence_input_hybrid.csv
+d8151b36c343c54c0821273d0f1d22e6  retrieval_Sent_char.csv
+befbb83ad0800d48432a0b30aa30034f  retrieval_Sent_dense.csv
+017f0c3b01ec5d903d6000d3d2a53f57  retrieval_Sent_hybrid.csv
 5a60223e22ba75474e40e0aed36be32c  single_edit_test.csv
       93 evq_real_pairs.csv
     9948 evq_train.csv
@@ -13,5 +19,11 @@ a558bca087357e7a3b783ad282c2c982  real_sent_test.csv
      208 real_folds.csv
       93 real_pairs_articles.csv
     5532 real_sent_test.csv
+      93 retrieval_Doc_sentence_input_char.csv
+      93 retrieval_Doc_sentence_input_dense.csv
+      93 retrieval_Doc_sentence_input_hybrid.csv
+      93 retrieval_Sent_char.csv
+      93 retrieval_Sent_dense.csv
+      93 retrieval_Sent_hybrid.csv
      201 single_edit_test.csv
-   19065 total
+   19623 total

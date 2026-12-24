@@ -1,0 +1,9 @@
+[2026-12-24 18:57:41] queue QS2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 20092 MiB, 49140 MiB
+[2026-12-24 18:57:41] START exp13_qwen_zero :: ./run.sh qwen_zero
+[2026-12-24 18:58:00] END   exp13_qwen_zero rc=1 (0 min)
+NVIDIA RTX 6000 Ada Generation, 20092 MiB
+[2026-12-24 18:58:00] START exp13_speed :: ./run.sh speed
+[2026-12-24 18:59:53] END   exp13_speed rc=1 (1 min)
+NVIDIA RTX 6000 Ada Generation, 20092 MiB
+[2026-12-24 18:59:53] QUEUE QS2 DONE

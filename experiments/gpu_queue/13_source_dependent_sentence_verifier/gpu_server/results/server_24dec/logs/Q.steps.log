@@ -1,0 +1,21 @@
+[2026-12-24 18:31:38] queue Q on <node>, CUDA_VISIBLE_DEVICES=0, job 25852228
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-24 18:31:38] START exp13_fam_generic_s42 :: ./run.sh fam_generic 42
+[2026-12-24 18:44:19] END   exp13_fam_generic_s42 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 18:44:19] START exp13_fam_hebrew_s42 :: ./run.sh fam_hebrew 42
+[2026-12-24 18:56:50] END   exp13_fam_hebrew_s42 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 18:56:50] START exp13_fam_both_s42 :: ./run.sh fam_both 42
+[2026-12-24 19:09:32] END   exp13_fam_both_s42 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 19:09:32] START exp13_fam_generic_s13 :: ./run.sh fam_generic 13
+[2026-12-24 19:22:24] END   exp13_fam_generic_s13 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 19:22:24] START exp13_fam_hebrew_s13 :: ./run.sh fam_hebrew 13
+[2026-12-24 19:35:06] END   exp13_fam_hebrew_s13 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 19:35:06] START exp13_fam_both_s13 :: ./run.sh fam_both 13
+[2026-12-24 19:47:44] END   exp13_fam_both_s13 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 19:47:44] START exp13_fam_generic_s7 :: ./run.sh fam_generic 7

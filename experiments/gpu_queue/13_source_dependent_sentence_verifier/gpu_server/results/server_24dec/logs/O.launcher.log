@@ -1,5 +1,5 @@
 ------------------------------------
-Thu 24 Dec 2026 17:43:15 IST
+Thu 24 Dec 2026 19:03:56 IST
 SLURM_JOBID:		25851060
 SLURM_JOB_NODELIST:	<node>
 SLURM_SCRATCH_DIR:	/scratch/<user>/25851060
@@ -7,8 +7,4 @@ Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
 SLURM_GPU_INDEX:	1
 Running as <user> from <account> account with  QOS
 ------------------------------------
-tmux O started on <node> job 25851060 socket /tmp/gq-<user>-25851060-O at Thu 24 Dec 2026 17:43:15 IST
-[2026-12-24T17:46:39.143] error: *** STEP 25851060.0 ON <node> CANCELLED AT 2026-12-24T17:46:39 DUE TO PREEMPTION ***
-srun: Job step aborted: Waiting up to 302 seconds for job step to finish.
-srun: error: <node>: task 0: Terminated
-: task 0: Terminated
+tmux O started on <node> job 25851060 socket /tmp/gq-<user>-25851060-O at Thu 24 Dec 2026 19:03:56 IST

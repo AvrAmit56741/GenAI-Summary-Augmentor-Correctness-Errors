@@ -9,6 +9,6 @@ for s in 42 13 7; do step exp13_clean_cj_s$s ./run.sh clean_cj $s; done
 for s in 42 13 7; do for a in two_row_matched two_row_ce no_margin no_unrelated; do step exp13_${a}_s$s ./run.sh $a $s; done; done
 step exp13_four_row_long_s42 ./run.sh four_row_long 42
 step exp13_evidence_only_s42 ./run.sh evidence_only 42
-for s in 42 13 7; do for a in fam_generic fam_hebrew fam_both; do step exp13_${a}_s$s ./run.sh $a $s; done; done
+# 24 Dec 18:35: the 9 family runs moved to queue Q (RTX 2080 Ti, job 25852228)
 step exp13_aggregate_M2 ./run.sh aggregate
 echo "[$(date +%F %T)] QUEUE M2 DONE" | tee -a "$STEPLOG"

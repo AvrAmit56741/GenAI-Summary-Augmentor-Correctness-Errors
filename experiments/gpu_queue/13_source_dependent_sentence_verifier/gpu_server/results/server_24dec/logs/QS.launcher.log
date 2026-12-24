@@ -1,0 +1,11 @@
+------------------------------------
+Thu 24 Dec 2026 18:42:43 IST
+SLURM_JOBID:		25847885
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25847885
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	0
+Running as <user> from <account> account with  QOS
+------------------------------------
+tmux QS started on <node> job 25847885 socket /tmp/gq-<user>-25847885-QS at Thu 24 Dec 2026 18:42:43 IST
+tmux QS ended Thu 24 Dec 2026 19:00:44 IST

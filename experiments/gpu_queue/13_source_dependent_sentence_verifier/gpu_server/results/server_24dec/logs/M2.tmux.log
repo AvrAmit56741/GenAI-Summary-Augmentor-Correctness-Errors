@@ -27,3 +27,18 @@ NVIDIA RTX 6000 Ada Generation, 2742 MiB, 49140 MiB
 [2026-12-24 18:16:42] END   exp13_clean_cj_s42 rc=0 (17 min)
 [2026-12-24 18:16:42] START exp13_clean_cj_s13 :: ./run.sh clean_cj 13
 == clean_cj_seed13  24 Dec 18:16
+[2026-12-24 18:33:55] END   exp13_clean_cj_s13 rc=0 (17 min)
+[2026-12-24 18:33:55] START exp13_clean_cj_s7 :: ./run.sh clean_cj 7
+== clean_cj_seed7  24 Dec 18:33
+[2026-12-24 18:51:11] END   exp13_clean_cj_s7 rc=0 (17 min)
+[2026-12-24 18:51:11] START exp13_two_row_matched_s42 :: ./run.sh two_row_matched 42
+== two_row_matched_seed42  24 Dec 18:51
+[2026-12-24 19:13:40] END   exp13_two_row_matched_s42 rc=0 (22 min)
+[2026-12-24 19:13:40] START exp13_two_row_ce_s42 :: ./run.sh two_row_ce 42
+== two_row_ce_seed42  24 Dec 19:13
+[2026-12-24 19:29:28] END   exp13_two_row_ce_s42 rc=0 (15 min)
+[2026-12-24 19:29:28] START exp13_no_margin_s42 :: ./run.sh no_margin 42
+== no_margin_seed42  24 Dec 19:29
+[2026-12-24 19:46:32] END   exp13_no_margin_s42 rc=0 (17 min)
+[2026-12-24 19:46:32] START exp13_no_unrelated_s42 :: ./run.sh no_unrelated 42
+== no_unrelated_seed42  24 Dec 19:46

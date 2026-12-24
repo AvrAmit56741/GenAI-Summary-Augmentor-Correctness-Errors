@@ -1,0 +1,39 @@
+[2026-12-24 18:57:41] queue QS2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 20092 MiB, 49140 MiB
+[2026-12-24 18:57:41] START exp13_qwen_zero :: ./run.sh qwen_zero
+== qwen_zero  24 Dec 18:57
+FAILED: qwen_zero (see /home/<user>/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs/qwen_zero/console.log)
+[2026-12-24 18:58:00] END   exp13_qwen_zero rc=1 (0 min)
+[2026-12-24 18:58:00] START exp13_speed :: ./run.sh speed
+Device: NVIDIA RTX 6000 Ada Generation. 400 sentences of the real summaries, each with its three evidence sentences.
+
+| Model | Parameters | Batch | Sentences per second | Peak GPU memory |
+|---|---|---|---|---|
+| NLI-hebrew-binary-correctness-metric | 0.36B | 1 | 32.6 | 1.4 GB |
+| NLI-hebrew-binary-correctness-metric | 0.36B | 16 | 68.3 | 1.8 GB |
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|                          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████████████| 5/5 [00:00<00:00, 54.15it/s]
+| Qwen3-8B | 8.19B | 1 | 8.5 | 15.8 GB |
+Traceback (most recent call last):
+  File "/home/<user>/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/speed.py", line 23, in <module>
+    model(**x.to(dev)).logits[:, -1 if texts is not None else slice(None)].float().cpu()
+  File "/home/<user>/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/<user>/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/<user>/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/utils/generic.py", line 940, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/<user>/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 494, in forward
+    logits = self.lm_head(hidden_states[:, slice_indices, :])
+  File "/home/<user>/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/<user>/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/<user>/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.99 GiB. GPU 0 has a total capacity of 47.37 GiB of which 5.94 GiB is free. Process 3734377 has 19.61 GiB memory in use. Including non-PyTorch memory, this process has 21.81 GiB memory in use. Of the allocated memory 18.34 GiB is allocated by PyTorch, and 2.98 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[2026-12-24 18:59:53] END   exp13_speed rc=1 (1 min)
+[2026-12-24 18:59:53] QUEUE QS2 DONE
+QUEUE_EXITED

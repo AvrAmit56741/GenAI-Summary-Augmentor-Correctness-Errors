@@ -1,0 +1,7 @@
+[2026-12-24 18:42:43] queue QS on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 20092 MiB, 49140 MiB
+[2026-12-24 18:42:43] START exp13_smoke_qwen :: ./run.sh smoke_qwen
+[2026-12-24 18:49:51] END   exp13_smoke_qwen rc=1 (7 min)
+NVIDIA RTX 6000 Ada Generation, 20092 MiB
+peak MiB on the GPU (all processes): 37901
+[2026-12-24 18:49:51] QUEUE QS DONE

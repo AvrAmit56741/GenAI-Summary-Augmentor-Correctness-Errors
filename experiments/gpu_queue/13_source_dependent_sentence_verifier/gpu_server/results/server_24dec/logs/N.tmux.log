@@ -21,3 +21,18 @@ NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
 [2026-12-24 18:07:43] END   exp13_real_pairs_f4 rc=0 (21 min)
 [2026-12-24 18:07:43] START exp13_real_sent_f0 :: ./run.sh real_sent 0
 == real_sent_fold0  24 Dec 18:07
+[2026-12-24 18:27:23] END   exp13_real_sent_f0 rc=0 (19 min)
+[2026-12-24 18:27:23] START exp13_real_both_f0 :: ./run.sh real_both 0
+== real_both_fold0  24 Dec 18:27
+[2026-12-24 18:47:05] END   exp13_real_both_f0 rc=0 (19 min)
+[2026-12-24 18:47:05] START exp13_real_sent_f1 :: ./run.sh real_sent 1
+== real_sent_fold1  24 Dec 18:47
+[2026-12-24 19:06:49] END   exp13_real_sent_f1 rc=0 (19 min)
+[2026-12-24 19:06:49] START exp13_real_both_f1 :: ./run.sh real_both 1
+== real_both_fold1  24 Dec 19:06
+[2026-12-24 19:26:28] END   exp13_real_both_f1 rc=0 (19 min)
+[2026-12-24 19:26:28] START exp13_real_sent_f2 :: ./run.sh real_sent 2
+== real_sent_fold2  24 Dec 19:26
+[2026-12-24 19:46:26] END   exp13_real_sent_f2 rc=0 (19 min)
+[2026-12-24 19:46:26] START exp13_real_both_f2 :: ./run.sh real_both 2
+== real_both_fold2  24 Dec 19:46

@@ -54,3 +54,165 @@ already done: real_pairs_s7_fold2
 [2026-12-24 17:43:15] END   exp13_real_pairs_s7_f2 rc=0 (0 min)
 [2026-12-24 17:43:15] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
 == real_pairs_s7_fold3  24 Dec 17:43
+[2026-12-24 18:35:10] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25851060
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 18:35:10] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+already done: real_pairs_s13_fold0
+[2026-12-24 18:35:10] END   exp13_real_pairs_s13_f0 rc=0 (0 min)
+[2026-12-24 18:35:10] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1
+already done: real_pairs_s13_fold1
+[2026-12-24 18:35:11] END   exp13_real_pairs_s13_f1 rc=0 (0 min)
+[2026-12-24 18:35:11] START exp13_real_pairs_s13_f2 :: env SEED=13 ./run.sh real_pairs 2
+already done: real_pairs_s13_fold2
+[2026-12-24 18:35:11] END   exp13_real_pairs_s13_f2 rc=0 (0 min)
+[2026-12-24 18:35:11] START exp13_real_pairs_s13_f3 :: env SEED=13 ./run.sh real_pairs 3
+already done: real_pairs_s13_fold3
+[2026-12-24 18:35:11] END   exp13_real_pairs_s13_f3 rc=0 (0 min)
+[2026-12-24 18:35:11] START exp13_real_pairs_s13_f4 :: env SEED=13 ./run.sh real_pairs 4
+already done: real_pairs_s13_fold4
+[2026-12-24 18:35:11] END   exp13_real_pairs_s13_f4 rc=0 (0 min)
+[2026-12-24 18:35:11] START exp13_real_pairs_s7_f0 :: env SEED=7 ./run.sh real_pairs 0
+already done: real_pairs_s7_fold0
+[2026-12-24 18:35:11] END   exp13_real_pairs_s7_f0 rc=0 (0 min)
+[2026-12-24 18:35:11] START exp13_real_pairs_s7_f1 :: env SEED=7 ./run.sh real_pairs 1
+already done: real_pairs_s7_fold1
+[2026-12-24 18:35:11] END   exp13_real_pairs_s7_f1 rc=0 (0 min)
+[2026-12-24 18:35:11] START exp13_real_pairs_s7_f2 :: env SEED=7 ./run.sh real_pairs 2
+already done: real_pairs_s7_fold2
+[2026-12-24 18:35:11] END   exp13_real_pairs_s7_f2 rc=0 (0 min)
+[2026-12-24 18:35:11] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
+== real_pairs_s7_fold3  24 Dec 18:35
+[2026-12-24 18:44:01] END   exp13_real_pairs_s7_f3 rc=0 (8 min)
+[2026-12-24 18:44:01] START exp13_real_pairs_s7_f4 :: env SEED=7 ./run.sh real_pairs 4
+== real_pairs_s7_fold4  24 Dec 18:44
+[2026-12-24 18:52:35] END   exp13_real_pairs_s7_f4 rc=0 (8 min)
+[2026-12-24 18:52:35] START exp13_retrieval :: ./run.sh retrieval
+== four_row_keep_seed42  24 Dec 18:52
+[2026-12-24 19:03:56] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25851060
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 19:03:56] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+already done: real_pairs_s13_fold0
+[2026-12-24 19:03:56] END   exp13_real_pairs_s13_f0 rc=0 (0 min)
+[2026-12-24 19:03:56] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1
+already done: real_pairs_s13_fold1
+[2026-12-24 19:03:56] END   exp13_real_pairs_s13_f1 rc=0 (0 min)
+[2026-12-24 19:03:56] START exp13_real_pairs_s13_f2 :: env SEED=13 ./run.sh real_pairs 2
+already done: real_pairs_s13_fold2
+[2026-12-24 19:03:56] END   exp13_real_pairs_s13_f2 rc=0 (0 min)
+[2026-12-24 19:03:56] START exp13_real_pairs_s13_f3 :: env SEED=13 ./run.sh real_pairs 3
+already done: real_pairs_s13_fold3
+[2026-12-24 19:03:57] END   exp13_real_pairs_s13_f3 rc=0 (0 min)
+[2026-12-24 19:03:57] START exp13_real_pairs_s13_f4 :: env SEED=13 ./run.sh real_pairs 4
+already done: real_pairs_s13_fold4
+[2026-12-24 19:03:57] END   exp13_real_pairs_s13_f4 rc=0 (0 min)
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f0 :: env SEED=7 ./run.sh real_pairs 0
+already done: real_pairs_s7_fold0
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f0 rc=0 (0 min)
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f1 :: env SEED=7 ./run.sh real_pairs 1
+already done: real_pairs_s7_fold1
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f1 rc=0 (0 min)
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f2 :: env SEED=7 ./run.sh real_pairs 2
+already done: real_pairs_s7_fold2
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f2 rc=0 (0 min)
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
+already done: real_pairs_s7_fold3
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f3 rc=0 (0 min)
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f4 :: env SEED=7 ./run.sh real_pairs 4
+already done: real_pairs_s7_fold4
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f4 rc=0 (0 min)
+[2026-12-24 19:03:57] START exp13_retrieval :: ./run.sh retrieval
+== four_row_keep_seed42  24 Dec 19:03
+Dense retriever: BAAI/bge-m3. 92 sentence pairs of the real errors, top 3 article sentences.
+
+| Verifier | Retrieval | Corrected words in the evidence | Err / corr flagged | AUC | Err below corr |
+|---|---|---|---|---|---|
+| Sent | char n-gram TF-IDF (paper) | 58% | 46 / 29 | 0.61 | 63% |
+| Sent | dense | 55% | 49 / 29 | 0.63 | 67% |
+| Sent | hybrid (sum of ranks) | 57% | 45 / 26 | 0.63 | 62% |
+| Doc_sentence_input | char n-gram TF-IDF (paper) | 58% | 47 / 41 | 0.53 | 58% |
+| Doc_sentence_input | dense | 55% | 50 / 41 | 0.54 | 61% |
+| Doc_sentence_input | hybrid (sum of ranks) | 57% | 42 / 36 | 0.54 | 70% |
+[2026-12-24 19:11:28] END   exp13_retrieval rc=0 (7 min)
+[2026-12-24 19:11:29] START exp13_aggregate_O :: ./run.sh aggregate
+| Arm | Runs | Two sources AUC | Pairs: err / corr flagged | Pairs AUC | Err below corr | Err flagged when 20% of corr are | In families (47) | Outside (41) | Sentences: err / other flagged | Sentences AUC |
+|---|---|---|---|---|---|---|---|---|---|---|
+| base_HEntailment | 1 run | 0.61 | 63 / 62 | 0.51 | 55% | 17% | 62 / 69 | 64 / 55 | 68 / 60 | 0.53 |
+| base_HebNLI | 1 run | 0.63 | 54 / 49 | 0.53 | 51% | 23% | 65 / 60 | 43 / 36 | 53 / 47 | 0.55 |
+| base_mDeBERTa-XNLI | 1 run | 0.58 | 33 / 29 | 0.53 | 52% | 25% | 38 / 35 | 27 / 23 | 38 / 34 | 0.54 |
+| clean_cj | 3 seeds | 0.89-0.91 | 46 / 28 | 0.63 | 67% | 34% | 52 / 27 | 39 / 29 | 38 / 26 | 0.57 |
+| fam_both | 1 seed | 0.89 | 43 / 28 | 0.62 | 63% | 39% | 52 / 27 | 34 / 30 | 33 / 22 | 0.58 |
+| fam_generic | 1 seed | 0.80 | 24 / 17 | 0.55 | 67% | 27% | 23 / 17 | 25 / 18 | 16 / 13 | 0.53 |
+| fam_hebrew | 1 seed | 0.86 | 49 / 40 | 0.60 | 61% | 33% | 52 / 42 | 45 / 39 | 38 / 29 | 0.56 |
+| four_row_keep | 1 seed | 0.90 | 46 / 29 | 0.61 | 63% | 29% | 46 / 25 | 45 / 34 | 36 / 24 | 0.57 |
+| four_row | 3 seeds | 0.89-0.92 | 52 / 34 | 0.61 | 64% | 35% | 58 / 32 | 45 / 36 | 40 / 29 | 0.58 |
+| real_both | 1 fold | 0.89 | 47 / 27 | 0.66 | 67% | 40% | 45 / 18 | 50 / 50 | 31 / 19 | 0.60 |
+| real_pairs | 5 folds | 0.90-0.92 | 43 / 27 | 0.61 | 59% | 30% | 48 / 25 | 39 / 30 | -- | -- |
+| real_pairs_s13 | 5 folds | 0.90-0.92 | 51 / 35 | 0.61 | 59% | 33% | 54 / 29 | 48 / 41 | -- | -- |
+| real_pairs_s7 | 5 folds | 0.90-0.91 | 39 / 27 | 0.60 | 60% | 30% | 44 / 25 | 34 / 30 | -- | -- |
+| real_sent | 2 folds | 0.89-0.90 | 34 / 31 | 0.60 | 59% | 25% | 60 / 47 | 12 / 18 | 30 / 18 | 0.62 |
+| two_row | 3 seeds | 0.83-0.84 | 53 / 36 | 0.62 | 72% | 33% | 57 / 31 | 49 / 41 | 39 / 26 | 0.59 |
+
+| Arm | Two sources AUC: name, number, negation edits | Two sources AUC: Hebrew-specific edits | Evidence alone (0.5 = says nothing) | Same evidence for both versions: err / corr flagged | AUC | Err below corr |
+|---|---|---|---|---|---|---|
+| clean_cj | 0.95 | 0.83 | 0.59 | 46 / 28 | 0.63 | 66% |
+| fam_both | 0.94 | 0.85 | 0.57 | 42 / 28 | 0.62 | 62% |
+| fam_generic | 0.92 | 0.63 | 0.54 | 18 / 17 | 0.56 | 70% |
+| fam_hebrew | 0.86 | 0.88 | 0.55 | 52 / 40 | 0.61 | 67% |
+| four_row_keep | 0.95 | 0.84 | 0.56 | 45 / 29 | 0.62 | 68% |
+| four_row | 0.94 | 0.87 | 0.56 | 53 / 34 | 0.63 | 67% |
+| real_both | 0.95 | 0.83 | 0.57 | 68 / 27 | 0.75 | 85% |
+| real_pairs | 0.96 | 0.87 | 0.56 | 66 / 20 | 0.81 | 89% |
+| real_pairs_s13 | 0.96 | 0.86 | 0.57 | 68 / 24 | 0.78 | 87% |
+| real_pairs_s7 | 0.96 | 0.86 | 0.56 | 68 / 24 | 0.80 | 89% |
+| real_sent | 0.94 | 0.82 | 0.58 | 60 / 41 | 0.64 | 69% |
+| two_row | 0.90 | 0.76 | 0.57 | 52 / 36 | 0.62 | 71% |
+
+Controls (means over the runs of an arm; for fold arms the real pairs include the training folds, so read them on the seed arms). Name, number and negation edits cannot break agreement in the edited evidence. Same evidence: the erroneous and the corrected sentence are both scored against the evidence of the corrected one.
+
+Seed arms pool their seeds (rates are means over seeds). Fold arms use, for each item, the model that did not train on its article.
+Err flagged when 20% of corr are: the threshold is moved so that every row flags 20% of the corrected sentences, which makes models with different score scales comparable (the 0.5 threshold does not, especially for the untrained baselines).
+Pairs: 92 sentence pairs of 88 real errors, flagged = P(supported) < 0.5. Sentences: recorded-error sentences against the other sentences of the same real summaries (before screening).
+The split into families is the authors' own reading and has no human check.
+
+One wrong word in a faithful sentence: share (%) of the edited / the faithful sentences flagged, by kind of edit (means over runs).
+
+| Arm | All | AUC | Edited below faithful | construct | definiteness | entity | gender | letter_swap | number_digit | prefix | pronoun_suffix | root_pattern | tense |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base_HEntailment | 57 / 51 | 0.54 | 67% | 60 / 60 | 44 / 48 | 83 / 65 | 57 / 52 | 46 / 46 | 75 / 46 | 60 / 60 | 61 / 61 | 48 / 44 | 44 / 39 |
+| base_HebNLI | 51 / 43 | 0.57 | 62% | 60 / 60 | 36 / 40 | 61 / 43 | 61 / 57 | 46 / 33 | 79 / 33 | 40 / 53 | 56 / 56 | 40 / 40 | 33 / 33 |
+| base_mDeBERTa-XNLI | 40 / 30 | 0.55 | 56% | 40 / 20 | 36 / 28 | 35 / 30 | 39 / 39 | 29 / 21 | 67 / 21 | 47 / 47 | 50 / 50 | 36 / 36 | 17 / 6 |
+| clean_cj | 68 / 18 | 0.82 | 88% | 47 / 33 | 51 / 31 | 78 / 13 | 71 / 9 | 85 / 21 | 86 / 14 | 36 / 22 | 72 / 20 | 56 / 11 | 74 / 17 |
+| fam_both | 60 / 14 | 0.78 | 86% | 60 / 40 | 24 / 24 | 70 / 9 | 70 / 9 | 62 / 8 | 83 / 8 | 27 / 27 | 56 / 17 | 68 / 4 | 67 / 17 |
+| fam_generic | 30 / 10 | 0.65 | 70% | 20 / 20 | 16 / 16 | 65 / 13 | 26 / 17 | 17 / 4 | 83 / 4 | 13 / 13 | 11 / 11 | 24 / 4 | 6 / 6 |
+| fam_hebrew | 64 / 18 | 0.80 | 88% | 60 / 20 | 36 / 24 | 78 / 13 | 78 / 22 | 83 / 33 | 46 / 0 | 20 / 20 | 78 / 11 | 76 / 16 | 72 / 22 |
+| four_row_keep | 65 / 18 | 0.81 | 88% | 80 / 60 | 40 / 28 | 78 / 13 | 70 / 13 | 83 / 29 | 88 / 12 | 20 / 20 | 72 / 22 | 48 / 4 | 72 / 11 |
+| four_row | 68 / 18 | 0.82 | 89% | 53 / 40 | 40 / 28 | 78 / 14 | 81 / 14 | 81 / 18 | 88 / 11 | 27 / 27 | 70 / 19 | 67 / 12 | 69 / 11 |
+| real_both | 62 / 14 | 0.82 | 90% | 60 / 40 | 28 / 20 | 83 / 9 | 65 / 22 | 75 / 8 | 88 / 4 | 33 / 20 | 56 / 11 | 52 / 8 | 72 / 17 |
+| real_pairs | 65 / 16 | 0.82 | 89% | 56 / 28 | 46 / 33 | 81 / 11 | 70 / 17 | 77 / 16 | 84 / 7 | 32 / 21 | 60 / 16 | 54 / 13 | 71 / 9 |
+| real_pairs_s13 | 67 / 17 | 0.83 | 92% | 56 / 44 | 36 / 30 | 81 / 12 | 77 / 14 | 77 / 15 | 88 / 9 | 28 / 25 | 73 / 16 | 66 / 10 | 72 / 17 |
+| real_pairs_s7 | 66 / 16 | 0.83 | 91% | 48 / 44 | 47 / 26 | 80 / 13 | 78 / 17 | 77 / 12 | 84 / 10 | 25 / 24 | 64 / 13 | 60 / 7 | 72 / 12 |
+| real_sent | 63 / 16 | 0.82 | 88% | 50 / 40 | 32 / 26 | 80 / 11 | 76 / 15 | 75 / 19 | 83 / 6 | 20 / 20 | 64 / 17 | 58 / 8 | 72 / 17 |
+| two_row | 70 / 15 | 0.85 | 93% | 53 / 40 | 39 / 20 | 78 / 12 | 83 / 17 | 82 / 6 | 83 / 11 | 24 / 16 | 83 / 20 | 63 / 8 | 93 / 28 |
+| Arm | Runs | Real summaries | Flagged at 5% false alarms | at 10% | AUC faithful against erroneous summaries | Lowest sentence holds the error |
+|---|---|---|---|---|---|---|
+| four_row | 3 | 294 | 15.6-20.4% | 22.1-26.5% | 0.612 | 25.5-26.9% |
+| two_row | 3 | 294 | 16.0-18.7% | 21.8-29.6% | 0.654 | 24.1-30.6% |
+| clean_cj | 3 | 294 | 13.6-19.7% | 22.1-28.2% | 0.625 | 20.7-25.2% |
+| fam_generic | 1 | 294 | 11.9-11.9% | 19.0-19.0% | 0.591 | 20.7-20.7% |
+| fam_hebrew | 1 | 294 | 17.0-17.0% | 25.9-25.9% | 0.621 | 23.1-23.1% |
+| fam_both | 1 | 294 | 14.3-14.3% | 19.7-19.7% | 0.600 | 23.8-23.8% |
+| real_sent | 2 | 115 | 12.2% | 17.4% | 0.550 | 30.4% |
+| real_both | 1 | 56 | 8.9% | 19.6% | 0.546 | 28.6% |
+
+The faithful summaries are human reference summaries and the real ones are LLM summaries, so part of the difference can come from style. The real summaries are those of real_sent_test.csv (it may include summaries from before the screening).
+[2026-12-24 19:11:34] END   exp13_aggregate_O rc=0 (0 min)
+[2026-12-24 19:11:34] START exp2_PA27_train :: ./run.sh pairwise PA2 7
+train pairs 2000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2837 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.267, "auc": 0.726, "mean_orig": 0.935, "mean_copy": 0.745}, "minutes": 0.1, "held_k1": {"lower_005": 0.24, "auc": 0.692, "mean_orig": 0.993, "mean_copy": 0.767}, "held_k2": {"lower_005": 0.5, "auc": 0.801, "mean_orig": 0.98, "mean_copy": 0.568}, "held_k3": {"lower_005": 0.64, "auc": 0.872, "mean_orig": 0.983, "mean_copy": 0.379}, "held_k4": {"lower_005": 0.72, "auc": 0.879, "mean_orig": 0.984, "mean_copy": 0.311}, "faithful_flagged": 0.0, "natural_accuracy": 0.95, "held_auc_mean": 0.811}
+{"step": 400, "loss": 1.182, "train": {"lower_005": 0.633, "auc": 0.816, "mean_orig": 0.638, "mean_copy": 0.248}, "minutes": 7.0}
+GATE PASSED
+/home/<user>/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 0.493, "train": {"lower_005": 0.783, "auc": 0.898, "mean_orig": 0.702, "mean_copy": 0.135}, "minutes": 15.4, "held_k1": {"lower_005": 0.55, "auc": 0.745, "mean_orig": 0.764, "mean_copy": 0.464}, "held_k2": {"lower_005": 0.81, "auc": 0.871, "mean_orig": 0.775, "mean_copy": 0.279}, "held_k3": {"lower_005": 0.86, "auc": 0.902, "mean_orig": 0.725, "mean_copy": 0.172}, "held_k4": {"lower_005": 0.95, "auc": 0.943, "mean_orig": 0.732, "mean_copy": 0.124}, "faithful_flagged": 0.125, "natural_accuracy": 0.955, "held_auc_mean": 0.865, "saved_best": true}
+{"step": 2000, "loss": 0.317, "train": {"lower_005": 0.85, "auc": 0.931, "mean_orig": 0.895, "mean_copy": 0.213}, "minutes": 30.7, "held_k1": {"lower_005": 0.54, "auc": 0.767, "mean_orig": 0.905, "mean_copy": 0.594}, "held_k2": {"lower_005": 0.8, "auc": 0.881, "mean_orig": 0.916, "mean_copy": 0.364}, "held_k3": {"lower_005": 0.83, "auc": 0.916, "mean_orig": 0.9, "mean_copy": 0.263}, "held_k4": {"lower_005": 0.91, "auc": 0.944, "mean_orig": 0.904, "mean_copy": 0.196}, "faithful_flagged": 0.014, "natural_accuracy": 0.97, "held_auc_mean": 0.877, "saved_best": true}
