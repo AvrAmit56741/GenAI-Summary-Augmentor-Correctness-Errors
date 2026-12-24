@@ -31,17 +31,20 @@ else:
     tok = AutoTokenizer.from_pretrained(INIT, trust_remote_code=True)
     model = AutoModelForSequenceClassification.from_pretrained(INIT, trust_remote_code=True, torch_dtype=torch.float32).to(dev)
     _lab = {int(k): str(v).lower() for k, v in model.config.id2label.items()}; print("labels of the start checkpoint:", _lab, flush=True)
-    assert model.config.num_labels == 2 and not ("entail" in _lab.get(0, "") or "contra" in _lab.get(1, "")), f"class 1 must be the faithful class, got {_lab}"
+    ENTAIL = os.environ.get("ENTAIL_INDEX")      # start from a three-class NLI model: its entailment class is "supported", the other two together "not supported"
+    assert ENTAIL is not None or (model.config.num_labels == 2 and not ("entail" in _lab.get(0, "") or "contra" in _lab.get(1, ""))), f"class 1 must be the faithful class, got {_lab} (for an NLI model set ENTAIL_INDEX)"
     def logits(E, S):
         e = tok([str(x) for x in E], [str(x) for x in S], return_tensors="pt", truncation="only_first", max_length=MAXLEN, padding=True).to(dev)
-        return model(**e).logits.float()
+        lg = model(**e).logits.float()
+        if ENTAIL is None: return lg
+        k = int(ENTAIL); rest = [i for i in range(lg.shape[1]) if i != k]; return torch.stack([torch.logsumexp(lg[:, rest], -1), lg[:, k]], -1)
 z = lambda lg: lg[:, 1] - lg[:, 0]
 def score(E, S, bs=16):
     model.eval(); out = []
     with torch.no_grad():
         for i in range(0, len(E), bs): out += torch.softmax(logits(E[i:i + bs], S[i:i + bs]), -1)[:, 1].tolist()
     model.train(); return np.array(out)
-tr = pd.read_csv("evq_train.csv"); va = pd.read_csv("evq_validation.csv"); real = pd.read_csv("evq_real_pairs.csv")
+tr = pd.read_csv(os.environ.get("TRAIN_FILE", "evq_train.csv")); va = pd.read_csv("evq_validation.csv"); real = pd.read_csv("evq_real_pairs.csv")
 vq = va[va.E_cf.notna()].head(200); vp = va[va.E_cf.isna()].head(200)
 vqu = va[va.E_cf.notna()].drop_duplicates(["doc_id", "s_plus", "s_minus"])      # every distinct four-row validation item
 _GEN = {"sentence_negation", "number_swap", "measure_unit_swap", "entity_person_swap", "entity_location_swap", "entity_organization_swap", "entity_title_swap", "entity_event_swap", "entity_date_swap"}
@@ -59,7 +62,7 @@ def evaluate(step):
     a, b, c, d = score(list(vq.E), list(vq.s_plus)), score(list(vq.E), list(vq.s_minus)), score(list(vq.E_cf), list(vq.s_minus)), score(list(vq.E_cf), list(vq.s_plus))
     r["val_quads"] = dict(acc=float(np.mean(np.r_[a >= .5, b < .5, c >= .5, d < .5])), same_sentence_two_sources_auc=auc(np.r_[a, c], np.r_[d, b]), plus_no_evidence=float(score(["-"] * len(vq.s_plus[:50]), list(vq.s_plus[:50])).mean()))
     ua, ub, uc, ud = score(list(vqu.E), list(vqu.s_plus)), score(list(vqu.E), list(vqu.s_minus)), score(list(vqu.E_cf), list(vqu.s_minus)), score(list(vqu.E_cf), list(vqu.s_plus))
-    r["val_quads_distinct"] = dict(n=len(vqu), same_sentence_two_sources_auc=auc(np.r_[ua, uc], np.r_[ud, ub]), all_four_right=float(np.mean((ua >= .5) & (ub < .5) & (uc >= .5) & (ud < .5))))
+    r["val_quads_distinct"] = dict(n=len(vqu), same_sentence_two_sources_auc=auc(np.r_[ua, uc], np.r_[ud, ub]), preference_reverses=float(np.mean((ua > ub) & (uc > ud))), all_four_right=float(np.mean((ua >= .5) & (ub < .5) & (uc >= .5) & (ud < .5))))
     four = lambda m: auc(np.r_[ua[m], uc[m]], np.r_[ud[m], ub[m]]) if m.sum() >= 5 else None
     r["val_quads_distinct"].update(n_generic=int(vqu.g.sum()), auc_generic_edits=four(vqu.g.values), n_hebrew=int(vqu.h.sum()), auc_hebrew_specific_edits=four(vqu.h.values))
     e0, e1 = score(list(vqu.E), ["-"] * len(vqu)), score(list(vqu.E_cf), ["-"] * len(vqu)); r["evidence_only_original_above_edited_auc"] = auc(e0, e1); r["evidence_only_by_edit"] = dict(generic=auc(e0[vqu.g.values], e1[vqu.g.values]) if vqu.g.sum() >= 5 else None, hebrew_specific=auc(e0[vqu.h.values], e1[vqu.h.values]) if vqu.h.sum() >= 5 else None)      # 0.5 = the evidence alone says nothing
@@ -87,6 +90,14 @@ def evaluate(step):
         se = pd.read_csv("single_edit_test.csv"); pc, pe = score(list(se.E), list(se.s_plus)), score(list(se.E_minus), list(se.s_minus)); se = se.assign(cor=pc, err=pe)
         one = lambda x: dict(n=len(x), edited_flagged=float((x.err < .5).mean()), faithful_flagged=float((x.cor < .5).mean()), auc=auc(x.cor.values, x.err.values), edited_below_faithful=float((x.err < x.cor).mean()))
         r["single_edit"] = dict(all=one(se), **{k: one(x) for k, x in se.groupby("kind")}); se[["unit_id", "kind", "cor", "err"]].to_csv(f"{OUT}/single_edit_step{step}.csv", index=False)
+    if (EVAL_ONLY or step == STEPS) and os.path.exists("role_swap_test.csv"):      # both passages hold the same words, only who-did-what differs: word matching cannot solve it
+        rw = pd.read_csv("role_swap_test.csv"); rw = rw.assign(a=score(list(rw.E), list(rw.s_plus)), b=score(list(rw.E), list(rw.s_minus)), c=score(list(rw.E_cf), list(rw.s_minus)), d=score(list(rw.E_cf), list(rw.s_plus)))
+        sw = lambda x: dict(n=len(x), two_sources_auc=auc(np.r_[x.a.values, x.c.values], np.r_[x.d.values, x.b.values]), preference_reverses=float(((x.a > x.b) & (x.c > x.d)).mean()), all_four_right=float(((x.a >= .5) & (x.b < .5) & (x.c >= .5) & (x.d < .5)).mean()))
+        r["role_swap"] = dict(all=sw(rw), **{k: sw(x) for k, x in rw.groupby("kind")}); rw[["kind", "a", "b", "c", "d"]].to_csv(f"{OUT}/role_swap_step{step}.csv", index=False)
+    if (EVAL_ONLY or step == STEPS) and os.path.exists("real_four_row_test.csv"):      # the two-sources test on real errors: the evidence edited to state the erroneous sentence
+        rq = pd.read_csv("real_four_row_test.csv"); rq = rq.assign(a=score(list(rq.E), list(rq.s_plus)), b=score(list(rq.E), list(rq.s_minus)), c=score(list(rq.E_cf), list(rq.s_minus)), d=score(list(rq.E_cf), list(rq.s_plus)))
+        r["real_four_row"] = dict(n=len(rq), two_sources_auc=auc(np.r_[rq.a.values, rq.c.values], np.r_[rq.d.values, rq.b.values]), preference_reverses=float(((rq.a > rq.b) & (rq.c > rq.d)).mean()), all_four_right=float(((rq.a >= .5) & (rq.b < .5) & (rq.c >= .5) & (rq.d < .5)).mean()), original_evidence_auc=auc(rq.a.values, rq.b.values), edited_evidence_auc=auc(rq.c.values, rq.d.values))
+        rq[["fid", "fold", "a", "b", "c", "d"]].to_csv(f"{OUT}/real_four_row_step{step}.csv", index=False)
     print(json.dumps(r), flush=True); open(f"{OUT}/log.jsonl", "a").write(json.dumps(r) + "\n")
 evaluate(0)
 _s0 = json.loads(open(f"{OUT}/log.jsonl").read().strip().split("\n")[-1])["val_pairs"]["auc"]

@@ -28,4 +28,11 @@ for spec in sys.argv[2:]:
         se = pd.read_csv("single_edit_test.csv"); se = se.assign(cor=score(list(se.E), list(se.s_plus)), err=score(list(se.E_minus), list(se.s_minus)))
         one = lambda x: dict(n=len(x), edited_flagged=float((x.err < .5).mean()), faithful_flagged=float((x.cor < .5).mean()), auc=auc(x.cor.values, x.err.values), edited_below_faithful=float((x.err < x.cor).mean()))
         r["single_edit"] = dict(all=one(se), **{k: one(x) for k, x in se.groupby("kind")})
+    if os.path.exists("role_swap_test.csv"):      # the same words in both passages, in the format of train.py
+        rw = pd.read_csv("role_swap_test.csv"); rw = rw.assign(a=score(list(rw.E), list(rw.s_plus)), b=score(list(rw.E), list(rw.s_minus)), c=score(list(rw.E_cf), list(rw.s_minus)), d=score(list(rw.E_cf), list(rw.s_plus)))
+        sw = lambda x: dict(n=len(x), two_sources_auc=auc(np.r_[x.a.values, x.c.values], np.r_[x.d.values, x.b.values]), preference_reverses=float(((x.a > x.b) & (x.c > x.d)).mean()), all_four_right=float(((x.a >= .5) & (x.b < .5) & (x.c >= .5) & (x.d < .5)).mean()))
+        r["role_swap"] = dict(all=sw(rw), **{k: sw(x) for k, x in rw.groupby("kind")})
+    if os.path.exists("real_four_row_test.csv"):
+        rq = pd.read_csv("real_four_row_test.csv"); qa, qb, qc, qd = score(list(rq.E), list(rq.s_plus)), score(list(rq.E), list(rq.s_minus)), score(list(rq.E_cf), list(rq.s_minus)), score(list(rq.E_cf), list(rq.s_plus))
+        r["real_four_row"] = dict(n=len(rq), two_sources_auc=auc(np.r_[qa, qc], np.r_[qd, qb]), preference_reverses=float(((qa > qb) & (qc > qd)).mean()), all_four_right=float(((qa >= .5) & (qb < .5) & (qc >= .5) & (qd < .5)).mean()))
     open(f"{out}/log.jsonl", "w").write(json.dumps(r) + "\n"); open(f"{out}/done", "w").close(); print(json.dumps(r), flush=True); del model

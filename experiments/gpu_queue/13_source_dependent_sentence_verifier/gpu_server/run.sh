@@ -4,7 +4,7 @@
 #   ./run.sh smoke                    20 steps of the main arm, to check the machine
 #   ./run.sh <arm> [seed-or-fold]     one run; skipped if already done
 #   ./run.sh queue [priority|all]     runs in the order of README.md
-#   ./run.sh baselines | retrieval | reworded | speed     NLI baselines on the same input; reworded evidence; time and memory
+#   ./run.sh baselines | retrieval | reworded | fluent | speed     NLI baselines on the same input; reworded evidence; time and memory
 #   ./run.sh aggregate                table of every finished arm -> results/RESULTS.md
 # Settings: RELEASED=<released verifier folder>  CLEAN=<clean-data checkpoint CJ_seed42>  GPU=<id>  PYTHON=<python>
 set -euo pipefail
@@ -27,7 +27,7 @@ need_released() { [ -n "${RELEASED:-}" ] && [ -e "$RELEASED/config.json" ] || { 
 
 arm() {
   local a="$1" x="${2:-42}"
-  case "$a" in clean_base*|qwen*) ;; *) need_released ;; esac
+  case "$a" in clean_base*|qwen*|nli_*) ;; *) need_released ;; esac
   case "$a" in
     four_row_keep) train "four_row_keep_seed$x" INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 ;;                                   # the same run with the weights kept, for the reworded-evidence test
     four_row)     train "four_row_seed$x"      INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 ;;                                   # the main method
@@ -40,6 +40,12 @@ arm() {
     no_unrelated) train "no_unrelated_seed$x"  INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 NO_UNRELATED=1 ;;                      # ablation: no rows with unrelated evidence
     clean_base)   train "clean_base_seed$x"    INIT="${BASE:-dicta-il/neodictabert}" SEED="$x" LR="${LR:-2e-5}" STEPS="${STEPS:-8000}" EVERY=2000 ;;   # start: base encoder
     clean_base_two_row) train "clean_base_two_row_seed$x" INIT="${BASE:-dicta-il/neodictabert}" SEED="$x" LR="${LR:-2e-5}" STEPS="${STEPS:-8000}" EVERY=2000 TWO_ROW=1 ;;
+    four_row_fluent) [ -f "$DATA/evq_train_fluent.csv" ] || { echo "no evq_train_fluent.csv: run ./run.sh fluent first" >&2; return 1; }
+                  train "four_row_fluent_seed$x" INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 TRAIN_FILE=evq_train_fluent.csv ;;      # the edited evidence repaired to be grammatical by an LLM
+    nli_fam_generic|nli_fam_hebrew|nli_fam_both) f="${a#nli_fam_}"
+                  train "${a}_seed$x" INIT="${NLI:-ronke21/hebnli-neodictabert}" ENTAIL_INDEX="${NLI_ENTAIL:-0}" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="$f" N_QUADS=400 N_PAIRS=500 ;;      # the family comparison from a start that never saw injected data
+    nli_start)    train "nli_start_seed$x"     INIT="${NLI:-ronke21/hebnli-neodictabert}" ENTAIL_INDEX="${NLI_ENTAIL:-0}" SEED="$x" STEPS=3000 EVERY=3000 ;;      # start: a Hebrew NLI model on the same encoder (never saw the benchmark or the real-error articles)
+    nli_start_two_row) train "nli_start_two_row_seed$x" INIT="${NLI:-ronke21/hebnli-neodictabert}" ENTAIL_INDEX="${NLI_ENTAIL:-0}" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;
     clean_cj)     : "${CLEAN:?set CLEAN to the clean-data checkpoint (experiment 8, CJ_seed42)}"
                   train "clean_cj_seed$x"      INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 ;;                                        # start: whole-summary model that never saw the real-error articles
     fam_generic|fam_hebrew|fam_both)
@@ -56,7 +62,7 @@ arm() {
 
 case "${1:-}" in
   prepare) cd "$DATA"; "$PYTHON" "$EXP/build_evidence_rows.py"; "$PYTHON" "$EXP/build_real_sentence_test.py"; cp "$EXP/../../../thesisdatasets/finetune_datasets/8_real_error_pairs/real_folds.csv" "$DATA/"
-    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
+    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_four_row_test; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
     ls -la "$DATA" ;;
   smoke)      need_released; rm -rf "$OUT_ROOT/smoke"; train "smoke" INIT="$(released)" STEPS=20 EVERY=20; rm -f "$OUT_ROOT/smoke/done"; tail -n 2 "$OUT_ROOT/smoke/console.log" ;;
   smoke_qwen) train "smoke_qwen" BACKEND=llm DTYPE=bf16 INIT="${QWEN:-Qwen/Qwen3-8B}" STEPS=20 EVERY=20 LR=5e-5; rm -f "$OUT_ROOT/smoke_qwen/done"; tail -n 2 "$OUT_ROOT/smoke_qwen/console.log" ;;
@@ -68,6 +74,8 @@ case "${1:-}" in
     if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; done
     else echo "WARNING: CLEAN is not set, so the clean-start runs (clean_cj) are skipped. Set CLEAN=<folder of verifier_CJ_seed42> to run them."; fi
     for s in $SEEDS; do run two_row_matched "$s"; run two_row_ce "$s"; run no_margin "$s"; run no_unrelated "$s"; done
+    for s in $SEEDS; do run nli_start "$s"; run nli_start_two_row "$s"; done
+    for s in $SEEDS; do run nli_fam_generic "$s"; run nli_fam_hebrew "$s"; run nli_fam_both "$s"; done
     run four_row_long 42
     run evidence_only 42
     "$0" baselines || echo "  -> baselines failed, continuing"
@@ -78,6 +86,7 @@ case "${1:-}" in
       if [ -n "${CLEAN:-}" ]; then for k in $FOLDS; do run clean_cj_real_pairs "$k"; done; fi
       for s in 13 7; do for k in $FOLDS; do SEED=$s run real_pairs "$k"; done; done        # two more seeds of the runs with real pairs
       "$0" retrieval || echo "  -> retrieval failed, continuing"; "$0" speed || echo "  -> speed failed, continuing"; "$0" reworded || echo "  -> reworded failed, continuing"
+      "$0" fluent || echo "  -> fluent failed, continuing"; for s in $SEEDS; do run four_row_fluent "$s"; done
       run qwen_zero; for s in $SEEDS; do run qwen_four_row "$s"; done
     fi
     "$0" aggregate ;;
@@ -89,6 +98,7 @@ case "${1:-}" in
   retrieval)  # the real pairs with other retrieval (dense, hybrid), scored by the four-row verifier and by the start checkpoint
     need_released; KEEP_MODEL=1 arm four_row_keep 42
     ( cd "$DATA" && "$PYTHON" "$HERE/retrieval_variants.py" "${DENSE:-BAAI/bge-m3}" "Sent=$OUT_ROOT/four_row_keep_seed42/model" "Doc_sentence_input=$RELEASED" ) | tee "$HERE/results/RETRIEVAL.md" ;;
+  fluent)     ( cd "$DATA" && { [ -f evq_train_fluent.csv ] || "$PYTHON" "$HERE/make_fluent_evidence.py" "${QWEN:-Qwen/Qwen3-8B}"; } ) ;;      # grammatical edited evidence for the four_row_fluent arm
   speed)      need_released; ( cd "$DATA" && "$PYTHON" "$HERE/speed.py" "encoder=$RELEASED" "llm=${QWEN:-Qwen/Qwen3-8B}" ) | tee "$HERE/results/SPEED.md" ;;
   aggregate) "$PYTHON" "$HERE/aggregate_arms.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" | tee "$HERE/results/RESULTS.md"
               "$PYTHON" "$HERE/summary_level.py" "$OUT_ROOT" | tee "$HERE/results/SUMMARY_LEVEL.md" ;;

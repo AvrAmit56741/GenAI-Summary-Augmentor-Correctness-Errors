@@ -27,6 +27,34 @@ controls, the one-wrong-word test and the summary-level score, and still holds t
 9. **When it ends, push `results/`.** `RESULTS.md`, `SUMMARY_LEVEL.md`, `RETRIEVAL.md`, and the `outputs/*/log.jsonl` and
    score CSV files (no weights).
 
+## Added on 24 Dec, late evening: runs for the remaining review points
+
+All of these are in `./run.sh queue all`; each can also be run alone.
+
+| Arm or command | Review point it answers | Runs |
+|---|---|---|
+| `nli_start`, `nli_start_two_row` | "Source dependence may be word matching" and "the start checkpoint saw test articles". Four-row (and two-row) training from a Hebrew NLI model on the same encoder (`ronke21/hebnli-neodictabert`, set `NLI=` for another). Its entailment class is read as "supported" and the other two together as "not supported" (`ENTAIL_INDEX`). It never saw the benchmark, the injected data or the real-error articles. | 3 seeds each |
+| `nli_fam_generic`, `nli_fam_hebrew`, `nli_fam_both` | "Isolate the morphology-aware injection from a start with no previous exposure to it." The family comparison from the NLI start; `fam_*` starts from the released verifier, which was trained on injected data. | 3 seeds each |
+| `./run.sh fluent`, then `four_row_fluent` | "Word replacement may break agreement in the edited evidence." An LLM repairs only grammar errors in the edited passages (`make_fluent_evidence.py`; a repair is kept only if the injected words stay, no faithful word returns, no other script appears and at most six words change). Read `fluent_sample_to_read.csv` (40 repairs) before using the result. | 3 seeds |
+| Role-swap test (`../build_role_swap_test.py`, built by `prepare`) | "A test that word matching cannot solve." 48 hand-written items in six kinds; both passages hold the same words and only who-did-what differs. Scored at the end of every run and by `./run.sh baselines` (`role_swap` in `log.jsonl`, table in `RESULTS.md`). | every run |
+| Oracle row in `./run.sh retrieval` | "Gold evidence, independent of retrieval." The evidence of the corrected sentence, forced to hold a corrected word, read by both versions. | 1 |
+
+Before starting: `git pull`, then `./run.sh prepare` (it now also prints the role-swap line: 48 items). Runs that finished
+before this commit have no role-swap result; to get it for `four_row`, `two_row` and `clean_cj`, delete their output folders
+(their earlier results are kept in `results/server_24dec/`). Delete `results/RETRIEVAL.md`'s run by calling
+`./run.sh retrieval` again: `four_row_keep` is already trained, so only the scoring runs.
+
+First local results (Mac, 24 Dec): on the role-swap test the released verifier reaches an AUC of 0.42, the three four-row
+models 0.65-0.71, HEntailment 0.51 and HebNLI 0.99. This is why `nli_start` exists.
+
+Gate run of `nli_start` on the Mac (seed 42, 3,000 steps; one seed, to be confirmed by the three seeds here): two-sources AUC
+0.63 before training and 0.91 after (Hebrew-specific edits 0.56 and 0.86), all four rows right 59%, real pairs AUC 0.53 and
+0.64 (45 / 28% of the erroneous / corrected sentences flagged), one wrong word 0.84, and the role-swap test stays at 0.99.
+
+The two-sources test on real errors (`../build_real_four_row_test.py`, built by `prepare`; `real_four_row` in `log.jsonl`)
+edits the evidence of a real pair so that it states the erroneous sentence. Only 15 of the 92 pairs qualify (the corrected
+words must stand in the evidence), so read it as an indication: released verifier 0.59, four-row models 0.66-0.69 (Mac).
+
 ## What each arm answers
 
 | Priority | Arm (`./run.sh <arm> <seed or fold>`) | Question from the reviews | Runs |
