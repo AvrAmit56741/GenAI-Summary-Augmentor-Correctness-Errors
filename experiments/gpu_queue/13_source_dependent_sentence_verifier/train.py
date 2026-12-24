@@ -98,9 +98,9 @@ for step in range(1, STEPS + 1):
     elif kind == "q" and os.environ.get("TWO_ROW") == "1": E, S, y, pairs = [r.E, r.E], [r.s_plus, r.s_minus], [1, 0], [(0, 1)]   # ablation: same items, no counterfactual evidence
     elif kind == "q": E, S, y, pairs = [r.E, r.E, r.E_cf, r.E_cf], [r.s_plus, r.s_minus, r.s_minus, r.s_plus], [1, 0, 1, 0], [(0, 1), (2, 3)]
     else: E, S, y, pairs = [r.E, r.E_minus if kind == "p" else r.E], [r.s_plus, r.s_minus], [1, 0], [(0, 1)]
-    if step % 4 == 0 and kind != "s": E, S, y = E + [random.choice(allE)], S + [r.s_plus], y + [0]                    # unrelated evidence: not supported
+    if step % 4 == 0 and kind != "s" and os.environ.get("NO_UNRELATED") != "1": E, S, y = E + [random.choice(allE)], S + [r.s_plus], y + [0]                    # unrelated evidence: not supported
     lg = logits(E, S); zz = z(lg)
-    loss = torch.nn.functional.cross_entropy(lg, torch.tensor(y, device=dev)) + (sum(torch.relu(M - (zz[i] - zz[j])) for i, j in pairs) / len(pairs) if pairs else 0.0)
+    loss = torch.nn.functional.cross_entropy(lg, torch.tensor(y, device=dev)) + (sum(torch.relu(M - (zz[i] - zz[j])) for i, j in pairs) / len(pairs) if pairs and os.environ.get("NO_PAIR_LOSS") != "1" else 0.0)
     for g in opt.param_groups: g["lr"] = LR * min(1.0, step / 200) * max(0.1, 1 - step / STEPS)
     loss.backward(); torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0); opt.step(); opt.zero_grad(); run += float(loss)
     if step % EVERY == 0: print(f"step {step} loss {run / EVERY:.3f} minutes {(time.time() - t0) / 60:.1f}", flush=True); run = 0.0; evaluate(step)

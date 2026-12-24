@@ -4,6 +4,7 @@
 #   ./run.sh smoke                    20 steps of the main arm, to check the machine
 #   ./run.sh <arm> [seed-or-fold]     one run; skipped if already done
 #   ./run.sh queue [priority|all]     runs in the order of README.md
+#   ./run.sh baselines | reworded | speed     NLI baselines on the same input; reworded evidence; time and memory
 #   ./run.sh aggregate                table of every finished arm -> results/RESULTS.md
 # Settings: RELEASED=<released verifier folder>  CLEAN=<clean-data checkpoint CJ_seed42>  GPU=<id>  PYTHON=<python>
 set -euo pipefail
@@ -28,18 +29,21 @@ arm() {
   local a="$1" x="${2:-42}"
   case "$a" in clean_base*|qwen*) ;; *) need_released ;; esac
   case "$a" in
+    four_row_keep) train "four_row_keep_seed$x" INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 ;;                                   # the same run with the weights kept, for the reworded-evidence test
     four_row)     train "four_row_seed$x"      INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 ;;                                   # the main method
     two_row)      train "two_row_seed$x"       INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;                         # ablation: no counterfactual-evidence rows, same items and steps
     two_row_matched) train "two_row_matched_seed$x" INIT="$(released)" SEED="$x" STEPS=4760 EVERY=4760 TWO_ROW=1 ;;                    # the same with more steps, so that the number of training rows equals the four-row run
+    no_margin)    train "no_margin_seed$x"     INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 NO_PAIR_LOSS=1 ;;                      # ablation: no ranking loss between the rows of an item
+    no_unrelated) train "no_unrelated_seed$x"  INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 NO_UNRELATED=1 ;;                      # ablation: no rows with unrelated evidence
     clean_base)   train "clean_base_seed$x"    INIT="${BASE:-dicta-il/neodictabert}" SEED="$x" LR="${LR:-2e-5}" STEPS="${STEPS:-8000}" EVERY=2000 ;;   # start: base encoder
     clean_base_two_row) train "clean_base_two_row_seed$x" INIT="${BASE:-dicta-il/neodictabert}" SEED="$x" LR="${LR:-2e-5}" STEPS="${STEPS:-8000}" EVERY=2000 TWO_ROW=1 ;;
     clean_cj)     : "${CLEAN:?set CLEAN to the clean-data checkpoint (experiment 8, CJ_seed42)}"
                   train "clean_cj_seed$x"      INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 ;;                                        # start: whole-summary model that never saw the real-error articles
     fam_generic|fam_hebrew|fam_both)
                   train "${a}_seed$x"          INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#fam_}" N_QUADS=400 N_PAIRS=500 ;;   # same number of distinct items in the three arms
-    real_pairs)   train "real_pairs_fold$x"    INIT="$(released)" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_REP=4 ;;
-    real_sent)    train "real_sent_fold$x"     INIT="$(released)" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_SENT=3 ;;
-    real_both)    train "real_both_fold$x"     INIT="$(released)" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_REP=4 REAL_SENT=3 ;;
+    real_pairs)   train "real_pairs${SEED:+_s$SEED}_fold$x"    INIT="$(released)" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_REP=4 ;;
+    real_sent)    train "real_sent${SEED:+_s$SEED}_fold$x"     INIT="$(released)" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_SENT=3 ;;
+    real_both)    train "real_both${SEED:+_s$SEED}_fold$x"     INIT="$(released)" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_REP=4 REAL_SENT=3 ;;
     clean_cj_real_pairs) : "${CLEAN:?set CLEAN}"; train "clean_cj_real_pairs_fold$x" INIT="$CLEAN" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_REP=4 ;;
     qwen_zero)    train "qwen_zero"            BACKEND=llm DTYPE=bf16 INIT="${QWEN:-Qwen/Qwen3-8B}" EVAL_ONLY=1 ;;                     # the LLM as it is, same input
     qwen_four_row) train "qwen_four_row_seed$x" BACKEND=llm DTYPE=bf16 INIT="${QWEN:-Qwen/Qwen3-8B}" SEED="$x" LR="${LR:-5e-5}" STEPS="${STEPS:-3000}" EVERY=1000 ;;   # four-row training with adapters (untested on a GPU: run smoke_qwen first)
@@ -57,16 +61,25 @@ case "${1:-}" in
     for s in $SEEDS; do run four_row "$s"; run two_row "$s"; done
     for s in $SEEDS; do run clean_base "$s"; done
     if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; done; fi
-    for s in $SEEDS; do run two_row_matched "$s"; done
+    for s in $SEEDS; do run two_row_matched "$s"; run no_margin "$s"; run no_unrelated "$s"; done
+    "$0" baselines || echo "  -> baselines failed, continuing"
     # 3: does the Hebrew-specific part of the injected data matter?
     for s in $SEEDS; do run fam_generic "$s"; run fam_hebrew "$s"; run fam_both "$s"; done
     if [ "${2:-priority}" = all ]; then
       for k in $FOLDS; do run real_pairs "$k"; run real_sent "$k"; run real_both "$k"; done
       if [ -n "${CLEAN:-}" ]; then for k in $FOLDS; do run clean_cj_real_pairs "$k"; done; fi
+      for s in 13 7; do for k in $FOLDS; do SEED=$s run real_pairs "$k"; done; done        # two more seeds of the runs with real pairs
       for s in $SEEDS; do run clean_base_two_row "$s"; done
+      "$0" speed || echo "  -> speed failed, continuing"; "$0" reworded || echo "  -> reworded failed, continuing"
       run qwen_zero; for s in $SEEDS; do run qwen_four_row "$s"; done
     fi
     "$0" aggregate ;;
+  baselines)  # existing NLI models on the same evidence and sentence, no training. BASELINES="name=hub_id:index_of_the_entailment_class ..."
+    ( cd "$DATA" && "$PYTHON" "$HERE/baselines_same_evidence.py" "$OUT_ROOT" ${BASELINES:-HEntailment=ronke21/HEntailment-neodictabert:0 HebNLI=ronke21/hebnli-neodictabert:0 mDeBERTa-XNLI=MoritzLaurer/mDeBERTa-v3-base-mnli-xnli:0} ) ;;
+  reworded)   # the evidence rewritten in other words by an LLM, then the verifier scored on it
+    need_released; KEEP_MODEL=1 arm four_row_keep 42
+    ( cd "$DATA" && { [ -f evq_validation_reworded.csv ] || "$PYTHON" "$HERE/make_reworded_evidence.py" "${QWEN:-Qwen/Qwen3-8B}"; } && "$PYTHON" "$HERE/score_reworded.py" "Sent=$OUT_ROOT/four_row_keep_seed42/model" "Doc_sentence_input=$RELEASED" ) | tee "$HERE/results/REWORDED.md" ;;
+  speed)      need_released; ( cd "$DATA" && "$PYTHON" "$HERE/speed.py" "encoder=$RELEASED" "llm=${QWEN:-Qwen/Qwen3-8B}" ) | tee "$HERE/results/SPEED.md" ;;
   aggregate) "$PYTHON" "$HERE/aggregate_arms.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" | tee "$HERE/results/RESULTS.md" ;;
   "") sed -n 2,9p "$0" ;;
   *) arm "$@" ;;

@@ -5,18 +5,18 @@ ROOT, READING = sys.argv[1], sys.argv[2]
 R = json.load(open(READING)); FAM = set(R["clear_factual"]) | set(R["language_form_in_declared_family"])      # the authors' own split, not human-checked
 last = lambda d, pat: sorted(glob.glob(f"{d}/{pat}"), key=lambda x: int(re.search(r"step(\d+)", x).group(1)))[-1] if glob.glob(f"{d}/{pat}") else None
 def pair_stats(x):
-    if not len(x): return "--", "--", "--"
-    return (f"{100 * (x.err < .5).mean():.0f} / {100 * (x.cor < .5).mean():.0f}", f"{roc_auc_score([1] * len(x) + [0] * len(x), list(x.cor) + list(x.err)):.2f}", f"{100 * (x.err < x.cor).mean():.0f}")
+    if not len(x): return "--", "--", "--", "--"
+    return (f"{100 * (x.err < .5).mean():.0f} / {100 * (x.cor < .5).mean():.0f}", f"{roc_auc_score([1] * len(x) + [0] * len(x), list(x.cor) + list(x.err)):.2f}", f"{100 * (x.err < x.cor).mean():.0f}", f"{100 * (x.err < np.quantile(x.cor, .2)).mean():.0f}")
 runs = {}
 for d in sorted(glob.glob(f"{ROOT}/*")):
     if not os.path.exists(f"{d}/done"): continue
     name = os.path.basename(d); m = re.match(r"(.+)_(seed|fold)(\d+)$", name); arm, kind, idx = (m.group(1), m.group(2), int(m.group(3))) if m else (name, "", 0)
     runs.setdefault(arm, []).append((kind, idx, d))
-print("| Arm | Runs | Two sources AUC | Pairs: err / corr flagged | Pairs AUC | Err below corr | In families (47) | Outside (41) | Sentences: err / other flagged | Sentences AUC |"); print("|---|---|---|---|---|---|---|---|---|---|")
+print("| Arm | Runs | Two sources AUC | Pairs: err / corr flagged | Pairs AUC | Err below corr | Err flagged when 20% of corr are | In families (47) | Outside (41) | Sentences: err / other flagged | Sentences AUC |"); print("|---|---|---|---|---|---|---|---|---|---|---|")
 for arm, rr in runs.items():
     two, P, S = [], [], []
     for kind, idx, d in rr:
-        lg = [json.loads(l) for l in open(f"{d}/log.jsonl")]; two.append(lg[-1].get("val_quads_distinct", lg[-1]["val_quads"])["same_sentence_two_sources_auc"])
+        lg = [json.loads(l) for l in open(f"{d}/log.jsonl")]; two.append(lg[-1].get("val_quads_distinct", lg[-1].get("val_quads"))["same_sentence_two_sources_auc"])
         f = last(d, "real_scores_step*.csv")
         if f: x = pd.read_csv(f); P.append(x[x.fold == idx] if kind == "fold" else x.assign(run=idx))
         f = last(d, "real_sent_heldout_step*.csv") if kind == "fold" else last(d, "real_sent_all_step*.csv")
@@ -25,7 +25,8 @@ for arm, rr in runs.items():
     if S: s = pd.concat(S); sent = f"{100 * (s.p[s.y == 1] < .5).mean():.0f} / {100 * (s.p[s.y == 0] < .5).mean():.0f}"; sauc = f"{np.mean([roc_auc_score(g.y, -g.p) for _, g in s.groupby('run')]) if rr[0][0] == 'seed' else roc_auc_score(s.y, -s.p):.2f}"
     else: sent = sauc = "--"
     rng = f"{min(two):.2f}-{max(two):.2f}" if len(two) > 1 else f"{two[0]:.2f}"
-    print(f"| {arm} | {len(rr)} {rr[0][0] or 'run'}{'s' if len(rr) > 1 else ''} | {rng} | {a[0]} | {a[1]} | {a[2]}% | {i[0]} | {o[0]} | {sent} | {sauc} |")
+    print(f"| {arm} | {len(rr)} {rr[0][0] or 'run'}{'s' if len(rr) > 1 else ''} | {rng} | {a[0]} | {a[1]} | {a[2]}% | {a[3]}% | {i[0]} | {o[0]} | {sent} | {sauc} |")
 print("\nSeed arms pool their seeds (rates are means over seeds). Fold arms use, for each item, the model that did not train on its article."
+      "\nErr flagged when 20% of corr are: the threshold is moved so that every row flags 20% of the corrected sentences, which makes models with different score scales comparable (the 0.5 threshold does not, especially for the untrained baselines)."
       "\nPairs: 92 sentence pairs of 88 real errors, flagged = P(supported) < 0.5. Sentences: recorded-error sentences against the other sentences of the same real summaries (before screening)."
       "\nThe split into families is the authors' own reading and has no human check.")

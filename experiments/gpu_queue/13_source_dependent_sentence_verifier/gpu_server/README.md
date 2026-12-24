@@ -10,11 +10,16 @@ already exist; not yet run on the server.
 |---|---|---|---|
 | 1 | `four_row`, `two_row` | Is the gain caused by the four-row counterfactual items, or only by reading one sentence with short evidence? `two_row` is the same run without the rows that use the edited evidence. | 3 seeds each |
 | 2 | `two_row_matched` | The same ablation with 4,760 steps, so that it trains on as many rows as `four_row` (a four-row item gives four rows, the ablation two). | 3 seeds |
+| 2 | `no_margin`, `no_unrelated` | What the other two parts of the training add: the ranking loss between the rows of an item, and the rows with unrelated evidence. Each arm removes one. | 3 seeds each |
+| 2 | `./run.sh baselines` | Is the gain only from the shorter input? HEntailment, HebNLI and a multilingual NLI model get exactly the same three evidence sentences and sentence, with no training. They appear in the result table as `base_<name>`. | 1 run each |
 | 2 | `clean_base` | The main runs start from the released verifier, whose training data held 74 articles of the real erroneous summaries. Same training from the base encoder, which saw none. | 3 seeds |
 | 2 | `clean_cj` | The same from the clean-data whole-summary checkpoint of experiment 8 (`CJ_seed42`), with the main settings. Needs `CLEAN=<path>`. | 3 seeds |
 | 3 | `fam_generic`, `fam_hebrew`, `fam_both` | Does the Hebrew-specific part of the injected data matter? Training items whose edits are all from the 9 cross-lingual families, all from the Hebrew-specific ones, or half of each; 400 four-row and 500 two-row distinct items in every arm. | 3 seeds each |
 | 4 | `real_pairs`, `real_sent`, `real_both` | Real errors of other articles added to training (pairs, single sentences, both), five folds; each real item is scored by the model that did not train on its article. | 5 folds each |
 | 4 | `clean_cj_real_pairs` | The headline real-pairs result from the clean start. | 5 folds |
+| 5 | `real_pairs` with `SEED=13` and `SEED=7` | Two more seeds of the runs with real pairs (rows `real_pairs_s13`, `real_pairs_s7`). | 5 folds each |
+| 5 | `./run.sh reworded` | Does the verifier need the exact words of the article? An LLM rewrites the evidence of the held-out four-row items and of the real pairs in other words; the verifier is scored on both versions, and separately on the items whose key words are no longer verbatim. **A Hebrew reader must check `data/reworded_sample_to_read.csv` first**: the LLM may change a fact while rewording. Result in `results/REWORDED.md`. | 1 run |
+| 5 | `./run.sh speed` | Sentences per second and peak GPU memory of the encoder and of Qwen3 8B on the same input. Result in `results/SPEED.md`. | 1 run |
 | 5 | `clean_base_two_row` | The ablation repeated from the base encoder. | 3 seeds |
 | 5 | `qwen_zero`, `qwen_four_row` | Qwen3 8B with the same input, as it is and with four-row training of adapters. **Untested on a GPU**: run `./run.sh smoke_qwen` first. Needs `peft`. | 1 + 3 seeds |
 
@@ -56,6 +61,7 @@ Either run `./run.sh prepare` on a machine that has those datasets, or copy the 
 - The training file repeats sentence pairs: 9,947 rows hold 2,911 distinct pairs (1,294 with four rows), because a pair recurs in the copies of a summary with more errors. The log therefore also reports the two-sources test on all 123 distinct validation items (`val_quads_distinct`), and the collector uses it.
 - The family column lists the families of the whole summary copy. A pair is counted as generic (or Hebrew-specific) only when one of its rows lists generic (or Hebrew-specific) families only: 568 and 435 distinct four-row items. The two groups have the same number of edits per pair and of changed words. The `fam_both` arm draws from more articles (about 410 against 310), which is a difference besides the families.
 - Short runs on the Mac: the script, the missing-path check, the ablation (300 steps) and the selection of the three family groups.
+- **Open risk, `clean_base`:** in a 400-step run on the Mac the base encoder had not started to learn (two sources 0.50). Training uses one item per step, which may be too little for an encoder with an untrained output layer. Look at `outputs/clean_base_seed42/log.jsonl` after the first 2,000 steps: if the two-sources AUC is still near 0.50, stop that arm and rely on `clean_cj`, which starts from a trained whole-summary verifier that never saw the real-error articles.
 - In the 300-step run of the ablation the AUC on the real pairs already rose from 0.53 to 0.60. The ablation may therefore show that the four-row items are not what helps on real errors.
 
 ## Reading the result table
@@ -66,6 +72,7 @@ correction; the flag rates inside and outside the taxonomy's families; and the s
 
 - **`two_row` against `four_row`.** If `two_row` reaches the same numbers on the real pairs, the four-row items are not
   what helps on real errors and the paper has to say so. Its two-sources AUC is expected to stay near the start (0.72).
+- **Baselines.** Their scores are not calibrated to the 0.5 threshold, so compare them by the AUC columns, by how often the erroneous sentence is below its correction, and by the column that flags 20% of the corrected sentences in every row. First numbers from the Mac (24 Dec): HEntailment two sources 0.61, real pairs AUC 0.51; HebNLI 0.63 and 0.53; the four-row verifier 0.89 to 0.92 and 0.60. FactCG and SummaC-ZS are English models and are not included; LLM judges through an API are not included either.
 - **`clean_base`, `clean_cj` against `four_row`.** Similar numbers remove the concern about the 74 articles. The
   base-encoder settings (learning rate 2e-5, 8,000 steps) were chosen without a trial run: read the learning curve in
   `log.jsonl` before trusting a weak result.
