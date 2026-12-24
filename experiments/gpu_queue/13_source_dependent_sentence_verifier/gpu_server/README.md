@@ -166,3 +166,27 @@ correction; the flag rates inside and outside the taxonomy's families; and the s
 
 Reference values from the Mac (24 Dec): `four_row`, three seeds: two sources 0.89 to 0.92, pairs 47 / 30, AUC 0.60;
 `real_pairs`, five folds: 51 / 34, AUC 0.61; before any sentence training: 0.72, 47 / 41, AUC 0.53.
+
+## Night run of 25 Dec: the main model is the clean start
+
+Decision: the paper's main model is `clean_cj` (four-row training from the clean-data checkpoint). The NLI start is one
+robustness row. So the main model needs its own controls from the same start; they are new arms:
+
+| Arm | What it gives |
+|---|---|
+| `clean_two_row` | the two-row control from the clean start (ablation of the main model) |
+| `clean_fam_generic`, `clean_fam_hebrew`, `clean_fam_both` | the family comparison from the clean start |
+
+Steps (`RELEASED` and `CLEAN` set as before):
+
+```bash
+git pull
+cd experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server
+./run.sh prepare                      # must list role_swap_test.csv (48 items) and real_four_row_test.csv (15 items)
+rm -rf outputs/clean_cj_seed* outputs/four_row_seed* outputs/two_row_seed*      # so they rerun with the role-swap and real four-row tests; the earlier results are saved in results/server_24dec/
+./run.sh queue all                    # finished runs are skipped
+```
+
+Order inside the queue: four_row and two_row, then `clean_cj`, `clean_two_row` and `clean_fam_*` (three seeds each), then the
+remaining ablations, `nli_start*`, `nli_fam_*`, and with `all` the folds, retrieval (now with the oracle row), fluent evidence
+and Qwen. `./run.sh aggregate` at the end also writes `results/SCOPE.md`. About 30 new encoder runs of 10 to 20 minutes each.

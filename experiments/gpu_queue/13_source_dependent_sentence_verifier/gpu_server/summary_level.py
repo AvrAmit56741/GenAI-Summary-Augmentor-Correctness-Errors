@@ -4,7 +4,7 @@ For each run that wrote faithful_sent_step*.csv and real sentence scores: the th
 reference summaries are flagged, and the real summaries with a screened error are counted at that threshold. Fold arms use the
 held-out-fold scores, so every real summary is scored by a model that did not train on its article."""
 import sys, glob, os, numpy as np, pandas as pd
-ROOT = sys.argv[1]; arms = sys.argv[2:] or ["four_row", "two_row", "two_row_ce", "two_row_matched", "no_margin", "no_unrelated", "clean_cj", "nli_start", "nli_start_two_row", "four_row_fluent", "fam_generic", "fam_hebrew", "fam_both", "real_sent", "real_both", "qwen_four_row"]
+ROOT = sys.argv[1]; arms = sys.argv[2:] or ["four_row", "two_row", "two_row_ce", "two_row_matched", "no_margin", "no_unrelated", "clean_cj", "clean_two_row", "clean_fam_generic", "clean_fam_hebrew", "clean_fam_both", "nli_start", "nli_start_two_row", "nli_fam_generic", "nli_fam_hebrew", "nli_fam_both", "four_row_fluent", "fam_generic", "fam_hebrew", "fam_both", "real_sent", "real_both", "qwen_four_row"]
 last = lambda d, pat: (sorted(glob.glob(f"{d}/{pat}"), key=lambda s: int(s.split("step")[1][:-4])) or [None])[-1]
 auc = lambda pos, neg: float(np.mean([(p > n) + 0.5 * (p == n) for p in pos for n in neg]))
 print("| Arm | Runs | Real summaries | Flagged at 5% false alarms | at 10% | AUC faithful against erroneous summaries | Lowest sentence holds the error |\n|---|---|---|---|---|---|---|")

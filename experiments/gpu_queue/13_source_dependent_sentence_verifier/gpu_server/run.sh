@@ -48,6 +48,9 @@ arm() {
     nli_start_two_row) train "nli_start_two_row_seed$x" INIT="${NLI:-ronke21/hebnli-neodictabert}" ENTAIL_INDEX="${NLI_ENTAIL:-0}" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;
     clean_cj)     : "${CLEAN:?set CLEAN to the clean-data checkpoint (experiment 8, CJ_seed42)}"
                   train "clean_cj_seed$x"      INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 ;;                                        # start: whole-summary model that never saw the real-error articles
+    clean_two_row) : "${CLEAN:?set CLEAN}"; train "clean_two_row_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;      # the two-row control from the clean start (the main model's own ablation)
+    clean_fam_generic|clean_fam_hebrew|clean_fam_both) : "${CLEAN:?set CLEAN}"
+                  train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#clean_fam_}" N_QUADS=400 N_PAIRS=500 ;;      # the family comparison from the clean start
     fam_generic|fam_hebrew|fam_both)
                   train "${a}_seed$x"          INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#fam_}" N_QUADS=400 N_PAIRS=500 ;;   # same number of distinct items in the three arms
     real_pairs)   train "real_pairs${SEED:+_s$SEED}_fold$x"    INIT="$(released)" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_REP=4 ;;
@@ -71,7 +74,7 @@ case "${1:-}" in
     # 1 and 2: the two runs every review asks for
     for s in $SEEDS; do run four_row "$s"; run two_row "$s"; done
     # clean start: from the clean-data checkpoint. (clean_base is not in the queue: in a 1,500-step test the base encoder did not start to learn.)
-    if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; done
+    if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; run clean_two_row "$s"; done; for s in $SEEDS; do run clean_fam_generic "$s"; run clean_fam_hebrew "$s"; run clean_fam_both "$s"; done
     else echo "WARNING: CLEAN is not set, so the clean-start runs (clean_cj) are skipped. Set CLEAN=<folder of verifier_CJ_seed42> to run them."; fi
     for s in $SEEDS; do run two_row_matched "$s"; run two_row_ce "$s"; run no_margin "$s"; run no_unrelated "$s"; done
     for s in $SEEDS; do run nli_start "$s"; run nli_start_two_row "$s"; done
