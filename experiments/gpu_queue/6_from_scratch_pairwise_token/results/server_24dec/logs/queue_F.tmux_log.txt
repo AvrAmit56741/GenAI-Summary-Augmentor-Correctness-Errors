@@ -1,0 +1,239 @@
+[2026-12-24 08:29:14] queue F on <node>, CUDA_VISIBLE_DEVICES=0, job 25844414
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 08:29:14] START exp6_CPWF42_train :: env CLEAN_INIT=~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42 ./6_from_scratch_pairwise_token/run.sh CPWF 42
+train pairs 4000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init verifier_CJ_seed42 extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2661 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.667, "auc": 0.859, "mean_orig": 0.861, "mean_copy": 0.291}, "minutes": 0.1, "held_k1": {"lower_005": 0.42, "auc": 0.751, "mean_orig": 0.945, "mean_copy": 0.604}, "held_k2": {"lower_005": 0.65, "auc": 0.863, "mean_orig": 0.961, "mean_copy": 0.392}, "held_k3": {"lower_005": 0.69, "auc": 0.862, "mean_orig": 0.894, "mean_copy": 0.235}, "held_k4": {"lower_005": 0.75, "auc": 0.908, "mean_orig": 0.914, "mean_copy": 0.22}, "faithful_flagged": 0.042, "natural_accuracy": 0.955, "held_auc_mean": 0.846}
+{"step": 400, "loss": 1.113, "train": {"lower_005": 0.783, "auc": 0.869, "mean_orig": 0.612, "mean_copy": 0.181}, "minutes": 7.1}
+GATE PASSED
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 0.429, "train": {"lower_005": 0.817, "auc": 0.91, "mean_orig": 0.897, "mean_copy": 0.254}, "minutes": 16.2, "held_k1": {"lower_005": 0.55, "auc": 0.772, "mean_orig": 0.863, "mean_copy": 0.507}, "held_k2": {"lower_005": 0.8, "auc": 0.866, "mean_orig": 0.863, "mean_copy": 0.353}, "held_k3": {"lower_005": 0.83, "auc": 0.89, "mean_orig": 0.852, "mean_copy": 0.249}, "held_k4": {"lower_005": 0.88, "auc": 0.908, "mean_orig": 0.872, "mean_copy": 0.216}, "faithful_flagged": 0.042, "natural_accuracy": 0.965, "held_auc_mean": 0.859, "saved_best": true}
+{"step": 2000, "loss": 0.359, "train": {"lower_005": 0.917, "auc": 0.951, "mean_orig": 0.858, "mean_copy": 0.143}, "minutes": 32.1, "held_k1": {"lower_005": 0.61, "auc": 0.811, "mean_orig": 0.775, "mean_copy": 0.37}, "held_k2": {"lower_005": 0.84, "auc": 0.892, "mean_orig": 0.785, "mean_copy": 0.24}, "held_k3": {"lower_005": 0.92, "auc": 0.937, "mean_orig": 0.741, "mean_copy": 0.151}, "held_k4": {"lower_005": 0.95, "auc": 0.94, "mean_orig": 0.772, "mean_copy": 0.14}, "faithful_flagged": 0.111, "natural_accuracy": 0.96, "held_auc_mean": 0.895, "saved_best": true}
+{"step": 3000, "loss": 0.309, "train": {"lower_005": 0.883, "auc": 0.971, "mean_orig": 0.905, "mean_copy": 0.092}, "minutes": 47.9, "held_k1": {"lower_005": 0.64, "auc": 0.81, "mean_orig": 0.825, "mean_copy": 0.358}, "held_k2": {"lower_005": 0.84, "auc": 0.918, "mean_orig": 0.824, "mean_copy": 0.174}, "held_k3": {"lower_005": 0.89, "auc": 0.944, "mean_orig": 0.794, "mean_copy": 0.102}, "held_k4": {"lower_005": 0.88, "auc": 0.954, "mean_orig": 0.804, "mean_copy": 0.087}, "faithful_flagged": 0.153, "natural_accuracy": 0.975, "held_auc_mean": 0.907, "saved_best": true}
+{"step": 4000, "loss": 0.291, "train": {"lower_005": 0.933, "auc": 0.978, "mean_orig": 0.911, "mean_copy": 0.101}, "minutes": 63.8, "held_k1": {"lower_005": 0.73, "auc": 0.836, "mean_orig": 0.803, "mean_copy": 0.343}, "held_k2": {"lower_005": 0.94, "auc": 0.935, "mean_orig": 0.844, "mean_copy": 0.187}, "held_k3": {"lower_005": 0.93, "auc": 0.952, "mean_orig": 0.776, "mean_copy": 0.095}, "held_k4": {"lower_005": 0.93, "auc": 0.963, "mean_orig": 0.81, "mean_copy": 0.088}, "faithful_flagged": 0.069, "natural_accuracy": 0.955, "held_auc_mean": 0.921, "saved_best": true}
+{"step": 5000, "loss": 0.229, "train": {"lower_005": 0.917, "auc": 0.981, "mean_orig": 0.954, "mean_copy": 0.071}, "minutes": 79.7, "held_k1": {"lower_005": 0.59, "auc": 0.843, "mean_orig": 0.967, "mean_copy": 0.496}, "held_k2": {"lower_005": 0.75, "auc": 0.909, "mean_orig": 0.96, "mean_copy": 0.287}, "held_k3": {"lower_005": 0.84, "auc": 0.954, "mean_orig": 0.946, "mean_copy": 0.161}, "held_k4": {"lower_005": 0.9, "auc": 0.97, "mean_orig": 0.977, "mean_copy": 0.166}, "faithful_flagged": 0.014, "natural_accuracy": 0.965, "held_auc_mean": 0.919}
+{"step": 6000, "loss": 0.197, "train": {"lower_005": 0.933, "auc": 0.991, "mean_orig": 0.983, "mean_copy": 0.073}, "minutes": 95.4, "held_k1": {"lower_005": 0.6, "auc": 0.845, "mean_orig": 0.955, "mean_copy": 0.45}, "held_k2": {"lower_005": 0.8, "auc": 0.927, "mean_orig": 0.944, "mean_copy": 0.238}, "held_k3": {"lower_005": 0.86, "auc": 0.956, "mean_orig": 0.918, "mean_copy": 0.14}, "held_k4": {"lower_005": 0.92, "auc": 0.973, "mean_orig": 0.95, "mean_copy": 0.111}, "faithful_flagged": 0.028, "natural_accuracy": 0.945, "held_auc_mean": 0.925, "saved_best": true}
+{"step": 7000, "loss": 0.197, "train": {"lower_005": 0.967, "auc": 0.996, "mean_orig": 0.998, "mean_copy": 0.049}, "minutes": 111.5, "held_k1": {"lower_005": 0.62, "auc": 0.859, "mean_orig": 0.908, "mean_copy": 0.345}, "held_k2": {"lower_005": 0.79, "auc": 0.936, "mean_orig": 0.89, "mean_copy": 0.177}, "held_k3": {"lower_005": 0.8, "auc": 0.957, "mean_orig": 0.863, "mean_copy": 0.108}, "held_k4": {"lower_005": 0.86, "auc": 0.973, "mean_orig": 0.872, "mean_copy": 0.069}, "faithful_flagged": 0.069, "natural_accuracy": 0.965, "held_auc_mean": 0.931, "saved_best": true}
+{"step": 8000, "loss": 0.181, "train": {"lower_005": 0.967, "auc": 0.997, "mean_orig": 0.982, "mean_copy": 0.033}, "minutes": 127.3, "held_k1": {"lower_005": 0.62, "auc": 0.845, "mean_orig": 0.856, "mean_copy": 0.311}, "held_k2": {"lower_005": 0.83, "auc": 0.936, "mean_orig": 0.864, "mean_copy": 0.136}, "held_k3": {"lower_005": 0.82, "auc": 0.95, "mean_orig": 0.784, "mean_copy": 0.096}, "held_k4": {"lower_005": 0.86, "auc": 0.967, "mean_orig": 0.802, "mean_copy": 0.061}, "faithful_flagged": 0.111, "natural_accuracy": 0.96, "held_auc_mean": 0.924}
+{"step": 9000, "loss": 0.148, "train": {"lower_005": 0.95, "auc": 0.997, "mean_orig": 0.995, "mean_copy": 0.049}, "minutes": 143.1, "held_k1": {"lower_005": 0.62, "auc": 0.855, "mean_orig": 0.785, "mean_copy": 0.235}, "held_k2": {"lower_005": 0.79, "auc": 0.939, "mean_orig": 0.803, "mean_copy": 0.119}, "held_k3": {"lower_005": 0.82, "auc": 0.958, "mean_orig": 0.724, "mean_copy": 0.068}, "held_k4": {"lower_005": 0.87, "auc": 0.968, "mean_orig": 0.782, "mean_copy": 0.06}, "faithful_flagged": 0.139, "natural_accuracy": 0.96, "held_auc_mean": 0.93}
+{"step": 10000, "loss": 0.14, "train": {"lower_005": 0.95, "auc": 0.998, "mean_orig": 0.997, "mean_copy": 0.049}, "minutes": 158.9, "held_k1": {"lower_005": 0.62, "auc": 0.846, "mean_orig": 0.932, "mean_copy": 0.425}, "held_k2": {"lower_005": 0.79, "auc": 0.93, "mean_orig": 0.942, "mean_copy": 0.217}, "held_k3": {"lower_005": 0.8, "auc": 0.957, "mean_orig": 0.908, "mean_copy": 0.143}, "held_k4": {"lower_005": 0.85, "auc": 0.966, "mean_orig": 0.911, "mean_copy": 0.133}, "faithful_flagged": 0.056, "natural_accuracy": 0.97, "held_auc_mean": 0.925}
+{"step": 11000, "loss": 0.119, "train": {"lower_005": 0.967, "auc": 0.999, "mean_orig": 0.999, "mean_copy": 0.035}, "minutes": 174.8, "held_k1": {"lower_005": 0.62, "auc": 0.855, "mean_orig": 0.918, "mean_copy": 0.369}, "held_k2": {"lower_005": 0.78, "auc": 0.935, "mean_orig": 0.923, "mean_copy": 0.199}, "held_k3": {"lower_005": 0.82, "auc": 0.957, "mean_orig": 0.882, "mean_copy": 0.126}, "held_k4": {"lower_005": 0.85, "auc": 0.967, "mean_orig": 0.89, "mean_copy": 0.112}, "faithful_flagged": 0.056, "natural_accuracy": 0.975, "held_auc_mean": 0.928}
+{"step": 12000, "loss": 0.099, "train": {"lower_005": 0.967, "auc": 0.999, "mean_orig": 0.999, "mean_copy": 0.033}, "minutes": 190.7, "held_k1": {"lower_005": 0.65, "auc": 0.858, "mean_orig": 0.869, "mean_copy": 0.303}, "held_k2": {"lower_005": 0.84, "auc": 0.934, "mean_orig": 0.877, "mean_copy": 0.152}, "held_k3": {"lower_005": 0.84, "auc": 0.957, "mean_orig": 0.801, "mean_copy": 0.1}, "held_k4": {"lower_005": 0.85, "auc": 0.964, "mean_orig": 0.828, "mean_copy": 0.08}, "faithful_flagged": 0.097, "natural_accuracy": 0.975, "held_auc_mean": 0.928}
+done
+done: ~/gpu_queue_runs/repo_A/experiments/gpu_queue/6_from_scratch_pairwise_token/outputs/verifier_CPWF_seed42
+[2026-12-24 11:41:22] END   exp6_CPWF42_train rc=0 (192 min)
+trimmed ~/gpu_queue_runs/repo_A/experiments/gpu_queue/6_from_scratch_pairwise_token/outputs/work_CPWF_seed42
+[2026-12-24 11:41:22] START exp6_evaluate :: ./6_from_scratch_pairwise_token/run.sh evaluate
+=== released verifier on the held-out file
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released |
+|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 |
+| Injected AUC with no article (600 pairs) | reported | 0.946 |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 |
+|   one error | reported | 0.332 |
+|   two errors | reported | 0.560 |
+|   three errors | reported | 0.735 |
+|   four errors | reported | 0.790 |
+|   one error, Hebrew-specific families | reported | 0.093 |
+|   paired AUC, 1-4 errors | reported | 0.799 |
+=== CPWF_seed42
+~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.596 [0.538, 0.652] | 0.835 [0.764, 0.894] | 0.860 [0.770, 0.936] | 0.955 [0.909, 0.991] | 0.740 [0.682, 0.790] | 0.402 [0.329, 0.475] | 0.563 [0.465, 0.658] | 0.901 [0.832, 0.958] | 0.582 [0.504, 0.656] | 0.463 [0.398, 0.527] |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.841 [0.819, 0.866] | 0.957 [0.927, 0.981] | 0.968 [0.945, 0.988] | 0.988 [0.973, 0.999] | 0.908 [0.889, 0.925] | 0.747 [0.708, 0.790] | 0.832 [0.786, 0.886] | 0.974 [0.958, 0.989] | 0.837 [0.802, 0.872] | 0.780 [0.751, 0.814] |
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.850 | 0.951 | 0.964 | 0.980 | 0.908 | 0.777 | 0.839 | 0.965 | 0.851 | 0.800 |
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.614 | 0.855 | 0.910 | 0.965 | 0.762 | 0.429 | 0.570 | 0.918 | 0.614 | 0.482 |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| CPWF | 42 | nan | 0.157 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| CPWF minus released | all_no_negation | +0.336 | [+0.253, +0.413] | +0.136 | [+0.095, +0.178] | 1 vs 1 |
+| CPWF minus released | k1_no_negation | +0.341 | [+0.278, +0.401] | +0.148 | [+0.118, +0.179] | 1 vs 1 |
+| CPWF minus released | hebrew_specific | +0.309 | [+0.247, +0.374] | +0.143 | [+0.107, +0.174] | 1 vs 1 |
+| CPWF minus released | all | +0.226 | [+0.167, +0.282] | +0.109 | [+0.082, +0.135] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | CPWF (1) |
+|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.999 pass |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.995 pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.559 pass |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.622 fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.862 |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.746 |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.249 |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.250 |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.059 fail |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.740 |
+|   one error | reported | 0.332 | 0.596 |
+|   two errors | reported | 0.560 | 0.835 |
+|   three errors | reported | 0.735 | 0.860 |
+|   four errors | reported | 0.790 | 0.955 |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.402 |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.908 |
+[2026-12-24 11:51:30] END   exp6_evaluate rc=0 (10 min)
+[2026-12-24 11:51:30] START exp6_CPWF42_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/6_from_scratch_pairwise_token/outputs/verifier_CPWF_seed42 CPWF_seed42
+model: CPWF_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 24.9%
+  older: n=265  released 9.1%  new 24.9%
+  newer: n=68  released 1.5%  new 25.0%
+  article in the released training file: n=128  released 4.7%  new 18.0%
+  article not in it: n=205  released 9.3%  new 29.3%
+  not in it, older: n=164  released 11.6%  new 29.3%
+  not in it, newer: n=41  released 0.0%  new 29.3%
+  faithful Injected flagged: released 0.5%  new 5.9%; original references only: released 1.4%  new 8.1%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 13.5%   (thresholds 0.982 / 0.001)
+  false alarms 1%, article not in the released training file: released 11.7%  new 16.6%   (thresholds 0.982 / 0.001)
+  false alarms 5%, all: released 18.0%  new 22.2%   (thresholds 0.996 / 0.223)
+  false alarms 5%, article not in the released training file: released 19.5%  new 25.9%   (thresholds 0.996 / 0.223)
+  false alarms 10%, all: released 24.9%  new 34.8%   (thresholds 0.997 / 0.988)
+  false alarms 10%, article not in the released training file: released 27.3%  new 40.0%   (thresholds 0.997 / 0.988)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 8.7%   (thresholds 0.146 / 0.000)
+  false alarms 1%, article not in the released training file: released 7.8%  new 11.2%   (thresholds 0.146 / 0.000)
+  false alarms 5%, all: released 11.1%  new 19.5%   (thresholds 0.992 / 0.027)
+  false alarms 5%, article not in the released training file: released 13.7%  new 23.9%   (thresholds 0.992 / 0.027)
+  false alarms 10%, all: released 17.1%  new 28.8%   (thresholds 0.996 / 0.923)
+  false alarms 10%, article not in the released training file: released 18.5%  new 33.7%   (thresholds 0.996 / 0.923)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.685   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.639   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 11:52:34] END   exp6_CPWF42_matched_fpr rc=0 (1 min)
+[2026-12-24 11:52:34] START exp9_RP_s13_fold0 :: ./run.sh RP 0 13
+train pairs 584 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 73 x 8 without fold 0 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.017, "auc": 0.512, "mean_orig": 0.934, "mean_copy": 0.931}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1168, "loss": 0.722, "train": {"lower_005": 0.517, "auc": 0.764, "mean_orig": 0.4, "mean_copy": 0.11}, "minutes": 18.7, "held_k1": {"lower_005": 0.32, "auc": 0.696, "mean_orig": 0.983, "mean_copy": 0.779}, "held_k2": {"lower_005": 0.48, "auc": 0.73, "mean_orig": 0.974, "mean_copy": 0.56}, "held_k3": {"lower_005": 0.6, "auc": 0.843, "mean_orig": 0.974, "mean_copy": 0.447}, "held_k4": {"lower_005": 0.8, "auc": 0.918, "mean_orig": 0.986, "mean_copy": 0.253}, "faithful_flagged": 0.0, "natural_accuracy": 0.94, "held_auc_mean": 0.797, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RP_fold0_seed13
+[2026-12-24 12:11:54] END   exp9_RP_s13_fold0 rc=0 (19 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+[2026-12-24 12:11:54] START exp9_RP_s13_fold1 :: ./run.sh RP 1 13
+train pairs 568 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 71 x 8 without fold 1 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.017, "auc": 0.511, "mean_orig": 0.95, "mean_copy": 0.947}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
