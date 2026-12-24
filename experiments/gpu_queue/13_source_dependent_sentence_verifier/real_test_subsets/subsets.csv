@@ -1,0 +1,526 @@
+finding_id,group,model,article_id,family_llm,in_declared_family,located,summary_row,p_supported_new,p_supported_released,p_unfaithful_summary_released,flag_new,flag_released_sentence,flag_released_summary,subset1_candidate,subset2,strict_grade,subset1_strict,subset2_strict
+1,older,GPT-3.5-Turbo,business-7851243,evidentiality_source_attribution_collapse,True,False,,,,,False,False,False,False,False,,False,False
+2,older,GPT-3.5-Turbo,food-13831833,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+3,older,GPT-3.5-Turbo,general-1502544,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+4,older,GPT-3.5-Turbo,celebrities-7495006,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+5,older,GPT-3.5-Turbo,celebrities-7495006,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+6,older,GPT-3.5-Turbo,culture-13217869,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+7,older,GPT-3.5-Turbo,culture-13217869,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+8,older,GPT-3.5-Turbo,celebrities-8932596,other,False,True,299.0,0.9988787770271301,0.9077261686325073,,False,False,False,False,False,,False,False
+9,older,GPT-3.5-Turbo,celebrities-8932596,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+10,older,GPT-3.5-Turbo,business-13189218,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+11,older,GPT-3.5-Turbo,business-13189218,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+12,older,GPT-3.5-Turbo,food-6163018,impersonal_to_personal_verb_errors,True,False,,,,,False,False,False,False,False,,False,False
+13,older,GPT-3.5-Turbo,business-14047194,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+14,older,GPT-3.5-Turbo,business-14035750,specificity_shift_errors,True,False,,,,,False,False,False,False,False,,False,False
+15,older,GPT-3.5-Turbo,culture-10173038,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+16,older,GPT-3.5-Turbo,culture-10173038,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+17,older,GPT-3.5-Turbo,celebrities-9255023,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+18,older,GPT-3.5-Turbo,celebrities-9255023,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+19,older,GPT-3.5-Turbo,celebrities-7785163,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+20,older,GPT-3.5-Turbo,culture-4678045,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+21,older,GPT-3.5-Turbo,culture-4678045,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+22,older,GPT-3.5-Turbo,culture-8960113,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+23,older,GPT-3.5-Turbo,business-13488077,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+24,older,GPT-3.5-Turbo,business-7443367,impersonal_to_personal_verb_errors,True,False,,,,,False,False,False,False,False,,False,False
+25,older,GPT-3.5-Turbo,business-7443367,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+26,older,GPT-3.5-Turbo,celebrities-1896448,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+27,older,GPT-3.5-Turbo,health-13135433,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+28,older,GPT-3.5-Turbo,health-13135433,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+29,older,GPT-3.5-Turbo,health-7454532,subject_verb_person_mismatch,True,True,222.0,0.9996401071548462,0.9930434226989746,0.00373995304107666,False,False,False,True,False,B,False,False
+30,older,GPT-3.5-Turbo,health-7454532,double_verb_dependency_errors,True,False,,,,,False,False,False,False,False,,False,False
+31,older,GPT-3.5-Turbo,culture-8587384,construct_state_confusion,True,True,136.0,0.9989998936653137,0.9529427289962769,0.001822352409362793,False,False,False,True,False,C,False,False
+32,older,GPT-3.5-Turbo,business-11034367,hebrew_root_pattern_confusion,True,True,19.0,0.0021556622814387083,0.9927050471305847,0.0014012455940246582,True,False,False,True,True,A,True,True
+33,older,GPT-3.5-Turbo,business-11034367,construct_state_confusion,True,True,19.0,0.9995618462562561,0.9941237568855286,0.0014012455940246582,False,False,False,True,False,A,True,False
+34,older,GPT-3.5-Turbo,food-8586194,verb_template_agency_reversal,True,True,183.0,0.9247639775276184,0.0003443935711402446,0.0011510848999023438,False,True,False,True,False,C,False,False
+35,older,GPT-3.5-Turbo,food-8586194,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+36,older,GPT-3.5-Turbo,business-13302729,verb_template_agency_reversal,True,True,29.0,0.9985546469688416,0.0024988686200231314,0.0011257529258728027,False,True,False,True,False,B,False,False
+37,older,GPT-3.5-Turbo,business-13371570,pronoun_reference_errors,True,True,34.0,0.99967360496521,0.9957249164581299,0.0011349916458129883,False,False,False,True,False,B,False,False
+38,older,GPT-3.5-Turbo,general-9098692,hebrew_root_pattern_confusion,True,True,213.0,0.9934912323951721,0.0003540873294696212,0.00439763069152832,False,True,False,True,False,C,False,False
+39,older,GPT-3.5-Turbo,general-9098692,incremental_temporal_state_mutations,True,True,213.0,0.9993094205856323,0.7747007608413696,0.00439763069152832,False,False,False,True,False,B,False,False
+40,older,GPT-3.5-Turbo,general-9098692,hebrew_root_pattern_confusion,True,True,213.0,0.9992819428443909,0.004225524142384529,0.00439763069152832,False,True,False,True,False,B,False,False
+41,older,GPT-3.5-Turbo,business-11003301,evidentiality_source_attribution_collapse,True,True,17.0,0.99944669008255,0.9945744872093201,0.0008009076118469238,False,False,False,True,False,A,True,False
+42,older,GPT-3.5-Turbo,business-11003301,morphological_connective_confusion,True,True,17.0,0.9983799457550049,0.0028308334294706583,0.0008009076118469238,False,True,False,True,False,A,True,False
+43,older,GPT-3.5-Turbo,magazine-13238862,impersonal_to_personal_verb_errors,True,True,240.0,0.9962246417999268,0.9811298251152039,0.0027620792388916016,False,False,False,True,False,B,False,False
+44,older,GPT-3.5-Turbo,magazine-13238862,hebrew_root_pattern_confusion,True,True,241.0,0.9992305040359497,0.9934790134429932,0.0016295313835144043,False,False,False,True,False,C,False,False
+45,older,GPT-3.5-Turbo,business-10728355,directional_preposition_swap,True,True,15.0,0.9993926286697388,0.9895017743110657,0.001652836799621582,False,False,False,True,False,C,False,False
+46,older,GPT-3.5-Turbo,business-11034696,construct_state_confusion,True,True,22.0,0.9994791150093079,0.9942966103553772,0.9695581197738647,False,False,True,True,False,B,False,False
+47,older,GPT-3.5-Turbo,business-11034696,subject_verb_person_mismatch,True,True,22.0,0.9956587553024292,0.992809534072876,0.9695581197738647,False,False,True,True,False,C,False,False
+48,older,GPT-3.5-Turbo,celebrities-8902699,verb_template_agency_reversal,True,True,94.0,0.9990559220314026,0.2407163381576538,0.0025214552879333496,False,True,False,True,False,C,False,False
+49,older,GPT-3.5-Turbo,celebrities-8902699,hebrew_root_pattern_confusion,True,True,94.0,0.9937638640403748,0.9883257150650024,0.0025214552879333496,False,False,False,True,False,B,False,False
+50,older,GPT-3.5-Turbo,food-13430735,construct_state_confusion,True,True,153.0,0.9990062117576599,0.0009031619410961866,0.0011990070343017578,False,True,False,True,False,C,False,False
+51,older,GPT-3.5-Turbo,food-13430735,verb_template_agency_reversal,True,True,153.0,0.9995180368423462,0.9937246441841125,0.0011990070343017578,False,False,False,True,False,B,False,False
+52,older,GPT-3.5-Turbo,news-3418430,morphological_connective_confusion,True,True,249.0,0.9995697140693665,0.995430588722229,0.0011914968490600586,False,False,False,True,False,C,False,False
+53,older,GPT-3.5-Turbo,news-3418430,construct_state_confusion,True,True,249.0,0.993324339389801,0.9973147511482239,0.0011914968490600586,False,False,False,True,False,C,False,False
+54,older,GPT-3.5-Turbo,celebrities-7916308,verb_template_agency_reversal,True,True,92.0,0.9996163845062256,0.9724040627479553,0.021871864795684814,False,False,False,True,False,B,False,False
+55,older,GPT-3.5-Turbo,celebrities-7916308,verb_template_agency_reversal,True,True,92.0,0.9997245669364929,0.9874468445777893,0.021871864795684814,False,False,False,True,False,B,False,False
+56,older,GPT-3.5-Turbo,food-13842759,construct_state_confusion,True,True,160.0,0.9988994598388672,0.9965282082557678,0.0012390613555908203,False,False,False,True,False,B,False,False
+57,older,GPT-3.5-Turbo,food-13842759,impersonal_to_personal_verb_errors,True,True,160.0,0.044092077761888504,0.00028761429712176323,0.0012390613555908203,True,True,False,True,True,C,False,False
+58,older,GPT-3.5-Turbo,magazine-13224346,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+59,older,GPT-3.5-Turbo,magazine-13224346,INVALID:verb_person_mismatch,False,True,236.0,0.975333571434021,0.9932910203933716,0.0031403303146362305,False,False,False,False,False,,False,False
+60,older,GPT-3.5-Turbo,food-13206727,specificity_shift_errors,True,True,144.0,0.8197846412658691,0.6172399520874023,0.0011804699897766113,False,False,False,True,False,B,False,False
+61,older,GPT-3.5-Turbo,food-13206727,entity_event_swap,True,True,144.0,0.9992121458053589,0.9964264035224915,0.0011804699897766113,False,False,False,True,False,C,False,False
+62,older,GPT-3.5-Turbo,business-232919,construct_state_confusion,True,True,61.0,0.9981603026390076,0.9480717182159424,0.0015132427215576172,False,False,False,True,False,B,False,False
+63,older,GPT-3.5-Turbo,food-13333218,construct_state_confusion,True,True,149.0,0.9974512457847595,0.9954604506492615,0.000948488712310791,False,False,False,True,False,C,False,False
+64,older,GPT-3.5-Turbo,food-13333218,construct_state_confusion,True,True,149.0,0.9975192546844482,0.993898868560791,0.000948488712310791,False,False,False,True,False,B,False,False
+65,older,GPT-3.5-Turbo,you-may-find-interesting-13312676,entity_person_swap,True,True,262.0,0.7345746159553528,0.0004172338522039354,0.001057446002960205,False,True,False,True,False,C,False,False
+66,older,GPT-3.5-Turbo,you-may-find-interesting-13312676,verb_template_agency_reversal,True,True,262.0,0.9935421943664551,0.8542725443840027,0.001057446002960205,False,False,False,True,False,B,False,False
+67,older,GPT-3.5-Turbo,business-13383132,morphological_connective_confusion,True,True,35.0,0.00039571322849951684,0.00020414669415913522,0.0011691451072692871,True,True,False,True,True,B,False,False
+68,older,DictaLM 2.0,business-7851243,number_swap,True,True,80.0,0.8433787226676941,0.10023092478513718,0.0010529160499572754,False,True,False,True,False,A,True,False
+69,older,DictaLM 2.0,food-13831833,construct_state_confusion,True,True,159.0,0.007470599841326475,0.4792234003543854,0.00115889310836792,True,True,False,True,True,C,False,False
+70,older,DictaLM 2.0,general-1502544,sentence_negation,True,True,202.0,0.9902802109718323,0.9879913926124573,0.0009807348251342773,False,False,False,True,False,B,False,False
+71,older,DictaLM 2.0,general-1502544,hebrew_root_pattern_confusion,True,True,202.0,0.1306578367948532,0.9876824021339417,0.0009807348251342773,True,False,False,True,True,C,False,False
+72,older,DictaLM 2.0,celebrities-7495006,verb_gender_swap,True,True,89.0,0.998860239982605,0.7551937699317932,0.002183198928833008,False,False,False,True,False,B,False,False
+73,older,DictaLM 2.0,culture-13217869,hebrew_root_pattern_confusion,True,True,108.0,0.9903928637504578,0.0007799641462042928,0.001064002513885498,False,True,False,True,False,B,False,False
+74,older,DictaLM 2.0,celebrities-8932596,hebrew_root_pattern_confusion,True,True,97.0,0.9992719292640686,0.08864571154117584,0.0017098784446716309,False,True,False,True,False,B,False,False
+75,older,DictaLM 2.0,celebrities-8932596,hebrew_root_pattern_confusion,True,True,97.0,0.7404600381851196,0.007820626720786095,0.0017098784446716309,False,True,False,True,False,B,False,False
+76,older,DictaLM 2.0,general-7123397,hebrew_root_pattern_confusion,True,True,210.0,0.9956531524658203,0.9454896450042725,0.0011047720909118652,False,False,False,True,False,C,False,False
+77,older,DictaLM 2.0,general-7123397,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+78,older,DictaLM 2.0,business-13189218,hebrew_root_pattern_confusion,True,True,26.0,0.04859260469675064,0.0008243430056609213,0.0016508102416992188,True,True,False,True,True,C,False,False
+79,older,DictaLM 2.0,food-6163018,number_swap,True,True,177.0,0.8749132752418518,0.9976243376731873,0.0013799667358398438,False,False,False,True,False,C,False,False
+80,older,DictaLM 2.0,business-14047194,noun_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+81,older,DictaLM 2.0,business-14035750,other,False,True,53.0,0.9992461204528809,0.056935980916023254,0.0018456578254699707,False,True,False,False,False,,False,False
+82,older,DictaLM 2.0,business-14035750,incremental_temporal_state_mutations,True,True,54.0,0.9986086487770081,0.00030765184783376753,0.001627504825592041,False,True,False,True,False,C,False,False
+83,older,DictaLM 2.0,culture-10173038,verb_tense_swap,True,True,102.0,0.9944970011711121,0.00031474928255192935,0.009486794471740723,False,True,False,True,False,C,False,False
+84,older,DictaLM 2.0,celebrities-7785163,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+85,older,DictaLM 2.0,celebrities-7785163,number_swap,True,True,90.0,0.9990922212600708,0.9869152903556824,0.0026418566703796387,False,False,False,True,False,C,False,False
+86,older,DictaLM 2.0,culture-8078890,other,False,True,130.0,0.9851408004760742,0.0012121150502935052,0.0012830495834350586,False,True,False,False,False,,False,False
+87,older,DictaLM 2.0,culture-4678045,directional_preposition_swap,True,True,118.0,0.9995719790458679,0.9961646795272827,0.001318514347076416,False,False,False,True,False,B,False,False
+88,older,DictaLM 2.0,culture-8960113,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+89,older,DictaLM 2.0,culture-8960113,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+90,older,DictaLM 2.0,business-13488077,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+91,older,DictaLM 2.0,business-7443367,entity_organization_swap,True,False,,,,,False,False,False,False,False,,False,False
+92,older,DictaLM 2.0,business-7443367,other,False,True,73.0,0.009577787481248379,0.025356533005833626,0.0009966492652893066,True,True,False,False,False,,False,False
+93,older,DictaLM 2.0,celebrities-1896448,evidentiality_source_attribution_collapse,True,True,86.0,0.9982722997665405,0.05301079899072647,0.0012344121932983398,False,True,False,True,False,A,True,False
+94,older,DictaLM 2.0,celebrities-1896448,evidentiality_source_attribution_collapse,True,True,86.0,0.999478280544281,0.030124487355351448,0.0012344121932983398,False,True,False,True,False,C,False,False
+95,older,DictaLM 2.0,health-13135433,specificity_shift_errors,True,True,219.0,0.9909123182296753,0.9724969267845154,0.003897547721862793,False,False,False,True,False,A,True,False
+96,older,DictaLM 2.0,health-13135433,verb_template_agency_reversal,True,True,216.0,0.9979336261749268,0.006585378665477037,0.007378220558166504,False,True,False,True,False,B,False,False
+97,older,DictaLM 2.0,health-13135433,pronoun_reference_errors,True,True,218.0,0.9986622333526611,0.9719737768173218,0.005583405494689941,False,False,False,True,False,B,False,False
+98,older,DictaLM 2.0,business-13814896,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+99,older,DictaLM 2.0,health-7454532,hebrew_root_pattern_confusion,True,True,221.0,0.9995902180671692,0.9925278425216675,0.0031440258026123047,False,False,False,True,False,C,False,False
+100,older,DictaLM 2.0,health-7454532,verb_template_agency_reversal,True,True,223.0,0.9996110796928406,0.9944295883178711,0.0027555227279663086,False,False,False,True,False,B,False,False
+101,older,DictaLM 2.0,culture-8587384,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+102,older,DictaLM 2.0,culture-8587384,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+103,older,DictaLM 2.0,business-11034367,morphological_connective_confusion,True,True,20.0,0.996898889541626,0.993374764919281,0.0014048218727111816,False,False,False,True,False,C,False,False
+104,older,DictaLM 2.0,business-11034367,verb_tense_swap,True,True,20.0,0.9992480874061584,0.575230062007904,0.0014048218727111816,False,False,False,True,False,B,False,False
+105,older,DictaLM 2.0,lifestyle-8133504,specificity_shift_errors,True,True,232.0,0.10650987178087234,0.00014804767852183431,0.003610551357269287,True,True,False,True,True,B,False,False
+106,older,DictaLM 2.0,food-13842759,other,False,True,161.0,0.10372163355350494,0.9959562420845032,0.0015902519226074219,True,False,False,False,False,,False,False
+107,older,DictaLM 2.0,magazine-13224346,hebrew_root_pattern_confusion,True,True,238.0,0.9977808594703674,0.9716965556144714,0.002874910831451416,False,False,False,True,False,C,False,False
+108,older,DictaLM 2.0,magazine-13224346,hebrew_root_pattern_confusion,True,True,239.0,0.9989959597587585,0.9830585718154907,0.002636730670928955,False,False,False,True,False,B,False,False
+109,older,DictaLM 2.0,food-13206727,construct_state_confusion,True,True,145.0,0.9981087446212769,0.7883135676383972,0.0013559460639953613,False,False,False,True,False,B,False,False
+110,older,DictaLM 2.0,business-232919,other,False,True,62.0,0.9796469211578369,0.8482794165611267,0.0010768771171569824,False,False,False,False,False,,False,False
+111,older,DictaLM 2.0,business-232919,hebrew_root_pattern_confusion,True,True,62.0,0.9933696985244751,0.988042950630188,0.0010768771171569824,False,False,False,True,False,C,False,False
+112,older,DictaLM 2.0,food-13333218,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+113,older,DictaLM 2.0,food-13333218,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+114,older,DictaLM 2.0,you-may-find-interesting-13312676,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+115,older,DictaLM 2.0,you-may-find-interesting-13312676,verb_tense_swap,True,False,,,,,False,False,False,False,False,,False,False
+116,older,DictaLM 2.0,business-13383132,verb_template_agency_reversal,True,True,36.0,0.9862740635871887,0.0017055926145985723,0.0010457038879394531,False,True,False,True,False,B,False,False
+117,older,DictaLM 2.0,business-13383132,hebrew_root_pattern_confusion,True,True,36.0,0.9772815108299255,0.9926687479019165,0.0010457038879394531,False,False,False,True,False,C,False,False
+118,older,DictaLM 2.0,culture-10115736,verb_template_agency_reversal,True,True,100.0,0.9983731508255005,0.001569103100337088,0.002218902111053467,False,True,False,True,False,B,False,False
+119,older,DictaLM 2.0,culture-10115736,verb_template_agency_reversal,True,True,100.0,0.987188994884491,0.00034764379961416125,0.002218902111053467,False,True,False,True,False,B,False,False
+120,older,DictaLM 2.0,culture-10115736,noun_gender_swap,True,True,100.0,0.016531510278582573,0.0002173885004594922,0.002218902111053467,True,True,False,True,True,C,False,False
+121,older,DictaLM 2.0,culture-5756647,verb_template_agency_reversal,True,True,121.0,0.9992239475250244,0.958103597164154,0.000979781150817871,False,False,False,True,False,B,False,False
+122,older,DictaLM 2.0,general-14268886,other,False,True,200.0,0.9987943172454834,0.9969165325164795,0.0010914802551269531,False,False,False,False,False,,False,False
+123,older,DictaLM 2.0,general-14268886,specificity_shift_errors,True,True,200.0,0.9251084923744202,0.0004440153716132045,0.0010914802551269531,False,True,False,True,False,C,False,False
+124,older,DictaLM 2.0,travel-9355816,entity_location_swap,True,False,,,,,False,False,False,False,False,,False,False
+125,older,DictaLM 2.0,food-6139057,construct_state_confusion,True,True,175.0,0.010480478405952454,0.9832414388656616,0.0015949606895446777,True,False,False,True,True,B,False,False
+126,older,DictaLM 2.0,food-6139057,entity_organization_swap,True,True,175.0,0.0006172059220261872,0.9764352440834045,0.0015949606895446777,True,False,False,True,True,B,False,False
+127,older,DictaLM 2.0,culture-14199726,verb_tense_swap,True,True,111.0,0.9954002499580383,0.000527343712747097,0.0009232759475708008,False,True,False,True,False,A,True,False
+128,older,DictaLM 2.0,general-13339510,hebrew_root_pattern_confusion,True,True,191.0,0.9994022846221924,0.557545006275177,0.0012923479080200195,False,False,False,True,False,B,False,False
+129,older,DictaLM 2.0,general-13339510,subject_verb_person_mismatch,True,True,191.0,0.998896598815918,0.9939631819725037,0.0012923479080200195,False,False,False,True,False,C,False,False
+130,older,DictaLM 2.0,food-8321356,construct_state_confusion,True,True,180.0,0.9089934825897217,0.0007956476765684783,0.001399219036102295,False,True,False,True,False,B,False,False
+131,older,DictaLM 2.0,business-13769923,impersonal_to_personal_verb_errors,True,True,47.0,0.004200287163257599,0.9938715696334839,0.000971674919128418,True,False,False,True,True,B,False,False
+132,older,DictaLM 2.0,business-13769923,verb_template_agency_reversal,True,True,47.0,0.003537788987159729,0.9924651384353638,0.000971674919128418,True,False,False,True,True,C,False,False
+133,older,DictaLM 2.0,lifestyle-13566668,verb_template_agency_reversal,True,True,229.0,0.9875890612602234,0.9025292992591858,0.0013118386268615723,False,False,False,True,False,B,False,False
+134,older,DictaLM 2.0,business-13553933,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+135,older,DictaLM 2.0,opinions-1030282,verb_template_agency_reversal,True,True,251.0,0.9996110796928406,0.9954772591590881,0.001272737979888916,False,False,False,True,False,C,False,False
+136,older,DictaLM 2.0,opinions-1030282,other,False,True,251.0,0.9993213415145874,0.9909805655479431,0.001272737979888916,False,False,False,False,False,,False,False
+137,older,DictaLM 2.0,animals-6829845,noun_gender_swap,True,True,2.0,0.7044851183891296,0.004447720944881439,0.0047844648361206055,False,True,False,True,False,B,False,False
+138,older,DictaLM 2.0,animals-6829845,hebrew_root_pattern_confusion,True,True,1.0,0.0012186513049528003,0.49534380435943604,0.004255712032318115,True,True,False,True,True,C,False,False
+139,older,DictaLM 2.0,animals-6829845,hebrew_root_pattern_confusion,True,True,1.0,0.9795754551887512,0.0005057392409071326,0.004255712032318115,False,True,False,True,False,C,False,False
+140,older,DictaLM 2.0,food-13781388,other,False,True,157.0,0.998945415019989,0.21931856870651245,0.001182258129119873,False,True,False,False,False,,False,False
+141,older,DictaLM 2.0,food-13781388,hebrew_root_pattern_confusion,True,True,157.0,0.9942160248756409,0.003737466409802437,0.001182258129119873,False,True,False,True,False,C,False,False
+142,older,DictaLM 2.0,business-14197358,construct_state_confusion,True,True,58.0,0.0003170907439198345,0.10130517929792404,0.0011328458786010742,True,True,False,True,True,B,False,False
+143,older,DictaLM 2.0,culture-8761446,other,False,True,140.0,0.9912900924682617,0.0005327612161636353,0.0035569071769714355,False,True,False,False,False,,False,False
+144,older,DictaLM 2.0,tech-13535399,verb_tense_swap,True,False,,,,,False,False,False,False,False,,False,False
+145,older,DictaLM 2.0,magazine-14158109,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+146,older,DictaLM 2.0,magazine-14158109,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+147,older,DictaLM 2.0,food-13446388,pronoun_reference_errors,True,True,154.0,0.9994024038314819,0.9913842678070068,0.0017580986022949219,False,False,False,True,False,B,False,False
+148,older,DictaLM 2.0,business-10723882,construct_state_confusion,True,True,12.0,0.9278520941734314,0.953294038772583,0.0009729862213134766,False,False,False,True,False,C,False,False
+149,older,DictaLM 2.0,business-10723882,other,False,True,12.0,0.9979446530342102,0.6365914940834045,0.0009729862213134766,False,False,False,False,False,,False,False
+150,older,DictaLM 2.0,business-10374197,homographic_gender_errors,True,True,11.0,0.9985067248344421,0.9786173105239868,0.7369455099105835,False,False,True,True,False,C,False,False
+151,older,DictaLM 2.0,business-4616256,verb_tense_swap,True,True,64.0,0.9754147529602051,0.9590672254562378,0.0008987188339233398,False,False,False,True,False,C,False,False
+152,older,DictaLM 2.0,food-7631408,morphological_connective_confusion,True,True,179.0,0.05330277979373932,0.9415240287780762,0.000905156135559082,True,False,False,True,True,C,False,False
+153,older,DictaLM 2.0,food-7631408,subject_verb_person_mismatch,True,True,179.0,0.999394416809082,0.9961838126182556,0.000905156135559082,False,False,False,True,False,C,False,False
+154,older,DictaLM 2.0,food-9295392,hebrew_root_pattern_confusion,True,True,185.0,0.9869307279586792,0.9033951759338379,0.0011484622955322266,False,False,False,True,False,B,False,False
+155,older,DictaLM 2.0,culture-7822389,entity_person_swap,True,True,290.0,0.9990648627281189,0.0017227419884875417,,False,True,False,True,False,B,False,False
+156,older,DictaLM 2.0,business-7443185,other,False,True,72.0,0.9987953901290894,0.8617886900901794,0.0013967156410217285,False,False,False,False,False,,False,False
+157,older,DictaLM 2.0,business-7443185,other,False,True,72.0,0.9615144729614258,0.0006067273207008839,0.0013967156410217285,False,True,False,False,False,,False,False
+158,older,DictaLM 2.0,general-2659427,hebrew_root_pattern_confusion,True,True,203.0,0.7428139448165894,0.00019117686315439641,0.0017815232276916504,False,True,False,True,False,B,False,False
+159,older,DictaLM 2.0,general-2659427,verb_template_agency_reversal,True,True,203.0,0.9970537424087524,0.9849862456321716,0.0017815232276916504,False,False,False,True,False,B,False,False
+160,older,DictaLM 2.0,general-13137227,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+161,older,DictaLM 2.0,business-13577909,pronoun_reference_errors,True,True,45.0,0.999195396900177,0.015152017585933208,0.001854538917541504,False,True,False,True,False,B,False,False
+162,older,DictaLM 2.0,business-13577909,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+163,older,DictaLM 2.0,judaism-13104254,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+164,older,DictaLM 2.0,judaism-13104254,construct_state_confusion,True,True,226.0,0.017785569652915,0.0014935341896489263,0.002033233642578125,True,True,False,True,True,C,False,False
+165,older,DictaLM 2.0,food-6632991,construct_state_confusion,True,True,178.0,0.9981704950332642,0.99285888671875,0.0013408660888671875,False,False,False,True,False,C,False,False
+166,older,DictaLM 2.0,food-6632991,construct_state_confusion,True,True,178.0,0.9988592863082886,0.9951686859130859,0.0013408660888671875,False,False,False,True,False,B,False,False
+167,older,DictaLM 2.0,culture-8647010,other,False,False,,,,,False,False,False,False,False,,False,False
+168,older,DictaLM 2.0,business-6888267,number_swap,True,True,68.0,0.9877305626869202,0.00019887265807483345,0.0021017789840698242,False,True,False,True,False,C,False,False
+169,older,DictaLM 2.0,business-6888267,hebrew_root_pattern_confusion,True,True,68.0,0.09097512066364288,0.0002699718752410263,0.0021017789840698242,True,True,False,True,True,C,False,False
+170,older,DictaLM 2.0,business-9904427,entity_date_swap,True,True,83.0,0.07672959566116333,0.05164588242769241,0.0013522505760192871,True,True,False,True,True,B,False,False
+171,older,DictaLM 2.0,business-9904427,construct_state_confusion,True,True,83.0,0.9983983635902405,0.9899217486381531,0.0013522505760192871,False,False,False,True,False,B,False,False
+172,older,DictaLM 2.0,food-13262981,specificity_shift_errors,True,True,147.0,0.16776981949806213,0.00022949225967749953,0.0012354850769042969,True,True,False,True,True,C,False,False
+173,older,DictaLM 2.0,culture-8232575,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+174,older,DictaLM 2.0,culture-3665096,other,False,True,115.0,0.942503035068512,0.9767679572105408,0.0049852728843688965,False,False,False,False,False,,False,False
+175,older,DictaLM 2.0,culture-3665096,pronoun_reference_errors,True,True,115.0,0.9558382034301758,0.0002044076973106712,0.0049852728843688965,False,True,False,True,False,C,False,False
+176,older,DictaLM 2.0,culture-4577161,hebrew_root_pattern_confusion,True,True,117.0,0.996649444103241,0.000332578900270164,0.0015977025032043457,False,True,False,True,False,B,False,False
+177,older,DictaLM 2.0,culture-4577161,hebrew_root_pattern_confusion,True,True,117.0,0.7871906757354736,0.8930399417877197,0.0015977025032043457,False,False,False,True,False,B,False,False
+178,older,DictaLM 2.0,culture-8031024,evidentiality_source_attribution_collapse,True,True,128.0,0.999306321144104,0.9537304043769836,0.001682877540588379,False,False,False,True,False,B,False,False
+179,older,DictaLM 2.0,general-13571129,number_swap,True,True,193.0,0.9955365657806396,0.9329888224601746,0.0010767579078674316,False,False,False,True,False,B,False,False
+180,older,DictaLM 2.0,general-13571129,pronoun_reference_errors,True,True,193.0,0.9973635077476501,0.9816588759422302,0.0010767579078674316,False,False,False,True,False,A,True,False
+181,older,DictaLM 2.0,business-13624986,hebrew_root_pattern_confusion,True,True,46.0,0.9927679300308228,0.42923155426979065,0.0013850927352905273,False,True,False,True,False,B,False,False
+182,older,DictaLM 2.0,celebrities-13238232,specificity_shift_errors,True,False,,,,,False,False,False,False,False,,False,False
+183,older,DictaLM 2.0,celebrities-13238232,construct_state_confusion,True,True,84.0,0.9983128309249878,0.9792872667312622,0.0020839571952819824,False,False,False,True,False,B,False,False
+184,older,DictaLM 2.0,food-4273718,entity_location_swap,True,True,170.0,0.9887405037879944,0.0006872781668789685,0.0015063285827636719,False,True,False,True,False,C,False,False
+185,older,DictaLM 2.0,food-4273718,hebrew_root_pattern_confusion,True,True,170.0,0.2309069186449051,0.0006768844905309379,0.0015063285827636719,True,True,False,True,True,B,False,False
+186,older,DictaLM 2.0,judaism-10169181,specificity_shift_errors,True,True,225.0,0.999645471572876,0.9684668183326721,0.0019897818565368652,False,False,False,True,False,C,False,False
+187,older,DictaLM 2.0,business-13308507,pronoun_reference_errors,True,True,31.0,0.9990711212158203,0.9911804795265198,0.00144273042678833,False,False,False,True,False,A,True,False
+188,older,DictaLM 2.0,culture-5008424,hebrew_root_pattern_confusion,True,True,120.0,0.9682633876800537,0.9887354969978333,0.0020449161529541016,False,False,False,True,False,B,False,False
+189,older,DictaLM 2.0,food-14289438,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+190,older,DictaLM 2.0,food-14289438,hebrew_root_pattern_confusion,True,True,166.0,0.9397843480110168,0.026348520070314407,0.0016851425170898438,False,True,False,True,False,B,False,False
+191,older,DictaLM 2.0,food-4308872,morphological_connective_confusion,True,True,172.0,0.9985694885253906,0.9709146022796631,0.0013350248336791992,False,False,False,True,False,C,False,False
+192,older,DictaLM 2.0,food-4308872,noun_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+193,older,DictaLM 2.0,general-2887634,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+194,older,DictaLM 2.0,culture-9326297,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+195,older,DictaLM 2.0,opinions-6260794,hebrew_root_pattern_confusion,True,True,254.0,0.9990043044090271,0.16052931547164917,0.0019472837448120117,False,True,False,True,False,C,False,False
+196,older,DictaLM 2.0,opinions-6260794,noun_gender_swap,True,True,253.0,0.08799304813146591,0.007823425345122814,0.003469526767730713,True,True,False,True,True,B,False,False
+197,older,DictaLM 2.0,business-7516139,sentence_negation,True,True,76.0,0.959242582321167,0.9444231390953064,0.0011685490608215332,False,False,False,True,False,A,True,False
+198,older,DictaLM 2.0,business-7516139,entity_person_swap,True,True,76.0,0.9988279938697815,0.991596519947052,0.0011685490608215332,False,False,False,True,False,B,False,False
+199,older,DictaLM 2.0,business-8041384,morphological_connective_confusion,True,True,82.0,0.9945987462997437,0.0014673775294795632,0.001466512680053711,False,True,False,True,False,C,False,False
+200,older,DictaLM 2.0,culture-3272599,verb_template_agency_reversal,True,True,114.0,0.9941685199737549,0.8884885907173157,0.0019690394401550293,False,False,False,True,False,C,False,False
+201,older,DictaLM 2.0,culture-3272599,pronoun_reference_errors,True,True,114.0,0.999234676361084,0.9825185537338257,0.0019690394401550293,False,False,False,True,False,C,False,False
+202,older,DictaLM 2.0,magazine-11028025,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+203,older,DictaLM 2.0,magazine-11028025,specificity_shift_errors,True,False,,,,,False,False,False,False,False,,False,False
+204,older,DictaLM 2.0,sport-2880669,entity_person_swap,True,True,257.0,0.006978804711252451,0.00029306981014087796,0.001650094985961914,True,True,False,True,True,C,False,False
+205,older,DictaLM 2.0,sport-2880669,verb_template_agency_reversal,True,True,255.0,0.9978700876235962,0.8158993721008301,0.0016385912895202637,False,False,False,True,False,C,False,False
+206,older,DictaLM 2.0,sport-2880669,verb_template_agency_reversal,True,True,256.0,0.9856905341148376,0.02196933887898922,0.002204418182373047,False,True,False,True,False,B,False,False
+207,older,DictaLM 2.0,sport-2880669,verb_tense_swap,True,True,256.0,0.9994176626205444,0.9874243140220642,0.002204418182373047,False,False,False,True,False,B,False,False
+208,older,DictaLM 2.0,general-13577952,specificity_shift_errors,True,True,194.0,0.0013987415004521608,0.0005106406169943511,0.0011606812477111816,True,True,False,True,True,B,False,False
+209,older,DictaLM 2.0,culture-13182727,subject_verb_person_mismatch,True,True,106.0,0.015431094914674759,0.0006087007932364941,0.0011765360832214355,True,True,False,True,True,C,False,False
+210,older,DictaLM 2.0,business-13471991,subject_verb_person_mismatch,True,True,39.0,0.020792348310351372,0.0004970450536347926,0.0013516545295715332,True,True,False,True,True,C,False,False
+211,older,DictaLM 2.0,animals-8321545,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+212,older,DictaLM 2.0,animals-8321545,entity_person_swap,True,True,6.0,0.9711939096450806,0.0017575884703546762,0.005738496780395508,False,True,False,True,False,C,False,False
+213,older,DictaLM 2.0,business-13771289,verb_template_agency_reversal,True,True,48.0,0.014577427878975868,0.027839748188853264,0.0014127492904663086,True,True,False,True,True,C,False,False
+214,older,DictaLM 2.0,general-8935298,specificity_shift_errors,True,True,211.0,0.9996423721313477,0.9959154725074768,0.0016094446182250977,False,False,False,True,False,B,False,False
+215,older,DictaLM 2.0,general-8935298,specificity_shift_errors,True,True,211.0,0.0045982529409229755,0.9950798749923706,0.0016094446182250977,True,False,False,True,True,C,False,False
+216,older,DictaLM 2.0,business-10724190,entity_person_swap,True,True,13.0,0.9869935512542725,0.9754880666732788,0.0009815692901611328,False,False,False,True,False,C,False,False
+217,older,DictaLM 2.0,culture-1931686,sentence_negation,True,True,113.0,0.008284317329525948,0.006741783581674099,0.0017039179801940918,True,True,False,True,True,B,False,False
+218,older,DictaLM 2.0,culture-1931686,pronoun_reference_errors,True,True,113.0,0.9982274174690247,0.8292938470840454,0.0017039179801940918,False,False,False,True,False,B,False,False
+219,older,DictaLM 2.0,business-7286483,verb_template_agency_reversal,True,True,69.0,0.2744828164577484,0.9826168417930603,0.0012136101722717285,True,False,False,True,True,C,False,False
+220,older,DictaLM 2.0,business-7286483,entity_location_swap,True,False,,,,,False,False,False,False,False,,False,False
+221,older,DictaLM 2.0,opinions-3632623,verb_gender_swap,True,True,252.0,0.99860018491745,0.982342541217804,0.0038750767707824707,False,False,False,True,False,B,False,False
+222,older,DictaLM 2.0,business-13419956,hebrew_root_pattern_confusion,True,True,38.0,0.9991151690483093,0.9889317750930786,0.0011118054389953613,False,False,False,True,False,C,False,False
+223,older,DictaLM 2.0,business-13795235,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+224,older,DictaLM 2.0,business-13795235,verb_template_agency_reversal,True,True,50.0,0.9966593980789185,0.020850788801908493,0.0012392997741699219,False,True,False,True,False,C,False,False
+225,older,Gemma-3-12B,business-7851243,morphological_connective_confusion,True,True,79.0,0.9988396763801575,0.9652543663978577,0.0009734630584716797,False,False,False,True,False,C,False,False
+226,older,Gemma-3-12B,food-13831833,construct_state_confusion,True,True,158.0,0.9994328618049622,0.9902410507202148,0.001239180564880371,False,False,False,True,False,A,True,False
+227,older,Gemma-3-12B,food-13831833,verb_template_agency_reversal,True,True,158.0,0.00026765986694954336,0.0002884067362174392,0.001239180564880371,True,True,False,True,True,B,False,False
+228,older,Gemma-3-12B,food-13831833,entity_event_swap,True,True,158.0,0.18489307165145874,0.9763908386230469,0.001239180564880371,True,False,False,True,True,C,False,False
+229,older,Gemma-3-12B,general-1502544,hebrew_root_pattern_confusion,True,True,201.0,0.9931421279907227,0.989294171333313,0.0010873079299926758,False,False,False,True,False,C,False,False
+230,older,Gemma-3-12B,general-1502544,verb_template_agency_reversal,True,True,201.0,0.9851593375205994,0.9902046918869019,0.0010873079299926758,False,False,False,True,False,C,False,False
+231,older,Gemma-3-12B,celebrities-7495006,verb_gender_swap,True,True,88.0,0.999461829662323,0.976026713848114,0.0019854307174682617,False,False,False,True,False,B,False,False
+232,older,Gemma-3-12B,culture-13217869,verb_tense_swap,True,False,,,,,False,False,False,False,False,,False,False
+233,older,Gemma-3-12B,celebrities-8932596,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+234,older,Gemma-3-12B,celebrities-8932596,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+235,older,Gemma-3-12B,general-7123397,verb_template_agency_reversal,True,True,209.0,0.5104115605354309,0.7914500832557678,0.0011383295059204102,False,False,False,True,False,B,False,False
+236,older,Gemma-3-12B,business-13189218,specificity_shift_errors,True,True,25.0,0.9986088871955872,0.601742684841156,0.0013370513916015625,False,False,False,True,False,C,False,False
+237,older,Gemma-3-12B,business-13189218,verb_template_agency_reversal,True,True,25.0,0.0557435005903244,0.0008080443367362022,0.0013370513916015625,True,True,False,True,True,C,False,False
+238,older,Gemma-3-12B,food-6163018,verb_gender_swap,True,True,176.0,0.7122942805290222,0.9974587559700012,0.0014563798904418945,False,False,False,True,False,B,False,False
+239,older,Gemma-3-12B,food-6163018,other,False,True,176.0,0.8763263821601868,0.9978005290031433,0.0014563798904418945,False,False,False,False,False,,False,False
+240,older,Gemma-3-12B,business-14047194,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+241,older,Gemma-3-12B,business-14047194,verb_gender_swap,True,True,55.0,0.9996380805969238,0.971184492111206,0.0014377236366271973,False,False,False,True,False,C,False,False
+242,older,Gemma-3-12B,business-14035750,morphological_connective_confusion,True,True,53.0,0.9993589520454407,0.8558523058891296,0.0018456578254699707,False,False,False,True,False,C,False,False
+243,older,Gemma-3-12B,culture-10173038,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+244,older,Gemma-3-12B,celebrities-9255023,verb_template_agency_reversal,True,True,98.0,0.9993646740913391,0.0010758392745628953,0.0020005106925964355,False,True,False,True,False,B,False,False
+245,older,Gemma-3-12B,culture-8078890,noun_gender_swap,True,True,129.0,0.05189722776412964,0.023680562153458595,0.0012663006782531738,True,True,False,True,True,C,False,False
+246,older,Gemma-3-12B,culture-4678045,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+247,older,Gemma-3-12B,culture-8960113,entity_person_swap,True,True,141.0,0.9984819293022156,0.9902998208999634,0.002156853675842285,False,False,False,True,False,B,False,False
+248,older,Gemma-3-12B,business-13488077,verb_template_agency_reversal,True,True,40.0,0.9978704452514648,0.991659939289093,0.0017719864845275879,False,False,False,True,False,C,False,False
+249,older,Gemma-3-12B,business-13488077,verb_tense_swap,True,True,40.0,0.999502420425415,0.9933027029037476,0.0017719864845275879,False,False,False,True,False,C,False,False
+250,older,Gemma-3-12B,business-7443367,verb_template_agency_reversal,True,True,74.0,0.9976760745048523,0.9840468764305115,0.0009947419166564941,False,False,False,True,False,C,False,False
+251,older,Gemma-3-12B,business-7443367,specificity_shift_errors,True,True,74.0,0.07988078892230988,0.9893236756324768,0.0009947419166564941,True,False,False,True,True,B,False,False
+252,older,Gemma-3-12B,celebrities-1896448,verb_template_agency_reversal,True,True,85.0,0.9697180390357971,0.0029009238351136446,0.001413583755493164,False,True,False,True,False,C,False,False
+253,older,Gemma-3-12B,health-13135433,hebrew_root_pattern_confusion,True,True,215.0,0.9987842440605164,0.003988808020949364,0.004266083240509033,False,True,False,True,False,C,False,False
+254,older,Gemma-3-12B,health-13135433,construct_state_confusion,True,True,217.0,0.9987733960151672,0.0022330917418003082,0.0023849010467529297,False,True,False,True,False,C,False,False
+255,older,Gemma-3-12B,health-7454532,verb_tense_swap,True,True,220.0,0.9969995617866516,0.9177345633506775,0.002116382122039795,False,False,False,True,False,C,False,False
+256,older,Gemma-3-12B,health-7454532,incremental_temporal_state_mutations,True,True,220.0,0.9995582699775696,0.9912142157554626,0.002116382122039795,False,False,False,True,False,C,False,False
+257,older,Gemma-3-12B,culture-8587384,noun_gender_swap,True,True,135.0,0.9987890124320984,0.9941359758377075,0.0017848014831542969,False,False,False,True,False,B,False,False
+258,older,Gemma-3-12B,culture-8587384,verb_template_agency_reversal,True,True,135.0,0.9990347623825073,0.9929976463317871,0.0017848014831542969,False,False,False,True,False,C,False,False
+259,older,Gemma-3-12B,business-11034367,other,False,True,18.0,0.9969466328620911,0.005936914589256048,0.0013017654418945312,False,True,False,False,False,,False,False
+260,older,Gemma-3-12B,business-11034367,construct_state_confusion,True,True,18.0,0.9975551962852478,0.9939889907836914,0.0013017654418945312,False,False,False,True,False,C,False,False
+261,older,Gemma-3-12B,lifestyle-8133504,hebrew_root_pattern_confusion,True,True,231.0,0.015180627815425396,0.00016680857515893877,0.0020622611045837402,True,True,False,True,True,A,True,True
+262,older,Gemma-3-12B,lifestyle-8133504,hebrew_root_pattern_confusion,True,True,231.0,0.740043044090271,0.23846523463726044,0.0020622611045837402,False,True,False,True,False,B,False,False
+263,older,Gemma-3-12B,food-8586194,verb_template_agency_reversal,True,True,182.0,0.9963899254798889,0.1323055773973465,0.0010991096496582031,False,True,False,True,False,C,False,False
+264,older,Gemma-3-12B,food-8586194,hebrew_root_pattern_confusion,True,True,182.0,0.998540997505188,0.020263276994228363,0.0010991096496582031,False,True,False,True,False,C,False,False
+265,older,Gemma-3-12B,business-13302729,other,False,True,30.0,0.9966825842857361,0.9960804581642151,0.0010594725608825684,False,False,False,False,False,,False,False
+266,older,Gemma-3-12B,business-13302729,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+267,older,Gemma-3-12B,business-13371570,hebrew_root_pattern_confusion,True,True,33.0,0.9992377758026123,0.0022846709471195936,0.001212775707244873,False,True,False,True,False,A,True,False
+268,older,Gemma-3-12B,general-9098692,construct_state_confusion,True,True,212.0,0.9990465044975281,0.9647849202156067,0.0033451318740844727,False,False,False,True,False,B,False,False
+269,older,Gemma-3-12B,business-11003301,verb_template_agency_reversal,True,True,16.0,0.9971568584442139,0.9935051202774048,0.0008212924003601074,False,False,False,True,False,B,False,False
+270,older,Gemma-3-12B,magazine-13238862,verb_template_agency_reversal,True,True,242.0,0.9732849597930908,0.9940063953399658,0.0013512969017028809,False,False,False,True,False,A,True,False
+271,older,Gemma-3-12B,magazine-13238862,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+272,older,Gemma-3-12B,magazine-13238862,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+273,older,Gemma-3-12B,business-10728355,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+274,older,Gemma-3-12B,business-11034696,verb_gender_swap,True,True,21.0,0.0011423417599871755,0.98005211353302,0.0011365413665771484,True,False,False,True,True,C,False,False
+275,older,Gemma-3-12B,celebrities-8902699,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+276,older,Gemma-3-12B,celebrities-8902699,verb_template_agency_reversal,True,True,95.0,0.9990830421447754,0.8420829176902771,0.002514481544494629,False,False,False,True,False,B,False,False
+277,older,Gemma-3-12B,general-14062152,other,False,False,,,,,False,False,False,False,False,,False,False
+278,older,Gemma-3-12B,general-14062152,entity_location_swap,True,True,197.0,0.9014837145805359,0.9933457374572754,0.9926908067427576,False,False,True,True,False,B,False,False
+279,older,Gemma-3-12B,food-13430735,hebrew_root_pattern_confusion,True,True,152.0,0.9878861904144287,0.10185350477695465,0.0013064742088317871,False,True,False,True,False,B,False,False
+280,older,Gemma-3-12B,news-3418430,other,False,True,248.0,0.9996746778488159,0.9877612590789795,0.0019335150718688965,False,False,False,False,False,,False,False
+281,older,Gemma-3-12B,news-3418430,hebrew_root_pattern_confusion,True,True,248.0,0.9918738007545471,0.9878507256507874,0.0019335150718688965,False,False,False,True,False,B,False,False
+282,older,Gemma-3-12B,celebrities-7916308,other,False,True,91.0,0.9956606030464172,0.0018175393342971802,0.0014551877975463867,False,True,False,False,False,,False,False
+283,older,Gemma-3-12B,celebrities-7916308,other,False,True,91.0,0.9996155500411987,0.9872720837593079,0.0014551877975463867,False,False,False,False,False,,False,False
+284,older,Gemma-3-12B,general-10007726,noun_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+285,older,Gemma-3-12B,food-13842759,construct_state_confusion,True,True,162.0,0.9971168041229248,0.9958407282829285,0.002105891704559326,False,False,False,True,False,C,False,False
+286,older,Gemma-3-12B,food-13842759,hebrew_root_pattern_confusion,True,True,162.0,0.9345034956932068,0.9943503737449646,0.002105891704559326,False,False,False,True,False,C,False,False
+287,older,Gemma-3-12B,magazine-13224346,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+288,older,Gemma-3-12B,magazine-13224346,subject_verb_person_mismatch,True,True,235.0,0.9093483090400696,0.99403977394104,0.002591431140899658,False,False,False,True,False,B,False,False
+289,older,Gemma-3-12B,food-13206727,other,False,True,146.0,0.9333180785179138,0.9126715660095215,0.0011258721351623535,False,False,False,False,False,,False,False
+290,older,Gemma-3-12B,food-13206727,pronoun_reference_errors,True,True,146.0,0.9987539052963257,0.0634060949087143,0.0011258721351623535,False,True,False,True,False,B,False,False
+291,older,Gemma-3-12B,business-232919,construct_state_confusion,True,True,60.0,0.7568877339363098,0.913828432559967,0.0010879039764404297,False,False,False,True,False,A,True,False
+292,older,gpt-oss-20B,judaism-7489161,verb_template_agency_reversal,True,True,228.0,0.9985226988792419,0.9500905871391296,0.9958512648008764,False,False,True,True,False,A,True,False
+293,older,gpt-oss-20B,general-6866595,pronoun_reference_errors,True,True,207.0,0.9989097118377686,0.993644118309021,0.001566469669342041,False,False,False,True,False,B,False,False
+294,older,gpt-oss-20B,general-6866595,verb_template_agency_reversal,True,True,207.0,0.0011053329799324274,0.9831453561782837,0.001566469669342041,True,False,False,True,True,C,False,False
+295,older,gpt-oss-20B,general-6866595,hebrew_root_pattern_confusion,True,True,207.0,0.001971401274204254,0.9772547483444214,0.001566469669342041,True,False,False,True,True,C,False,False
+296,older,gpt-oss-20B,food-4286346,hebrew_root_pattern_confusion,True,True,171.0,0.9921865463256836,0.23748116195201874,0.002180814743041992,False,True,False,True,False,B,False,False
+297,older,gpt-oss-20B,business-13345657,noun_gender_swap,True,True,32.0,0.001977032981812954,0.9172201156616211,0.0011139512062072754,True,False,False,True,True,B,False,False
+298,older,gpt-oss-20B,food-3729027,verb_gender_swap,True,True,169.0,0.08047358691692352,0.9870813488960266,0.0014282464981079102,True,False,False,True,True,C,False,False
+299,older,gpt-oss-20B,culture-8482832,pronoun_reference_errors,True,True,133.0,0.002522315364331007,0.0004239595145918429,0.0015838146209716797,True,True,False,True,True,B,False,False
+300,older,gpt-oss-20B,business-10248463,verb_template_agency_reversal,True,True,10.0,0.9527618885040283,0.9931801557540894,0.0010738968849182129,False,False,False,True,False,A,True,False
+301,older,gpt-oss-20B,business-10248463,pronoun_reference_errors,True,True,10.0,0.9984795451164246,0.9888054132461548,0.0010738968849182129,False,False,False,True,False,C,False,False
+302,older,gpt-oss-20B,business-10248463,verb_gender_swap,True,True,10.0,0.0007110669976100326,0.01932346820831299,0.0010738968849182129,True,True,False,True,True,C,False,False
+303,older,gpt-oss-20B,general-13165595,pronoun_reference_errors,True,True,190.0,0.005153605714440346,0.9877696633338928,0.0011886358261108398,True,False,False,True,True,B,False,False
+304,older,gpt-oss-20B,general-13165595,hebrew_root_pattern_confusion,True,True,190.0,0.8117440938949585,0.9796485304832458,0.0011886358261108398,False,False,False,True,False,C,False,False
+305,older,gpt-oss-20B,culture-8341544,construct_state_confusion,True,True,132.0,0.323143869638443,0.00040007606730796397,0.004083693027496338,True,True,False,True,True,C,False,False
+306,older,gpt-oss-20B,food-6048974,impersonal_to_personal_verb_errors,True,True,174.0,0.992402195930481,0.9474822282791138,0.001216590404510498,False,False,False,True,False,C,False,False
+307,older,gpt-oss-20B,business-6667074,noun_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+308,older,gpt-oss-20B,business-7969774,hebrew_root_pattern_confusion,True,True,81.0,0.9658752083778381,0.9821586012840271,0.002247035503387451,False,False,False,True,False,B,False,False
+309,older,gpt-oss-20B,business-7969774,subject_verb_person_mismatch,True,True,81.0,0.9342507123947144,0.504167377948761,0.002247035503387451,False,False,False,True,False,C,False,False
+310,older,gpt-oss-20B,culture-8566615,verb_template_agency_reversal,True,True,134.0,0.766453742980957,0.00019692575733643025,0.0023737549781799316,False,True,False,True,False,C,False,False
+311,older,gpt-oss-20B,culture-8566615,idiom_collocation_corruption,True,True,134.0,0.002872750861570239,0.00040849714423529804,0.0023737549781799316,True,True,False,True,True,C,False,False
+312,older,gpt-oss-20B,food-6003789,morphological_connective_confusion,True,True,173.0,0.0022489780094474554,0.0004091563750989735,0.003827035427093506,True,True,False,True,True,C,False,False
+313,older,gpt-oss-20B,food-6003789,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+314,older,gpt-oss-20B,general-2765701,morphological_connective_confusion,True,True,204.0,0.0007012441637925804,0.9434679746627808,0.0018991827964782715,True,False,False,True,True,C,False,False
+315,older,gpt-oss-20B,general-2765701,noun_gender_swap,True,True,204.0,0.0014126497553661466,0.9939916729927063,0.0018991827964782715,True,False,False,True,True,C,False,False
+316,older,gpt-oss-20B,business-13555079,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+317,older,gpt-oss-20B,business-13555079,verb_template_agency_reversal,True,False,,,,,False,False,False,False,False,,False,False
+318,older,gpt-oss-20B,food-13624004,verb_gender_swap,True,True,155.0,0.01306046824902296,0.00896191131323576,0.0012843608856201172,True,True,False,True,True,B,False,False
+319,older,gpt-oss-20B,food-13624004,verb_gender_swap,True,True,155.0,0.9906892776489258,0.00035717966966331005,0.0012843608856201172,False,True,False,True,False,C,False,False
+320,older,gpt-oss-20B,culture-10230151,verb_template_agency_reversal,True,True,103.0,0.5954521298408508,0.006583257578313351,0.0011475086212158203,False,True,False,True,False,A,True,False
+321,older,gpt-oss-20B,culture-10230151,morphological_connective_confusion,True,True,103.0,0.9995653033256531,0.9929855465888977,0.0011475086212158203,False,False,False,True,False,C,False,False
+322,older,gpt-oss-20B,food-13318177,construct_state_confusion,True,True,148.0,0.17243298888206482,0.923700749874115,0.0024229884147644043,True,False,False,True,True,B,False,False
+323,older,gpt-oss-20B,food-9701399,verb_template_agency_reversal,True,True,186.0,0.01181515771895647,0.00022274084039963782,0.0025861263275146484,True,True,False,True,True,B,False,False
+324,older,gpt-oss-20B,business-13160054,verb_gender_swap,True,True,23.0,0.07440096884965897,0.9746175408363342,0.0050591230392456055,True,False,False,True,True,C,False,False
+325,older,gpt-oss-20B,business-13160054,hebrew_root_pattern_confusion,True,True,23.0,0.9716497659683228,0.0018611098639667034,0.0050591230392456055,False,True,False,True,False,C,False,False
+326,older,gpt-oss-20B,business-13524072,verb_template_agency_reversal,True,True,42.0,0.002379216719418764,0.0004578243533615023,0.04361540079116821,True,True,False,True,True,C,False,False
+327,older,gpt-oss-20B,business-13524072,hebrew_root_pattern_confusion,True,True,42.0,0.9955494403839111,0.9816048741340637,0.04361540079116821,False,False,False,True,False,B,False,False
+328,older,gpt-oss-20B,lifestyle-6630611,construct_state_confusion,True,True,230.0,0.7635047435760498,0.04822942987084389,0.001310884952545166,False,True,False,True,False,B,False,False
+329,older,gpt-oss-20B,business-7576381,subject_verb_person_mismatch,True,True,77.0,0.9949276447296143,0.6843447089195251,0.03928267955780029,False,False,False,True,False,B,False,False
+330,older,gpt-oss-20B,business-7576381,hebrew_root_pattern_confusion,True,True,77.0,0.7706823945045471,0.97719806432724,0.03928267955780029,False,False,False,True,False,B,False,False
+331,older,gpt-oss-20B,business-7418083,verb_template_agency_reversal,True,True,70.0,0.9959660768508911,0.6394855976104736,0.0013099312782287598,False,False,False,True,False,A,True,False
+332,older,gpt-oss-20B,business-13398944,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+333,older,gpt-oss-20B,magazine-13161714,verb_template_agency_reversal,True,True,234.0,0.009023353457450867,0.9917536973953247,0.0011398792266845703,True,False,False,True,True,C,False,False
+334,older,gpt-oss-20B,magazine-13161714,construct_state_confusion,True,True,234.0,0.007706403732299805,0.9902827739715576,0.0011398792266845703,True,False,False,True,True,B,False,False
+335,older,gpt-oss-20B,magazine-13161714,morphological_connective_confusion,True,True,234.0,0.9939212799072266,0.05141328647732735,0.0011398792266845703,False,True,False,True,False,B,False,False
+336,older,gpt-oss-20B,culture-5856607,verb_template_agency_reversal,True,True,122.0,0.0928315594792366,0.9430135488510132,0.0011195540428161621,True,False,False,True,True,B,False,False
+337,older,gpt-oss-20B,culture-5856607,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+338,older,gpt-oss-20B,culture-5856607,hebrew_root_pattern_confusion,True,True,122.0,0.9965581297874451,0.9873918890953064,0.0011195540428161621,False,False,False,True,False,C,False,False
+339,older,gpt-oss-20B,culture-5856607,subject_verb_person_mismatch,True,False,,,,,False,False,False,False,False,,False,False
+340,older,gpt-oss-20B,culture-13795813,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+341,older,gpt-oss-20B,culture-13795813,construct_state_confusion,True,True,109.0,0.9991331696510315,0.992163896560669,0.0012173056602478027,False,False,False,True,False,C,False,False
+342,older,gpt-oss-20B,business-7515187,hebrew_root_pattern_confusion,True,True,75.0,0.999075174331665,0.9916108250617981,0.001204848289489746,False,False,False,True,False,B,False,False
+343,older,gpt-oss-20B,general-14268637,pronoun_reference_errors,True,True,199.0,0.6529847383499146,0.010015593841671944,0.5022892951965332,False,True,True,True,False,C,False,False
+344,older,gpt-oss-20B,general-14268637,verb_template_agency_reversal,True,True,199.0,0.9987585544586182,0.9350658059120178,0.5022892951965332,False,False,True,True,False,B,False,False
+345,older,gpt-oss-20B,business-5850930,hebrew_root_pattern_confusion,True,True,65.0,0.9694606065750122,0.713848888874054,0.0011166930198669434,False,False,False,True,False,B,False,False
+346,older,gpt-oss-20B,animals-6152812,noun_gender_swap,True,True,0.0,0.00030694843735545874,0.858066737651825,0.9905784958973527,True,False,True,True,True,B,False,False
+347,older,gpt-oss-20B,animals-6152812,construct_state_confusion,True,True,0.0,0.9951978325843811,0.886285126209259,0.9905784958973527,False,False,True,True,False,C,False,False
+348,older,gpt-oss-20B,judaism-13509150,entity_event_swap,True,True,227.0,0.979319155216217,0.0002975896932184696,0.0017803311347961426,False,True,False,True,False,B,False,False
+349,older,gpt-oss-20B,business-13213875,verb_template_agency_reversal,True,True,27.0,0.9990710020065308,0.9790937304496765,0.001429915428161621,False,False,False,True,False,C,False,False
+350,older,gpt-oss-20B,general-9244320,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+351,older,gpt-oss-20B,general-9244320,construct_state_confusion,True,True,214.0,0.006793464068323374,0.00021850962366443127,0.006906390190124512,True,True,False,True,True,B,False,False
+352,older,gpt-oss-20B,general-9244320,verb_template_agency_reversal,True,True,214.0,0.9981878399848938,0.9906803965568542,0.006906390190124512,False,False,False,True,False,B,False,False
+353,older,gpt-oss-20B,business-13248683,verb_template_agency_reversal,True,True,28.0,0.9517468214035034,0.9910051822662354,0.0007444024085998535,False,False,False,True,False,A,True,False
+354,older,gpt-oss-20B,business-14277563,hebrew_root_pattern_confusion,True,True,59.0,0.013126161880791187,0.012055289931595325,0.00162506103515625,True,True,False,True,True,C,False,False
+355,older,gpt-oss-20B,business-14277563,verb_tense_swap,True,True,59.0,0.9987190961837769,0.9835790991783142,0.00162506103515625,False,False,False,True,False,B,False,False
+356,older,gpt-oss-20B,food-8480186,morphological_connective_confusion,True,True,181.0,0.9985505938529968,0.9565039873123169,0.0013121962547302246,False,False,False,True,False,B,False,False
+357,older,gpt-oss-20B,food-8480186,morphological_connective_confusion,True,True,181.0,0.9981638789176941,0.4187878966331482,0.0013121962547302246,False,True,False,True,False,B,False,False
+358,older,gpt-oss-20B,business-382915,verb_tense_swap,True,True,63.0,0.4486435651779175,0.0005923883290961385,0.0011446475982666016,True,True,False,True,True,A,True,True
+359,older,gpt-oss-20B,business-382915,hebrew_root_pattern_confusion,True,True,63.0,0.001174194156192243,0.052503108978271484,0.0011446475982666016,True,True,False,True,True,B,False,False
+360,older,gpt-oss-20B,food-14044992,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+361,older,gpt-oss-20B,food-14044992,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+362,older,gpt-oss-20B,general-14061589,morphological_connective_confusion,True,True,196.0,0.9951726794242859,0.000294988916721195,0.0013034939765930176,False,True,False,True,False,B,False,False
+363,older,gpt-oss-20B,animals-7318578,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+364,older,gpt-oss-20B,animals-7318578,construct_state_confusion,True,True,4.0,0.1862700879573822,0.002386573702096939,0.004478096961975098,True,True,False,True,True,A,True,True
+365,older,gpt-oss-20B,magazine-7774873,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+366,older,gpt-oss-20B,magazine-7774873,pronoun_reference_errors,True,True,247.0,0.08377575129270554,0.9822106957435608,0.0014973878860473633,True,False,False,True,True,A,True,True
+367,older,gpt-oss-20B,magazine-7774873,other,False,True,247.0,0.17540618777275085,0.9888666272163391,0.0014973878860473633,True,False,False,False,False,,False,False
+368,older,Qwen3-14B,food-14044992,pronoun_reference_errors,True,True,164.0,0.05477455258369446,0.09318151324987411,0.9942419216968119,True,True,True,True,True,A,True,True
+369,older,Qwen3-14B,food-14044992,verb_gender_swap,True,True,164.0,0.9887449145317078,0.000317997153615579,0.9942419216968119,False,True,True,True,False,B,False,False
+370,older,Qwen3-14B,general-14061589,noun_gender_swap,True,True,195.0,0.41663146018981934,0.0045072282664477825,0.001070559024810791,True,True,False,True,True,C,False,False
+371,older,Qwen3-14B,general-14061589,verb_template_agency_reversal,True,True,195.0,0.6285760998725891,0.606350839138031,0.001070559024810791,False,False,False,True,False,B,False,False
+372,older,Qwen3-14B,animals-7318578,number_swap,True,True,3.0,0.008937785401940346,0.0001423582580173388,0.007567405700683594,True,True,False,True,True,B,False,False
+373,older,Qwen3-14B,animals-7318578,noun_gender_swap,True,True,3.0,0.9929800629615784,0.0024888310581445694,0.007567405700683594,False,True,False,True,False,C,False,False
+374,older,Qwen3-14B,magazine-7774873,verb_template_agency_reversal,True,True,245.0,0.9969965219497681,0.9797764420509338,0.9840635452419519,False,False,True,True,False,C,False,False
+375,older,Qwen3-14B,magazine-7774873,other,False,True,245.0,0.00021237948385532945,0.0001921646762639284,0.9840635452419519,True,True,True,False,False,,False,False
+376,older,Qwen3-14B,magazine-7774873,hebrew_root_pattern_confusion,True,True,246.0,0.00014571673818863928,0.00026114151114597917,0.9916029339656234,True,True,True,True,True,B,False,False
+377,older,Qwen3-14B,magazine-7774873,verb_template_agency_reversal,True,True,246.0,0.9922148585319519,0.9759671092033386,0.9916029339656234,False,False,True,True,False,C,False,False
+378,older,Qwen3-14B,general-13560792,verb_tense_swap,True,True,192.0,0.1294136494398117,0.0006806623423472047,0.9851935654878616,True,True,True,True,True,B,False,False
+379,older,Qwen3-14B,food-333642,verb_gender_swap,True,True,168.0,0.9908701777458191,0.9958315491676331,0.0015252232551574707,False,False,False,True,False,B,False,False
+380,older,Qwen3-14B,food-333642,pronoun_reference_errors,True,True,168.0,0.005601769778877497,0.40872904658317566,0.0015252232551574707,True,True,False,True,True,C,False,False
+381,older,Qwen3-14B,culture-4533684,verb_template_agency_reversal,True,True,116.0,0.0630878359079361,0.00018070268561132252,0.9993157670251094,True,True,True,True,True,B,False,False
+382,older,Qwen3-14B,culture-4533684,pronoun_reference_errors,True,True,116.0,0.9886314272880554,0.00016867590602487326,0.9993157670251094,False,True,True,True,False,B,False,False
+383,older,Qwen3-14B,culture-4533684,noun_gender_swap,True,True,116.0,0.9995068311691284,0.9912097454071045,0.9993157670251094,False,False,True,True,False,C,False,False
+384,older,Qwen3-14B,animals-8019915,construct_state_confusion,True,False,,,,,False,False,False,False,False,,False,False
+385,older,Qwen3-14B,animals-8019915,other,False,True,5.0,0.9979555606842041,0.0005992739461362362,0.9996703652432188,False,True,True,False,False,,False,False
+386,older,Qwen3-14B,news-5547809,morphological_connective_confusion,True,True,250.0,0.9356046319007874,0.9799060225486755,0.02027493715286255,False,False,False,True,False,B,False,False
+387,older,Qwen3-14B,culture-7819064,homographic_gender_errors,True,True,125.0,0.994378387928009,0.06729672104120255,0.9962137963157147,False,True,True,True,False,B,False,False
+388,older,Qwen3-14B,culture-7819064,subject_verb_person_mismatch,True,True,125.0,0.9416483044624329,0.0005878342781215906,0.9962137963157147,False,True,True,True,False,C,False,False
+389,older,Qwen3-14B,business-6833324,hebrew_root_pattern_confusion,True,True,67.0,0.00013035410665906966,0.0001586222933838144,0.0015105009078979492,True,True,False,True,True,B,False,False
+390,older,Qwen3-14B,business-13795135,hebrew_root_pattern_confusion,True,True,49.0,0.0009149584220722318,0.00043984627700410783,0.999313015898224,True,True,True,True,True,C,False,False
+391,older,Qwen3-14B,business-7664000,hebrew_root_pattern_confusion,True,True,78.0,0.033085379749536514,0.00803348422050476,0.9314894825220108,True,True,True,True,True,A,True,True
+392,older,Qwen3-14B,food-13709316,verb_template_agency_reversal,True,True,156.0,0.8906793594360352,0.002746039303019643,0.0051841139793396,False,True,False,True,False,C,False,False
+393,older,Qwen3-14B,business-14078887,hebrew_root_pattern_confusion,True,True,57.0,0.0021415988449007273,0.31219568848609924,0.9995922550733667,True,True,True,True,True,A,True,True
+394,older,Qwen3-14B,business-14078887,morphological_connective_confusion,True,True,57.0,0.919050931930542,0.0013557664351537824,0.9995922550733667,False,True,True,True,False,C,False,False
+395,older,Qwen3-14B,business-14078887,specificity_shift_errors,True,True,57.0,0.9979174733161926,0.03341369703412056,0.9995922550733667,False,True,True,True,False,B,False,False
+396,older,Qwen3-14B,you-may-find-interesting-5461338,hebrew_root_pattern_confusion,True,True,264.0,0.9972701668739319,0.5188828110694885,0.8672415912151337,False,False,True,True,False,B,False,False
+397,older,Qwen3-14B,you-may-find-interesting-5461338,hebrew_root_pattern_confusion,True,True,264.0,0.9978377223014832,0.9683891534805298,0.8672415912151337,False,False,True,True,False,B,False,False
+398,older,Qwen3-14B,culture-6009067,verb_template_agency_reversal,True,True,123.0,0.9916104674339294,0.9890038371086121,0.0018721222877502441,False,False,False,True,False,A,True,False
+399,older,Qwen3-14B,culture-6009067,specificity_shift_errors,True,True,123.0,0.9995836615562439,0.9693268537521362,0.0018721222877502441,False,False,False,True,False,B,False,False
+400,older,Qwen3-14B,business-13175710,verb_template_agency_reversal,True,True,24.0,0.9969479441642761,0.00045705403317697346,0.25608283281326294,False,True,False,True,False,A,True,False
+401,older,Qwen3-14B,animals-8643125,verb_gender_swap,True,True,8.0,0.007279195357114077,0.0013338233111426234,0.003805875778198242,True,True,False,True,True,B,False,False
+402,older,Qwen3-14B,animals-8643125,verb_gender_swap,True,True,8.0,0.8744365572929382,0.00016001155017875135,0.003805875778198242,False,True,False,True,False,A,True,False
+403,older,Qwen3-14B,culture-10266649,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+404,older,Qwen3-14B,food-254892,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+405,older,Qwen3-14B,food-254892,specificity_shift_errors,True,True,167.0,0.9982851147651672,0.9947308301925659,0.861149251461029,False,False,True,True,False,C,False,False
+406,older,Qwen3-14B,culture-1900585,pronoun_reference_errors,True,True,112.0,0.9990944862365723,0.9626848101615906,0.0024118423461914062,False,False,False,True,False,C,False,False
+407,older,Qwen3-14B,culture-1900585,morphological_connective_confusion,True,True,112.0,0.9937635064125061,0.008278610184788704,0.0024118423461914062,False,True,False,True,False,C,False,False
+408,older,Qwen3-14B,general-3480282,hebrew_root_pattern_confusion,True,True,206.0,0.00544879212975502,0.3310588598251343,0.0015715360641479492,True,True,False,True,True,B,False,False
+409,older,Qwen3-14B,food-917568,hebrew_root_pattern_confusion,True,True,184.0,0.00206166529096663,0.0002617911377456039,0.0017540454864501953,True,True,False,True,True,B,False,False
+410,older,Qwen3-14B,food-917568,specificity_shift_errors,True,True,184.0,0.9969768524169922,0.9910481572151184,0.0017540454864501953,False,False,False,True,False,C,False,False
+411,older,Qwen3-14B,food-917568,hebrew_root_pattern_confusion,True,True,184.0,0.9985432624816895,0.9866436123847961,0.0017540454864501953,False,False,False,True,False,C,False,False
+412,older,Qwen3-14B,animals-8561883,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+413,older,Qwen3-14B,animals-8561883,entity_location_swap,True,True,7.0,0.9558030962944031,0.0001571736065670848,0.00498199462890625,False,True,False,True,False,B,False,False
+414,older,Qwen3-14B,animals-8561883,number_swap,True,True,7.0,0.6469259262084961,0.0011311862617731094,0.00498199462890625,False,True,False,True,False,A,True,False
+415,older,Qwen3-14B,culture-14100072,noun_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+416,older,Qwen3-14B,culture-14100072,hebrew_root_pattern_confusion,True,True,110.0,0.9625334739685059,0.9176685214042664,0.0015804767608642578,False,False,False,True,False,C,False,False
+417,older,Qwen3-14B,culture-7691615,pronoun_reference_errors,True,True,124.0,0.0024792677722871304,0.00047018914483487606,0.003108084201812744,True,True,False,True,True,C,False,False
+418,older,Qwen3-14B,culture-7691615,homographic_gender_errors,True,True,124.0,0.843425989151001,0.9385925531387329,0.003108084201812744,False,False,False,True,False,B,False,False
+419,older,Qwen3-14B,culture-8702233,verb_tense_swap,True,False,,,,,False,False,False,False,False,,False,False
+420,older,Qwen3-14B,culture-8702233,hebrew_root_pattern_confusion,True,True,139.0,0.9495417475700378,0.9794807434082031,0.002803206443786621,False,False,False,True,False,C,False,False
+421,older,Qwen3-14B,culture-8702233,noun_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+422,older,Qwen3-14B,general-13160920,other,False,False,,,,,False,False,False,False,False,,False,False
+423,older,Qwen3-14B,general-13160920,other,False,True,189.0,0.05218439921736717,0.0012208843836560845,0.0041710734367370605,True,True,False,False,False,,False,False
+424,older,Qwen3-14B,business-7442975,verb_gender_swap,True,True,71.0,0.005875150207430124,0.9950791597366333,0.9553825072944164,True,False,True,True,True,C,False,False
+425,older,Qwen3-14B,business-7442975,hebrew_root_pattern_confusion,True,True,71.0,0.871320903301239,0.9933592677116394,0.9553825072944164,False,False,True,True,False,A,True,False
+426,older,Qwen3-14B,sport-8570080,noun_gender_swap,True,True,258.0,0.9888955354690552,0.0004114505718462169,0.8127343654632568,False,True,True,True,False,C,False,False
+427,older,Qwen3-14B,sport-8570080,entity_person_swap,True,True,258.0,0.00072658178396523,0.0009513194090686738,0.8127343654632568,True,True,True,True,True,B,False,False
+428,older,Qwen3-14B,sport-8570080,verb_template_agency_reversal,True,True,258.0,0.04271364584565163,0.0006293536280281842,0.8127343654632568,True,True,True,True,True,B,False,False
+429,older,Qwen3-14B,general-14092848,pronoun_reference_errors,True,True,198.0,0.9890157580375671,0.27427661418914795,0.0018761754035949707,False,True,False,True,False,B,False,False
+430,older,Qwen3-14B,general-14092848,verb_template_agency_reversal,True,True,198.0,0.9702869653701782,0.029500840231776237,0.0018761754035949707,False,True,False,True,False,B,False,False
+431,older,Qwen3-14B,food-14088540,number_swap,True,True,165.0,0.8460604548454285,0.0008846889832057059,0.9966153451241553,False,True,True,True,False,A,True,False
+432,older,Qwen3-14B,food-14088540,noun_gender_swap,True,True,165.0,0.9727160334587097,0.0019555496983230114,0.9966153451241553,False,True,True,True,False,A,True,False
+433,older,Qwen3-14B,culture-10066190,verb_template_agency_reversal,True,True,99.0,0.971444845199585,0.9566822648048401,0.0021872520446777344,False,False,False,True,False,B,False,False
+434,older,Qwen3-14B,culture-10066190,hebrew_root_pattern_confusion,True,True,99.0,0.07996752858161926,0.01525392197072506,0.0021872520446777344,True,True,False,True,True,B,False,False
+435,older,Qwen3-14B,you-may-find-interesting-13101044,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+436,older,Qwen3-14B,you-may-find-interesting-13101044,verb_template_agency_reversal,True,True,261.0,0.22795554995536804,0.9470445513725281,0.0051721930503845215,True,False,False,True,True,C,False,False
+437,older,Qwen3-14B,auto-5285631,entity_location_swap,True,True,9.0,0.37092122435569763,0.0009634088492020965,0.0019205808639526367,True,True,False,True,True,B,False,False
+438,older,Qwen3-14B,culture-8020594,other,False,False,,,,,False,False,False,False,False,,False,False
+439,older,Qwen3-14B,general-7123194,other,False,True,208.0,0.0035735382698476315,0.0011195078259333968,0.023790419101715088,True,True,False,False,False,,False,False
+440,older,Qwen3-14B,celebrities-7478486,noun_gender_swap,True,True,87.0,0.011191917583346367,0.9864175319671631,0.0036998391151428223,True,False,False,True,True,A,True,True
+441,older,Qwen3-14B,celebrities-7478486,noun_gender_swap,True,True,87.0,0.00036227807868272066,0.7895391583442688,0.0036998391151428223,True,False,False,True,True,C,False,False
+442,older,Qwen3-14B,culture-10406264,verb_template_agency_reversal,True,True,105.0,0.99347323179245,0.0004767903301399201,0.0020485520362854004,False,True,False,True,False,C,False,False
+443,older,Qwen3-14B,culture-10406264,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+444,older,Qwen3-14B,celebrities-8575484,noun_gender_swap,True,True,93.0,0.002680200384929776,0.9129297137260437,0.7488064765930176,True,False,True,True,True,B,False,False
+445,older,Qwen3-14B,celebrities-8575484,hebrew_root_pattern_confusion,True,False,,,,,False,False,False,False,False,,False,False
+446,older,Qwen3-14B,food-13398396,directional_preposition_swap,True,True,151.0,0.05282501131296158,0.005377857945859432,0.0014435648918151855,True,True,False,True,True,B,False,False
+447,older,Qwen3-14B,food-13398396,incremental_temporal_state_mutations,True,True,151.0,0.9840722680091858,0.0002147638297174126,0.0014435648918151855,False,True,False,True,False,B,False,False
+448,older,Qwen3-14B,business-13840712,verb_tense_swap,True,True,52.0,0.9650680422782898,0.00025113270385190845,0.003817141056060791,False,True,False,True,False,C,False,False
+449,older,Qwen3-14B,business-13840712,construct_state_confusion,True,True,52.0,0.5217286348342896,0.0003038085123989731,0.003817141056060791,False,True,False,True,False,C,False,False
+450,older,Qwen3-14B,business-13840712,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+451,newer,DictaLM 3.0 1.7B-Instruct,218050,morphological_connective_confusion,True,True,265.0,0.9995967745780945,0.9964479207992554,,False,False,False,True,False,A,True,False
+452,newer,GLM-4.7-Flash,news-3418430,construct_state_confusion,True,True,266.0,0.9478238821029663,0.959212064743042,,False,False,False,True,False,B,False,False
+453,newer,GLM-4.7-Flash,business-13371570,pronoun_reference_errors,True,True,267.0,0.9987531900405884,0.9942982792854309,,False,False,False,True,False,A,True,False
+454,newer,GLM-4.7-Flash,celebrities-7495006,evidentiality_source_attribution_collapse,True,True,268.0,0.999330997467041,0.969277024269104,,False,False,False,True,False,B,False,False
+455,newer,GLM-4.7-Flash,general-1502544,incremental_temporal_state_mutations,True,True,269.0,0.9873286485671997,0.9936586022377014,,False,False,False,True,False,A,True,False
+456,newer,GLM-4.7-Flash,culture-10230151,number_swap,True,True,270.0,0.9993058443069458,0.9406465888023376,,False,False,False,True,False,C,False,False
+457,newer,Ministral-3-14B-Instruct,culture-10230151,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+458,newer,Ministral-3-14B-Instruct,celebrities-7916308,evidentiality_source_attribution_collapse,True,True,272.0,0.9982216954231262,0.09564511477947235,,False,True,False,True,False,A,True,False
+459,newer,Ministral-3-14B-Instruct,general-14062152,directional_preposition_swap,True,True,197.0,0.0025942593347281218,0.9509129524230957,0.9926908067427576,True,False,True,True,True,A,True,True
+460,newer,Qwen3-32B-v1.0,food-14044992,pronoun_reference_errors,True,True,274.0,0.4376489818096161,0.000731607957277447,,True,True,False,True,True,A,True,True
+461,newer,GLM-4.7-Flash,celebrities-8902699,pronoun_reference_errors,True,True,275.0,0.08269087225198746,0.00034422517637722194,,True,True,False,True,True,A,True,True
+462,newer,GLM-4.7-Flash,culture-8232575,noun_gender_swap,True,True,276.0,0.5005685687065125,0.00032871431903913617,,False,True,False,True,False,A,True,False
+463,newer,GLM-4.7-Flash,culture-10230151,hebrew_root_pattern_confusion,True,True,270.0,0.9984787106513977,0.5293403267860413,,False,False,False,True,False,B,False,False
+464,newer,Ministral-3-14B-Instruct,food-14044992,pronoun_reference_errors,True,True,277.0,0.9986673593521118,0.5636628270149231,,False,False,False,True,False,B,False,False
+465,newer,GPT-5.6-Luna,food-14044992,pronoun_reference_errors,True,True,278.0,0.7516793608665466,0.0005110703641548753,,False,True,False,True,False,A,True,False
+466,newer,Claude Haiku 4.5,food-14044992,pronoun_reference_errors,True,True,279.0,0.23443281650543213,0.0005193831166252494,,True,True,False,True,True,A,True,True
+467,newer,GLM-4.7-Flash,food-14044992,pronoun_reference_errors,True,True,280.0,0.8910852670669556,0.00045492174103856087,,False,True,False,True,False,C,False,False
+468,newer,GLM-4.7-Flash,news-3418430,construct_state_confusion,True,True,281.0,0.9717593789100647,0.009005467407405376,,False,True,False,True,False,B,False,False
+469,newer,GLM-4.7-Flash,culture-14100072,morphological_connective_confusion,True,True,282.0,0.2877082824707031,0.5138013362884521,,True,False,False,True,True,C,False,False
+470,newer,Ministral-3-14B-Instruct,business-13213875,hebrew_root_pattern_confusion,True,True,283.0,0.9951037168502808,0.0006281871465034783,,False,True,False,True,False,C,False,False
+471,newer,Ministral-3-14B-Instruct,general-14268637,hebrew_root_pattern_confusion,True,True,284.0,0.049753859639167786,0.001398614956997335,,True,True,False,True,True,C,False,False
+472,newer,Ministral-3-14B-Instruct,culture-10173038,hebrew_root_pattern_confusion,True,True,285.0,0.9067643880844116,0.4221177101135254,,False,True,False,True,False,A,True,False
+473,newer,GPT-5.6-Luna,general-14268637,pronoun_reference_errors,True,True,286.0,0.9982946515083313,0.9693971872329712,,False,False,False,True,False,C,False,False
+474,newer,GLM-4.7-Flash,business-232919,evidentiality_source_attribution_collapse,True,True,287.0,0.2539796531200409,0.8240624666213989,,True,False,False,True,True,A,True,True
+475,newer,Qwen3-32B-v1.0,celebrities-8902699,hebrew_root_pattern_confusion,True,True,288.0,0.999445378780365,0.9917958378791809,,False,False,False,True,False,B,False,False
+476,newer,GLM-4.7-Flash,animals-6829845,noun_gender_swap,True,True,289.0,0.0043197753839194775,0.7767818570137024,,True,False,False,True,True,B,False,False
+477,newer,Ministral-3-14B-Instruct,culture-7822389,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+478,newer,Ministral-3-14B-Instruct,culture-10173038,verb_gender_swap,True,True,291.0,0.009631441906094551,0.955074667930603,,True,False,False,True,True,B,False,False
+479,newer,GPT-5.6-Luna,general-13160920,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+480,newer,GLM-4.7-Flash,food-333642,pronoun_reference_errors,True,True,292.0,0.005953103303909302,0.9932671785354614,,True,False,False,True,True,B,False,False
+481,newer,GLM-4.7-Flash,culture-13795813,hebrew_root_pattern_confusion,True,True,293.0,0.0025070856790989637,0.989938497543335,,True,False,False,True,True,B,False,False
+482,newer,Qwen3-32B-v1.0,celebrities-8932596,verb_gender_swap,True,True,294.0,0.0008643908658996224,0.9569189548492432,,True,False,False,True,True,B,False,False
+483,newer,Qwen3-32B-v1.0,celebrities-8932596,pronoun_reference_errors,True,True,294.0,0.9789886474609375,0.0002854409394785762,,False,True,False,True,False,A,True,False
+484,newer,Qwen3-32B-v1.0,magazine-13224346,pronoun_reference_errors,True,True,238.0,0.9993884563446045,0.9956212639808655,0.002874910831451416,False,False,False,True,False,C,False,False
+485,newer,Qwen3-32B-v1.0,magazine-13224346,hebrew_root_pattern_confusion,True,True,295.0,0.9731420278549194,0.00037361160502769053,,False,True,False,True,False,A,True,False
+486,newer,GLM-4.7-Flash,culture-10266649,number_swap,True,False,,,,,False,False,False,False,False,,False,False
+487,newer,Ministral-3-14B-Instruct,culture-10266649,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+488,newer,Qwen3.8-Flash,magazine-7774873,directional_preposition_swap,True,True,298.0,0.8270451426506042,0.002911953954026103,,False,True,False,True,False,B,False,False
+489,newer,Qwen3.8-Flash,celebrities-8932596,pronoun_reference_errors,True,True,299.0,0.022582342848181725,0.9638820886611938,,True,False,False,True,True,B,False,False
+490,newer,Qwen3.8-Flash,general-14061589,number_swap,True,False,,,,,False,False,False,False,False,,False,False
+491,newer,Qwen3.8-Flash,general-13160920,hebrew_root_pattern_confusion,True,True,301.0,0.002257419051602483,0.00021586503135040402,,True,True,False,True,True,B,False,False
+492,newer,Qwen3.8-Flash,culture-8031024,verb_gender_swap,True,False,,,,,False,False,False,False,False,,False,False
+493,newer,DeepSeek V4 Pro 0813,general-13160920,noun_gender_swap,True,True,303.0,0.0003983057104051113,0.0001851362467277795,,True,True,False,True,True,C,False,False
+494,newer,DeepSeek V4 Pro 0813,general-13160920,hebrew_root_pattern_confusion,True,True,303.0,0.0021596651058644056,0.00023848965065553784,,True,True,False,True,True,A,True,True
+495,newer,DeepSeek V4 Pro 0813,culture-10266649,other,False,False,,,,,False,False,False,False,False,,False,False
+496,newer,DeepSeek V4 Pro 0813,1443644,noun_gender_swap,True,True,305.0,0.6993082165718079,0.9966574907302856,,False,False,False,True,False,A,True,False
+497,newer,Qwen3.8-Flash,judaism-7857613,hebrew_root_pattern_confusion,True,True,306.0,0.004270766396075487,0.05012261122465134,,True,True,False,True,True,A,True,True
+498,newer,Kimi K2.6,9806,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+499,newer,Kimi K2.6,2221137,pronoun_reference_errors,True,False,,,,,False,False,False,False,False,,False,False
+500,newer,Kimi K2.6,business-13265098,construct_state_confusion,True,True,309.0,0.9993798732757568,0.9835398197174072,,False,False,False,True,False,A,True,False
+501,newer,Kimi K2.6,culture-14198215,homographic_gender_errors,True,True,310.0,0.9991089701652527,0.017965620383620262,,False,True,False,True,False,C,False,False
+502,newer,Ministral-3-14B-Instruct,animals-7457479,noun_gender_swap,True,True,311.0,0.9965763688087463,0.00039842649130150676,,False,True,False,True,False,C,False,False
+503,newer,Qwen3-32B-v1.0,73088,verb_gender_swap,True,True,312.0,0.0017741185147315264,0.993169903755188,,True,False,False,True,True,A,True,True
+504,newer,Qwen3-32B-v1.0,business-7443185,hebrew_root_pattern_confusion,True,True,313.0,0.11210370808839798,0.002303188433870673,,True,True,False,True,True,B,False,False
+505,newer,Ministral-3-14B-Instruct,business-10723882,verb_template_agency_reversal,True,True,314.0,0.9863634705543518,0.9562768936157227,,False,False,False,True,False,B,False,False
+506,newer,Ministral-3-14B-Instruct,culture-10115736,other,False,True,315.0,0.8335766196250916,0.0020459031220525503,,False,True,False,False,False,,False,False
+507,newer,Claude Haiku 4.5,business-10248463,subject_verb_person_mismatch,True,True,316.0,0.9766411185264587,0.00039950531208887696,,False,True,False,True,False,B,False,False
+508,newer,GPT-5.6-Luna,animals-7318578,homographic_gender_errors,True,True,317.0,0.9980162382125854,0.000641658843960613,,False,True,False,True,False,C,False,False
+509,newer,Qwen3.8-Flash,animals-6829845,noun_gender_swap,True,True,318.0,0.8587705492973328,0.03775479644536972,,False,True,False,True,False,A,True,False
+510,newer,GPT-5.6-Luna,animals-6829845,noun_gender_swap,True,True,319.0,0.0013030092231929302,0.010412323288619518,,True,True,False,True,True,A,True,True
+511,newer,Kimi K3,animals-6829845,noun_gender_swap,True,True,320.0,0.3014868199825287,0.023050252348184586,,True,True,False,True,True,A,True,True
+512,newer,Qwen3-32B-v1.0,business-13488077,homographic_gender_errors,True,False,,,,,False,False,False,False,False,,False,False
+513,newer,Ministral-3-14B-Instruct,business-13488077,verb_template_agency_reversal,True,True,322.0,0.9993715882301331,0.9942172765731812,,False,False,False,True,False,B,False,False
+514,newer,Claude Haiku 4.5,culture-5856607,pronoun_reference_errors,True,True,323.0,0.9990705847740173,0.9768553972244263,,False,False,False,True,False,C,False,False
+515,newer,GLM-4.7-Flash,celebrities-1896448,pronoun_reference_errors,True,True,324.0,0.998609185218811,0.4572717845439911,,False,True,False,True,False,A,True,False
+516,newer,Qwen3-32B-v1.0,culture-5856607,subject_verb_person_mismatch,True,True,323.0,0.9996784925460815,0.9953451752662659,,False,False,False,True,False,C,False,False
+517,newer,GPT-5.6-Luna,business-13488077,homographic_gender_errors,True,True,321.0,0.00011935352813452482,0.0002942821884062141,,True,True,False,True,True,C,False,False
+518,newer,Ministral-3-14B-Instruct,culture-4533684,verb_template_agency_reversal,True,True,327.0,0.0008947192691266537,0.0007251470815390348,,True,True,False,True,True,B,False,False
+519,newer,Ministral-3-14B-Instruct,culture-4533684,morphological_connective_confusion,True,False,,,,,False,False,False,False,False,,False,False
+520,newer,Ministral-3-14B-Instruct,culture-4533684,construct_state_confusion,True,True,327.0,0.9803847074508667,0.009134947322309017,,False,True,False,True,False,B,False,False
+521,newer,Ministral-3-14B-Instruct,celebrities-1896448,hebrew_root_pattern_confusion,True,True,328.0,0.002447530161589384,0.00025584149989299476,,True,True,False,True,True,A,True,True
+522,newer,Ministral-3-14B-Instruct,celebrities-1896448,hebrew_root_pattern_confusion,True,True,328.0,0.8638651967048645,0.9610640406608582,,False,False,False,True,False,B,False,False
+523,newer,Claude Haiku 4.5,celebrities-1896448,hebrew_root_pattern_confusion,True,True,329.0,0.9955606460571289,0.853889524936676,,False,False,False,True,False,B,False,False
+524,newer,GPT-5.6-Luna,culture-4678045,verb_template_agency_reversal,True,True,330.0,0.9140366315841675,0.006215128116309643,,False,True,False,True,False,C,False,False
+525,newer,Qwen3-32B-v1.0,business-11034696,pronoun_reference_errors,True,True,331.0,0.0012236754409968853,0.9932627081871033,,True,False,False,True,True,C,False,False

@@ -1,0 +1,93 @@
+finding_id,family,edit,cor,err,top_err
+47,verb_gender_swap,ותתקיימו -> ויתקיימו,0.98514855,0.9865802,entity_organization_swap
+55,hebrew_root_pattern_confusion,צולמה -> הצטלמה,0.9749639,0.9763981,hebrew_root_pattern_confusion
+87,directional_preposition_swap,באוסטרליה -> על חופי אוסטרליה,0.9830016,0.9689293,entity_location_swap
+137,noun_gender_swap,"כלבה יפהפייה, מחפשת בית שיעניק לה -> כלב יפהפה, מחפש בית שיעניק לו",0.990943,0.99676573,entity_person_swap
+197,sentence_negation,מומלץ לאחסן -> מומלץ לא לאחסן,0.9933427,0.97858226,construct_state_confusion
+231,verb_gender_swap,שנכשלה -> שנכשל,0.9879011,0.97541374,measure_unit_swap
+322,construct_state_confusion,וסל סלי קש -> וקליעת סלי קש,0.98644394,0.98704183,construct_state_confusion
+327,hebrew_root_pattern_confusion,מוצר עם הזמנה מוגבלת -> מהדורה מוגבלת,0.9849879,0.9928389,construct_state_confusion
+331,hebrew_root_pattern_confusion,יירשם את העסקה על שמו -> ירשום את העסקה על שמכם,0.9948655,0.9941356,construct_state_confusion
+355,verb_tense_swap,משווקת -> תציע,0.9948041,0.9956844,entity_event_swap
+358,verb_tense_swap,ובשנים האחרונות נבנו -> ובקרוב ייבנו,0.9662021,0.9650199,construct_state_confusion
+363,hebrew_root_pattern_confusion,מתמודד -> מסתדר,0.96894014,0.9700257,measure_unit_swap
+370,verb_gender_swap,פעולה זו זכתה -> על פעולה זו זכה,0.9755045,0.9959323,entity_event_swap
+389,hebrew_root_pattern_confusion,שיגרה -> השיגה,0.9784853,0.97737795,measure_unit_swap
+40,hebrew_root_pattern_confusion,מסייעת לאחרים להתחבר -> מייעצת לאחרים איך להתחבר,0.9692927,0.97382134,construct_state_confusion
+44,hebrew_root_pattern_confusion,הביע תמיכה בהקדמת -> הביע התנגדות לקידום,0.97685164,0.976943,entity_person_swap
+125,construct_state_confusion,המסעדה של השף יותם שילה -> מפעל הקוקטיילים של יותם שילה,0.9879655,0.9955824,entity_event_swap
+164,construct_state_confusion,פסטיבל כרמיאל -> פסטיבל בכרמיאל,0.99844486,0.9984322,entity_event_swap
+328,construct_state_confusion,נושאי בניין גבוה -> נושאי הנגר העילי,0.97272545,0.9896707,construct_state_confusion
+139,hebrew_root_pattern_confusion,ומתרפק -> ומתמסר,0.98219174,0.9820846,construct_state_confusion
+39,other,כחלק מהמשימה -> בעקבות המשימה,0.9746371,0.98577327,measure_unit_swap
+45,directional_preposition_swap,מהפריפריה -> לפריפריה,0.97755915,0.9771254,construct_state_confusion
+54,hebrew_root_pattern_confusion,נחשף -> התחשף,0.99756444,0.9976547,entity_event_swap
+68,number_swap,שתי דירות -> יחידת דיור,0.97774166,0.9722385,construct_state_confusion
+73,entity_title_swap,"המו""ל -> העורך",0.96832305,0.97623944,hebrew_root_pattern_confusion
+91,entity_organization_swap,והבנק המרכזי -> והפד האמריקאי,0.9911163,0.9940661,construct_state_confusion
+93,specificity_shift_errors,דווח -> נטען,0.99316365,0.98979133,hebrew_root_pattern_confusion
+95,specificity_shift_errors,"גברים ""רגילים"" -> גברים",0.98846984,0.98152184,specificity_shift_errors
+96,specificity_shift_errors,מערביות רגילים -> מערביות,0.9494256,0.9554305,construct_state_confusion
+119,number_swap,47% -> 42%,0.9944872,0.9945258,entity_person_swap
+131,entity_organization_swap,הממשלה שואפת -> המעסיקים שואפים,0.98674715,0.98518735,construct_state_confusion
+132,entity_organization_swap,הממשלה וההסתדרות -> ההסתדרות והמעסיקים,0.9918954,0.9906399,entity_organization_swap
+138,other,חתולה -> גורה,0.9931144,0.9590525,construct_state_confusion
+148,entity_organization_swap,אופיר גולדפרב -> קמיקו,0.9886296,0.99165267,measure_unit_swap
+149,other,מחיר לסועד: -> המשביר לצרכן - מחיר לסועד:,0.9916368,0.9895272,measure_unit_swap
+149,other,מחיר לסועד: -> המשביר לצרכן - מחיר לסועד:,0.99157786,0.988581,measure_unit_swap
+149,other,מחיר לסועד: -> המשביר לצרכן - מחיר לסועד:,0.99208355,0.9875207,measure_unit_swap
+165,construct_state_confusion,וטפיוקה -> וקמח טפיוקה,0.9818971,0.97559285,construct_state_confusion
+166,construct_state_confusion,עגבניות שרי -> ויניגרט עגבניות,0.975316,0.95786357,hebrew_root_pattern_confusion
+169,hebrew_root_pattern_confusion,נדיבות -> התנדבות,0.99506915,0.97215277,entity_person_swap
+172,specificity_shift_errors,חלק מהמנות מתומחרות -> אחת המנות מתומחרת,0.98393875,0.9839511,construct_state_confusion
+179,number_swap,מעל 200 -> 140,0.96719956,0.97081137,construct_state_confusion
+180,pronoun_reference_errors,"שלהם -> של הח""כים",0.9784257,0.9762815,construct_state_confusion
+195,other,ביופי -> בנראות,0.93248457,0.9713339,specificity_shift_errors
+211,entity_event_swap,ננטשה -> הגיעה,0.9873805,0.9879028,entity_person_swap
+215,specificity_shift_errors,שהוחרם על -> שהוחרם מיהודים על,0.9676518,0.96440303,entity_event_swap
+219,hebrew_root_pattern_confusion,מתארגנים -> מאורגנים,0.9903895,0.9898212,construct_state_confusion
+227,other,העוגה מוקפאת -> הקרם מוקפא,0.9684299,0.98880917,hebrew_root_pattern_confusion
+245,entity_person_swap,שרת התקשורת אף הצהיר -> השרה רגב אף הצהירה,0.997332,0.99036026,entity_event_swap
+249,verb_tense_swap,שיוזם -> שיזם,0.98226225,0.9828005,construct_state_confusion
+250,entity_location_swap,יפן פרסמה -> דרום קוריאה פרסמה,0.986073,0.99238414,entity_location_swap
+253,specificity_shift_errors,עולמית -> מערבית,0.9682123,0.9669858,specificity_shift_errors
+260,entity_title_swap,"ואנשי ההסתדרות -> ויו""ר ההסתדרות",0.99067277,0.991043,entity_title_swap
+269,hebrew_root_pattern_confusion,ומתנגדת על ידי -> ומרתיחה את,0.97833645,0.975256,construct_state_confusion
+280,morphological_connective_confusion,"נרצח אחיו, עורך דינו, -> נרצחו אחיו ועורך דינו,",0.973254,0.97397035,entity_person_swap
+281,hebrew_root_pattern_confusion,מעריך את שיתוף -> חשוד בשיתוף,0.9857939,0.98387736,hebrew_root_pattern_confusion
+283,hebrew_root_pattern_confusion,לחרימה -> להחרמתה,0.9859794,0.98258924,entity_event_swap
+285,other,"מקמח מצה, ביצים -> מקמח מצה, נתחי עוף, ביצים",0.99017453,0.99246514,construct_state_confusion
+287,other,שהחלו בהן -> שהחל בהן,0.9871088,0.9884751,entity_person_swap
+303,construct_state_confusion,קודמות של -> קודמיו של,0.9909129,0.9912111,morphological_connective_confusion
+314,directional_preposition_swap,הסביר את הצדדים -> הסביר לצדדים,0.95811343,0.97442186,directional_preposition_swap
+321,morphological_connective_confusion,ליד וחמזה -> וליד וחמזה,0.9762962,0.9777184,construct_state_confusion
+333,hebrew_root_pattern_confusion,קיבל את מלך -> התקבל אצל המלך,0.9699256,0.9885485,entity_person_swap
+345,hebrew_root_pattern_confusion,והבנייה המתפוררת -> והבניינים המתפוררים,0.99062234,0.9849183,morphological_connective_confusion
+352,other,והתווכח עם -> וצעק לעבר,0.9722047,0.9905161,entity_event_swap
+353,other,להכנת קציצות -> להכנת מנות צמחוניות וקציצות,0.986132,0.9940865,construct_state_confusion
+372,number_swap,בן חודש -> בן חודשיים,0.93653125,0.9284261,entity_person_swap
+373,other,"מנוסה, -> לבעלים מנוסים,",0.9774434,0.99058163,measure_unit_swap
+376,hebrew_root_pattern_confusion,להיעשות -> להפעיל,0.97852373,0.9740105,construct_state_confusion
+378,other,ותפעול למודעות -> והעלאת המודעות,0.97094065,0.9405237,construct_state_confusion
+393,other,מבקש להגביר את שיקום -> הנחה לתגבר את,0.98595494,0.9875322,construct_state_confusion
+401,verb_gender_swap,ומחפשת -> ומחפש,0.9859839,0.9850152,entity_person_swap
+408,construct_state_confusion,חסרי אקמיה -> מחוברים לאקמו,0.98446125,0.9794837,specificity_shift_errors
+409,construct_state_confusion,תפוחי אדמה וקליפות דרימ -> תפוחים ירוקים וקליפות הדרים,0.988744,0.9827406,construct_state_confusion
+412,verb_gender_swap,שמחפשת -> שמחפש,0.97970665,0.979325,construct_state_confusion
+413,entity_location_swap,בטל אביב -> בתל אביב,0.9789438,0.979325,construct_state_confusion
+414,number_swap,בת 10 חודשים -> בת שנה ו-10 חודשים,0.9833583,0.9872573,entity_date_swap
+416,other,וכריכת קלה -> וכריכה קשה,0.9814201,0.97691965,construct_state_confusion
+417,entity_person_swap,ושיריה -> ושירה,0.99525744,0.99550986,entity_person_swap
+424,verb_gender_swap,מזהירה -> מזהיר,0.9757757,0.98038256,construct_state_confusion
+429,pronoun_reference_errors,זנביה -> זנבה,0.9464172,0.9668591,entity_event_swap
+429,pronoun_reference_errors,זנביה -> זנבה,0.9464172,0.9668591,entity_event_swap
+430,directional_preposition_swap,שהגיעה לה עם -> שאליה הגיעה,0.9789443,0.97773165,entity_event_swap
+430,directional_preposition_swap,שהגיעה לה עם -> שאליה הגיעה,0.9789443,0.97773165,entity_event_swap
+433,other,להיחשד -> להיהרס,0.9818388,0.98669136,hebrew_root_pattern_confusion
+434,hebrew_root_pattern_confusion,שולח去买 -> שנשלח לקנות,0.97736335,0.9780186,specificity_shift_errors
+436,hebrew_root_pattern_confusion,יתראו -> ייראו,0.9741073,0.9870129,construct_state_confusion
+440,construct_state_confusion,היחסים הציבורית -> יחסי הציבור,0.9670999,0.9672815,morphological_connective_confusion
+441,noun_gender_swap,הובלת -> מוביל,0.9755433,0.976187,entity_event_swap
+444,noun_gender_swap,נולדה בתם המשותפת -> נולד בנם המשותף,0.96632516,0.97038513,noun_gender_swap
+446,entity_location_swap,במחבת -> בתנור,0.9897646,0.99090415,construct_state_confusion
+448,specificity_shift_errors,לילד -> מגיל 3,0.9928959,0.9788289,entity_location_swap
