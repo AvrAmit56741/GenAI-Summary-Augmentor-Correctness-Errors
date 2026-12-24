@@ -56,6 +56,10 @@ Time: a 3,000-step run took about 25 minutes on the Mac GPU; the base-encoder ar
 
 Either run `./run.sh prepare` on a machine that has those datasets, or copy the five files into `data/`.
 
+## Summary-level score
+
+Every run also scores the sentences of 201 faithful reference summaries (`data/faithful_sent_test.csv`). `./run.sh aggregate` then writes `results/SUMMARY_LEVEL.md`: a summary is scored by its lowest sentence, the threshold is set at 5% and 10% false alarms on the faithful summaries, and the real erroneous summaries are counted at that threshold. The start checkpoint with sentence input gives 21% at 5% false alarms (AUC 0.66).
+
 ## Controls logged by every run
 
 Every evaluation now writes three controls into `log.jsonl`, and `./run.sh aggregate` prints them in a second table:

@@ -79,6 +79,8 @@ def evaluate(step):
         ra = pd.read_csv("real_sent_test.csv"); p = score(list(ra.E.astype(str)), list(ra.sentence.astype(str)), bs=32); yy = ra.y.values
         r["real_sentences_all"] = dict(n=len(p), errors=int(yy.sum()), erroneous_flagged=float((p[yy == 1] < .5).mean()), other_flagged=float((p[yy == 0] < .5).mean()))
         ra.assign(p=p)[["sid", "doc_id", "finding_id", "y", "p"]].to_csv(f"{OUT}/real_sent_all_step{step}.csv", index=False)
+    if os.environ.get("SENT_TEST") == "1" and (EVAL_ONLY or step == STEPS) and os.path.exists("faithful_sent_test.csv"):      # for the summary-level test (summary_level.py)
+        fa = pd.read_csv("faithful_sent_test.csv"); fa.assign(p=score(list(fa.E.astype(str)), list(fa.sentence.astype(str)), bs=32))[["sid", "p"]].to_csv(f"{OUT}/faithful_sent_step{step}.csv", index=False)
     print(json.dumps(r), flush=True); open(f"{OUT}/log.jsonl", "a").write(json.dumps(r) + "\n")
 evaluate(0)
 if EVAL_ONLY: sys.exit()

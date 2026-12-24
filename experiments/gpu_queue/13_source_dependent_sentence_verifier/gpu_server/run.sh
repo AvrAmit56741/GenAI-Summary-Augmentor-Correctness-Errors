@@ -85,7 +85,8 @@ case "${1:-}" in
     need_released; KEEP_MODEL=1 arm four_row_keep 42
     ( cd "$DATA" && "$PYTHON" "$HERE/retrieval_variants.py" "${DENSE:-BAAI/bge-m3}" "Sent=$OUT_ROOT/four_row_keep_seed42/model" "Doc_sentence_input=$RELEASED" ) | tee "$HERE/results/RETRIEVAL.md" ;;
   speed)      need_released; ( cd "$DATA" && "$PYTHON" "$HERE/speed.py" "encoder=$RELEASED" "llm=${QWEN:-Qwen/Qwen3-8B}" ) | tee "$HERE/results/SPEED.md" ;;
-  aggregate) "$PYTHON" "$HERE/aggregate_arms.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" | tee "$HERE/results/RESULTS.md" ;;
+  aggregate) "$PYTHON" "$HERE/aggregate_arms.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" | tee "$HERE/results/RESULTS.md"
+              "$PYTHON" "$HERE/summary_level.py" "$OUT_ROOT" | tee "$HERE/results/SUMMARY_LEVEL.md" ;;
   "") sed -n 2,9p "$0" ;;
   *) arm "$@" ;;
 esac
