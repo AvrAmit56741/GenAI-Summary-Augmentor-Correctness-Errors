@@ -190,3 +190,28 @@ rm -rf outputs/clean_cj_seed* outputs/four_row_seed* outputs/two_row_seed*      
 Order inside the queue: four_row and two_row, then `clean_cj`, `clean_two_row` and `clean_fam_*` (three seeds each), then the
 remaining ablations, `nli_start*`, `nli_fam_*`, and with `all` the folds, retrieval (now with the oracle row), fluent evidence
 and Qwen. `./run.sh aggregate` at the end also writes `results/SCOPE.md`. About 30 new encoder runs of 10 to 20 minutes each.
+
+## Added on 25 Dec, evening: word matching (review of v35)
+
+The review asks whether the two-sources test can be solved by matching words between the sentence and the evidence.
+Checked on the Mac with two baselines that only match words (share of sentence words found in the evidence; character
+n-gram TF-IDF similarity):
+
+| Test | Word overlap | TF-IDF similarity |
+|---|---|---|
+| Two sources, 123 injected items: AUC / share of items whose preference reverses with the evidence | 0.59 / 85% | 0.57 / 89% |
+| Same-words (role-swap) test, 48 items | 0.56 / 17% | 0.51 / 2% |
+| Real pairs: AUC | 0.53 | 0.51 |
+
+So across items word matching is weak (AUC 0.57-0.59 against 0.90), but inside one item it prefers the right evidence as
+often as the trained models do (85-89%; four_row 86%). The injected two-sources test alone therefore does not rule word
+matching out; the same-words test does, and there the models started from our own verifier reach only 0.68. New arms:
+
+| Arm | What it gives |
+|---|---|
+| `clean_swap` | four-row training plus 600 template-made same-words items (`../build_same_words_train.py`), from the clean start |
+| `clean_swap_a`, `clean_swap_b` | the same with three of the six kinds each, so the other three kinds of the test are unseen in training |
+| `clean_fam_generic_two_row`, `clean_fam_hebrew_two_row` | with `clean_fam_generic` and `clean_fam_hebrew`: the 2x2 of injected-error kind by edited-evidence rows |
+
+The same-words training items use other sentence frames than the test and share no name, verb, object or city with it
+(the builder stops if they do). `./run.sh prepare` builds them; the arms are in the queue after `clean_fam_*`.

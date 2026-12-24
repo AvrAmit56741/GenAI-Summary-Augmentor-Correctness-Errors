@@ -51,6 +51,10 @@ arm() {
     clean_two_row) : "${CLEAN:?set CLEAN}"; train "clean_two_row_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;      # the two-row control from the clean start (the main model's own ablation)
     clean_fam_generic|clean_fam_hebrew|clean_fam_both) : "${CLEAN:?set CLEAN}"
                   train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#clean_fam_}" N_QUADS=400 N_PAIRS=500 ;;      # the family comparison from the clean start
+    clean_fam_generic_two_row|clean_fam_hebrew_two_row) : "${CLEAN:?set CLEAN}"; f="${a#clean_fam_}"; f="${f%_two_row}"
+                  train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="$f" N_QUADS=400 N_PAIRS=500 TWO_ROW=1 ;;      # the 2x2: kind of injected error x edited-evidence rows
+    clean_swap|clean_swap_a|clean_swap_b) : "${CLEAN:?set CLEAN}"; t="evq_train_swap${a#clean_swap}.csv"; [ -f "$DATA/$t" ] || { echo "no $t: run ./run.sh prepare" >&2; return 1; }
+                  train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 TRAIN_FILE="$t" ;;      # four-row training plus same-words items (all kinds; _a and _b: three kinds each, the other three unseen in the test)
     fam_generic|fam_hebrew|fam_both)
                   train "${a}_seed$x"          INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#fam_}" N_QUADS=400 N_PAIRS=500 ;;   # same number of distinct items in the three arms
     real_pairs)   train "real_pairs${SEED:+_s$SEED}_fold$x"    INIT="$(released)" SEED="${SEED:-42}" STEPS=4000 EVERY=4000 HOLD_FOLD="$x" REAL_REP=4 ;;
@@ -65,7 +69,7 @@ arm() {
 
 case "${1:-}" in
   prepare) cd "$DATA"; "$PYTHON" "$EXP/build_evidence_rows.py"; "$PYTHON" "$EXP/build_real_sentence_test.py"; cp "$EXP/../../../thesisdatasets/finetune_datasets/8_real_error_pairs/real_folds.csv" "$DATA/"
-    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_four_row_test; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
+    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_four_row_test build_same_words_train; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
     ls -la "$DATA" ;;
   smoke)      need_released; rm -rf "$OUT_ROOT/smoke"; train "smoke" INIT="$(released)" STEPS=20 EVERY=20; rm -f "$OUT_ROOT/smoke/done"; tail -n 2 "$OUT_ROOT/smoke/console.log" ;;
   smoke_qwen) train "smoke_qwen" BACKEND=llm DTYPE=bf16 INIT="${QWEN:-Qwen/Qwen3-8B}" STEPS=20 EVERY=20 LR=5e-5; rm -f "$OUT_ROOT/smoke_qwen/done"; tail -n 2 "$OUT_ROOT/smoke_qwen/console.log" ;;
@@ -75,6 +79,7 @@ case "${1:-}" in
     for s in $SEEDS; do run four_row "$s"; run two_row "$s"; done
     # clean start: from the clean-data checkpoint. (clean_base is not in the queue: in a 1,500-step test the base encoder did not start to learn.)
     if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; run clean_two_row "$s"; done; for s in $SEEDS; do run clean_fam_generic "$s"; run clean_fam_hebrew "$s"; run clean_fam_both "$s"; done
+      for s in $SEEDS; do run clean_swap "$s"; run clean_swap_a "$s"; run clean_swap_b "$s"; run clean_fam_generic_two_row "$s"; run clean_fam_hebrew_two_row "$s"; done
     else echo "WARNING: CLEAN is not set, so the clean-start runs (clean_cj) are skipped. Set CLEAN=<folder of verifier_CJ_seed42> to run them."; fi
     for s in $SEEDS; do run two_row_matched "$s"; run two_row_ce "$s"; run no_margin "$s"; run no_unrelated "$s"; done
     for s in $SEEDS; do run nli_start "$s"; run nli_start_two_row "$s"; done
