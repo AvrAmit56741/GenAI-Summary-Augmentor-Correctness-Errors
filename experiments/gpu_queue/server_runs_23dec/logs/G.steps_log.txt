@@ -1,0 +1,3 @@
+[2026-12-24 08:42:52] queue G on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 08:42:52] START exp4_PWF42_train :: ./4_pairwise_margin/run.sh PWF 42

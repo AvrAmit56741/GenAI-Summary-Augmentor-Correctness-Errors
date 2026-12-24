@@ -1,4 +1,29 @@
-# GPU queue on the server, 23-24 Dec 2026: final state
+# GPU queue on the server, 23-24 Dec 2026
+
+## State on 24 Dec 12:40 (second round, queues E-I, still running)
+
+| Experiment | State | Results and conclusions |
+|---|---|---|
+| 1, score the six first-design models | done | `1_score_existing_models/results/server_24dec/RESULTS.md` |
+| 7, single data part (`CI`, `CN`) | done | `7_single_part_training/results/server_24dec/RESULTS.md` |
+| 8, released recipe on clean data (`CJ` x3) | done | `8_released_recipe_clean_seeds/results/server_24dec/RESULTS.md` |
+| 9, training on real errors | seed 42 all arms done; seed 13 `INJ` + `RPI` done; `RP` seed 13 and `RPI` seed 7 running | `9_train_on_real_errors/results/server_5folds/RESULTS.md` |
+| 6, `CPWF` seed 42 (rerun) | done | `6_from_scratch_pairwise_token/results/server_24dec/RESULTS.md` |
+| 4, `PWF` seed 42 | training (queue G) | |
+| 2, `PA2` / `PA1` / `PA3` | `PA2` trained, `PA1` training (queue H) | |
+| 11, baselines on real errors | whole-summary pass done, sentence pass running (queue I) | |
+| 3, 5, 10, 12 | not run (12 needs packages the shared environment lacks) | |
+
+Added findings of the second round:
+- Experiment 9 seed 13 repeats `RPI`: 31.5% of real errors at 5% false alarms (seed 42: 31.8%; released 18.3%).
+  `INJ` alone is seed-dependent (19.8% / 25.8%), so the gain beyond it comes from the real pairs.
+- Experiment 6 `CPWF`: one-error detection on held-out injected pairs 0.332 to 0.596 (Hebrew-specific 0.093 to
+  0.402), benchmark kept, more reliance on the article; but 5.9% false alarms at 0.5 and only 18.0% to 22.2% on
+  real errors at 5% false alarms. Two sources 0.622 (target 0.75).
+- Queues: E (exp 9 seed 13), E2 (exp 9 seed 7), F (`CPWF`, then exp 9 `RP` seed 13), G (`PWF`, on the keeper job),
+  H (exp 2), I (exp 11, RTX 2080 Ti); scripts in `runner/queue_*.sh`, step logs in `logs/`.
+
+## First round (23-24 Dec night): final state
 
 All queues ended by 03:54 on 24 Dec. Results, raw scores, model metadata (no weights), logs and conclusions are in
 each experiment's folder:

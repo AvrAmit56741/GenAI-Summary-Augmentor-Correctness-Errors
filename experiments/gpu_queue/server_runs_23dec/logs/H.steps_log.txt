@@ -1,0 +1,6 @@
+[2026-12-24 09:11:30] queue H on <node>, CUDA_VISIBLE_DEVICES=0, job 25851647
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 09:11:30] START exp2_PA242_train :: ./run.sh pairwise PA2 42
+[2026-12-24 10:51:09] END   exp2_PA242_train rc=0 (99 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 10:51:09] START exp2_PA142_train :: ./run.sh pairwise PA1 42

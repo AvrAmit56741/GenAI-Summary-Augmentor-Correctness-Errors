@@ -7,7 +7,7 @@ H = os.path.expanduser("~"); ROOT = os.path.join(H, "gpu_queue_runs"); ST = os.p
 shutil.rmtree(ST, ignore_errors=True); os.makedirs(ST)
 USER = os.path.basename(H)
 SUBS = [(re.escape(H), "~"), (r"\b%s\b" % re.escape(USER), "<user>"), (r"[\w-]+\.auth\.ad\.bgu\.ac\.il", "<node>"),
-        (r"\b(?:cs|ise|ee)-(?:6000|4090|cpu128|cpu256|l40s)-\d+\b", "<node>"), (r"\b\d{1,3}(?:\.\d{1,3}){3}\b", "<ip>"),
+        (r"\b(?:cs|ise|ee)-(?:6000|4090|2080|cpu128|cpu256|l40s)-\d+\b", "<node>"), (r"\b\d{1,3}(?:\.\d{1,3}){3}\b", "<ip>"),
         (r"<wandb-entity>", "<wandb-entity>"), (r"<wandb-user>", "<wandb-user>"), (r"<account>", "<account>"),
         (r"https://wandb\.ai/[^\s]+", "https://wandb.ai/<wandb-entity>/...
         (r"Sample \d+ of the training set: .*", "Sample of the training set: [row text removed]")]
@@ -46,6 +46,8 @@ EXP = {  # experiment folder: repo with its eval files, its evaluation folder, m
         sorted(glob.glob(f"{A}/{G}/released_recipe/outputs/verifier_C[IN]_seed*")), ["D"]),
     "8_released_recipe_clean_seeds": (A, f"{G}/released_recipe/results", ["CJ_seed42", "CJ_seed13", "CJ_seed7"],
         sorted(glob.glob(f"{A}/{G}/released_recipe/outputs/verifier_CJ_seed*")), ["A", "D"]),
+    "6_from_scratch_pairwise_token": (A, f"{G}/6_from_scratch_pairwise_token/results", ["CPWF_seed42"],
+        sorted(glob.glob(f"{A}/{G}/6_from_scratch_pairwise_token/outputs/verifier_CPWF_seed*")), ["F"]),
 }
 for exp, (repo, evdir, models, mdirs, queues) in EXP.items():
     out = f"{G}/{exp}/{OUT}"
@@ -65,6 +67,9 @@ for exp, (repo, evdir, models, mdirs, queues) in EXP.items():
         if mine(os.path.basename(f), models): put(f, f"{evdir}/scores/{os.path.basename(f)}")
     for f in sorted(glob.glob(f"{repo}/paper/results/eval/*")):
         if os.path.isfile(f) and mine(os.path.basename(f), models): put(f, f"paper/results/eval/{os.path.basename(f)}")
+e6o = f"{A}/{G}/6_from_scratch_pairwise_token/outputs"; o6 = f"{G}/6_from_scratch_pairwise_token/{OUT}/training_logs"
+for f in sorted(glob.glob(f"{e6o}/work_*/log.jsonl")): put(f, o6 + "/" + f.split("/")[-2].replace("work_", "") + ".jsonl")
+for f in sorted(glob.glob(f"{e6o}/*.log")): put(f, f"{o6}/{os.path.basename(f)[:-4]}_log.txt")
 # experiment 9: everything of the 5-fold run
 e9 = f"{B}/{G}/9_train_on_real_errors"; out = f"{G}/9_train_on_real_errors/results/server_5folds"
 for f in sorted(glob.glob(f"{e9}/results/*")):
@@ -72,7 +77,8 @@ for f in sorted(glob.glob(f"{e9}/results/*")):
 models_meta(sorted(glob.glob(f"{e9}/outputs/verifier_*")), f"{out}/models")
 for f in sorted(glob.glob(f"{e9}/outputs/work_*/log.jsonl")): put(f, f"{out}/training_logs/{f.split('/')[-2].replace('work_', '')}.jsonl")
 for f in sorted(glob.glob(f"{e9}/outputs/*.log")): put(f, f"{out}/training_logs/{os.path.basename(f)[:-4]}_log.txt")
-for k in ("steps", "tmux"): put(f"{ROOT}/logs/B.{k}.log", f"{out}/logs/queue_B.{k}_log.txt")
+for q in ("B", "E"):
+    for k in ("steps", "tmux"): put(f"{ROOT}/logs/{q}.{k}.log", f"{out}/logs/queue_{q}.{k}_log.txt")
 # experiment 6: the interrupted CPWF run (training curve only)
 e6 = f"{A}/{G}/6_from_scratch_pairwise_token/outputs"; out = f"{G}/6_from_scratch_pairwise_token/results/server_24dec_interrupted"
 if os.path.exists(f"{e6}/work_CPWF_seed42/log.jsonl"): put(f"{e6}/work_CPWF_seed42/log.jsonl", f"{out}/CPWF_seed42_training_curve.jsonl")

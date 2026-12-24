@@ -1,0 +1,6 @@
+[2026-12-24 08:24:48] queue smokeE on <node>, CUDA_VISIBLE_DEVICES=0, job 25840253
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 08:24:48] START smoke_exp9_RPI_s13 :: env PAIRS=8 EPOCHS=1 PW_HELD=2 PW_EXTRA_REPEAT=1 OUT_ROOT=~/gpu_queue_runs/smoke_out/e9 ./run.sh RPI 0 13
+[2026-12-24 08:26:57] END   smoke_exp9_RPI_s13 rc=0 (2 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 08:26:57] START smoke_exp11_baselines :: env REAL_LIMIT=2 HELD_N=1 timeout 1500 ./run.sh baselines

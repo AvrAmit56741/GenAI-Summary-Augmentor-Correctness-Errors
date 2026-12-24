@@ -1,0 +1,5 @@
+[2026-12-24 09:10:33] queue smokeH on <node>, CUDA_VISIBLE_DEVICES=0, job 25851647
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 09:10:33] START smoke_PA2 :: env PAIRS=8 EPOCHS=1 PW_HELD=2 PW_GATE_STEP=99 PW_MAXLEN=1024 OUT_ROOT=~/gpu_queue_runs/smoke_out/e2 ./run.sh pairwise PA2 42
+[2026-12-24 09:11:19] END   smoke_PA2 rc=0 (0 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
