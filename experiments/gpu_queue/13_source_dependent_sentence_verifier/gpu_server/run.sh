@@ -101,7 +101,8 @@ case "${1:-}" in
   fluent)     ( cd "$DATA" && { [ -f evq_train_fluent.csv ] || "$PYTHON" "$HERE/make_fluent_evidence.py" "${QWEN:-Qwen/Qwen3-8B}"; } ) ;;      # grammatical edited evidence for the four_row_fluent arm
   speed)      need_released; ( cd "$DATA" && "$PYTHON" "$HERE/speed.py" "encoder=$RELEASED" "llm=${QWEN:-Qwen/Qwen3-8B}" ) | tee "$HERE/results/SPEED.md" ;;
   aggregate) "$PYTHON" "$HERE/aggregate_arms.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" | tee "$HERE/results/RESULTS.md"
-              "$PYTHON" "$HERE/summary_level.py" "$OUT_ROOT" | tee "$HERE/results/SUMMARY_LEVEL.md" ;;
+              "$PYTHON" "$HERE/summary_level.py" "$OUT_ROOT" | tee "$HERE/results/SUMMARY_LEVEL.md"
+              q="$OUT_ROOT/qwen_zero/real_scores_step0.csv"; ( cd "$DATA" && "$PYTHON" "$HERE/scope_and_ensemble.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" $([ -f "$q" ] && echo "Qwen3-8B_zero-shot=$q") ) | tee "$HERE/results/SCOPE.md" ;;      # real pairs by kind of error, and combinations
   "") sed -n 2,9p "$0" ;;
   *) arm "$@" ;;
 esac

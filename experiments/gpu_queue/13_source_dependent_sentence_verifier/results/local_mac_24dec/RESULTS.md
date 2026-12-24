@@ -95,6 +95,24 @@ Article-bootstrap intervals (three seeds per arm, articles resampled): real-pair
 [-0.03, 0.02]; clean_cj minus four_row +0.01 [-0.01, 0.04]; fam_hebrew minus fam_generic +0.05 [0.01, 0.11]; fam_both minus
 fam_generic +0.06 [0.03, 0.10].
 
+## 7. Real pairs by kind of error (`SCOPE.md`, from `../../gpu_server/scope_and_ensemble.py`)
+
+The kinds are one reading of the 88 errors (`../real_pair_reading.json`), made before these runs and without model scores;
+nobody else has checked it, so this locates the signal and is not a test set. AUC, mean over runs:
+
+| Model | All (92) | Clear factual (32) | Clear factual, corrected word in the evidence (24) | Language form, declared family (16) | Other, weak or arguable (35) |
+|---|---|---|---|---|---|
+| four_row (3 seeds) | 0.61 | 0.70 | 0.76 | 0.62 | 0.54 |
+| clean_cj (3 seeds) | 0.63 | 0.72 | 0.78 | 0.62 | 0.54 |
+| nli_start (1 seed) | 0.64 | 0.78 | 0.86 | 0.64 | 0.53 |
+| two_row (3 seeds) | 0.62 | 0.69 | 0.74 | 0.66 | 0.53 |
+| fam_generic (2 seeds) | 0.55 | 0.60 | 0.64 | 0.51 | 0.50 |
+| Qwen3-8B, zero-shot | 0.62 | 0.72 | 0.76 | 0.59 | 0.58 |
+
+The signal is in the clear factual errors; the 35 weak or arguable errors are near chance for every model. Intervals are
+wide (32 pairs: about +/-0.10). A split by the family that the LLM judges recorded shows no such difference (errors with a
+family 0.61-0.64, without 0.65-0.67), so the result depends on this reading. Rank-averaging with Qwen3-8B adds at most 0.03.
+
 ## What is in the paper
 
 Working copy v34 (not the repo's LaTeX) uses sections 3, 4 and 6 and the intervals. Sections 1, 2 and 5 wait for the
