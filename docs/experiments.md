@@ -1573,3 +1573,144 @@ The gate of experiments 2 and 3 (`gateB`) was also uninformative: accuracy 0.60 
 - The whole-summary encoder has now failed on real errors three ways: more injected pairs, real pairs, and from scratch.
 - Remaining candidates: sentence-level scoring (experiment 10), an LLM as the verifier (experiment 12), more real pairs.
 - For the paper: the benchmark is solvable without the article, and neither kind of training transfers to real errors.
+
+## 43. Source-dependent sentence verifier: first design that transfers to real errors (24 Dec 2026) — ✅ first positive result, one seed, being validated
+
+Code and results: `experiments/gpu_queue/13_source_dependent_sentence_verifier/`.
+
+
+**Goal set by the author:** a metric that detects real Hebrew LLM errors of the families the paper declares; not a
+diagnostic paper. The title phrase "Does Not Transfer to Real Hebrew LLM Summaries" is to be removed.
+
+**Two rules given by the author on 24 Dec 2026:**
+
+1. The metric does not have to detect all LLM errors, only the Hebrew-related error types of the declared families.
+   Real-error results are therefore reported on in-scope errors, with the out-of-scope ones beside them.
+2. A promising lead is verified and validated (seeds, folds, controls) before it is reported; not "if it works".
+
+### Why the old design fails (root cause)
+
+- Not a threshold problem. Released verifier, median P(faithful): faithful Injected 0.999, injected negatives 0.000,
+  the 333 real erroneous summaries 0.998, the 88 corrected summaries 0.998. Under 1% of real scores lie between 0.3 and 0.7.
+- It reads a 2,400-token article with a whole summary, and one wrong word does not move the score.
+- Its training lets it skip the article: an encoder that never reads the article reaches 0.996 on Injected (section 42).
+- The real-error test is mixed. Reading of the 88 real errors against their evidence (by the assistant, without the
+  models' scores for single items, not human-checked; `results/real_pair_reading.json`): 32 clear factual
+  contradictions, 23 language-form errors that keep the fact (15 of them realise a declared Hebrew family: verb or noun
+  gender, tense, construct state, root pattern, preposition, pronoun suffix; 8 are typos or garbled phrases), 33 arguable.
+  In scope (declared family): 47. Out of scope: 41.
+
+### The design
+
+1. Split the summary into sentences.
+2. Evidence for a sentence: the three article sentences with the highest cosine similarity of character n-gram TF-IDF
+   vectors (2 to 5 characters), in article order (median 60 words).
+3. Four-row training. For a faithful sentence s+ and its injected copy s- with evidence E: (E, s+) supported,
+   (E, s-) not. When every changed span is a replacement and the faithful words occur in E, E' is E with these words
+   replaced by the injected ones: (E', s-) supported, (E', s+) not. Each sentence carries both labels, so the sentence
+   alone predicts nothing.
+4. Loss: cross-entropy on every row, margin 2 on the logit difference within each evidence passage, and every fourth
+   step the faithful sentence with another item's evidence as an unsupported row.
+5. Data: 9,947 injected sentence pairs of dataset 9 (4,256 allow the four rows); 515 articles, none of them an article
+   of the real erroneous summaries. Start: the released verifier. 3,000 steps of one item, learning rate 1e-5, seed 42.
+   The real errors took no part in training or in choosing the checkpoint (last step).
+
+### Results so far (one seed; sentence level)
+
+| Measure | Released verifier, this input | After four-row training |
+|---|---|---|
+| Same sentence, two sources, 200 held-out items (AUC) | 0.72 | 0.92 |
+| Injected sentence pairs (AUC) | 0.66 | 0.79 |
+| 88 real errors (92 sentence pairs): erroneous / corrected flagged | 47% / 41% | 43% / 28%, gap 15 [5, 25] |
+| In scope, declared families (47) | | 46% / 25%, gap 21 [6, 35] |
+| Out of scope (41) | | 41% / 32%, gap 9 [-5, 23] |
+| Clear factual only (32) | 47% / 38% | 47% / 22%, gap 25 [9, 44] |
+| 5,531 real sentences (424 with a recorded error, 294 summaries), AUC | 0.45 | 0.57 (difference interval [0.08, 0.15]) |
+| Lowest sentence of a summary is a recorded error (chance 12.9%) | 14.7% | 23.9% |
+| Flagged: sentences with a recorded error / other sentences | 44% / 51% | 28.5% / 20.8% |
+
+Old whole-summary verifier on the same pairs: 6.8% / 6.8%; in scope 8% / 8%; the two versions differ by more than
+0.05 in no in-scope pair.
+
+Untrained LLMs with the same evidence and sentence (probability of "yes" to "is every detail supported"):
+
+| Reader | All 92: erroneous / corrected | In scope (47) | Clear factual (32) |
+|---|---|---|---|
+| DictaLM 3.0 1.7B Instruct | 45% / 35% | 52% / 35%, gap 17 [0, 32] | 56% / 34% |
+| Qwen3 8B | 48% / 32% | 58% / 29%, gap 29 [17, 43] | 62% / 25% |
+| Qwen3 14B | 58% / 41% | 67% / 46%, gap 21 [8, 34] | 72% / 41% |
+
+### Checked and ruled out
+
+- **Released multi-label detector (evidence-to-claim) as the detector:** highest family probability 0.98 for erroneous
+  and for corrected sentences alike; flags 100% of both; unchanged when the evidence is edited or removed; its top
+  family equals the labelled family in 15% of the real errors. It was trained on corrupted claims only. It needs
+  retraining with supported sentences (20 families plus "none") on the four-row data.
+- **Counting summary words absent from the article (no model):** the erroneous sentence has more such words in
+  20 to 29% of pairs; faithful summaries rephrase too much.
+- **Scoring against every article window and keeping the best:** false alarms fall (corrected flagged 28% to 11%) and
+  detection falls as much (43% to 18%). Eight evidence sentences: AUC 0.63 against 0.61. Retrieval is not the main limit.
+- **Evidence check:** the corrected words occur in the retrieved evidence for 64% of the pairs and somewhere in the
+  article for 80%. Gap 23 points when they do, 3 when they do not.
+- **Rank average of the encoder and the small Hebrew LLM:** 58% / 41%.
+- **Training the small Hebrew LLM with adapters on the Mac:** stopped after 43 minutes before its first check; too slow
+  locally. For the server.
+
+### Limits
+
+- One seed; single sentences only. With 20.8% of ordinary sentences flagged, the lowest-sentence score of a whole
+  summary would flag most summaries. Whole-summary scoring at a matched false-alarm rate is not done.
+- The in-scope sorting is the assistant's reading and needs the two human annotators
+  (`docs/research_leads/human_annotation_88_pairs`; the page asks the same question).
+- The corrections are LLM-written. In the larger test the other sentences were never checked and the recorded errors
+  include arguable ones.
+- The start model (released verifier) saw 74 articles of the real erroneous summaries in its own training.
+- Sentence-level scoring is close to the claim-level detector that the advisor asked to drop; to be agreed with the advisor.
+
+### Running on the Mac (24 Dec, from 09:40) and next
+
+1. Encoder trained also on the real sentences of the other folds (weak labels from the findings catalog), five folds.
+2. Seeds 13 and 7 of the injected-only training.
+3. Encoder trained also on the real pairs of the other folds, five folds.
+4. Next: training errors that look like real ones (fluent minimal edits by a local LLM; swaps with another name or
+   number of the same article); a stronger reader on the server; the multi-label version; whole-summary scoring.
+
+### Paper copies (in Downloads, not in the repository)
+
+- v14: diagnostic framing with the server results.
+- v15: title "MorphEvalHeb: Why a Factuality Metric Trained on Injected Errors Misses Real Hebrew LLM Errors, and a
+  Source-Dependent Fix"; the new design in the abstract, RQ3, conclusion, limitations and a new appendix section.
+  It reports the "clear factual" split (47% / 22%).
+- v16 (planned, approved by the author): the in-scope split, seeds and out-of-fold results.
+
+---
+
+## 44. Screened set of real errors: 416 of the 525 recorded (24 Dec 2026)
+
+**From this date the count of real errors is 416 screened errors, not 525 recorded ones.** Wording: "LLM judges recorded 525 errors; 416 remain after screening".
+Folder: `experiments/gpu_queue/13_source_dependent_sentence_verifier/real_test_subsets/` (README there has the full account).
+
+**Why:** the author asked whether the recorded errors are really errors of the families the paper declares, and whether the 88 pairs are the right test.
+The 88 came from convenience filters (text found word for word, fixable in 3 words or fewer, correction not rejected), not from relevance.
+
+**Screening (removal only; every doubtful case is kept):**
+
+| Step | Errors |
+|---|---|
+| Recorded | 525 |
+| Quoted text not found in a stored summary | −93 |
+| Three LLM judges all say "no factual error", confirmed by reading each case | −13 |
+| Foreign-script word in the quoted text | −3 |
+| **Kept** | **416** (353 older LLMs, 63 newer; 15 LLMs; 281 summaries; 395 sentences) |
+
+**Checks behind it**
+- Judge test on 90 Hebrew sentences with known answers (GPT-5.4-mini, Claude Haiku 4.5, Gemini 4 Hydrogen, Gemini 4 Carbon): errors caught 76 to 89%, correct sentences accepted 38 to 76%, right family 57 to 75%. No single judge is reliable; the unanimous "no error" rule was right in 15 of 16 removals.
+- Reading the 138 first removals: 23 "not found" errors were found (22 share a sentence with another error), 5 of the 18 judge removals and 1 of 4 foreign-script removals were returned. On real errors the unanimous rule was right in 13 of 18.
+- Family: the labeler puts 492 of 525 in a declared family; two stricter LLM gradings keep 15 to 25% and give the same grade for 45% of 185 errors. The earlier result "43% detection on errors that fit their family, 18% on weak ones" did not repeat with the second grading (34% and 29%). Family membership is left to human annotators.
+
+**Metric on the located errors (one seed, sentence level):** new sentence verifier flags 30% of erroneous sentences and 21% of the other sentences of the same summaries; old verifier on the whole summary 12%.
+
+**Limits:** the 416 are not human-confirmed and not restricted to declared families; 118 were kept unjudged because the metric flags them (favours the metric); 118 were judged by two judges only; errors that are wrong only across sentences cannot be seen at sentence level.
+
+**Training with real pairs, five folds (finished 24 Dec):** on the 88 pairs, out of fold, in scope (47, the assistant's reading): erroneous 58%, corrected 29%, gap 29 [16, 44]; out of scope (41): 43% and 39%, gap 5 [−6, 16]. Injected-only training: 46% and 25% in scope. Two-sources AUC stays 0.91.
+

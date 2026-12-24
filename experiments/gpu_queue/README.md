@@ -17,6 +17,7 @@ data, models, design, requirements, command, expected results, how to read the o
 | 10 | `10_sentence_level_verifier` | 11 short runs (5 folds x 2 arms + 1 control) | about 1 hour each; evaluation 2 to 4 hours per arm | yes; rehearsed at tiny size |
 | 11 | `11_baselines_on_real_errors` | 1 short run (summary-only encoder); the rest is scoring | about 5 GPU-hours in all | yes; rehearsed at tiny size |
 | 12 | `12_llm_verifier` | 6 runs (5 folds + 1 control), low-rank adapters on a Hebrew LLM | 1.5 to 3 hours each (estimate) | yes; rehearsed at tiny size; needs `peft` |
+| 13 | `13_source_dependent_sentence_verifier` | short runs: one sentence with retrieved evidence, four-row training | minutes per run on short inputs | first result on the Mac (24 Dec); not yet prepared for the server |
 
 Experiments 6 to 8 train from the base encoder and were added after the user confirmed that full retraining is
 possible. 6 is the cleanest test of the paper's main claim (contrastive objective, three epochs, no released verifier

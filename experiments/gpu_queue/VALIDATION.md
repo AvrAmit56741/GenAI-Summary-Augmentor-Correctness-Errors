@@ -229,3 +229,11 @@ Details and tables: `docs/experiments.md`, section 42.
   often as errors (33.3%). Benchmark unharmed.
 - Experiment 6, arm `SPWF`, quarter size: stopped by the learning gate (paired AUC 0.50 at step 1,500).
 - Finding 43: `evaluate_real_cv.py` printed the full n for an arm with missing folds. Fixed: such cells show `(n=...)`.
+
+## Experiment 13 (24 Dec 2026)
+
+Source-dependent sentence verifier; details in `13_source_dependent_sentence_verifier/README.md` and
+`docs/experiments.md`, section 43. Checks made: no training article is an article of the real erroneous summaries
+(0 of 515); the real errors took no part in training or checkpoint choice; the summary-only shortcut is removed by
+construction in the four-row items (the faithful sentence without evidence is rejected); smoke test of the fold code.
+Not yet done: other seeds, out-of-fold runs, whole-summary scoring, a rerun of the repository copies of the scripts.
