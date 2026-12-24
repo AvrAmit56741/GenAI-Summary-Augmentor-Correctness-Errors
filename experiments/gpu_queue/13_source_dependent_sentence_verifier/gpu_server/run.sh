@@ -34,6 +34,8 @@ arm() {
     two_row)      train "two_row_seed$x"       INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;                         # ablation: no counterfactual-evidence rows, same items and steps
     two_row_matched) train "two_row_matched_seed$x" INIT="$(released)" SEED="$x" STEPS=4760 EVERY=4760 TWO_ROW=1 ;;                    # the same with more steps, so that the number of training rows equals the four-row run
     evidence_only) train "evidence_only_seed$x" INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 EVIDENCE_ONLY=1 ;;                  # probe: the sentence is hidden; can the edited evidence be told from the original by itself?
+    two_row_ce)   train "two_row_ce_seed$x" INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 NO_PAIR_LOSS=1 ;;      # sentence-level training with cross-entropy only: no edited evidence, no margin
+    four_row_long) train "four_row_long_seed$x" INIT="$(released)" SEED="$x" STEPS=7500 EVERY=1500 ;;                         # convergence: the whole item list once, evaluated every 1,500 steps
     no_margin)    train "no_margin_seed$x"     INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 NO_PAIR_LOSS=1 ;;                      # ablation: no ranking loss between the rows of an item
     no_unrelated) train "no_unrelated_seed$x"  INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 NO_UNRELATED=1 ;;                      # ablation: no rows with unrelated evidence
     clean_base)   train "clean_base_seed$x"    INIT="${BASE:-dicta-il/neodictabert}" SEED="$x" LR="${LR:-2e-5}" STEPS="${STEPS:-8000}" EVERY=2000 ;;   # start: base encoder
@@ -63,7 +65,8 @@ case "${1:-}" in
     # clean start: from the clean-data checkpoint. (clean_base is not in the queue: in a 1,500-step test the base encoder did not start to learn.)
     if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; done
     else echo "WARNING: CLEAN is not set, so the clean-start runs (clean_cj) are skipped. Set CLEAN=<folder of verifier_CJ_seed42> to run them."; fi
-    for s in $SEEDS; do run two_row_matched "$s"; run no_margin "$s"; run no_unrelated "$s"; done
+    for s in $SEEDS; do run two_row_matched "$s"; run two_row_ce "$s"; run no_margin "$s"; run no_unrelated "$s"; done
+    run four_row_long 42
     run evidence_only 42
     "$0" baselines || echo "  -> baselines failed, continuing"
     # 3: does the Hebrew-specific part of the injected data matter?

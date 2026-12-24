@@ -56,6 +56,22 @@ Time: a 3,000-step run took about 25 minutes on the Mac GPU; the base-encoder ar
 
 Either run `./run.sh prepare` on a machine that has those datasets, or copy the five files into `data/`.
 
+## Ablation matrix (all from the released verifier, 3,000 steps, three seeds)
+
+| Arm | Edited evidence (four rows) | Margin | Unrelated-evidence rows |
+|---|---|---|---|
+| `two_row_ce` | no | no | yes |
+| `two_row` | no | yes | yes |
+| `no_margin` | yes | no | yes |
+| `no_unrelated` | yes | yes | no |
+| `four_row` | yes | yes | yes |
+
+`two_row_matched` gives the two-row model the same number of rows as the four-row model, and `four_row_long` (one seed) runs the whole item list once with an evaluation every 1,500 steps, to show whether 3,000 steps is enough.
+
+## One wrong word
+
+Every run scores `data/single_edit_test.csv`: 200 faithful sentences and their copy with one typed word changed (the edits of the paper's table on single edits, where the whole-summary verifier flags 13%). `./run.sh aggregate` prints the result by kind of edit. The start checkpoint with sentence input flags 54% of the edited and 36% of the faithful sentences (AUC 0.61).
+
 ## Summary-level score
 
 Every run also scores the sentences of 201 faithful reference summaries (`data/faithful_sent_test.csv`). `./run.sh aggregate` then writes `results/SUMMARY_LEVEL.md`: a summary is scored by its lowest sentence, the threshold is set at 5% and 10% false alarms on the faithful summaries, and the real erroneous summaries are counted at that threshold. The start checkpoint with sentence input gives 21% at 5% false alarms (AUC 0.66).

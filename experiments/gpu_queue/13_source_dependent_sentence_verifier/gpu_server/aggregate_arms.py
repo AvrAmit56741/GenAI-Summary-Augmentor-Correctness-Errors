@@ -12,7 +12,7 @@ for d in sorted(glob.glob(f"{ROOT}/*")):
     if not os.path.exists(f"{d}/done"): continue
     name = os.path.basename(d); m = re.match(r"(.+)_(seed|fold)(\d+)$", name); arm, kind, idx = (m.group(1), m.group(2), int(m.group(3))) if m else (name, "", 0)
     runs.setdefault(arm, []).append((kind, idx, d))
-CT = {}
+CT = {}; SE = {}
 print("| Arm | Runs | Two sources AUC | Pairs: err / corr flagged | Pairs AUC | Err below corr | Err flagged when 20% of corr are | In families (47) | Outside (41) | Sentences: err / other flagged | Sentences AUC |"); print("|---|---|---|---|---|---|---|---|---|---|---|")
 for arm, rr in runs.items():
     two, P, S = [], [], []
@@ -20,6 +20,7 @@ for arm, rr in runs.items():
         lg = [json.loads(l) for l in open(f"{d}/log.jsonl")]; two.append(lg[-1].get("val_quads_distinct", lg[-1].get("val_quads"))["same_sentence_two_sources_auc"])
         L = lg[-1]; q = L.get("val_quads_distinct", {}); se = L.get("real_same_evidence", {}).get("evidence_of_corrected", {})
         if "evidence_only_original_above_edited_auc" in L: CT.setdefault(arm, []).append((q.get("auc_generic_edits"), q.get("auc_hebrew_specific_edits"), L["evidence_only_original_above_edited_auc"], se.get("erroneous_flagged"), se.get("corrected_flagged"), se.get("auc"), se.get("err_below_cor")))
+        if "single_edit" in lg[-1]: SE.setdefault(arm, []).append(lg[-1]["single_edit"])
         f = last(d, "real_scores_step*.csv")
         if f: x = pd.read_csv(f); P.append(x[x.fold == idx] if kind == "fold" else x.assign(run=idx))
         f = last(d, "real_sent_heldout_step*.csv") if kind == "fold" else last(d, "real_sent_all_step*.csv")
@@ -38,3 +39,9 @@ print("\nSeed arms pool their seeds (rates are means over seeds). Fold arms use,
       "\nErr flagged when 20% of corr are: the threshold is moved so that every row flags 20% of the corrected sentences, which makes models with different score scales comparable (the 0.5 threshold does not, especially for the untrained baselines)."
       "\nPairs: 92 sentence pairs of 88 real errors, flagged = P(supported) < 0.5. Sentences: recorded-error sentences against the other sentences of the same real summaries (before screening)."
       "\nThe split into families is the authors' own reading and has no human check.")
+
+if SE:
+    kinds = [k for k in next(iter(SE.values()))[0] if k != "all"]
+    print("\nOne wrong word in a faithful sentence: share (%) of the edited / the faithful sentences flagged, by kind of edit (means over runs).\n\n| Arm | All | AUC | Edited below faithful | " + " | ".join(kinds) + " |\n|---|---|---|---|" + "---|" * len(kinds))
+    f = lambda v, k: f"{100 * np.mean([x[k]['edited_flagged'] for x in v]):.0f} / {100 * np.mean([x[k]['faithful_flagged'] for x in v]):.0f}"
+    for arm, v in SE.items(): print(f"| {arm} | {f(v, 'all')} | {np.mean([x['all']['auc'] for x in v]):.2f} | {100 * np.mean([x['all']['edited_below_faithful'] for x in v]):.0f}% | " + " | ".join(f(v, k) for k in kinds) + " |")
