@@ -1,0 +1,56 @@
+[2026-12-24 16:28:26] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25844414
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 16:28:26] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+== real_pairs_s13_fold0  24 Dec 16:28
+[2026-12-24 16:37:13] END   exp13_real_pairs_s13_f0 rc=0 (8 min)
+[2026-12-24 16:37:13] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1
+== real_pairs_s13_fold1  24 Dec 16:37
+[2026-12-24 16:46:03] END   exp13_real_pairs_s13_f1 rc=0 (8 min)
+[2026-12-24 16:46:03] START exp13_real_pairs_s13_f2 :: env SEED=13 ./run.sh real_pairs 2
+== real_pairs_s13_fold2  24 Dec 16:46
+[2026-12-24 16:54:52] END   exp13_real_pairs_s13_f2 rc=0 (8 min)
+[2026-12-24 16:54:52] START exp13_real_pairs_s13_f3 :: env SEED=13 ./run.sh real_pairs 3
+== real_pairs_s13_fold3  24 Dec 16:54
+[2026-12-24 17:03:38] END   exp13_real_pairs_s13_f3 rc=0 (8 min)
+[2026-12-24 17:03:38] START exp13_real_pairs_s13_f4 :: env SEED=13 ./run.sh real_pairs 4
+== real_pairs_s13_fold4  24 Dec 17:03
+[2026-12-24 17:12:27] END   exp13_real_pairs_s13_f4 rc=0 (8 min)
+[2026-12-24 17:12:27] START exp13_real_pairs_s7_f0 :: env SEED=7 ./run.sh real_pairs 0
+== real_pairs_s7_fold0  24 Dec 17:12
+[2026-12-24 17:21:13] END   exp13_real_pairs_s7_f0 rc=0 (8 min)
+[2026-12-24 17:21:13] START exp13_real_pairs_s7_f1 :: env SEED=7 ./run.sh real_pairs 1
+== real_pairs_s7_fold1  24 Dec 17:21
+[2026-12-24 17:30:01] END   exp13_real_pairs_s7_f1 rc=0 (8 min)
+[2026-12-24 17:30:01] START exp13_real_pairs_s7_f2 :: env SEED=7 ./run.sh real_pairs 2
+== real_pairs_s7_fold2  24 Dec 17:30
+[2026-12-24 17:38:46] END   exp13_real_pairs_s7_f2 rc=0 (8 min)
+[2026-12-24 17:38:46] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
+== real_pairs_s7_fold3  24 Dec 17:38
+[2026-12-24 17:43:15] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25851060
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+already done: real_pairs_s13_fold0
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f0 rc=0 (0 min)
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1
+already done: real_pairs_s13_fold1
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f1 rc=0 (0 min)
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f2 :: env SEED=13 ./run.sh real_pairs 2
+already done: real_pairs_s13_fold2
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f2 rc=0 (0 min)
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f3 :: env SEED=13 ./run.sh real_pairs 3
+already done: real_pairs_s13_fold3
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f3 rc=0 (0 min)
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f4 :: env SEED=13 ./run.sh real_pairs 4
+already done: real_pairs_s13_fold4
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f4 rc=0 (0 min)
+[2026-12-24 17:43:15] START exp13_real_pairs_s7_f0 :: env SEED=7 ./run.sh real_pairs 0
+already done: real_pairs_s7_fold0
+[2026-12-24 17:43:15] END   exp13_real_pairs_s7_f0 rc=0 (0 min)
+[2026-12-24 17:43:15] START exp13_real_pairs_s7_f1 :: env SEED=7 ./run.sh real_pairs 1
+already done: real_pairs_s7_fold1
+[2026-12-24 17:43:15] END   exp13_real_pairs_s7_f1 rc=0 (0 min)
+[2026-12-24 17:43:15] START exp13_real_pairs_s7_f2 :: env SEED=7 ./run.sh real_pairs 2
+already done: real_pairs_s7_fold2
+[2026-12-24 17:43:15] END   exp13_real_pairs_s7_f2 rc=0 (0 min)
+[2026-12-24 17:43:15] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
+== real_pairs_s7_fold3  24 Dec 17:43

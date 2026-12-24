@@ -1,0 +1,17 @@
+bd6f6ab51d1ba0bd3d97cd16c68f36ff  evq_real_pairs.csv
+a150434b98e9b41deafacf1cfc761150  evq_train.csv
+2d6b5433a1d70f4bffc36597199e87a9  evq_validation.csv
+db7cc46db14504a5f5e3027debf88aac  faithful_sent_test.csv
+b91dbcd315d8a0831d82977e7b7c72ad  real_folds.csv
+64942d8e73be5b0693b223ecbaafe9a7  real_pairs_articles.csv
+a558bca087357e7a3b783ad282c2c982  real_sent_test.csv
+5a60223e22ba75474e40e0aed36be32c  single_edit_test.csv
+      93 evq_real_pairs.csv
+    9948 evq_train.csv
+    1027 evq_validation.csv
+    1963 faithful_sent_test.csv
+     208 real_folds.csv
+      93 real_pairs_articles.csv
+    5532 real_sent_test.csv
+     201 single_edit_test.csv
+   19065 total

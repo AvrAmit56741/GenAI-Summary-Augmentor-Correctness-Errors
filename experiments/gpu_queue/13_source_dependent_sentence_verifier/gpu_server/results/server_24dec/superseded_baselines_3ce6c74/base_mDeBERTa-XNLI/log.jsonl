@@ -1,0 +1,1 @@
+{"step": 0, "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli", "labels": "{0: 'entailment', 1: 'neutral', 2: 'contradiction'}", "val_quads_distinct": {"n": 123, "same_sentence_two_sources_auc": 0.5832920219446097}, "real_all": {"auc": 0.5282372400756143, "err_below_cor": 0.5217391304347826}}

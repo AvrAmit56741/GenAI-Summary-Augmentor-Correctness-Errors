@@ -1,0 +1,22 @@
+[2026-12-24 14:53:22] queue N on <node>, CUDA_VISIBLE_DEVICES=0, job 25851059
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 14:53:22] START exp13_real_pairs_f0 :: ./run.sh real_pairs 0
+[2026-12-24 16:19:53] QUEUE N STOPPED: home disk quota exceeded ~15:07; runs failed, see note
+[2026-12-24 16:28:06] queue N on <node>, CUDA_VISIBLE_DEVICES=0, job 25851059
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 16:28:06] START exp13_real_pairs_f0 :: ./run.sh real_pairs 0
+[2026-12-24 16:42:17] END   exp13_real_pairs_f0 rc=0 (14 min)
+NVIDIA RTX 6000 Ada Generation, 8472 MiB
+[2026-12-24 16:42:17] START exp13_real_pairs_f1 :: ./run.sh real_pairs 1
+[2026-12-24 17:02:57] END   exp13_real_pairs_f1 rc=0 (20 min)
+NVIDIA RTX 6000 Ada Generation, 29259 MiB
+[2026-12-24 17:02:57] START exp13_real_pairs_f2 :: ./run.sh real_pairs 2
+[2026-12-24 17:24:32] END   exp13_real_pairs_f2 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 28883 MiB
+[2026-12-24 17:24:32] START exp13_real_pairs_f3 :: ./run.sh real_pairs 3
+[2026-12-24 17:46:14] END   exp13_real_pairs_f3 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 28275 MiB
+[2026-12-24 17:46:14] START exp13_real_pairs_f4 :: ./run.sh real_pairs 4
+[2026-12-24 18:07:43] END   exp13_real_pairs_f4 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 29865 MiB
+[2026-12-24 18:07:43] START exp13_real_sent_f0 :: ./run.sh real_sent 0

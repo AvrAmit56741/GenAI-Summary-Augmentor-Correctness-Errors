@@ -1,0 +1,23 @@
+[2026-12-24 14:53:22] queue N on <node>, CUDA_VISIBLE_DEVICES=0, job 25851059
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 14:53:22] START exp13_real_pairs_f0 :: ./run.sh real_pairs 0
+== real_pairs_fold0  24 Dec 14:53
+[2026-12-24 16:28:06] queue N on <node>, CUDA_VISIBLE_DEVICES=0, job 25851059
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 16:28:06] START exp13_real_pairs_f0 :: ./run.sh real_pairs 0
+== real_pairs_fold0  24 Dec 16:28
+[2026-12-24 16:42:17] END   exp13_real_pairs_f0 rc=0 (14 min)
+[2026-12-24 16:42:17] START exp13_real_pairs_f1 :: ./run.sh real_pairs 1
+== real_pairs_fold1  24 Dec 16:42
+[2026-12-24 17:02:57] END   exp13_real_pairs_f1 rc=0 (20 min)
+[2026-12-24 17:02:57] START exp13_real_pairs_f2 :: ./run.sh real_pairs 2
+== real_pairs_fold2  24 Dec 17:02
+[2026-12-24 17:24:32] END   exp13_real_pairs_f2 rc=0 (21 min)
+[2026-12-24 17:24:32] START exp13_real_pairs_f3 :: ./run.sh real_pairs 3
+== real_pairs_fold3  24 Dec 17:24
+[2026-12-24 17:46:14] END   exp13_real_pairs_f3 rc=0 (21 min)
+[2026-12-24 17:46:14] START exp13_real_pairs_f4 :: ./run.sh real_pairs 4
+== real_pairs_fold4  24 Dec 17:46
+[2026-12-24 18:07:43] END   exp13_real_pairs_f4 rc=0 (21 min)
+[2026-12-24 18:07:43] START exp13_real_sent_f0 :: ./run.sh real_sent 0
+== real_sent_fold0  24 Dec 18:07

@@ -1,0 +1,10 @@
+------------------------------------
+Thu 24 Dec 2026 14:56:07 IST
+SLURM_JOBID:		25852228
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25852228
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	2
+Running as <user> from <account> account with  QOS
+------------------------------------
+tmux M3 started on <node> job 25852228 socket /tmp/gq-<user>-25852228-M3 at Thu 24 Dec 2026 14:56:07 IST

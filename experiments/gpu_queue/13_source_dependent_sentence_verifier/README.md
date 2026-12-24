@@ -5,6 +5,13 @@ retrieved evidence and is trained so that the label depends only on the evidence
 
 **Status:** first result on one seed; seeds and folds running. Not yet run on the server.
 
+**Server update (24 Dec, 18:20):** 23 runs finished on the GPU server: four_row and two_row with 3 seeds, clean_cj with
+seed 42, real_pairs with 13 of 15 folds, and the NLI baselines. Results, configuration and conclusions so far are in
+`gpu_server/results/server_24dec/RESULTS.md`. Short version: four_row beats two_row on the held-out two-sources
+test on every seed (0.89-0.92 against 0.83-0.84; Hebrew-specific 0.85-0.89 against 0.75-0.76). On the real errors all
+trained arms are at about 0.61-0.63 pairs AUC, against 0.51-0.53 for untrained NLI models, but four_row does not beat
+two_row there, and training on real pairs does not raise the out-of-fold result. The other arms are still running.
+
 ## The lead (24 Dec 2026)
 
 **Goal set by the author:** a metric that detects real Hebrew LLM errors of the families the paper declares; not a

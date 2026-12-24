@@ -1,0 +1,28 @@
+[2026-12-24 14:56:10] queue M2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25851059
+NVIDIA RTX 6000 Ada Generation, 11188 MiB, 49140 MiB
+[2026-12-24 14:56:10] START exp13_four_row_s42 :: ./run.sh four_row 42
+[2026-12-24 16:19:53] QUEUE M2 STOPPED: home disk quota exceeded ~15:07; runs failed, see note
+[2026-12-24 16:28:26] queue M2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25851059
+NVIDIA RTX 6000 Ada Generation, 2742 MiB, 49140 MiB
+[2026-12-24 16:28:26] START exp13_four_row_s42 :: ./run.sh four_row 42
+[2026-12-24 16:39:56] END   exp13_four_row_s42 rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 11188 MiB
+[2026-12-24 16:39:56] START exp13_two_row_s42 :: ./run.sh two_row 42
+[2026-12-24 16:53:34] END   exp13_two_row_s42 rc=0 (13 min)
+NVIDIA RTX 6000 Ada Generation, 26629 MiB
+[2026-12-24 16:53:34] START exp13_four_row_s13 :: ./run.sh four_row 13
+[2026-12-24 17:10:50] END   exp13_four_row_s13 rc=0 (17 min)
+NVIDIA RTX 6000 Ada Generation, 29981 MiB
+[2026-12-24 17:10:50] START exp13_two_row_s13 :: ./run.sh two_row 13
+[2026-12-24 17:26:44] END   exp13_two_row_s13 rc=0 (15 min)
+NVIDIA RTX 6000 Ada Generation, 28157 MiB
+[2026-12-24 17:26:44] START exp13_four_row_s7 :: ./run.sh four_row 7
+[2026-12-24 17:43:40] END   exp13_four_row_s7 rc=0 (16 min)
+NVIDIA RTX 6000 Ada Generation, 31953 MiB
+[2026-12-24 17:43:40] START exp13_two_row_s7 :: ./run.sh two_row 7
+[2026-12-24 17:59:24] END   exp13_two_row_s7 rc=0 (15 min)
+NVIDIA RTX 6000 Ada Generation, 31179 MiB
+[2026-12-24 17:59:24] START exp13_clean_cj_s42 :: ./run.sh clean_cj 42
+[2026-12-24 18:16:42] END   exp13_clean_cj_s42 rc=0 (17 min)
+NVIDIA RTX 6000 Ada Generation, 29391 MiB
+[2026-12-24 18:16:42] START exp13_clean_cj_s13 :: ./run.sh clean_cj 13

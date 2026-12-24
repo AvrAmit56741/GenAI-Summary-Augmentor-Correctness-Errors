@@ -1,0 +1,1 @@
+{"step": 0, "model": "ronke21/hebnli-neodictabert", "labels": "{0: '\u05d4\u05d9\u05e1\u05e7', 1: '\u05e1\u05ea\u05d9\u05e8\u05d4', 2: '\u05e0\u05d9\u05d8\u05e8\u05dc\u05d9'}", "val_quads_distinct": {"n": 123, "same_sentence_two_sources_auc": 0.62606583382907}, "real_all": {"auc": 0.5290642722117203, "err_below_cor": 0.5108695652173914}}

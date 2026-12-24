@@ -1,0 +1,7 @@
+[2026-12-24 14:41:56] queue M on <node>, CUDA_VISIBLE_DEVICES=0, job 25852228
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-24 14:41:56] START exp13_queue :: ./run.sh queue
+== four_row_seed42  24 Dec 14:41
+FAILED: four_row_seed42 (see /home/<user>/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs/four_row_seed42/console.log)
+  -> continuing with the next run
+== two_row_seed42  24 Dec 14:50
