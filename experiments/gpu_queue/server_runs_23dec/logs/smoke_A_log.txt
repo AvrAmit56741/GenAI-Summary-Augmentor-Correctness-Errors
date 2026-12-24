@@ -83,17 +83,17 @@ wandb: WARNING The `run_name` is currently set to the same value as `TrainingArg
 
  50%|█████     | 2/4 [00:05<00:05,  2.89s/it]
 
-  0%|          | 0/1 [00:00<?, ?it/s][A
+  0%|          | 0/1 [00:00<?, ?it/s]
                                              
 
                                      
-[A{'eval_loss': 0.0792555958032608, 'eval_accuracy': 1.0, 'eval_f1': 1.0, 'eval_precision': 1.0, 'eval_recall': 1.0, 'eval_runtime': 0.6037, 'eval_samples_per_second': 13.251, 'eval_steps_per_second': 1.656, 'epoch': 0.5}
+{'eval_loss': 0.0792555958032608, 'eval_accuracy': 1.0, 'eval_f1': 1.0, 'eval_precision': 1.0, 'eval_recall': 1.0, 'eval_runtime': 0.6037, 'eval_samples_per_second': 13.251, 'eval_steps_per_second': 1.656, 'epoch': 0.5}
 
  50%|█████     | 2/4 [00:06<00:05,  2.89s/it]
 
-100%|██████████| 1/1 [00:00<00:00, 16.06it/s][A
+100%|██████████| 1/1 [00:00<00:00, 16.06it/s]
 
-                                             [A~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+                                             ~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
 Non-default generation parameters: {'max_length': 4096}
   warnings.warn(
 
@@ -108,17 +108,17 @@ Non-default generation parameters: {'max_length': 4096}
 
 100%|██████████| 4/4 [00:21<00:00,  5.48s/it]
 
-  0%|          | 0/1 [00:00<?, ?it/s][A
+  0%|          | 0/1 [00:00<?, ?it/s]
                                              
 
                                      
-[A{'eval_loss': 0.013604831881821156, 'eval_accuracy': 1.0, 'eval_f1': 1.0, 'eval_precision': 1.0, 'eval_recall': 1.0, 'eval_runtime': 0.5871, 'eval_samples_per_second': 13.627, 'eval_steps_per_second': 1.703, 'epoch': 1.0}
+{'eval_loss': 0.013604831881821156, 'eval_accuracy': 1.0, 'eval_f1': 1.0, 'eval_precision': 1.0, 'eval_recall': 1.0, 'eval_runtime': 0.5871, 'eval_samples_per_second': 13.627, 'eval_steps_per_second': 1.703, 'epoch': 1.0}
 
 100%|██████████| 4/4 [00:21<00:00,  5.48s/it]
 
-100%|██████████| 1/1 [00:00<00:00, 24.38it/s][A
+100%|██████████| 1/1 [00:00<00:00, 24.38it/s]
 
-                                             [A~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+                                             ~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
 Non-default generation parameters: {'max_length': 4096}
   warnings.warn(
 

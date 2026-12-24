@@ -1,0 +1,23 @@
+
+==================================================
+TRAINING CONFIGURATION
+==================================================
+GPU: NVIDIA RTX 6000 Ada Generation
+Model: dicta-il/neodictabert
+Output dir: ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42
+Batch size: 1
+Learning rate: 2e-05
+Epochs: 3.0
+Max seq length: 4096
+Labels: ['contradiction', 'entailment']
+==================================================
+
+✅ Arguments saved to ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42/training_info_args.json
+
+Dataset sizes - Train: 17767, Val: 1546, Test: 2918
+Train file: ~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/7_verifier_released_recipe_clean/train_CJ.csv
+Val file: ~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/7_verifier_released_recipe_clean/validation_CJ.csv
+Test file: ~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/1_binary_verifier_RELEASED_041225/test.csv
+
+✅ Predictions saved to ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42/predictions.txt
+✅ Predictions CSV saved to ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed42/predictions.csv

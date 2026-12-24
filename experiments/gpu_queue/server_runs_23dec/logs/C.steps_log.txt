@@ -27,3 +27,21 @@ NVIDIA RTX 6000 Ada Generation, 20912 MiB, 49140 MiB
 [2026-12-24 00:44:39] END   exp1_evaluate_R2 rc=0 (46 min)
 NVIDIA RTX 6000 Ada Generation, 2572 MiB
 [2026-12-24 00:44:39] START exp1_evaluate_R3 :: env OUT_ROOT=~/verifier_retrain_sparse/outputs ~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/run_evaluation.sh R3
+[2026-12-24 01:03:50] END   exp1_evaluate_R3 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 20054 MiB
+[2026-12-24 01:03:50] START exp1_R1_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R1_seed42 R1_seed42
+[2026-12-24 01:04:00] END   exp1_R1_seed42_matched_fpr rc=0 (0 min)
+NVIDIA RTX 6000 Ada Generation, 20054 MiB
+[2026-12-24 01:04:00] START exp1_R2_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R2_seed42 R2_seed42
+[2026-12-24 01:05:58] END   exp1_R2_seed42_matched_fpr rc=0 (1 min)
+NVIDIA RTX 6000 Ada Generation, 20054 MiB
+[2026-12-24 01:05:59] START exp1_R2_seed13_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R2_seed13 R2_seed13
+[2026-12-24 01:08:00] END   exp1_R2_seed13_matched_fpr rc=0 (2 min)
+NVIDIA RTX 6000 Ada Generation, 20054 MiB
+[2026-12-24 01:08:00] START exp1_R2_seed7_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R2_seed7 R2_seed7
+[2026-12-24 01:10:00] END   exp1_R2_seed7_matched_fpr rc=0 (2 min)
+NVIDIA RTX 6000 Ada Generation, 20054 MiB
+[2026-12-24 01:10:00] START exp1_R3_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R3_seed42 R3_seed42
+[2026-12-24 01:12:00] END   exp1_R3_seed42_matched_fpr rc=0 (2 min)
+NVIDIA RTX 6000 Ada Generation, 20054 MiB
+[2026-12-24 01:12:00] QUEUE C DONE

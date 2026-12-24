@@ -1,0 +1,6 @@
+model ~/verifier_retrain_sparse/outputs/verifier_R0_seed13 | file eval_balanced_heldout.csv | 105 faithful summaries, threshold P(faithful) < 0.8512 (5% false alarms)
+macro average over families (single errors): nan over 0 families; nan over the 0 families with n >= 30
+
+set family   n  articles  flagged_5fa  ci_lo  ci_hi  flagged_05   auc
+ k2    all 200        68        0.605  0.536  0.670       0.555 0.885
+ k3    all 200        60        0.780  0.718  0.832       0.740 0.940

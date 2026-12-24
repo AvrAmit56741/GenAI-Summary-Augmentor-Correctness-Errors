@@ -1,0 +1,45 @@
+# Experiment 9: training on real errors, out-of-fold results
+
+88 real pairs (erroneous LLM summary, the same summary with one sentence corrected) and the 333 real erroneous summaries. Token limit 4096.
+Intervals: bootstrap over articles. Every item is scored by a model that did not see its article.
+
+| Measure | n | released | INJ seed 42 | RPI seed 42 | RP seed 42 |
+|---|---|---|---|---|---|
+| pairs: erroneous scored below its correction by more than 0.05 | 88 | 0.011 [0.000, 0.037] | 0.080 [0.025, 0.138] | 0.023 [0.000, 0.057] | 0.034 [0.000, 0.074] |
+| pairs: erroneous scored below its correction (any margin) | 88 | 0.625 [0.517, 0.739] | 0.602 [0.495, 0.700] | 0.591 [0.482, 0.699] | 0.602 [0.505, 0.693] |
+| pairs: the same with NO article (should stay near the released value) | 88 | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.045 [0.011, 0.098] |
+| pairs: erroneous flagged at 0.5 | 88 | 0.068 [0.022, 0.128] | 0.250 [0.143, 0.365] | 0.398 [0.276, 0.522] | 0.364 [0.238, 0.494] |
+| pairs: correction flagged at 0.5, summaries with no other recorded error | 22 | 0.045 [0.000, 0.150] | 0.136 [0.000, 0.300] | 0.273 [0.100, 0.455] | 0.227 [0.050, 0.400] |
+| pairs: correction flagged at the 5% threshold, summaries with no other recorded error | 22 | 0.182 [0.000, 0.364] | 0.227 [0.077, 0.450] | 0.273 [0.100, 0.455] | 0.273 [0.100, 0.450] |
+| real erroneous summaries flagged at 0.5 | 333 | 0.075 [0.049, 0.106] | 0.189 [0.146, 0.235] | 0.306 [0.252, 0.361] | 0.249 [0.199, 0.302] |
+| real erroneous summaries flagged at 1% false alarms on faithful Injected | 333 | 0.099 [0.067, 0.134] | 0.138 [0.101, 0.179] | 0.144 [0.106, 0.184] | 0.177 [0.135, 0.223] |
+| real erroneous summaries flagged at 5% false alarms | 333 | 0.183 [0.137, 0.236] | 0.258 [0.207, 0.313] | 0.318 [0.261, 0.376] | 0.351 [0.294, 0.409] |
+| real erroneous summaries flagged at 10% false alarms | 333 | 0.249 [0.193, 0.309] | 0.336 [0.284, 0.399] | 0.468 [0.413, 0.529] | 0.520 [0.457, 0.580] |
+| real erroneous summaries flagged at 5% false alarms, without the articles of the pairs | 204 | 0.162 [0.114, 0.212] | 0.250 [0.191, 0.314] | 0.324 [0.256, 0.393] | 0.348 [0.277, 0.421] |
+
+Summary-only control (n-gram classifier, no article, trained on the other folds): correction ranked above the erroneous summary in 0.477 of 88 pairs (0.5 = chance).
+
+## Benchmark sanity per model (639 faithful Injected, 400 unfaithful Injected, 400 Natural)
+
+| arm | fold | faithful Injected flagged | AUC Injected | AUC Natural |
+|---|---|---|---|---|
+| released | all | 0.005 | 0.995 | 0.996 |
+| INJ seed 42 | all | 0.028 | 0.997 | 0.995 |
+| RPI seed 42 | 0 | 0.047 | 0.998 | 0.995 |
+| RPI seed 42 | 1 | 0.042 | 0.998 | 0.996 |
+| RPI seed 42 | 2 | 0.049 | 0.998 | 0.995 |
+| RPI seed 42 | 3 | 0.045 | 0.998 | 0.996 |
+| RPI seed 42 | 4 | 0.052 | 0.997 | 0.994 |
+| RP seed 42 | 0 | 0.030 | 0.984 | 0.996 |
+| RP seed 42 | 1 | 0.031 | 0.985 | 0.997 |
+| RP seed 42 | 2 | 0.019 | 0.985 | 0.995 |
+| RP seed 42 | 3 | 0.033 | 0.983 | 0.995 |
+| RP seed 42 | 4 | 0.031 | 0.979 | 0.997 |
+
+## Paired difference from the released verifier (same pairs; bootstrap over articles)
+
+| arm | erroneous below its correction by more than 0.05: arm minus released | 95% interval |
+|---|---|---|
+| INJ seed 42 | +0.068 | [+0.011, +0.131] |
+| RPI seed 42 | +0.011 | [-0.024, +0.054] |
+| RP seed 42 | +0.023 | [-0.020, +0.067] |

@@ -1,0 +1,6 @@
+model ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CI_seed42 | file eval_balanced_heldout.csv | 105 faithful summaries, threshold P(faithful) < 0.9979 (5% false alarms)
+macro average over families (single errors): nan over 0 families; nan over the 0 families with n >= 30
+
+set family   n  articles  flagged_5fa  ci_lo  ci_hi  flagged_05   auc
+ k2    all 200        68        0.625  0.556  0.689        0.51 0.856
+ k3    all 200        60        0.825  0.766  0.871        0.69 0.928

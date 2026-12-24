@@ -1,0 +1,675 @@
+[2026-12-23 23:02:05] queue C on <node>, CUDA_VISIBLE_DEVICES=0, job 25832317
+NVIDIA RTX 6000 Ada Generation, 4 MiB, 49140 MiB
+[2026-12-23 23:02:05] START exp1_evaluate :: env OUT_ROOT=~/verifier_retrain_sparse/outputs ./1_score_existing_models/run.sh
+=== released verifier on the held-out file
+=== R0_seed13
+Traceback (most recent call last):
+  File "~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_mfact_he.py", line 57, in <module>
+    main()
+  File "~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_mfact_he.py", line 45, in main
+    res = {"all": A.evaluate(df, ms)}
+  File "~/gpu_queue_runs/repo_C/paper/results/eval/analyze.py", line 76, in evaluate
+    boot_tau = np.array([kendalltau(s[i], y[i]).statistic if np.isfinite(s[i]).all() else np.nan for i in idxs])
+  File "~/gpu_queue_runs/repo_C/paper/results/eval/analyze.py", line 76, in <listcomp>
+    boot_tau = np.array([kendalltau(s[i], y[i]).statistic if np.isfinite(s[i]).all() else np.nan for i in idxs])
+AttributeError: 'KendalltauResult' object has no attribute 'statistic'
+[2026-12-23 23:08:57] END   exp1_evaluate rc=1 (6 min)
+[2026-12-23 23:08:57] START exp1_R0_seed13_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R0_seed13 R0_seed13
+model: R0_seed13; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 11.4%
+  older: n=265  released 9.1%  new 11.7%
+  newer: n=68  released 1.5%  new 10.3%
+  article in the released training file: n=128  released 4.7%  new 6.2%
+  article not in it: n=205  released 9.3%  new 14.6%
+  not in it, older: n=164  released 11.6%  new 14.6%
+  not in it, newer: n=41  released 0.0%  new 14.6%
+  faithful Injected flagged: released 0.5%  new 0.8%; original references only: released 1.4%  new 2.4%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 12.6%   (thresholds 0.982 / 0.738)
+  false alarms 1%, article not in the released training file: released 11.7%  new 16.6%   (thresholds 0.982 / 0.738)
+  false alarms 5%, all: released 18.0%  new 33.0%   (thresholds 0.996 / 0.991)
+  false alarms 5%, article not in the released training file: released 19.5%  new 36.1%   (thresholds 0.996 / 0.991)
+  false alarms 10%, all: released 24.9%  new 52.6%   (thresholds 0.997 / 0.997)
+  false alarms 10%, article not in the released training file: released 27.3%  new 55.6%   (thresholds 0.997 / 0.997)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 10.8%   (thresholds 0.146 / 0.329)
+  false alarms 1%, article not in the released training file: released 7.8%  new 13.7%   (thresholds 0.146 / 0.329)
+  false alarms 5%, all: released 11.1%  new 21.3%   (thresholds 0.992 / 0.957)
+  false alarms 5%, article not in the released training file: released 13.7%  new 23.9%   (thresholds 0.992 / 0.957)
+  false alarms 10%, all: released 17.1%  new 32.7%   (thresholds 0.996 / 0.991)
+  false alarms 10%, article not in the released training file: released 18.5%  new 36.1%   (thresholds 0.996 / 0.991)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.807   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.734   (different articles and writers; not a clean discrimination figure)
+[2026-12-23 23:11:01] END   exp1_R0_seed13_matched_fpr rc=0 (2 min)
+[2026-12-23 23:11:01] START exp1_R1_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R1_seed42 R1_seed42
+[2026-12-23 23:12:06] queue C on <node>, CUDA_VISIBLE_DEVICES=0, job 25832317
+NVIDIA RTX 6000 Ada Generation, 19820 MiB, 49140 MiB
+[2026-12-23 23:12:06] START exp1_evaluate :: env OUT_ROOT=~/verifier_retrain_sparse/outputs ./1_score_existing_models/run.sh
+=== R0_seed13
+~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:87: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean(), flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.392 [0.344, 0.441] | 0.625 [0.521, 0.724] | 0.775 [0.688, 0.856] | 0.885 [0.814, 0.948] | 0.577 [0.521, 0.631] | 0.135 [0.087, 0.185] | 0.291 [0.215, 0.369] | 0.846 [0.788, 0.900] | 0.324 [0.255, 0.394] | 0.194 [0.152, 0.237] |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.749 [0.727, 0.777] | 0.883 [0.842, 0.922] | 0.936 [0.902, 0.967] | 0.962 [0.935, 0.986] | 0.840 [0.815, 0.866] | 0.635 [0.610, 0.672] | 0.699 [0.663, 0.745] | 0.951 [0.926, 0.975] | 0.729 [0.693, 0.772] | 0.660 [0.637, 0.692] |
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.769 | 0.885 | 0.940 | 0.960 | 0.849 | 0.701 | 0.669 | 0.952 | 0.752 | 0.689 |
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.399 | 0.605 | 0.780 | 0.860 | 0.574 | 0.166 | 0.278 | 0.835 | 0.324 | 0.209 |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| R0 | 13 | 0.996 | 0.228 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| R0 minus released | all_no_negation | +0.077 | [+0.027, +0.125] | +0.028 | [+0.003, +0.056] | 1 vs 1 |
+| R0 minus released | k1_no_negation | +0.072 | [+0.040, +0.105] | +0.028 | [+0.007, +0.051] | 1 vs 1 |
+| R0 minus released | hebrew_specific | +0.042 | [+0.007, +0.079] | +0.030 | [+0.005, +0.061] | 1 vs 1 |
+| R0 minus released | all | +0.063 | [+0.027, +0.097] | +0.041 | [+0.021, +0.062] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | R0 (1) |
+|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.997 pass |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.995 pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.221 fail |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.568 fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.989 |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.974 |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.114 |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.103 |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.008 pass |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.577 |
+|   one error | reported | 0.332 | 0.392 |
+|   two errors | reported | 0.560 | 0.625 |
+|   three errors | reported | 0.735 | 0.775 |
+|   four errors | reported | 0.790 | 0.885 |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.135 |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.840 |
+=== R1_seed42
+~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:87: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean(), flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.392 [0.344, 0.441] | 0.625 [0.521, 0.724] | 0.775 [0.688, 0.856] | 0.885 [0.814, 0.948] | 0.577 [0.521, 0.631] | 0.135 [0.087, 0.185] | 0.291 [0.215, 0.369] | 0.846 [0.788, 0.900] | 0.324 [0.255, 0.394] | 0.194 [0.152, 0.237] |
+| R1 | 1 | 0.327 [0.265, 0.392] | 0.500 [0.389, 0.612] | 0.605 [0.497, 0.712] | 0.740 [0.638, 0.827] | 0.471 [0.394, 0.547] | 0.023 [0.007, 0.043] | 0.215 [0.132, 0.302] | 0.857 [0.764, 0.930] | 0.168 [0.099, 0.240] | 0.096 [0.059, 0.136] |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.749 [0.727, 0.777] | 0.883 [0.842, 0.922] | 0.936 [0.902, 0.967] | 0.962 [0.935, 0.986] | 0.840 [0.815, 0.866] | 0.635 [0.610, 0.672] | 0.699 [0.663, 0.745] | 0.951 [0.926, 0.975] | 0.729 [0.693, 0.772] | 0.660 [0.637, 0.692] |
+| R1 | 1 | 0.650 [0.624, 0.682] | 0.728 [0.674, 0.786] | 0.807 [0.748, 0.865] | 0.837 [0.782, 0.892] | 0.720 [0.683, 0.759] | 0.509 [0.504, 0.521] | 0.604 [0.563, 0.655] | 0.926 [0.889, 0.959] | 0.572 [0.538, 0.618] | 0.544 [0.527, 0.570] |
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.769 | 0.885 | 0.940 | 0.960 | 0.849 | 0.701 | 0.669 | 0.952 | 0.752 | 0.689 |
+| R1 | 1 | 0.642 | 0.744 | 0.814 | 0.815 | 0.717 | 0.526 | 0.511 | 0.921 | 0.553 | 0.520 |
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.399 | 0.605 | 0.780 | 0.860 | 0.574 | 0.166 | 0.278 | 0.835 | 0.324 | 0.209 |
+| R1 | 1 | 0.252 | 0.395 | 0.475 | 0.490 | 0.353 | 0.093 | 0.095 | 0.615 | 0.129 | 0.094 |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| R0 | 13 | 0.996 | 0.228 |
+| R1 | 42 | 0.886 | 0.531 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| R0 minus released | all_no_negation | +0.077 | [+0.027, +0.125] | +0.028 | [+0.003, +0.056] | 1 vs 1 |
+| R0 minus released | k1_no_negation | +0.072 | [+0.040, +0.105] | +0.028 | [+0.007, +0.051] | 1 vs 1 |
+| R0 minus released | hebrew_specific | +0.042 | [+0.007, +0.079] | +0.030 | [+0.005, +0.061] | 1 vs 1 |
+| R0 minus released | all | +0.063 | [+0.027, +0.097] | +0.041 | [+0.021, +0.062] | 1 vs 1 |
+| R1 minus released | all_no_negation | -0.079 | [-0.123, -0.035] | -0.130 | [-0.171, -0.092] | 1 vs 1 |
+| R1 minus released | k1_no_negation | -0.026 | [-0.057, +0.003] | -0.089 | [-0.114, -0.067] | 1 vs 1 |
+| R1 minus released | hebrew_specific | -0.069 | [-0.106, -0.036] | -0.096 | [-0.122, -0.074] | 1 vs 1 |
+| R1 minus released | all | -0.043 | [-0.094, +0.007] | -0.079 | [-0.110, -0.050] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | R0 (1) | R1 (1) |
+|---|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.997 pass | 0.896 fail |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.995 pass | 0.993 pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.221 fail | 0.121 fail |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.568 fail | 0.526 fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.989 | 0.802 |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.974 | 0.923 |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.114 | 0.580 |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.103 | 0.647 |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.008 pass | 0.574 fail |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.577 | 0.471 |
+|   one error | reported | 0.332 | 0.392 | 0.327 |
+|   two errors | reported | 0.560 | 0.625 | 0.500 |
+|   three errors | reported | 0.735 | 0.775 | 0.605 |
+|   four errors | reported | 0.790 | 0.885 | 0.740 |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.135 | 0.023 |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.840 | 0.720 |
+=== R2_seed13
+Traceback (most recent call last):
+  File "~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py", line 75, in <module>
+    d = d[d.doc.isin(gold.doc)]; thr = float(np.quantile(gold.p, 0.05))
+  File "<__array_function__ internals>", line 180, in quantile
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/numpy/lib/function_base.py", line 4371, in quantile
+    return _quantile_unchecked(
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/numpy/lib/function_base.py", line 4383, in _quantile_unchecked
+    r, k = _ureduce(a,
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/numpy/lib/function_base.py", line 3702, in _ureduce
+    r = func(a, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/numpy/lib/function_base.py", line 4552, in _quantile_ureduce_func
+    result = _quantile(arr,
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/numpy/lib/function_base.py", line 4658, in _quantile
+    take(arr, indices=-1, axis=DATA_AXIS)
+  File "<__array_function__ internals>", line 180, in take
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/numpy/core/fromnumeric.py", line 190, in take
+    return _wrapfunc(a, 'take', indices, axis=axis, out=out, mode=mode)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/numpy/core/fromnumeric.py", line 57, in _wrapfunc
+    return bound(*args, **kwds)
+IndexError: cannot do a non-empty take from an empty axes.
+[2026-12-23 23:55:22] END   exp1_evaluate rc=1 (43 min)
+[2026-12-23 23:55:22] START exp1_R0_seed13_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R0_seed13 R0_seed13
+model: R0_seed13; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 11.4%
+  older: n=265  released 9.1%  new 11.7%
+  newer: n=68  released 1.5%  new 10.3%
+  article in the released training file: n=128  released 4.7%  new 6.2%
+  article not in it: n=205  released 9.3%  new 14.6%
+  not in it, older: n=164  released 11.6%  new 14.6%
+  not in it, newer: n=41  released 0.0%  new 14.6%
+  faithful Injected flagged: released 0.5%  new 0.8%; original references only: released 1.4%  new 2.4%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 12.6%   (thresholds 0.982 / 0.738)
+  false alarms 1%, article not in the released training file: released 11.7%  new 16.6%   (thresholds 0.982 / 0.738)
+  false alarms 5%, all: released 18.0%  new 33.0%   (thresholds 0.996 / 0.991)
+  false alarms 5%, article not in the released training file: released 19.5%  new 36.1%   (thresholds 0.996 / 0.991)
+  false alarms 10%, all: released 24.9%  new 52.6%   (thresholds 0.997 / 0.997)
+  false alarms 10%, article not in the released training file: released 27.3%  new 55.6%   (thresholds 0.997 / 0.997)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 10.8%   (thresholds 0.146 / 0.329)
+  false alarms 1%, article not in the released training file: released 7.8%  new 13.7%   (thresholds 0.146 / 0.329)
+  false alarms 5%, all: released 11.1%  new 21.3%   (thresholds 0.992 / 0.957)
+  false alarms 5%, article not in the released training file: released 13.7%  new 23.9%   (thresholds 0.992 / 0.957)
+  false alarms 10%, all: released 17.1%  new 32.7%   (thresholds 0.996 / 0.991)
+  false alarms 10%, article not in the released training file: released 18.5%  new 36.1%   (thresholds 0.996 / 0.991)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.807   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.734   (different articles and writers; not a clean discrimination figure)
+[2026-12-23 23:55:31] END   exp1_R0_seed13_matched_fpr rc=0 (0 min)
+[2026-12-23 23:55:31] START exp1_R1_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R1_seed42 R1_seed42
+model: R1_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 58.3%
+  older: n=265  released 9.1%  new 56.2%
+  newer: n=68  released 1.5%  new 66.2%
+  article in the released training file: n=128  released 4.7%  new 54.7%
+  article not in it: n=205  released 9.3%  new 60.5%
+  not in it, older: n=164  released 11.6%  new 59.1%
+  not in it, newer: n=41  released 0.0%  new 65.9%
+  faithful Injected flagged: released 0.5%  new 57.4%; original references only: released 1.4%  new 64.6%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 0.3%   (thresholds 0.982 / 0.056)
+  false alarms 1%, article not in the released training file: released 11.7%  new 0.5%   (thresholds 0.982 / 0.056)
+  false alarms 5%, all: released 18.0%  new 5.7%   (thresholds 0.996 / 0.106)
+  false alarms 5%, article not in the released training file: released 19.5%  new 7.8%   (thresholds 0.996 / 0.106)
+  false alarms 10%, all: released 24.9%  new 11.4%   (thresholds 0.997 / 0.154)
+  false alarms 10%, article not in the released training file: released 27.3%  new 15.6%   (thresholds 0.997 / 0.154)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 0.0%   (thresholds 0.146 / 0.036)
+  false alarms 1%, article not in the released training file: released 7.8%  new 0.0%   (thresholds 0.146 / 0.036)
+  false alarms 5%, all: released 11.1%  new 6.3%   (thresholds 0.992 / 0.109)
+  false alarms 5%, article not in the released training file: released 13.7%  new 8.3%   (thresholds 0.992 / 0.109)
+  false alarms 10%, all: released 17.1%  new 11.4%   (thresholds 0.996 / 0.146)
+  false alarms 10%, article not in the released training file: released 18.5%  new 15.6%   (thresholds 0.996 / 0.146)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.521   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.474   (different articles and writers; not a clean discrimination figure)
+[2026-12-23 23:57:31] END   exp1_R1_seed42_matched_fpr rc=0 (2 min)
+[2026-12-23 23:57:31] START exp1_R2_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R2_seed42 R2_seed42
+[2026-12-23 23:58:26] queue C on <node>, CUDA_VISIBLE_DEVICES=0, job 25832317
+NVIDIA RTX 6000 Ada Generation, 20912 MiB, 49140 MiB
+[2026-12-23 23:58:26] START exp1_evaluate_R2 :: env OUT_ROOT=~/verifier_retrain_sparse/outputs ~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/run_evaluation.sh R2
+=== R2_seed13
+~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+=== R2_seed42
+~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+=== R2_seed7
+~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.392 [0.344, 0.441] | 0.625 [0.521, 0.724] | 0.775 [0.688, 0.856] | 0.885 [0.814, 0.948] | 0.577 [0.521, 0.631] | 0.135 [0.087, 0.185] | 0.291 [0.215, 0.369] | 0.846 [0.788, 0.900] | 0.324 [0.255, 0.394] | 0.194 [0.152, 0.237] |
+| R1 | 1 | 0.327 [0.265, 0.392] | 0.500 [0.389, 0.612] | 0.605 [0.497, 0.712] | 0.740 [0.638, 0.827] | 0.471 [0.394, 0.547] | 0.023 [0.007, 0.043] | 0.215 [0.132, 0.302] | 0.857 [0.764, 0.930] | 0.168 [0.099, 0.240] | 0.096 [0.059, 0.136] |
+| R2 | 3 | 0.002 [0.000, 0.004] (0.000-0.005) | 0.005 [0.000, 0.012] (0.000-0.015) | 0.002 [0.000, 0.006] (0.000-0.005) | 0.003 [0.000, 0.011] (0.000-0.010) | 0.003 [0.000, 0.006] (0.000-0.008) | 0.000 [0.000, 0.000] (0.000-0.000) | 0.004 [0.000, 0.011] (0.000-0.013) | 0.002 [0.000, 0.006] (0.000-0.005) | 0.003 [0.000, 0.008] (0.000-0.010) | 0.002 [0.000, 0.004] (0.000-0.005) |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.749 [0.727, 0.777] | 0.883 [0.842, 0.922] | 0.936 [0.902, 0.967] | 0.962 [0.935, 0.986] | 0.840 [0.815, 0.866] | 0.635 [0.610, 0.672] | 0.699 [0.663, 0.745] | 0.951 [0.926, 0.975] | 0.729 [0.693, 0.772] | 0.660 [0.637, 0.692] |
+| R1 | 1 | 0.650 [0.624, 0.682] | 0.728 [0.674, 0.786] | 0.807 [0.748, 0.865] | 0.837 [0.782, 0.892] | 0.720 [0.683, 0.759] | 0.509 [0.504, 0.521] | 0.604 [0.563, 0.655] | 0.926 [0.889, 0.959] | 0.572 [0.538, 0.618] | 0.544 [0.527, 0.570] |
+| R2 | 3 | 0.505 [0.504, 0.510] (0.503-0.508) | 0.510 [0.507, 0.520] (0.505-0.517) | 0.512 [0.510, 0.528] (0.508-0.519) | 0.515 [0.512, 0.531] (0.507-0.529) | 0.508 [0.507, 0.515] (0.505-0.514) | 0.503 [0.500, 0.508] (0.501-0.505) | 0.508 [0.504, 0.519] (0.507-0.511) | 0.510 [0.507, 0.528] (0.507-0.516) | 0.506 [0.504, 0.513] (0.503-0.511) | 0.504 [0.502, 0.508] (0.502-0.507) |
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.769 | 0.885 | 0.940 | 0.960 | 0.849 | 0.701 | 0.669 | 0.952 | 0.752 | 0.689 |
+| R1 | 1 | 0.642 | 0.744 | 0.814 | 0.815 | 0.717 | 0.526 | 0.511 | 0.921 | 0.553 | 0.520 |
+| R2 | 3 | 0.501 (0.492-0.511) | 0.490 (0.474-0.501) | 0.509 (0.496-0.516) | 0.500 (0.485-0.517) | 0.500 (0.498-0.502) | 0.525 (0.514-0.534) | 0.429 (0.412-0.445) | 0.528 (0.514-0.536) | 0.488 (0.485-0.493) | 0.489 (0.483-0.500) |
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.399 | 0.605 | 0.780 | 0.860 | 0.574 | 0.166 | 0.278 | 0.835 | 0.324 | 0.209 |
+| R1 | 1 | 0.252 | 0.395 | 0.475 | 0.490 | 0.353 | 0.093 | 0.095 | 0.615 | 0.129 | 0.094 |
+| R2 | 3 | 0.063 (0.040-0.080) | 0.068 (0.045-0.090) | 0.077 (0.065-0.090) | 0.050 (0.030-0.060) | 0.064 (0.043-0.078) | 0.071 (0.042-0.100) | 0.015 (0.006-0.025) | 0.093 (0.060-0.121) | 0.049 (0.040-0.062) | 0.050 (0.031-0.072) |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| R0 | 13 | 0.996 | 0.228 |
+| R1 | 42 | 0.886 | 0.531 |
+| R2 | 7 | 0.586 | 0.991 |
+| R2 | 13 | 0.545 | 0.993 |
+| R2 | 42 | 0.544 | 0.998 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| R0 minus released | all_no_negation | +0.077 | [+0.027, +0.125] | +0.028 | [+0.003, +0.056] | 1 vs 1 |
+| R0 minus released | k1_no_negation | +0.072 | [+0.040, +0.105] | +0.028 | [+0.007, +0.051] | 1 vs 1 |
+| R0 minus released | hebrew_specific | +0.042 | [+0.007, +0.079] | +0.030 | [+0.005, +0.061] | 1 vs 1 |
+| R0 minus released | all | +0.063 | [+0.027, +0.097] | +0.041 | [+0.021, +0.062] | 1 vs 1 |
+| R1 minus released | all_no_negation | -0.079 | [-0.123, -0.035] | -0.130 | [-0.171, -0.092] | 1 vs 1 |
+| R1 minus released | k1_no_negation | -0.026 | [-0.057, +0.003] | -0.089 | [-0.114, -0.067] | 1 vs 1 |
+| R1 minus released | hebrew_specific | -0.069 | [-0.106, -0.036] | -0.096 | [-0.122, -0.074] | 1 vs 1 |
+| R1 minus released | all | -0.043 | [-0.094, +0.007] | -0.079 | [-0.110, -0.050] | 1 vs 1 |
+| R2 minus released | all_no_negation | -0.243 | [-0.313, -0.174] | -0.195 | [-0.242, -0.147] | 3 vs 1 |
+| R2 minus released | k1_no_negation | -0.121 | [-0.161, -0.084] | -0.129 | [-0.161, -0.101] | 3 vs 1 |
+| R2 minus released | hebrew_specific | -0.093 | [-0.130, -0.058] | -0.102 | [-0.134, -0.078] | 3 vs 1 |
+| R2 minus released | all | -0.511 | [-0.569, -0.453] | -0.291 | [-0.320, -0.258] | 3 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | R0 (1) | R1 (1) | R2 (3) |
+|---|---|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.997 pass | 0.896 fail | 0.580 (0.568-0.603) fail |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.995 pass | 0.993 pass | 0.993 (0.992-0.994) pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.221 fail | 0.121 fail | 0.333 (0.167-0.500) fail |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.568 fail | 0.526 fail | 0.503 (0.501-0.506) fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.989 | 0.802 | 0.527 (0.503-0.548) |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.974 | 0.923 | 0.632 (0.595-0.668) |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.114 | 0.580 | 0.953 (0.898-0.991) |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.103 | 0.647 | 0.985 (0.956-1.000) |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.008 pass | 0.574 fail | 0.981 (0.955-1.000) fail |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.577 | 0.471 | 0.003 (0.000-0.008) |
+|   one error | reported | 0.332 | 0.392 | 0.327 | 0.002 (0.000-0.005) |
+|   two errors | reported | 0.560 | 0.625 | 0.500 | 0.005 (0.000-0.015) |
+|   three errors | reported | 0.735 | 0.775 | 0.605 | 0.002 (0.000-0.005) |
+|   four errors | reported | 0.790 | 0.885 | 0.740 | 0.003 (0.000-0.010) |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.135 | 0.023 | 0.000 (0.000-0.000) |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.840 | 0.720 | 0.508 (0.505-0.514) |
+[2026-12-24 00:44:39] END   exp1_evaluate_R2 rc=0 (46 min)
+[2026-12-24 00:44:39] START exp1_evaluate_R3 :: env OUT_ROOT=~/verifier_retrain_sparse/outputs ~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/run_evaluation.sh R3
+=== R3_seed42
+~/gpu_queue_runs/repo_C/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.392 [0.344, 0.441] | 0.625 [0.521, 0.724] | 0.775 [0.688, 0.856] | 0.885 [0.814, 0.948] | 0.577 [0.521, 0.631] | 0.135 [0.087, 0.185] | 0.291 [0.215, 0.369] | 0.846 [0.788, 0.900] | 0.324 [0.255, 0.394] | 0.194 [0.152, 0.237] |
+| R1 | 1 | 0.327 [0.265, 0.392] | 0.500 [0.389, 0.612] | 0.605 [0.497, 0.712] | 0.740 [0.638, 0.827] | 0.471 [0.394, 0.547] | 0.023 [0.007, 0.043] | 0.215 [0.132, 0.302] | 0.857 [0.764, 0.930] | 0.168 [0.099, 0.240] | 0.096 [0.059, 0.136] |
+| R2 | 3 | 0.002 [0.000, 0.004] (0.000-0.005) | 0.005 [0.000, 0.012] (0.000-0.015) | 0.002 [0.000, 0.006] (0.000-0.005) | 0.003 [0.000, 0.011] (0.000-0.010) | 0.003 [0.000, 0.006] (0.000-0.008) | 0.000 [0.000, 0.000] (0.000-0.000) | 0.004 [0.000, 0.011] (0.000-0.013) | 0.002 [0.000, 0.006] (0.000-0.005) | 0.003 [0.000, 0.008] (0.000-0.010) | 0.002 [0.000, 0.004] (0.000-0.005) |
+| R3 | 1 | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.749 [0.727, 0.777] | 0.883 [0.842, 0.922] | 0.936 [0.902, 0.967] | 0.962 [0.935, 0.986] | 0.840 [0.815, 0.866] | 0.635 [0.610, 0.672] | 0.699 [0.663, 0.745] | 0.951 [0.926, 0.975] | 0.729 [0.693, 0.772] | 0.660 [0.637, 0.692] |
+| R1 | 1 | 0.650 [0.624, 0.682] | 0.728 [0.674, 0.786] | 0.807 [0.748, 0.865] | 0.837 [0.782, 0.892] | 0.720 [0.683, 0.759] | 0.509 [0.504, 0.521] | 0.604 [0.563, 0.655] | 0.926 [0.889, 0.959] | 0.572 [0.538, 0.618] | 0.544 [0.527, 0.570] |
+| R2 | 3 | 0.505 [0.504, 0.510] (0.503-0.508) | 0.510 [0.507, 0.520] (0.505-0.517) | 0.512 [0.510, 0.528] (0.508-0.519) | 0.515 [0.512, 0.531] (0.507-0.529) | 0.508 [0.507, 0.515] (0.505-0.514) | 0.503 [0.500, 0.508] (0.501-0.505) | 0.508 [0.504, 0.519] (0.507-0.511) | 0.510 [0.507, 0.528] (0.507-0.516) | 0.506 [0.504, 0.513] (0.503-0.511) | 0.504 [0.502, 0.508] (0.502-0.507) |
+| R3 | 1 | 0.504 [0.502, 0.510] | 0.508 [0.503, 0.518] | 0.505 [0.497, 0.517] | 0.511 [0.500, 0.529] | 0.506 [0.503, 0.513] | 0.502 [0.493, 0.509] | 0.504 [0.497, 0.519] | 0.511 [0.510, 0.528] | 0.502 [0.497, 0.511] | 0.502 [0.498, 0.507] |
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.769 | 0.885 | 0.940 | 0.960 | 0.849 | 0.701 | 0.669 | 0.952 | 0.752 | 0.689 |
+| R1 | 1 | 0.642 | 0.744 | 0.814 | 0.815 | 0.717 | 0.526 | 0.511 | 0.921 | 0.553 | 0.520 |
+| R2 | 3 | 0.501 (0.492-0.511) | 0.490 (0.474-0.501) | 0.509 (0.496-0.516) | 0.500 (0.485-0.517) | 0.500 (0.498-0.502) | 0.525 (0.514-0.534) | 0.429 (0.412-0.445) | 0.528 (0.514-0.536) | 0.488 (0.485-0.493) | 0.489 (0.483-0.500) |
+| R3 | 1 | 0.552 | 0.517 | 0.522 | 0.554 | 0.542 | 0.579 | 0.419 | 0.629 | 0.501 | 0.519 |
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0 | 1 | 0.399 | 0.605 | 0.780 | 0.860 | 0.574 | 0.166 | 0.278 | 0.835 | 0.324 | 0.209 |
+| R1 | 1 | 0.252 | 0.395 | 0.475 | 0.490 | 0.353 | 0.093 | 0.095 | 0.615 | 0.129 | 0.094 |
+| R2 | 3 | 0.063 (0.040-0.080) | 0.068 (0.045-0.090) | 0.077 (0.065-0.090) | 0.050 (0.030-0.060) | 0.064 (0.043-0.078) | 0.071 (0.042-0.100) | 0.015 (0.006-0.025) | 0.093 (0.060-0.121) | 0.049 (0.040-0.062) | 0.050 (0.031-0.072) |
+| R3 | 1 | 0.095 | 0.070 | 0.100 | 0.075 | 0.088 | 0.124 | 0.044 | 0.099 | 0.088 | 0.094 |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| R0 | 13 | 0.996 | 0.228 |
+| R1 | 42 | 0.886 | 0.531 |
+| R2 | 7 | 0.586 | 0.991 |
+| R2 | 13 | 0.545 | 0.993 |
+| R2 | 42 | 0.544 | 0.998 |
+| R3 | 42 | 0.556 | 0.998 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| R0 minus released | all_no_negation | +0.077 | [+0.027, +0.125] | +0.028 | [+0.003, +0.056] | 1 vs 1 |
+| R0 minus released | k1_no_negation | +0.072 | [+0.040, +0.105] | +0.028 | [+0.007, +0.051] | 1 vs 1 |
+| R0 minus released | hebrew_specific | +0.042 | [+0.007, +0.079] | +0.030 | [+0.005, +0.061] | 1 vs 1 |
+| R0 minus released | all | +0.063 | [+0.027, +0.097] | +0.041 | [+0.021, +0.062] | 1 vs 1 |
+| R1 minus released | all_no_negation | -0.079 | [-0.123, -0.035] | -0.130 | [-0.171, -0.092] | 1 vs 1 |
+| R1 minus released | k1_no_negation | -0.026 | [-0.057, +0.003] | -0.089 | [-0.114, -0.067] | 1 vs 1 |
+| R1 minus released | hebrew_specific | -0.069 | [-0.106, -0.036] | -0.096 | [-0.122, -0.074] | 1 vs 1 |
+| R1 minus released | all | -0.043 | [-0.094, +0.007] | -0.079 | [-0.110, -0.050] | 1 vs 1 |
+| R2 minus released | all_no_negation | -0.243 | [-0.313, -0.174] | -0.195 | [-0.242, -0.147] | 3 vs 1 |
+| R2 minus released | k1_no_negation | -0.121 | [-0.161, -0.084] | -0.129 | [-0.161, -0.101] | 3 vs 1 |
+| R2 minus released | hebrew_specific | -0.093 | [-0.130, -0.058] | -0.102 | [-0.134, -0.078] | 3 vs 1 |
+| R2 minus released | all | -0.511 | [-0.569, -0.453] | -0.291 | [-0.320, -0.258] | 3 vs 1 |
+| R3 minus released | all_no_negation | -0.247 | [-0.317, -0.177] | -0.199 | [-0.244, -0.155] | 1 vs 1 |
+| R3 minus released | k1_no_negation | -0.122 | [-0.164, -0.084] | -0.131 | [-0.163, -0.104] | 1 vs 1 |
+| R3 minus released | hebrew_specific | -0.093 | [-0.130, -0.058] | -0.103 | [-0.139, -0.079] | 1 vs 1 |
+| R3 minus released | all | -0.514 | [-0.572, -0.455] | -0.293 | [-0.323, -0.262] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | R0 (1) | R1 (1) | R2 (3) | R3 (1) |
+|---|---|---|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.997 pass | 0.896 fail | 0.580 (0.568-0.603) fail | 0.581 fail |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.995 pass | 0.993 pass | 0.993 (0.992-0.994) pass | 0.994 pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.221 fail | 0.121 fail | 0.333 (0.167-0.500) fail | 0.060 fail |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.568 fail | 0.526 fail | 0.503 (0.501-0.506) fail | 0.500 fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.989 | 0.802 | 0.527 (0.503-0.548) | 0.481 |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.974 | 0.923 | 0.632 (0.595-0.668) | 0.610 |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.114 | 0.580 | 0.953 (0.898-0.991) | 0.387 |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.103 | 0.647 | 0.985 (0.956-1.000) | 0.426 |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.008 pass | 0.574 fail | 0.981 (0.955-1.000) fail | 0.355 fail |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.577 | 0.471 | 0.003 (0.000-0.008) | 0.000 |
+|   one error | reported | 0.332 | 0.392 | 0.327 | 0.002 (0.000-0.005) | 0.000 |
+|   two errors | reported | 0.560 | 0.625 | 0.500 | 0.005 (0.000-0.015) | 0.000 |
+|   three errors | reported | 0.735 | 0.775 | 0.605 | 0.002 (0.000-0.005) | 0.000 |
+|   four errors | reported | 0.790 | 0.885 | 0.740 | 0.003 (0.000-0.010) | 0.000 |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.135 | 0.023 | 0.000 (0.000-0.000) | 0.000 |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.840 | 0.720 | 0.508 (0.505-0.514) | 0.506 |
+[2026-12-24 01:03:50] END   exp1_evaluate_R3 rc=0 (19 min)
+[2026-12-24 01:03:50] START exp1_R1_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R1_seed42 R1_seed42
+model: R1_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 58.3%
+  older: n=265  released 9.1%  new 56.2%
+  newer: n=68  released 1.5%  new 66.2%
+  article in the released training file: n=128  released 4.7%  new 54.7%
+  article not in it: n=205  released 9.3%  new 60.5%
+  not in it, older: n=164  released 11.6%  new 59.1%
+  not in it, newer: n=41  released 0.0%  new 65.9%
+  faithful Injected flagged: released 0.5%  new 57.4%; original references only: released 1.4%  new 64.6%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 0.3%   (thresholds 0.982 / 0.056)
+  false alarms 1%, article not in the released training file: released 11.7%  new 0.5%   (thresholds 0.982 / 0.056)
+  false alarms 5%, all: released 18.0%  new 5.7%   (thresholds 0.996 / 0.106)
+  false alarms 5%, article not in the released training file: released 19.5%  new 7.8%   (thresholds 0.996 / 0.106)
+  false alarms 10%, all: released 24.9%  new 11.4%   (thresholds 0.997 / 0.154)
+  false alarms 10%, article not in the released training file: released 27.3%  new 15.6%   (thresholds 0.997 / 0.154)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 0.0%   (thresholds 0.146 / 0.036)
+  false alarms 1%, article not in the released training file: released 7.8%  new 0.0%   (thresholds 0.146 / 0.036)
+  false alarms 5%, all: released 11.1%  new 6.3%   (thresholds 0.992 / 0.109)
+  false alarms 5%, article not in the released training file: released 13.7%  new 8.3%   (thresholds 0.992 / 0.109)
+  false alarms 10%, all: released 17.1%  new 11.4%   (thresholds 0.996 / 0.146)
+  false alarms 10%, article not in the released training file: released 18.5%  new 15.6%   (thresholds 0.996 / 0.146)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.521   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.474   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 01:04:00] END   exp1_R1_seed42_matched_fpr rc=0 (0 min)
+[2026-12-24 01:04:00] START exp1_R2_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R2_seed42 R2_seed42
+model: R2_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 97.0%
+  older: n=265  released 9.1%  new 96.2%
+  newer: n=68  released 1.5%  new 100.0%
+  article in the released training file: n=128  released 4.7%  new 96.1%
+  article not in it: n=205  released 9.3%  new 97.6%
+  not in it, older: n=164  released 11.6%  new 97.0%
+  not in it, newer: n=41  released 0.0%  new 100.0%
+  faithful Injected flagged: released 0.5%  new 98.7%; original references only: released 1.4%  new 98.1%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 0.6%   (thresholds 0.982 / 0.197)
+  false alarms 1%, article not in the released training file: released 11.7%  new 0.0%   (thresholds 0.982 / 0.197)
+  false alarms 5%, all: released 18.0%  new 6.3%   (thresholds 0.996 / 0.256)
+  false alarms 5%, article not in the released training file: released 19.5%  new 4.4%   (thresholds 0.996 / 0.256)
+  false alarms 10%, all: released 24.9%  new 18.3%   (thresholds 0.997 / 0.283)
+  false alarms 10%, article not in the released training file: released 27.3%  new 10.7%   (thresholds 0.997 / 0.283)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 0.3%   (thresholds 0.146 / 0.182)
+  false alarms 1%, article not in the released training file: released 7.8%  new 0.0%   (thresholds 0.146 / 0.182)
+  false alarms 5%, all: released 11.1%  new 1.8%   (thresholds 0.992 / 0.235)
+  false alarms 5%, article not in the released training file: released 13.7%  new 0.5%   (thresholds 0.992 / 0.235)
+  false alarms 10%, all: released 17.1%  new 11.7%   (thresholds 0.996 / 0.269)
+  false alarms 10%, article not in the released training file: released 18.5%  new 6.3%   (thresholds 0.996 / 0.269)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.577   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.540   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 01:05:58] END   exp1_R2_seed42_matched_fpr rc=0 (1 min)
+[2026-12-24 01:05:59] START exp1_R2_seed13_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R2_seed13 R2_seed13
+model: R2_seed13; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 99.1%
+  older: n=265  released 9.1%  new 98.9%
+  newer: n=68  released 1.5%  new 100.0%
+  article in the released training file: n=128  released 4.7%  new 100.0%
+  article not in it: n=205  released 9.3%  new 98.5%
+  not in it, older: n=164  released 11.6%  new 98.2%
+  not in it, newer: n=41  released 0.0%  new 100.0%
+  faithful Injected flagged: released 0.5%  new 100.0%; original references only: released 1.4%  new 100.0%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 0.0%   (thresholds 0.982 / 0.122)
+  false alarms 1%, article not in the released training file: released 11.7%  new 0.0%   (thresholds 0.982 / 0.122)
+  false alarms 5%, all: released 18.0%  new 0.6%   (thresholds 0.996 / 0.192)
+  false alarms 5%, article not in the released training file: released 19.5%  new 1.0%   (thresholds 0.996 / 0.192)
+  false alarms 10%, all: released 24.9%  new 1.5%   (thresholds 0.997 / 0.212)
+  false alarms 10%, article not in the released training file: released 27.3%  new 1.5%   (thresholds 0.997 / 0.212)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 0.0%   (thresholds 0.146 / 0.098)
+  false alarms 1%, article not in the released training file: released 7.8%  new 0.0%   (thresholds 0.146 / 0.098)
+  false alarms 5%, all: released 11.1%  new 0.0%   (thresholds 0.992 / 0.142)
+  false alarms 5%, article not in the released training file: released 13.7%  new 0.0%   (thresholds 0.992 / 0.142)
+  false alarms 10%, all: released 17.1%  new 0.6%   (thresholds 0.996 / 0.190)
+  false alarms 10%, article not in the released training file: released 18.5%  new 1.0%   (thresholds 0.996 / 0.190)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.339   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.307   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 01:08:00] END   exp1_R2_seed13_matched_fpr rc=0 (2 min)
+[2026-12-24 01:08:00] START exp1_R2_seed7_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R2_seed7 R2_seed7
+model: R2_seed7; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 89.8%
+  older: n=265  released 9.1%  new 88.3%
+  newer: n=68  released 1.5%  new 95.6%
+  article in the released training file: n=128  released 4.7%  new 85.2%
+  article not in it: n=205  released 9.3%  new 92.7%
+  not in it, older: n=164  released 11.6%  new 91.5%
+  not in it, newer: n=41  released 0.0%  new 97.6%
+  faithful Injected flagged: released 0.5%  new 95.5%; original references only: released 1.4%  new 95.2%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 0.0%   (thresholds 0.982 / 0.089)
+  false alarms 1%, article not in the released training file: released 11.7%  new 0.0%   (thresholds 0.982 / 0.089)
+  false alarms 5%, all: released 18.0%  new 3.3%   (thresholds 0.996 / 0.134)
+  false alarms 5%, article not in the released training file: released 19.5%  new 4.4%   (thresholds 0.996 / 0.134)
+  false alarms 10%, all: released 24.9%  new 10.8%   (thresholds 0.997 / 0.168)
+  false alarms 10%, article not in the released training file: released 27.3%  new 13.2%   (thresholds 0.997 / 0.168)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 0.0%   (thresholds 0.146 / 0.087)
+  false alarms 1%, article not in the released training file: released 7.8%  new 0.0%   (thresholds 0.146 / 0.087)
+  false alarms 5%, all: released 11.1%  new 0.3%   (thresholds 0.992 / 0.115)
+  false alarms 5%, article not in the released training file: released 13.7%  new 0.5%   (thresholds 0.992 / 0.115)
+  false alarms 10%, all: released 17.1%  new 3.6%   (thresholds 0.996 / 0.139)
+  false alarms 10%, article not in the released training file: released 18.5%  new 4.9%   (thresholds 0.996 / 0.139)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.427   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.403   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 01:10:00] END   exp1_R2_seed7_matched_fpr rc=0 (2 min)
+[2026-12-24 01:10:00] START exp1_R3_seed42_matched_fpr :: matched ~/verifier_retrain_sparse/outputs/verifier_R3_seed42 R3_seed42
+model: R3_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 38.7%
+  older: n=265  released 9.1%  new 37.4%
+  newer: n=68  released 1.5%  new 44.1%
+  article in the released training file: n=128  released 4.7%  new 39.1%
+  article not in it: n=205  released 9.3%  new 38.5%
+  not in it, older: n=164  released 11.6%  new 35.4%
+  not in it, newer: n=41  released 0.0%  new 51.2%
+  faithful Injected flagged: released 0.5%  new 35.5%; original references only: released 1.4%  new 46.4%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 0.9%   (thresholds 0.982 / 0.194)
+  false alarms 1%, article not in the released training file: released 11.7%  new 0.0%   (thresholds 0.982 / 0.194)
+  false alarms 5%, all: released 18.0%  new 5.4%   (thresholds 0.996 / 0.317)
+  false alarms 5%, article not in the released training file: released 19.5%  new 2.0%   (thresholds 0.996 / 0.317)
+  false alarms 10%, all: released 24.9%  new 10.5%   (thresholds 0.997 / 0.376)
+  false alarms 10%, article not in the released training file: released 27.3%  new 5.4%   (thresholds 0.997 / 0.376)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 0.9%   (thresholds 0.146 / 0.170)
+  false alarms 1%, article not in the released training file: released 7.8%  new 0.0%   (thresholds 0.146 / 0.170)
+  false alarms 5%, all: released 11.1%  new 2.4%   (thresholds 0.992 / 0.247)
+  false alarms 5%, article not in the released training file: released 13.7%  new 0.5%   (thresholds 0.992 / 0.247)
+  false alarms 10%, all: released 17.1%  new 5.4%   (thresholds 0.996 / 0.315)
+  false alarms 10%, article not in the released training file: released 18.5%  new 2.0%   (thresholds 0.996 / 0.315)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.539   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.470   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 01:12:00] END   exp1_R3_seed42_matched_fpr rc=0 (2 min)
+[2026-12-24 01:12:00] QUEUE C DONE
+QUEUE_EXITED

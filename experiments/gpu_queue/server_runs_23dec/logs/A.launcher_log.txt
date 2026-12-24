@@ -8,3 +8,6 @@ SLURM_GPU_INDEX:	2
 Running as <user> from <account> account with  QOS
 ------------------------------------
 tmux A started on <node> job 25832317 socket /tmp/gq-<user>-25832317-A at Wed 23 Dec 2026 22:59:58 IST
+srun: Job step aborted: Waiting up to 302 seconds for job step to finish.
+[2026-12-24T03:04:05.737] error: *** STEP 25832317.4 ON <node> CANCELLED AT 2026-12-24T03:04:05 DUE to SIGNAL Terminated ***
+srun: error: <node>: task 0: Terminated

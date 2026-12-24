@@ -4,3 +4,30 @@ NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
 [2026-12-24 00:35:57] END   exp8_CJ13_train rc=0 (49 min)
 NVIDIA GeForce RTX 4090, 1 MiB
 [2026-12-24 00:35:58] START exp8_CJ7_train :: ./8_released_recipe_clean_seeds/run.sh CJ 7
+[2026-12-24 01:25:01] END   exp8_CJ7_train rc=0 (49 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 01:25:01] START exp8_evaluate_seeds :: ./8_released_recipe_clean_seeds/run.sh evaluate
+[2026-12-24 01:45:45] END   exp8_evaluate_seeds rc=0 (20 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 01:45:45] START exp8_CJ13_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed13 CJ_seed13
+[2026-12-24 01:46:53] END   exp8_CJ13_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 01:46:53] START exp8_CJ7_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CJ_seed7 CJ_seed7
+[2026-12-24 01:47:56] END   exp8_CJ7_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 01:47:56] START exp7_CI42_train :: ./7_single_part_training/run.sh CI 42
+[2026-12-24 02:49:36] END   exp7_CI42_train rc=0 (61 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 02:49:37] START exp7_CN42_train :: ./7_single_part_training/run.sh CN 42
+[2026-12-24 03:20:06] END   exp7_CN42_train rc=0 (30 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 03:20:07] START exp7_evaluate :: ./7_single_part_training/run.sh evaluate
+[2026-12-24 03:42:20] END   exp7_evaluate rc=0 (22 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 03:42:20] START exp7_CI_seed42_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CI_seed42 CI_seed42
+[2026-12-24 03:43:23] END   exp7_CI_seed42_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 03:43:23] START exp7_CN_seed42_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CN_seed42 CN_seed42
+[2026-12-24 03:44:27] END   exp7_CN_seed42_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 03:44:27] QUEUE D DONE

@@ -1,57 +1,50 @@
-# GPU queue on the server, 23-24 Dec 2026: snapshot of finished results
+# GPU queue on the server, 23-24 Dec 2026: final state
 
-**Snapshot of 24 Dec 2026, 00:55. Runs are still going.** This folder holds the setup (`runner/`, `RUN_NOTES.md`),
-the step logs (`logs/`) and the training metadata of every finished model (`models/`, no weights). Scores and
-tables of finished models are where the evaluation writes them:
+All queues ended by 03:54 on 24 Dec. Results, raw scores, model metadata (no weights), logs and conclusions are in
+each experiment's folder:
 
-- experiment 1 (first-design models): `experiments/verifier_retrain_sparse_errors/results/acceptance_summary.md`
-  and `paper/results/eval/*_R{0,1,2}_seed*`
-- experiment 8 (released recipe on clean data): `experiments/gpu_queue/released_recipe/results/acceptance_summary.md`
-  and `paper/results/eval/*_CJ_seed42*`
-
-Code: branch `updatev1` at `e9221b1` plus the three fixes later committed as `e7c23fd` and `bf80135`
-(CUDA in `run_eval.device()`, `kendalltau(...)[0]`, no crash in `exp_k_sensitivity.py` when no reference is accepted).
-
-## State at the snapshot
-
-| Experiment | Finished | Running or waiting |
+| Experiment | State | Results and conclusions |
 |---|---|---|
-| 1, score the first-design models | R0, R1, R2 seeds 13, 42, 7 (full evaluation); matched false alarms for R0, R1 | R3 evaluation; matched false alarms for R2, R3 |
-| 8, released recipe on clean data | `CJ` seed 42 (trained and fully evaluated); `CJ` seed 13 trained | `CJ` seed 7 training; evaluation of seeds 13 and 7 |
-| 9, training on real errors | `INJ` control, `RPI` folds 0, 1, 2 (training only) | `RPI` folds 3, 4, `RP` folds 0-4, the out-of-fold evaluation |
-| 6, `CPWF` seed 42 | | training (started 00:45, about 7 hours) |
-| 4, `PWF` seed 42 | | after `CPWF` |
-| 7, `CI` and `CN` seed 42 | | after the `CJ` seeds on the RTX 4090 |
+| 1, score the six first-design models | done (R0, R1, R2 x3, R3) | `1_score_existing_models/results/server_24dec/RESULTS.md` |
+| 7, single data part (`CI`, `CN` seed 42) | done | `7_single_part_training/results/server_24dec/RESULTS.md` |
+| 8, released recipe on clean data (`CJ` seeds 42, 13, 7) | done | `8_released_recipe_clean_seeds/results/server_24dec/RESULTS.md` |
+| 9, training on real errors (`INJ`, `RPI` and `RP` folds 0-4) | done | `9_train_on_real_errors/results/server_5folds/RESULTS.md` |
+| 6, `CPWF` seed 42 | interrupted at step ~7000 (job cancelled 03:04), no model | `6_from_scratch_pairwise_token/results/server_24dec_interrupted/` |
+| 4, `PWF` seed 42 | not started (was queued after `CPWF`) | |
+| 2, 3, 5, other setups of 6 | not in this round | |
 
-## Results so far (one seed each unless stated)
+The evaluation scripts also wrote the same files to their usual places: `experiments/verifier_retrain_sparse_errors/results/`
+(experiment 1), `experiments/gpu_queue/released_recipe/results/` (experiments 7 and 8) and `paper/results/eval/`.
 
-| Test | Target | Released | R0 | R1 | R2 (3 seeds) | `CJ` 42 |
-|---|---|---|---|---|---|---|
-| Benchmark AUC, Injected | at least 0.98 | 0.995 | 0.997 | 0.896 | 0.580 | 0.997 |
-| Benchmark AUC, Natural | at least 0.98 | 0.995 | 0.995 | 0.993 | 0.993 | 0.995 |
-| One edit flagged at 5% false alarms | at least 0.50 | 0.179 | 0.221 | 0.121 | 0.333 | 0.229 |
-| Two sources AUC | at least 0.75 | 0.556 | 0.568 | 0.526 | 0.503 | 0.559 |
-| Injected AUC, wrong article | near 0.5 | 0.960 | 0.989 | 0.802 | 0.527 * | 0.975 |
-| False alarms, faithful Injected (0.5) | at most 0.05 | 0.005 | 0.008 | 0.574 | 0.981 | 0.058 |
-| Real erroneous summaries flagged (0.5), 333 | reported | 0.075 | 0.114 | 0.580 | 0.953 | 0.198 |
-| Real erroneous flagged at 5% false alarms (threshold on faithful Injected) | reported | 0.180 | 0.330 | 0.057 | not yet | 0.168 |
-| Held-out one-error copy below its original by > 0.05 | above released | 0.332 | 0.392 | 0.327 | 0.002 | 0.427 |
+Code: branch `updatev1` at `e9221b1` plus the fixes committed as `e7c23fd` and `bf80135` (CUDA in
+`run_eval.device()`, `kendalltau(...)[0]`, no crash in `exp_k_sensitivity.py` when no reference is accepted).
 
-\* R2 scores every summary about the same (faithful Injected flagged 98%; paired AUC 0.51), so its wrong-article
-AUC near 0.5 is collapse, not use of the article.
+## Summary of findings
 
-Reading:
+Real erroneous summaries caught at a 5% false-alarm rate (threshold on faithful Injected summaries; released 18.0%):
 
-1. **First-design retraining failed, now measured on every test.** R1 trades the Injected benchmark (0.896) and
-   false alarms (57%) for flagging more, and at a matched false-alarm rate catches fewer real errors than the
-   released model (5.7% against 18.0%). R2 collapsed in all three seeds (flags nearly everything; one-error pairs
-   not separated). This closes the "retraining was never evaluated" objection with a negative result.
-2. **Removing the 74 real-error articles from training (CJ 42) keeps the benchmark** (0.997 / 0.995) and the test
-   split (accuracy 0.969 against 0.966). At threshold 0.5 it flags more real errors (19.8%) but also more faithful
-   summaries (5.8%); at the same 5% false-alarm rate it catches 16.8% against 18.0%: no real gain.
-3. **Seed spread on real errors is large.** R0 (released data, new seed) catches 33.0% at 5% false alarms, CJ 42
-   16.8%, the released model 18.0%; both thresholds lie very close to 1 (0.991-0.996). The three CJ seeds will give
-   the spread; until then the real-error number at a matched false-alarm rate should be read with that caution.
-4. No model so far closes A2 (real errors), A3 (one edit at 5% false alarms, target 0.50) or A4 (wrong article,
-   two sources).
-Logs: `*.log` files were renamed to `*_log.txt` (the repository ignores `*.log`); the tmux logs (progress bars, several MB) stay on the server.
+| Model | Benchmark Injected / Natural | Real errors at 5% false alarms | Note |
+|---|---|---|---|
+| released | 0.995 / 0.995 | 18.0% | |
+| R0 (released data, seed 13) | 0.997 / 0.995 | 33.0% | seed luck (see `CJ`) |
+| R1 | 0.896 / 0.993 | 5.7% | 57% false alarms |
+| R2 (3 seeds) | 0.580 / 0.993 | 0.6-6.3% | collapsed |
+| R3 | 0.581 / 0.994 | 5.4% | collapsed |
+| `CJ` 42 / 13 / 7 (clean data) | 0.996-0.998 / 0.995 | 16.8 / 14.1 / 14.7% | benchmark kept |
+| `CI` (Israeli part) | 0.997 / **0.682** | 17.7% | fails Natural |
+| `CN` (news part) | **0.597** / 0.996 | 3.3% | fails Injected, collapsed |
+| exp 9 `INJ` / `RPI` / `RP` (out-of-fold) | 0.979-0.998 / 0.994-0.997 | 25.8 / 31.8 / **35.1%** | best on real errors |
+
+1. First-design retraining fails (R1-R3); the objection that it was never evaluated is closed with a negative result.
+2. The benchmark survives removing the leaked articles (`CJ`, 3 seeds); real-error detection does not improve.
+3. Each data part teaches only its own benchmark (`CI`, `CN`).
+4. Training on 88 real error pairs roughly doubles real-error detection at the same false-alarm rate, out-of-fold,
+   but does not separate an error from its own correction. One seed.
+5. Still open: fine discrimination (one edit at 5% false alarms, target 0.50; best 0.21-0.33), two sources,
+   pairwise training (experiments 4 and 6).
+
+## This folder
+
+`runner/` (launcher, queues, smoke tests, export scripts), `RUN_NOTES.md` (setup, data, smoke tests), `logs/` (step,
+launcher, smoke, data build and validation logs), `models/` (metadata of models finished at the first snapshot).
+`*.log` files are renamed `*_log.txt` because the repository ignores `*.log`.

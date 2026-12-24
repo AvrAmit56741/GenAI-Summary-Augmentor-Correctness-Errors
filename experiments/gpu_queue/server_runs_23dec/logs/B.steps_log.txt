@@ -13,3 +13,30 @@ NVIDIA RTX 6000 Ada Generation, 2 MiB
 [2026-12-24 00:50:41] END   exp9_RPI_fold2 rc=0 (29 min)
 NVIDIA RTX 6000 Ada Generation, 2 MiB
 [2026-12-24 00:50:42] START exp9_RPI_fold3 :: ./run.sh RPI 3
+[2026-12-24 01:21:04] END   exp9_RPI_fold3 rc=0 (30 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 01:21:04] START exp9_RPI_fold4 :: ./run.sh RPI 4
+[2026-12-24 01:51:00] END   exp9_RPI_fold4 rc=0 (29 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 01:51:00] START exp9_evaluate_partial :: env REQUIRE_ALL_FOLDS=0 ./run.sh evaluate
+[2026-12-24 02:03:55] END   exp9_evaluate_partial rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 02:03:55] START exp9_RP_fold0 :: ./run.sh RP 0
+[2026-12-24 02:24:50] END   exp9_RP_fold0 rc=0 (20 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 02:24:51] START exp9_RP_fold1 :: ./run.sh RP 1
+[2026-12-24 02:44:53] END   exp9_RP_fold1 rc=0 (20 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 02:44:54] START exp9_RP_fold2 :: ./run.sh RP 2
+[2026-12-24 03:04:50] END   exp9_RP_fold2 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 03:04:50] START exp9_RP_fold3 :: ./run.sh RP 3
+[2026-12-24 03:25:58] END   exp9_RP_fold3 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 03:25:59] START exp9_RP_fold4 :: ./run.sh RP 4
+[2026-12-24 03:46:06] END   exp9_RP_fold4 rc=0 (20 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 03:46:07] START exp9_evaluate :: ./run.sh evaluate
+[2026-12-24 03:54:40] END   exp9_evaluate rc=0 (8 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 03:54:40] QUEUE B DONE
