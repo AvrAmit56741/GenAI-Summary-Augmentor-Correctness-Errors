@@ -5,14 +5,13 @@ retrieved evidence and is trained so that the label depends only on the evidence
 
 **Status:** first result on one seed; seeds and folds running. Not yet run on the server.
 
-**Server update (24 Dec, 19:58):** 42 runs finished on the GPU server (four_row, two_row, clean_cj with 3 seeds; the
-ablations and family runs with 1-2 seeds; real_pairs 15 folds; real_sent and real_both partly; NLI baselines; retrieval
-test; Qwen3-8B step 0 and speed). Results, configuration and conclusions so far are in
-`gpu_server/results/server_24dec/RESULTS.md`. Short version: four_row beats every two-row variant on the held-out
-two-sources test (0.89-0.92 against 0.83-0.85; not from more rows). Training only on generic edits leaves
-Hebrew-specific edits at 0.63-0.65 against 0.89 when training on Hebrew-specific ones. clean_cj matches four_row. On the
-real errors every trained encoder is at 0.60-0.63 pairs AUC (NLI models 0.51-0.53, Qwen3-8B as it is 0.61), with no
-variant clearly better, and dense retrieval adds only 0.02. The remaining seeds and the Qwen runs are still running.
+**Server results (24-25 Dec, complete except `qwen_four_row` and `reworded`):** 85 runs; results, configuration and
+conclusions in `gpu_server/results/server_24dec/RESULTS.md`. Short version: four_row beats every two-row variant on the
+held-out two-sources test (0.89-0.92 against 0.82-0.86, also with as many rows). The Hebrew-specific injected data is what
+teaches Hebrew-specific errors, from the released and from the NLI start (generic-only 0.61-0.64 against 0.87-0.89).
+The NLI start (`nli_start`) solves the role-swap test (0.99) and is the best encoder on the real pairs (0.64). On real
+errors every encoder stays at 0.59-0.64, whatever the training, retrieval (oracle 0.63) or start; Qwen3-8B as it is 0.62.
+The only higher value is the partly trained Qwen3-8B (0.65-0.67 at steps 1,000-2,000), whose runs ran out of memory.
 
 ## The lead (24 Dec 2026)
 

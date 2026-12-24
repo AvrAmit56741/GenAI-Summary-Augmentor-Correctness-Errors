@@ -1,0 +1,11 @@
+[2026-12-24 20:38:41] queue Q2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25852228
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-24 20:38:41] START exp13_evidence_only_s42 :: ./run.sh evidence_only 42
+== evidence_only_seed42  24 Dec 20:38
+rm: cannot remove '/home/<user>/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs/evidence_only_seed42/model': Directory not empty
+[2026-12-24 20:49:49] END   exp13_evidence_only_s42 rc=1 (11 min)
+[2026-12-24 20:49:49] START exp13_four_row_long_s42 :: ./run.sh four_row_long 42
+== four_row_long_seed42  24 Dec 20:49
+[2026-12-24 21:18:53] END   exp13_four_row_long_s42 rc=0 (29 min)
+[2026-12-24 21:18:53] QUEUE Q2 DONE
+QUEUE_EXITED

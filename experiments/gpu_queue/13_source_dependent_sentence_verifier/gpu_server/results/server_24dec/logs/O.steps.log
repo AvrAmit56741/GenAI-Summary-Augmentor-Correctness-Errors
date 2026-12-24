@@ -124,3 +124,11 @@ NVIDIA GeForce RTX 4090, 1 MiB
 [2026-12-24 19:11:34] END   exp13_aggregate_O rc=0 (0 min)
 NVIDIA GeForce RTX 4090, 1 MiB
 [2026-12-24 19:11:34] START exp2_PA27_train :: ./run.sh pairwise PA2 7
+[2026-12-24 20:44:48] END   exp2_PA27_train rc=0 (93 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 20:44:48] START exp2_PA17_train :: ./run.sh pairwise PA1 7
+[2026-12-24 22:27:56] END   exp2_PA17_train rc=0 (103 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 22:27:56] START exp2_PA37_train :: ./run.sh pairwise PA3 7
+[2026-12-25 00:05:19] END   exp2_PA37_train rc=0 (97 min)
+NVIDIA GeForce RTX 4090, 1 MiB

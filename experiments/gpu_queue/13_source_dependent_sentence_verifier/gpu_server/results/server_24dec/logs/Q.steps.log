@@ -19,3 +19,15 @@ NVIDIA GeForce RTX 2080 Ti, 1 MiB
 [2026-12-24 19:47:44] END   exp13_fam_both_s13 rc=0 (12 min)
 NVIDIA GeForce RTX 2080 Ti, 1 MiB
 [2026-12-24 19:47:44] START exp13_fam_generic_s7 :: ./run.sh fam_generic 7
+[2026-12-24 20:00:36] END   exp13_fam_generic_s7 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 20:00:36] START exp13_fam_hebrew_s7 :: ./run.sh fam_hebrew 7
+[2026-12-24 20:13:14] END   exp13_fam_hebrew_s7 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 20:13:14] START exp13_fam_both_s7 :: ./run.sh fam_both 7
+[2026-12-24 20:25:54] END   exp13_fam_both_s7 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 20:25:54] START exp13_retrieval_oracle :: ./run.sh retrieval
+[2026-12-24 20:27:46] END   exp13_retrieval_oracle rc=0 (1 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 20:27:46] QUEUE Q DONE

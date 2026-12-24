@@ -1,29 +1,41 @@
 bd6f6ab51d1ba0bd3d97cd16c68f36ff  evq_real_pairs.csv
 a150434b98e9b41deafacf1cfc761150  evq_train.csv
+50b7c05c075001f46da8b5d9677bae71  evq_train_fluent.csv
 2d6b5433a1d70f4bffc36597199e87a9  evq_validation.csv
 db7cc46db14504a5f5e3027debf88aac  faithful_sent_test.csv
+e2071f5b5085110d71d1aeffe29a9b0e  fluent_sample_to_read.csv
 b91dbcd315d8a0831d82977e7b7c72ad  real_folds.csv
+c15a1f2618b5f35d206d1007a27c2406  real_four_row_test.csv
 64942d8e73be5b0693b223ecbaafe9a7  real_pairs_articles.csv
 a558bca087357e7a3b783ad282c2c982  real_sent_test.csv
-f75f7b0a6c677f35c428ec107b0ef213  retrieval_Doc_sentence_input_char.csv
-abe068ef048373ac897f8c367d8ec9ac  retrieval_Doc_sentence_input_dense.csv
-cbdc30638a7dc8d66d64160f0d592500  retrieval_Doc_sentence_input_hybrid.csv
-d8151b36c343c54c0821273d0f1d22e6  retrieval_Sent_char.csv
-befbb83ad0800d48432a0b30aa30034f  retrieval_Sent_dense.csv
-017f0c3b01ec5d903d6000d3d2a53f57  retrieval_Sent_hybrid.csv
+067241b2cf5219770156cb740c46eadb  retrieval_Doc_sentence_input_char.csv
+b93be95ea22ac59e387f637375e28308  retrieval_Doc_sentence_input_dense.csv
+f7ec75d80ede018fcfa875ca041d4d5b  retrieval_Doc_sentence_input_hybrid.csv
+7b5887b80d3999d5a8ccbd03c974e2d3  retrieval_Doc_sentence_input_oracle.csv
+4a7f3ecd9658023da1971801d2626113  retrieval_Sent_char.csv
+2d33b786c2da7538b8a3cdd0fab7cd60  retrieval_Sent_dense.csv
+05135ce84f19288b1c23d07fe6813d93  retrieval_Sent_hybrid.csv
+0f623b7e6086d9b54072e8456184654c  retrieval_Sent_oracle.csv
+58f0ed1277792aa6b8da93103564f82c  role_swap_test.csv
 5a60223e22ba75474e40e0aed36be32c  single_edit_test.csv
       93 evq_real_pairs.csv
     9948 evq_train.csv
+    9958 evq_train_fluent.csv
     1027 evq_validation.csv
     1963 faithful_sent_test.csv
+      41 fluent_sample_to_read.csv
      208 real_folds.csv
+      16 real_four_row_test.csv
       93 real_pairs_articles.csv
     5532 real_sent_test.csv
       93 retrieval_Doc_sentence_input_char.csv
       93 retrieval_Doc_sentence_input_dense.csv
       93 retrieval_Doc_sentence_input_hybrid.csv
+      93 retrieval_Doc_sentence_input_oracle.csv
       93 retrieval_Sent_char.csv
       93 retrieval_Sent_dense.csv
       93 retrieval_Sent_hybrid.csv
+      93 retrieval_Sent_oracle.csv
+      49 role_swap_test.csv
      201 single_edit_test.csv
-   19623 total
+   29873 total

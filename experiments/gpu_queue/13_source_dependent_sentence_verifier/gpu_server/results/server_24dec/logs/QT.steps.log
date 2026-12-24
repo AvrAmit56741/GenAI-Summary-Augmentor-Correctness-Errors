@@ -1,2 +1,22 @@
 [2026-12-24 18:57:41] queue QT on <node>, CUDA_VISIBLE_DEVICES=0, job 25851647
 NVIDIA RTX 6000 Ada Generation, 40671 MiB, 49140 MiB
+[2026-12-24 22:19:42] J2 and K done, GPU free
+[2026-12-24 22:19:42] START exp13_qwen_zero :: ./run.sh qwen_zero
+[2026-12-24 22:37:14] END   exp13_qwen_zero rc=0 (17 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 22:37:14] START exp13_speed :: ./run.sh speed
+[2026-12-24 22:38:27] END   exp13_speed rc=0 (1 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 22:38:27] START exp13_smoke_qwen_full_gpu :: env OUT_ROOT=/home/<user>/gpu_queue_runs/smoke_qwen_out2 ./run.sh smoke_qwen
+[2026-12-24 22:55:44] END   exp13_smoke_qwen_full_gpu rc=0 (17 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 22:55:44] START exp13_qwen_four_row_s42 :: ./run.sh qwen_four_row 42
+[2026-12-24 23:01:07] END   exp13_qwen_four_row_s42 rc=1 (5 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 23:01:07] START exp13_qwen_four_row_s13 :: ./run.sh qwen_four_row 13
+[2026-12-24 23:25:59] END   exp13_qwen_four_row_s13 rc=1 (24 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 23:25:59] START exp13_qwen_four_row_s7 :: ./run.sh qwen_four_row 7
+[2026-12-25 00:00:47] END   exp13_qwen_four_row_s7 rc=1 (34 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-25 00:00:47] QUEUE QT DONE

@@ -1,0 +1,52 @@
+[2026-12-24 21:03:59] queue Q3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25852228
+NVIDIA GeForce RTX 2080 Ti, 10444 MiB, 11264 MiB
+[2026-12-24 21:19:00] START exp13_baselines_0dea559 :: ./run.sh baselines
+[2026-12-24 21:24:23] END   exp13_baselines_0dea559 rc=0 (5 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 21:24:23] START exp13_nli_start_s42 :: ./run.sh nli_start 42
+[2026-12-24 21:37:15] END   exp13_nli_start_s42 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 21:37:15] START exp13_nli_start_two_row_s42 :: ./run.sh nli_start_two_row 42
+[2026-12-24 21:48:46] END   exp13_nli_start_two_row_s42 rc=0 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 21:48:46] START exp13_nli_start_s13 :: ./run.sh nli_start 13
+[2026-12-24 22:01:11] END   exp13_nli_start_s13 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 22:01:11] START exp13_nli_start_two_row_s13 :: ./run.sh nli_start_two_row 13
+[2026-12-24 22:12:38] END   exp13_nli_start_two_row_s13 rc=0 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 22:12:38] START exp13_nli_start_s7 :: ./run.sh nli_start 7
+[2026-12-24 22:25:37] END   exp13_nli_start_s7 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 22:25:37] START exp13_nli_start_two_row_s7 :: ./run.sh nli_start_two_row 7
+[2026-12-24 22:37:14] END   exp13_nli_start_two_row_s7 rc=0 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 22:37:14] START exp13_nli_fam_generic_s42 :: ./run.sh nli_fam_generic 42
+[2026-12-24 22:49:58] END   exp13_nli_fam_generic_s42 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 22:49:58] START exp13_nli_fam_hebrew_s42 :: ./run.sh nli_fam_hebrew 42
+[2026-12-24 23:02:28] END   exp13_nli_fam_hebrew_s42 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 23:02:28] START exp13_nli_fam_both_s42 :: ./run.sh nli_fam_both 42
+[2026-12-24 23:15:15] END   exp13_nli_fam_both_s42 rc=1 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 23:15:15] START exp13_nli_fam_generic_s13 :: ./run.sh nli_fam_generic 13
+[2026-12-24 23:28:11] END   exp13_nli_fam_generic_s13 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 23:28:11] START exp13_nli_fam_hebrew_s13 :: ./run.sh nli_fam_hebrew 13
+[2026-12-24 23:40:49] END   exp13_nli_fam_hebrew_s13 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 23:40:49] START exp13_nli_fam_both_s13 :: ./run.sh nli_fam_both 13
+[2026-12-24 23:53:22] END   exp13_nli_fam_both_s13 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 23:53:22] START exp13_nli_fam_generic_s7 :: ./run.sh nli_fam_generic 7
+[2026-12-25 00:06:05] END   exp13_nli_fam_generic_s7 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 00:06:05] START exp13_nli_fam_hebrew_s7 :: ./run.sh nli_fam_hebrew 7
+[2026-12-25 00:18:41] END   exp13_nli_fam_hebrew_s7 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 00:18:41] START exp13_nli_fam_both_s7 :: ./run.sh nli_fam_both 7
+[2026-12-25 00:31:27] END   exp13_nli_fam_both_s7 rc=0 (12 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 00:31:27] QUEUE Q3 DONE
+[2026-12-25 00:57:19] NOTE exp13_nli_fam_both_s42 rc=1 came from rm -rf of the model folder (NFS: directory not empty) after training and evaluation had finished; removed and done written by hand

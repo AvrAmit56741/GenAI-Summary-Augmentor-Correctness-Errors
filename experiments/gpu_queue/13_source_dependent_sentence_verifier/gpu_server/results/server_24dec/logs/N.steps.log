@@ -35,3 +35,36 @@ NVIDIA RTX 6000 Ada Generation, 29517 MiB
 [2026-12-24 19:46:26] END   exp13_real_sent_f2 rc=0 (19 min)
 NVIDIA RTX 6000 Ada Generation, 31901 MiB
 [2026-12-24 19:46:26] START exp13_real_both_f2 :: ./run.sh real_both 2
+[2026-12-24 20:06:12] END   exp13_real_both_f2 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 28883 MiB
+[2026-12-24 20:06:12] START exp13_real_sent_f3 :: ./run.sh real_sent 3
+[2026-12-24 20:26:01] END   exp13_real_sent_f3 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 22463 MiB
+[2026-12-24 20:26:01] START exp13_real_both_f3 :: ./run.sh real_both 3
+[2026-12-24 20:45:39] END   exp13_real_both_f3 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 29941 MiB
+[2026-12-24 20:45:39] START exp13_real_sent_f4 :: ./run.sh real_sent 4
+[2026-12-24 21:05:17] END   exp13_real_sent_f4 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 29861 MiB
+[2026-12-24 21:05:17] START exp13_real_both_f4 :: ./run.sh real_both 4
+[2026-12-24 21:24:33] END   exp13_real_both_f4 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 25881 MiB
+[2026-12-24 21:24:33] START exp13_clean_cj_real_pairs_f0 :: ./run.sh clean_cj_real_pairs 0
+[2026-12-24 21:46:01] END   exp13_clean_cj_real_pairs_f0 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 29121 MiB
+[2026-12-24 21:46:01] START exp13_clean_cj_real_pairs_f1 :: ./run.sh clean_cj_real_pairs 1
+[2026-12-24 22:07:34] END   exp13_clean_cj_real_pairs_f1 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 32409 MiB
+[2026-12-24 22:07:34] START exp13_clean_cj_real_pairs_f2 :: ./run.sh clean_cj_real_pairs 2
+[2026-12-24 22:29:26] END   exp13_clean_cj_real_pairs_f2 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 32173 MiB
+[2026-12-24 22:29:26] START exp13_clean_cj_real_pairs_f3 :: ./run.sh clean_cj_real_pairs 3
+[2026-12-24 22:51:11] END   exp13_clean_cj_real_pairs_f3 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 31517 MiB
+[2026-12-24 22:51:11] START exp13_clean_cj_real_pairs_f4 :: ./run.sh clean_cj_real_pairs 4
+[2026-12-24 23:12:47] END   exp13_clean_cj_real_pairs_f4 rc=0 (21 min)
+NVIDIA RTX 6000 Ada Generation, 32975 MiB
+[2026-12-24 23:12:47] START exp13_aggregate_N :: ./run.sh aggregate
+[2026-12-24 23:13:02] END   exp13_aggregate_N rc=0 (0 min)
+NVIDIA RTX 6000 Ada Generation, 34251 MiB
+[2026-12-24 23:13:02] QUEUE N DONE

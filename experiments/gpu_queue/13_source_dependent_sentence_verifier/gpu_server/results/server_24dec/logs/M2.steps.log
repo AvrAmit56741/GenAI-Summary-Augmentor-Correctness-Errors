@@ -41,3 +41,60 @@ NVIDIA RTX 6000 Ada Generation, 29065 MiB
 [2026-12-24 19:46:32] END   exp13_no_margin_s42 rc=0 (17 min)
 NVIDIA RTX 6000 Ada Generation, 19922 MiB
 [2026-12-24 19:46:32] START exp13_no_unrelated_s42 :: ./run.sh no_unrelated 42
+[2026-12-24 20:03:04] END   exp13_no_unrelated_s42 rc=0 (16 min)
+NVIDIA RTX 6000 Ada Generation, 30173 MiB
+[2026-12-24 20:03:04] START exp13_two_row_matched_s13 :: ./run.sh two_row_matched 13
+[2026-12-24 20:25:48] END   exp13_two_row_matched_s13 rc=0 (22 min)
+NVIDIA RTX 6000 Ada Generation, 31927 MiB
+[2026-12-24 20:25:48] START exp13_two_row_ce_s13 :: ./run.sh two_row_ce 13
+[2026-12-24 20:41:21] END   exp13_two_row_ce_s13 rc=0 (15 min)
+NVIDIA RTX 6000 Ada Generation, 30349 MiB
+[2026-12-24 20:41:21] START exp13_no_margin_s13 :: ./run.sh no_margin 13
+[2026-12-24 20:58:28] END   exp13_no_margin_s13 rc=0 (17 min)
+NVIDIA RTX 6000 Ada Generation, 29829 MiB
+[2026-12-24 20:58:28] START exp13_no_unrelated_s13 :: ./run.sh no_unrelated 13
+[2026-12-24 21:14:45] END   exp13_no_unrelated_s13 rc=0 (16 min)
+NVIDIA RTX 6000 Ada Generation, 23105 MiB
+[2026-12-24 21:14:45] START exp13_two_row_matched_s7 :: ./run.sh two_row_matched 7
+[2026-12-24 21:37:21] END   exp13_two_row_matched_s7 rc=0 (22 min)
+NVIDIA RTX 6000 Ada Generation, 31197 MiB
+[2026-12-24 21:37:21] START exp13_two_row_ce_s7 :: ./run.sh two_row_ce 7
+[2026-12-24 21:53:10] END   exp13_two_row_ce_s7 rc=0 (15 min)
+NVIDIA RTX 6000 Ada Generation, 30537 MiB
+[2026-12-24 21:53:10] START exp13_no_margin_s7 :: ./run.sh no_margin 7
+[2026-12-24 22:10:26] END   exp13_no_margin_s7 rc=0 (17 min)
+NVIDIA RTX 6000 Ada Generation, 31129 MiB
+[2026-12-24 22:10:26] START exp13_no_unrelated_s7 :: ./run.sh no_unrelated 7
+[2026-12-24 22:27:12] END   exp13_no_unrelated_s7 rc=0 (16 min)
+NVIDIA RTX 6000 Ada Generation, 34373 MiB
+[2026-12-24 22:27:12] START exp13_four_row_s42 :: ./run.sh four_row 42
+[2026-12-24 22:44:31] END   exp13_four_row_s42 rc=0 (17 min)
+NVIDIA RTX 6000 Ada Generation, 35063 MiB
+[2026-12-24 22:44:31] START exp13_two_row_s42 :: ./run.sh two_row 42
+[2026-12-24 23:00:09] END   exp13_two_row_s42 rc=0 (15 min)
+NVIDIA RTX 6000 Ada Generation, 33167 MiB
+[2026-12-24 23:00:09] START exp13_clean_cj_s42 :: ./run.sh clean_cj 42
+[2026-12-24 23:16:13] END   exp13_clean_cj_s42 rc=0 (16 min)
+NVIDIA RTX 6000 Ada Generation, 22656 MiB
+[2026-12-24 23:16:13] START exp13_four_row_s13 :: ./run.sh four_row 13
+[2026-12-24 23:28:10] END   exp13_four_row_s13 rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 22656 MiB
+[2026-12-24 23:28:10] START exp13_two_row_s13 :: ./run.sh two_row 13
+[2026-12-24 23:38:54] END   exp13_two_row_s13 rc=0 (10 min)
+NVIDIA RTX 6000 Ada Generation, 22656 MiB
+[2026-12-24 23:38:54] START exp13_clean_cj_s13 :: ./run.sh clean_cj 13
+[2026-12-24 23:50:53] END   exp13_clean_cj_s13 rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 22656 MiB
+[2026-12-24 23:50:53] START exp13_four_row_s7 :: ./run.sh four_row 7
+[2026-12-25 00:02:48] END   exp13_four_row_s7 rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 22656 MiB
+[2026-12-25 00:02:48] START exp13_two_row_s7 :: ./run.sh two_row 7
+[2026-12-25 00:13:35] END   exp13_two_row_s7 rc=0 (10 min)
+NVIDIA RTX 6000 Ada Generation, 22656 MiB
+[2026-12-25 00:13:35] START exp13_clean_cj_s7 :: ./run.sh clean_cj 7
+[2026-12-25 00:25:31] END   exp13_clean_cj_s7 rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 22656 MiB
+[2026-12-25 00:25:31] START exp13_aggregate_M2 :: ./run.sh aggregate
+[2026-12-25 00:25:49] END   exp13_aggregate_M2 rc=0 (0 min)
+NVIDIA RTX 6000 Ada Generation, 22656 MiB
+[] QUEUE M2 DONE
