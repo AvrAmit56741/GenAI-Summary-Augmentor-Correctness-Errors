@@ -59,8 +59,9 @@ case "${1:-}" in
     run() { arm "$@" || echo "  -> continuing with the next run"; }      # one failed run does not stop the queue
     # 1 and 2: the two runs every review asks for
     for s in $SEEDS; do run four_row "$s"; run two_row "$s"; done
-    for s in $SEEDS; do run clean_base "$s"; done
-    if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; done; fi
+    # clean start: from the clean-data checkpoint. (clean_base is not in the queue: in a 1,500-step test the base encoder did not start to learn.)
+    if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; done
+    else echo "WARNING: CLEAN is not set, so the clean-start runs (clean_cj) are skipped. Set CLEAN=<folder of verifier_CJ_seed42> to run them."; fi
     for s in $SEEDS; do run two_row_matched "$s"; run no_margin "$s"; run no_unrelated "$s"; done
     "$0" baselines || echo "  -> baselines failed, continuing"
     # 3: does the Hebrew-specific part of the injected data matter?
@@ -69,7 +70,6 @@ case "${1:-}" in
       for k in $FOLDS; do run real_pairs "$k"; run real_sent "$k"; run real_both "$k"; done
       if [ -n "${CLEAN:-}" ]; then for k in $FOLDS; do run clean_cj_real_pairs "$k"; done; fi
       for s in 13 7; do for k in $FOLDS; do SEED=$s run real_pairs "$k"; done; done        # two more seeds of the runs with real pairs
-      for s in $SEEDS; do run clean_base_two_row "$s"; done
       "$0" speed || echo "  -> speed failed, continuing"; "$0" reworded || echo "  -> reworded failed, continuing"
       run qwen_zero; for s in $SEEDS; do run qwen_four_row "$s"; done
     fi
