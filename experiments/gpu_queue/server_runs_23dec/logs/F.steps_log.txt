@@ -13,3 +13,18 @@ NVIDIA GeForce RTX 4090, 1 MiB
 [2026-12-24 12:11:54] END   exp9_RP_s13_fold0 rc=0 (19 min)
 NVIDIA GeForce RTX 4090, 1 MiB
 [2026-12-24 12:11:54] START exp9_RP_s13_fold1 :: ./run.sh RP 1 13
+[2026-12-24 12:30:26] END   exp9_RP_s13_fold1 rc=0 (18 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 12:30:27] START exp9_RP_s13_fold2 :: ./run.sh RP 2 13
+[2026-12-24 12:48:56] END   exp9_RP_s13_fold2 rc=0 (18 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 12:48:57] START exp9_RP_s13_fold3 :: ./run.sh RP 3 13
+[2026-12-24 13:08:24] END   exp9_RP_s13_fold3 rc=0 (19 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 13:08:25] START exp9_RP_s13_fold4 :: ./run.sh RP 4 13
+[2026-12-24 13:27:02] END   exp9_RP_s13_fold4 rc=0 (18 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 13:27:03] START exp9_evaluate_F :: flock ~/gpu_queue_runs/logs/exp9_evaluate.lock ./run.sh evaluate
+[2026-12-24 13:35:50] END   exp9_evaluate_F rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 13:35:50] QUEUE F DONE

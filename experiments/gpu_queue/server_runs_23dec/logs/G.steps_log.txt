@@ -1,3 +1,12 @@
 [2026-12-24 08:42:52] queue G on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
 NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
 [2026-12-24 08:42:52] START exp4_PWF42_train :: ./4_pairwise_margin/run.sh PWF 42
+[2026-12-24 12:45:40] END   exp4_PWF42_train rc=0 (242 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 12:45:40] START exp4_evaluate :: ./4_pairwise_margin/run.sh evaluate
+[2026-12-24 12:58:50] END   exp4_evaluate rc=0 (13 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 12:58:50] START exp4_PWF42_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/4_pairwise_margin/outputs/verifier_PWF_seed42 PWF_seed42
+[2026-12-24 13:00:12] END   exp4_PWF42_matched_fpr rc=0 (1 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 13:00:12] QUEUE G DONE

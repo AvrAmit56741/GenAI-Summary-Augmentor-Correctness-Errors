@@ -70,6 +70,24 @@ for exp, (repo, evdir, models, mdirs, queues) in EXP.items():
 e6o = f"{A}/{G}/6_from_scratch_pairwise_token/outputs"; o6 = f"{G}/6_from_scratch_pairwise_token/{OUT}/training_logs"
 for f in sorted(glob.glob(f"{e6o}/work_*/log.jsonl")): put(f, o6 + "/" + f.split("/")[-2].replace("work_", "") + ".jsonl")
 for f in sorted(glob.glob(f"{e6o}/*.log")): put(f, f"{o6}/{os.path.basename(f)[:-4]}_log.txt")
+# experiment 4: PWF (its evaluation writes the shared verifier_retrain_sparse_errors tables, so only copies here)
+e4 = f"{A}/{G}/4_pairwise_margin"; o4 = f"{G}/4_pairwise_margin/{OUT}"; ev4 = f"{A}/experiments/verifier_retrain_sparse_errors/results"
+for n in ("acceptance_summary.md", "acceptance_results.csv", "retrain_v2_results.csv", "retrain_v2_summary.md"):
+    if os.path.exists(f"{ev4}/{n}"): put(f"{ev4}/{n}", f"{o4}/tables/{n}")
+for f in sorted(glob.glob(f"{ev4}/scores/*")):
+    if mine(os.path.basename(f), ["PWF_seed42", "PWF_seed13", "released_seed0"]): put(f, f"{o4}/scores/{os.path.basename(f)}")
+for f in sorted(glob.glob(f"{A}/paper/results/eval/*")):
+    if os.path.isfile(f) and mine(os.path.basename(f), ["PWF_seed42", "PWF_seed13"]):
+        put(f, f"{o4}/eval/{os.path.basename(f)}"); put(f, f"paper/results/eval/{os.path.basename(f)}")
+models_meta(sorted(glob.glob(f"{e4}/outputs/verifier_PWF_seed*")), f"{o4}/models")
+for f in sorted(glob.glob(f"{e4}/outputs/work_*/log.jsonl")): put(f, o4 + "/training_logs/" + f.split("/")[-2].replace("work_", "") + ".jsonl")
+for f in sorted(glob.glob(f"{e4}/outputs/*.log")): put(f, f"{o4}/training_logs/{os.path.basename(f)[:-4]}_log.txt")
+for k in ("steps", "tmux"): put(f"{ROOT}/logs/G.{k}.log", f"{o4}/logs/queue_G.{k}_log.txt")
+# experiment 11: baselines on the real errors (repo_E)
+e11 = f"{ROOT}/repo_E/{G}/11_baselines_on_real_errors/results/baselines"; o11 = f"{G}/11_baselines_on_real_errors/results/server_24dec"
+for f in sorted(glob.glob(f"{e11}/*")):
+    if os.path.isfile(f): put(f, f"{o11}/{os.path.basename(f)}")
+for k in ("steps", "tmux"): put(f"{ROOT}/logs/I.{k}.log", f"{o11}/logs/queue_I.{k}_log.txt")
 # experiment 9: everything of the 5-fold run
 e9 = f"{B}/{G}/9_train_on_real_errors"; out = f"{G}/9_train_on_real_errors/results/server_5folds"
 for f in sorted(glob.glob(f"{e9}/results/*")):
@@ -77,7 +95,7 @@ for f in sorted(glob.glob(f"{e9}/results/*")):
 models_meta(sorted(glob.glob(f"{e9}/outputs/verifier_*")), f"{out}/models")
 for f in sorted(glob.glob(f"{e9}/outputs/work_*/log.jsonl")): put(f, f"{out}/training_logs/{f.split('/')[-2].replace('work_', '')}.jsonl")
 for f in sorted(glob.glob(f"{e9}/outputs/*.log")): put(f, f"{out}/training_logs/{os.path.basename(f)[:-4]}_log.txt")
-for q in ("B", "E"):
+for q in ("B", "E", "F"):
     for k in ("steps", "tmux"): put(f"{ROOT}/logs/{q}.{k}.log", f"{out}/logs/queue_{q}.{k}_log.txt")
 # experiment 6: the interrupted CPWF run (training curve only)
 e6 = f"{A}/{G}/6_from_scratch_pairwise_token/outputs"; out = f"{G}/6_from_scratch_pairwise_token/results/server_24dec_interrupted"

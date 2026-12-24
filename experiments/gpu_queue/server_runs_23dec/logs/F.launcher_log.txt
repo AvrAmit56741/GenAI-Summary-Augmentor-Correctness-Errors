@@ -8,3 +8,4 @@ SLURM_GPU_INDEX:	1
 Running as <user> from <account> account with  QOS
 ------------------------------------
 tmux F started on <node> job 25844414 socket /tmp/gq-<user>-25844414-F at Thu 24 Dec 2026 08:29:14 IST
+tmux F ended Thu 24 Dec 2026 13:46:16 IST

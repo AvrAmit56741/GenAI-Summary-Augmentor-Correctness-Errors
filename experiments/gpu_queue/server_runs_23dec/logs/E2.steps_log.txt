@@ -4,3 +4,12 @@ NVIDIA RTX 6000 Ada Generation, 19070 MiB, 49140 MiB
 [2026-12-24 12:11:34] END   exp9_RPI_s7_fold0 rc=0 (30 min)
 NVIDIA RTX 6000 Ada Generation, 2 MiB
 [2026-12-24 12:11:34] START exp9_RPI_s7_fold1 :: ./run.sh RPI 1 7
+[2026-12-24 12:41:41] END   exp9_RPI_s7_fold1 rc=0 (30 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 12:41:42] START exp9_RPI_s7_fold2 :: ./run.sh RPI 2 7
+[2026-12-24 13:11:44] END   exp9_RPI_s7_fold2 rc=0 (30 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 13:11:44] START exp9_RPI_s7_fold3 :: ./run.sh RPI 3 7
+[2026-12-24 13:42:14] END   exp9_RPI_s7_fold3 rc=0 (30 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 13:42:14] START exp9_RPI_s7_fold4 :: ./run.sh RPI 4 7
