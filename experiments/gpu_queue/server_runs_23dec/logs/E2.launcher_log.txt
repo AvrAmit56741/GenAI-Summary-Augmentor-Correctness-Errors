@@ -8,3 +8,4 @@ SLURM_GPU_INDEX:	5
 Running as <user> from <account> account with  QOS
 ------------------------------------
 tmux E2 started on <node> job 25840253 socket /tmp/gq-<user>-25840253-E2 at Thu 24 Dec 2026 09:30:58 IST
+tmux E2 ended Thu 24 Dec 2026 14:32:01 IST

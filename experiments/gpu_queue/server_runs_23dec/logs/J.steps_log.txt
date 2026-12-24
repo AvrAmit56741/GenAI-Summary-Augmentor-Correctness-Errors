@@ -1,3 +1,7 @@
 [2026-12-24 13:57:57] queue J on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
 NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
 [2026-12-24 13:57:57] START PWFR_fold0 :: ./run.sh RPI 0 42
+[2026-12-24 16:19:53] QUEUE J STOPPED: home disk quota exceeded ~15:07; runs failed, see note
+[2026-12-24 16:27:46] queue J on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 16:27:46] START PWFR_fold0 :: ./run.sh RPI 0 42

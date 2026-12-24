@@ -1,5 +1,11 @@
 # Experiment 9 results: training on real errors, all 5 folds (server run, 23-24 Dec 2026)
 
+**Update 24 Dec 16:40: RPI seed 7 (third seed).** Real erroneous flagged at 5% false alarms 0.297 [0.243, 0.353]
+(seeds 42 / 13 / 7: 0.318 / 0.315 / 0.297); articles outside the pairs 0.289; 10% false alarms 0.453; 1% 0.159.
+Benchmark AUC Injected 0.996-0.999, Natural 0.995-0.997; faithful Injected flagged 0.034-0.058 (fold 4 just over 5%).
+Erroneous below its correction by > 0.05: +0.068 [+0.011, +0.132] over released. **RPI is stable over three seeds
+(29.7-31.8%, all far above the released 18.3%).**
+
 **Update 24 Dec 13:36: RP seed 13.** Real erroneous flagged at 5% false alarms 0.351 [0.293, 0.409], identical to seed 42
 (0.351); benchmark AUC Injected 0.982-0.990, Natural 0.995-0.996; faithful Injected flagged 0.008-0.039; erroneous below
 its correction by > 0.05: +0.034 [+0.000, +0.077] over released. **RP is the best model on real errors on two seeds.**
@@ -10,7 +16,7 @@ Same, articles outside the pairs: RPI 0.304 / 0.324, INJ 0.201 / 0.250. 10% fals
 Paired difference from released (erroneous below its correction by > 0.05): INJ seed 13 +0.102 [+0.022, +0.193],
 RPI seed 13 +0.057 [+0.010, +0.118]. Benchmark AUC Injected 0.997-0.999, Natural 0.995-0.996; faithful Injected
 flagged 0.020-0.049. **The RPI gain repeats almost exactly; the INJ-only gain is smaller and seed-dependent**, so
-the gain beyond INJ is attributable to the real pairs. RPI seed 7 is running; all seeds are
+the gain beyond INJ is attributable to the real pairs. RPI seed 7 is in the update at the top; all seeds are
 in `real_cv_summary.md`.
 
 Arms, seed 42: `INJ` (control: injected pairs only, one model), `RPI` (real pairs + injected, folds 0-4),
@@ -45,7 +51,7 @@ RPI +0.011 [-0.024, +0.054], RP +0.023 [-0.020, +0.067]. Summary-only n-gram con
    above released with an interval above 0, and it uses no real pairs. This agrees with the Mac fold-3 result.
 3. **Part of the gain comes from the injected data alone** (`INJ` 25.8%), the rest from the real pairs (RPI 31.8%,
    RP 35.1%). The RP no-article row (0.045) shows a small summary-only signal in RP.
-4. Seed 42 for all arms; seed 13 for INJ and RPI confirms RPI (see the update at the top). RP seed 13 confirms RP.
+4. Seed 42 for all arms; seeds 13 and 7 confirm RPI and seed 13 confirms RP (see the updates at the top).
 
 ## Files
 

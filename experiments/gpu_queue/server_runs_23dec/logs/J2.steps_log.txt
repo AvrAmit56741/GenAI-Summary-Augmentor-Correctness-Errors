@@ -1,3 +1,7 @@
 [2026-12-24 13:57:57] queue J2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25844414
 NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
 [2026-12-24 13:57:57] START PWFR_fold3 :: ./run.sh RPI 3 42
+[2026-12-24 16:19:53] QUEUE J2 STOPPED: home disk quota exceeded ~15:07; runs failed, see note
+[2026-12-24 16:27:47] queue J2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25851647
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 16:27:47] START PWFR_fold3 :: ./run.sh RPI 3 42

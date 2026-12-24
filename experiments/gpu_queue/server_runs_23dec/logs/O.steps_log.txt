@@ -1,0 +1,6 @@
+[2026-12-24 16:28:26] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25844414
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 16:28:26] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+[2026-12-24 16:37:13] END   exp13_real_pairs_s13_f0 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 16:37:13] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1

@@ -48,6 +48,8 @@ EXP = {  # experiment folder: repo with its eval files, its evaluation folder, m
         sorted(glob.glob(f"{A}/{G}/released_recipe/outputs/verifier_CJ_seed*")), ["A", "D"]),
     "6_from_scratch_pairwise_token": (A, f"{G}/6_from_scratch_pairwise_token/results", ["CPWF_seed42"],
         sorted(glob.glob(f"{A}/{G}/6_from_scratch_pairwise_token/outputs/verifier_CPWF_seed*")), ["F"]),
+    "2_ablation_generic_vs_morph": (os.path.join(ROOT, "repo_H"), f"{G}/2_ablation_generic_vs_morph/results", ["PA1_seed42", "PA2_seed42", "PA3_seed42"],
+        sorted(glob.glob(f"{ROOT}/repo_H/{G}/2_ablation_generic_vs_morph/outputs/verifier_PA*_seed*")), ["H"]),
 }
 for exp, (repo, evdir, models, mdirs, queues) in EXP.items():
     out = f"{G}/{exp}/{OUT}"
@@ -70,6 +72,9 @@ for exp, (repo, evdir, models, mdirs, queues) in EXP.items():
 e6o = f"{A}/{G}/6_from_scratch_pairwise_token/outputs"; o6 = f"{G}/6_from_scratch_pairwise_token/{OUT}/training_logs"
 for f in sorted(glob.glob(f"{e6o}/work_*/log.jsonl")): put(f, o6 + "/" + f.split("/")[-2].replace("work_", "") + ".jsonl")
 for f in sorted(glob.glob(f"{e6o}/*.log")): put(f, f"{o6}/{os.path.basename(f)[:-4]}_log.txt")
+e2o = f"{ROOT}/repo_H/{G}/2_ablation_generic_vs_morph/outputs"; o2 = f"{G}/2_ablation_generic_vs_morph/{OUT}/training_logs"
+for f in sorted(glob.glob(f"{e2o}/work_*/log.jsonl")): put(f, o2 + "/" + f.split("/")[-2].replace("work_", "") + ".jsonl")
+for f in sorted(glob.glob(f"{e2o}/*.log")): put(f, f"{o2}/{os.path.basename(f)[:-4]}_log.txt")
 # experiment 4: PWF (its evaluation writes the shared verifier_retrain_sparse_errors tables, so only copies here)
 e4 = f"{A}/{G}/4_pairwise_margin"; o4 = f"{G}/4_pairwise_margin/{OUT}"; ev4 = f"{A}/experiments/verifier_retrain_sparse_errors/results"
 for n in ("acceptance_summary.md", "acceptance_results.csv", "retrain_v2_results.csv", "retrain_v2_summary.md"):

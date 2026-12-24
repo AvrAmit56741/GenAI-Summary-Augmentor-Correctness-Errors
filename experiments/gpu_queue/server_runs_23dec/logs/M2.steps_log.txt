@@ -1,0 +1,7 @@
+[2026-12-24 14:56:10] queue M2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25851059
+NVIDIA RTX 6000 Ada Generation, 11188 MiB, 49140 MiB
+[2026-12-24 14:56:10] START exp13_four_row_s42 :: ./run.sh four_row 42
+[2026-12-24 16:19:53] QUEUE M2 STOPPED: home disk quota exceeded ~15:07; runs failed, see note
+[2026-12-24 16:28:26] queue M2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25851059
+NVIDIA RTX 6000 Ada Generation, 2742 MiB, 49140 MiB
+[2026-12-24 16:28:26] START exp13_four_row_s42 :: ./run.sh four_row 42

@@ -13,3 +13,9 @@ NVIDIA RTX 6000 Ada Generation, 2 MiB
 [2026-12-24 13:42:14] END   exp9_RPI_s7_fold3 rc=0 (30 min)
 NVIDIA RTX 6000 Ada Generation, 2 MiB
 [2026-12-24 13:42:14] START exp9_RPI_s7_fold4 :: ./run.sh RPI 4 7
+[2026-12-24 14:12:08] END   exp9_RPI_s7_fold4 rc=0 (29 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 14:12:09] START exp9_evaluate_E2 :: flock ~/gpu_queue_runs/logs/exp9_evaluate.lock ./run.sh evaluate
+[2026-12-24 14:21:07] END   exp9_evaluate_E2 rc=0 (8 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 14:21:07] QUEUE E2 DONE

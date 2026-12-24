@@ -1,0 +1,11 @@
+[2026-12-24 14:36:40] queue smokeM on <node>, CUDA_VISIBLE_DEVICES=0, job 25852228
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-24 14:36:40] START build_dataset9 :: ~/.conda/envs/mfact/bin/python build_sentence_pairs.py
+[2026-12-24 14:36:52] END   build_dataset9 rc=0 (0 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 14:36:52] START exp13_prepare :: ./run.sh prepare
+[2026-12-24 14:38:11] END   exp13_prepare rc=0 (1 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-24 14:38:11] START exp13_smoke :: ./run.sh smoke
+[2026-12-24 14:41:12] END   exp13_smoke rc=0 (3 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
