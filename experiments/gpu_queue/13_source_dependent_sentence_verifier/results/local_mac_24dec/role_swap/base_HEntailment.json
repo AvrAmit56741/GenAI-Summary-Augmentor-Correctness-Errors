@@ -1,0 +1,47 @@
+{
+ "model": "ronke21/HEntailment-neodictabert",
+ "role_swap": {
+  "all": {
+   "n": 48,
+   "two_sources_auc": 0.5143229166666666,
+   "preference_reverses": 0.3541666666666667,
+   "all_four_right": 0.0
+  },
+  "agent_patient": {
+   "n": 8,
+   "two_sources_auc": 0.62890625,
+   "preference_reverses": 0.5,
+   "all_four_right": 0.0
+  },
+  "direction_prefix": {
+   "n": 8,
+   "two_sources_auc": 0.890625,
+   "preference_reverses": 0.875,
+   "all_four_right": 0.0
+  },
+  "gender_pronoun": {
+   "n": 8,
+   "two_sources_auc": 0.47265625,
+   "preference_reverses": 0.125,
+   "all_four_right": 0.0
+  },
+  "negation": {
+   "n": 8,
+   "two_sources_auc": 0.2109375,
+   "preference_reverses": 0.0,
+   "all_four_right": 0.0
+  },
+  "number": {
+   "n": 8,
+   "two_sources_auc": 0.41015625,
+   "preference_reverses": 0.125,
+   "all_four_right": 0.0
+  },
+  "tense": {
+   "n": 8,
+   "two_sources_auc": 0.5859375,
+   "preference_reverses": 0.5,
+   "all_four_right": 0.0
+  }
+ }
+}
