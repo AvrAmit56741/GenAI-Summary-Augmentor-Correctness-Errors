@@ -6,6 +6,9 @@ R = json.load(open(READING)); FAM = set(R["clear_factual"]) | set(R["language_fo
 last = lambda d, pat: sorted(glob.glob(f"{d}/{pat}"), key=lambda x: int(re.search(r"step(\d+)", x).group(1)))[-1] if glob.glob(f"{d}/{pat}") else None
 def pair_stats(x):
     if not len(x): return "--", "--", "--", "--"
+    if "run" in x and x.run.nunique() > 1:      # seeds: every seed is its own model, so the AUC is the mean over seeds and not over pooled scores
+        au = np.mean([roc_auc_score([1] * len(g) + [0] * len(g), list(g.cor) + list(g.err)) for _, g in x.groupby("run")])
+        return (f"{100 * (x.err < .5).mean():.0f} / {100 * (x.cor < .5).mean():.0f}", f"{au:.2f}", f"{100 * (x.err < x.cor).mean():.0f}", f"{100 * np.mean([(g.err < np.quantile(g.cor, .2)).mean() for _, g in x.groupby('run')]):.0f}")
     return (f"{100 * (x.err < .5).mean():.0f} / {100 * (x.cor < .5).mean():.0f}", f"{roc_auc_score([1] * len(x) + [0] * len(x), list(x.cor) + list(x.err)):.2f}", f"{100 * (x.err < x.cor).mean():.0f}", f"{100 * (x.err < np.quantile(x.cor, .2)).mean():.0f}")
 runs = {}
 for d in sorted(glob.glob(f"{ROOT}/*")):

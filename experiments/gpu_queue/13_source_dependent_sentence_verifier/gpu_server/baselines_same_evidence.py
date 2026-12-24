@@ -24,4 +24,8 @@ for spec in sys.argv[2:]:
     pd.DataFrame(dict(fid=real.fid, fold=real.fold, family=real.family, cor=cor, err=err)).to_csv(f"{out}/real_scores_step0.csv", index=False)
     ra.assign(p=p)[["sid", "doc_id", "finding_id", "y", "p"]].to_csv(f"{out}/real_sent_all_step0.csv", index=False)
     r = dict(step=0, model=hub, labels=str(model.config.id2label), val_quads_distinct=dict(n=len(vq), same_sentence_two_sources_auc=auc(np.r_[a, c], np.r_[d, b])), real_all=dict(auc=auc(cor, err), err_below_cor=float((err < cor).mean())))
+    if os.path.exists("single_edit_test.csv"):      # one wrong word, by kind of edit, in the format of train.py
+        se = pd.read_csv("single_edit_test.csv"); se = se.assign(cor=score(list(se.E), list(se.s_plus)), err=score(list(se.E_minus), list(se.s_minus)))
+        one = lambda x: dict(n=len(x), edited_flagged=float((x.err < .5).mean()), faithful_flagged=float((x.cor < .5).mean()), auc=auc(x.cor.values, x.err.values), edited_below_faithful=float((x.err < x.cor).mean()))
+        r["single_edit"] = dict(all=one(se), **{k: one(x) for k, x in se.groupby("kind")})
     open(f"{out}/log.jsonl", "w").write(json.dumps(r) + "\n"); open(f"{out}/done", "w").close(); print(json.dumps(r), flush=True); del model

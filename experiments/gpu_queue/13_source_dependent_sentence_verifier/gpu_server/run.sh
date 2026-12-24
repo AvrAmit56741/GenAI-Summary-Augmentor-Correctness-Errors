@@ -33,7 +33,7 @@ arm() {
     four_row)     train "four_row_seed$x"      INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 ;;                                   # the main method
     two_row)      train "two_row_seed$x"       INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;                         # ablation: no counterfactual-evidence rows, same items and steps
     two_row_matched) train "two_row_matched_seed$x" INIT="$(released)" SEED="$x" STEPS=4760 EVERY=4760 TWO_ROW=1 ;;                    # the same with more steps, so that the number of training rows equals the four-row run
-    evidence_only) train "evidence_only_seed$x" INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 EVIDENCE_ONLY=1 ;;                  # probe: the sentence is hidden; can the edited evidence be told from the original by itself?
+    evidence_only) train "evidence_only_seed$x" INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 EVIDENCE_ONLY=1 ;;                  # probe: a classifier of the evidence against its edited copy, with no sentence (0.5 on held-out items = the edit leaves no trace)
     two_row_ce)   train "two_row_ce_seed$x" INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 NO_PAIR_LOSS=1 ;;      # sentence-level training with cross-entropy only: no edited evidence, no margin
     four_row_long) train "four_row_long_seed$x" INIT="$(released)" SEED="$x" STEPS=7500 EVERY=1500 ;;                         # convergence: the whole item list once, evaluated every 1,500 steps
     no_margin)    train "no_margin_seed$x"     INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 NO_PAIR_LOSS=1 ;;                      # ablation: no ranking loss between the rows of an item

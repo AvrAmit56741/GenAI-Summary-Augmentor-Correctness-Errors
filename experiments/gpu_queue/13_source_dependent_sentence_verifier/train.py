@@ -30,6 +30,8 @@ if BACKEND == "llm":
 else:
     tok = AutoTokenizer.from_pretrained(INIT, trust_remote_code=True)
     model = AutoModelForSequenceClassification.from_pretrained(INIT, trust_remote_code=True, torch_dtype=torch.float32).to(dev)
+    _lab = {int(k): str(v).lower() for k, v in model.config.id2label.items()}; print("labels of the start checkpoint:", _lab, flush=True)
+    assert model.config.num_labels == 2 and not ("entail" in _lab.get(0, "") or "contra" in _lab.get(1, "")), f"class 1 must be the faithful class, got {_lab}"
     def logits(E, S):
         e = tok([str(x) for x in E], [str(x) for x in S], return_tensors="pt", truncation="only_first", max_length=MAXLEN, padding=True).to(dev)
         return model(**e).logits.float()
@@ -45,7 +47,7 @@ vqu = va[va.E_cf.notna()].drop_duplicates(["doc_id", "s_plus", "s_minus"])      
 _GEN = {"sentence_negation", "number_swap", "measure_unit_swap", "entity_person_swap", "entity_location_swap", "entity_organization_swap", "entity_title_swap", "entity_event_swap", "entity_date_swap"}
 _vf = va.assign(g=va.family.fillna("").str.split(",").apply(lambda f: set(f) <= _GEN), h=va.family.fillna("").str.split(",").apply(lambda f: not (set(f) & _GEN))).groupby(["doc_id", "s_plus", "s_minus"])[["g", "h"]].any().reset_index()
 vqu = vqu.merge(_vf, on=["doc_id", "s_plus", "s_minus"], how="left")      # g: the edit is a name, number or negation (cannot break agreement in the edited evidence); h: a Hebrew-specific family
-EVIDENCE_ONLY = os.environ.get("EVIDENCE_ONLY") == "1"                      # probe: the sentence is hidden, so only a difference between E and its edited copy can be learned
+EVIDENCE_ONLY = os.environ.get("EVIDENCE_ONLY") == "1"                      # probe: train to tell the evidence from its edited copy with no sentence; read evidence_only_* on the held-out items (0.5 = the edit leaves no trace)
 REAL_SENT = int(os.environ.get("REAL_SENT", 0))
 if REAL_SENT:
     rs = pd.read_csv("real_sent_test.csv"); rs["doc_id"] = rs.doc_id.astype(str)
@@ -55,12 +57,12 @@ def auc(pos, neg): return float(np.mean([(p > n) + 0.5 * (p == n) for p in pos f
 def evaluate(step):
     r = dict(step=step)
     a, b, c, d = score(list(vq.E), list(vq.s_plus)), score(list(vq.E), list(vq.s_minus)), score(list(vq.E_cf), list(vq.s_minus)), score(list(vq.E_cf), list(vq.s_plus))
-    r["val_quads"] = dict(acc=float(np.mean(np.r_[a >= .5, b < .5, c >= .5, d < .5])), same_sentence_two_sources_auc=auc(np.r_[a, c], np.r_[d, b]), plus_no_evidence=float(score(["-"] * 50, list(vq.s_plus[:50])).mean()))
+    r["val_quads"] = dict(acc=float(np.mean(np.r_[a >= .5, b < .5, c >= .5, d < .5])), same_sentence_two_sources_auc=auc(np.r_[a, c], np.r_[d, b]), plus_no_evidence=float(score(["-"] * len(vq.s_plus[:50]), list(vq.s_plus[:50])).mean()))
     ua, ub, uc, ud = score(list(vqu.E), list(vqu.s_plus)), score(list(vqu.E), list(vqu.s_minus)), score(list(vqu.E_cf), list(vqu.s_minus)), score(list(vqu.E_cf), list(vqu.s_plus))
     r["val_quads_distinct"] = dict(n=len(vqu), same_sentence_two_sources_auc=auc(np.r_[ua, uc], np.r_[ud, ub]), all_four_right=float(np.mean((ua >= .5) & (ub < .5) & (uc >= .5) & (ud < .5))))
     four = lambda m: auc(np.r_[ua[m], uc[m]], np.r_[ud[m], ub[m]]) if m.sum() >= 5 else None
     r["val_quads_distinct"].update(n_generic=int(vqu.g.sum()), auc_generic_edits=four(vqu.g.values), n_hebrew=int(vqu.h.sum()), auc_hebrew_specific_edits=four(vqu.h.values))
-    e0, e1 = score(list(vqu.E), ["-"] * len(vqu)), score(list(vqu.E_cf), ["-"] * len(vqu)); r["evidence_only_original_above_edited_auc"] = auc(e0, e1)      # 0.5 = the evidence alone says nothing
+    e0, e1 = score(list(vqu.E), ["-"] * len(vqu)), score(list(vqu.E_cf), ["-"] * len(vqu)); r["evidence_only_original_above_edited_auc"] = auc(e0, e1); r["evidence_only_by_edit"] = dict(generic=auc(e0[vqu.g.values], e1[vqu.g.values]) if vqu.g.sum() >= 5 else None, hebrew_specific=auc(e0[vqu.h.values], e1[vqu.h.values]) if vqu.h.sum() >= 5 else None)      # 0.5 = the evidence alone says nothing
     sc_, se_ = score(list(real.E), list(real.s_plus)), score(list(real.E), list(real.s_minus)); sc2, se2 = score(list(real.E_minus), list(real.s_plus)), score(list(real.E_minus), list(real.s_minus))
     same = lambda c, e: dict(corrected_flagged=float((c < .5).mean()), erroneous_flagged=float((e < .5).mean()), auc=auc(c, e), err_below_cor=float((e < c).mean()))
     r["real_same_evidence"] = dict(evidence_of_corrected=same(sc_, se_), evidence_of_erroneous=same(sc2, se2))      # both versions read the same passage, so retrieval cannot differ between them
@@ -87,6 +89,8 @@ def evaluate(step):
         r["single_edit"] = dict(all=one(se), **{k: one(x) for k, x in se.groupby("kind")}); se[["unit_id", "kind", "cor", "err"]].to_csv(f"{OUT}/single_edit_step{step}.csv", index=False)
     print(json.dumps(r), flush=True); open(f"{OUT}/log.jsonl", "a").write(json.dumps(r) + "\n")
 evaluate(0)
+_s0 = json.loads(open(f"{OUT}/log.jsonl").read().strip().split("\n")[-1])["val_pairs"]["auc"]
+if _s0 < 0.45: print(f"WARNING: before training the start checkpoint scores injected sentences ABOVE faithful ones (AUC {_s0:.2f}); check that its class 1 is the faithful class", flush=True)
 if EVAL_ONLY: sys.exit()
 GENERIC = {"sentence_negation", "number_swap", "measure_unit_swap", "entity_person_swap", "entity_location_swap", "entity_organization_swap", "entity_title_swap", "entity_event_swap", "entity_date_swap"}
 FAMILY_SET = os.environ.get("FAMILY_SET", "")          # "generic": every edit of the pair is one of the 9 cross-lingual families; "hebrew": none is; "both": half of each
@@ -101,7 +105,7 @@ if FAMILY_SET:
     g_, h_ = uniq(tr.gen), uniq(tr.heb); assert not set(map(tuple, g_[KEY].values)) & set(map(tuple, h_[KEY].values))
     tr = {"generic": lambda: take(g_, NQ, NP), "hebrew": lambda: take(h_, NQ, NP), "both": lambda: pd.concat([take(g_, NQ // 2, NP // 2), take(h_, NQ - NQ // 2, NP - NP // 2)])}[FAMILY_SET]()
     print("family set", FAMILY_SET, "four-row items", int(tr.E_cf.notna().sum()), "two-row items", int(tr.E_cf.isna().sum()), "articles", tr.doc_id.nunique(), flush=True)
-items = [("q", r) for r in tr[tr.E_cf.notna()].itertuples()] + ([] if QUADS_ONLY else [("p", r) for r in (tr[tr.E_cf.isna()] if FAMILY_SET else tr[tr.E_cf.isna()].sample(3000, random_state=SEED)).itertuples()])
+items = [("q", r) for r in tr[tr.E_cf.notna()].itertuples()] + ([] if QUADS_ONLY or EVIDENCE_ONLY else [("p", r) for r in (tr[tr.E_cf.isna()] if FAMILY_SET else tr[tr.E_cf.isna()].sample(3000, random_state=SEED)).itertuples()])
 rtrain = real[real.fold != HOLD_FOLD] if REAL_REP else real.iloc[:0]
 items += [("r", r) for r in rtrain.itertuples()] * REAL_REP
 if REAL_SENT:
@@ -111,12 +115,12 @@ random.shuffle(items); allE = list(tr.E)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR, weight_decay=0.01); model.train(); t0 = time.time(); run = 0.0
 for step in range(1, STEPS + 1):
     kind, r = items[(step - 1) % len(items)]
-    if kind == "s": E, S, y, pairs = [r.E], [r.sentence], [1 - int(r.y)], []
+    if EVIDENCE_ONLY: E, S, y, pairs = [r.E, r.E_cf], ["-", "-"], [1, 0], [(0, 1)]      # probe: original evidence against its edited copy, no sentence
+    elif kind == "s": E, S, y, pairs = [r.E], [r.sentence], [1 - int(r.y)], []
     elif kind == "q" and os.environ.get("TWO_ROW") == "1": E, S, y, pairs = [r.E, r.E], [r.s_plus, r.s_minus], [1, 0], [(0, 1)]   # ablation: same items, no counterfactual evidence
     elif kind == "q": E, S, y, pairs = [r.E, r.E, r.E_cf, r.E_cf], [r.s_plus, r.s_minus, r.s_minus, r.s_plus], [1, 0, 1, 0], [(0, 1), (2, 3)]
     else: E, S, y, pairs = [r.E, r.E_minus if kind == "p" else r.E], [r.s_plus, r.s_minus], [1, 0], [(0, 1)]
-    if step % 4 == 0 and kind != "s" and os.environ.get("NO_UNRELATED") != "1": E, S, y = E + [random.choice(allE)], S + [r.s_plus], y + [0]                    # unrelated evidence: not supported
-    if EVIDENCE_ONLY: S = ["-"] * len(S)
+    if step % 4 == 0 and kind != "s" and os.environ.get("NO_UNRELATED") != "1" and not EVIDENCE_ONLY: E, S, y = E + [random.choice(allE)], S + [r.s_plus], y + [0]                    # unrelated evidence: not supported
     lg = logits(E, S); zz = z(lg)
     loss = torch.nn.functional.cross_entropy(lg, torch.tensor(y, device=dev)) + (sum(torch.relu(M - (zz[i] - zz[j])) for i, j in pairs) / len(pairs) if pairs and os.environ.get("NO_PAIR_LOSS") != "1" else 0.0)
     for g in opt.param_groups: g["lr"] = LR * min(1.0, step / 200) * max(0.1, 1 - step / STEPS)
