@@ -1,0 +1,27 @@
+[2026-12-24 08:38:34] queue E on <node>, CUDA_VISIBLE_DEVICES=0, job 25840253
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 08:38:34] START exp9_RPI_s13_fold0 :: ./run.sh RPI 0 13
+[2026-12-24 09:08:50] END   exp9_RPI_s13_fold0 rc=0 (30 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 09:08:51] START exp9_RPI_s13_fold1 :: ./run.sh RPI 1 13
+[2026-12-24 09:38:49] END   exp9_RPI_s13_fold1 rc=0 (29 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 09:38:49] START exp9_RPI_s13_fold2 :: ./run.sh RPI 2 13
+[2026-12-24 10:08:37] END   exp9_RPI_s13_fold2 rc=0 (29 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 10:08:37] START exp9_RPI_s13_fold3 :: ./run.sh RPI 3 13
+[2026-12-24 10:39:01] END   exp9_RPI_s13_fold3 rc=0 (30 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 10:39:02] START exp9_RPI_s13_fold4 :: ./run.sh RPI 4 13
+[2026-12-24 11:09:11] END   exp9_RPI_s13_fold4 rc=0 (30 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 11:09:11] START exp9_INJ_s13 :: ./run.sh INJ all 13
+[2026-12-24 11:29:47] END   exp9_INJ_s13 rc=0 (20 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 11:29:47] START exp9_evaluate_E :: flock ~/gpu_queue_runs/logs/exp9_evaluate.lock ./run.sh evaluate
+[2026-12-24 11:40:49] END   exp9_evaluate_E rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 11:40:49] START exp11_baselines :: ./run.sh baselines
+[2026-12-24 11:40:49] END   exp11_baselines rc=127 (0 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 11:40:49] QUEUE E DONE

@@ -1,0 +1,260 @@
+[2026-12-24 08:38:34] queue E on <node>, CUDA_VISIBLE_DEVICES=0, job 25840253
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 08:38:34] START exp9_RPI_s13_fold0 :: ./run.sh RPI 0 13
+train pairs 892 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 73 x 4 without fold 0 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.76, "mean_orig": 0.97, "mean_copy": 0.5}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1784, "loss": 0.548, "train": {"lower_005": 0.867, "auc": 0.957, "mean_orig": 0.934, "mean_copy": 0.136}, "minutes": 29.5, "held_k1": {"lower_005": 0.56, "auc": 0.822, "mean_orig": 0.962, "mean_copy": 0.481}, "held_k2": {"lower_005": 0.8, "auc": 0.891, "mean_orig": 0.949, "mean_copy": 0.33}, "held_k3": {"lower_005": 0.8, "auc": 0.926, "mean_orig": 0.926, "mean_copy": 0.236}, "held_k4": {"lower_005": 0.88, "auc": 0.954, "mean_orig": 0.972, "mean_copy": 0.139}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.898, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RPI_fold0_seed13
+[2026-12-24 09:08:50] END   exp9_RPI_s13_fold0 rc=0 (30 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+[2026-12-24 09:08:51] START exp9_RPI_s13_fold1 :: ./run.sh RPI 1 13
+train pairs 884 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 71 x 4 without fold 1 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.76, "mean_orig": 0.97, "mean_copy": 0.5}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1768, "loss": 0.57, "train": {"lower_005": 0.85, "auc": 0.947, "mean_orig": 0.947, "mean_copy": 0.135}, "minutes": 29.1, "held_k1": {"lower_005": 0.56, "auc": 0.826, "mean_orig": 0.972, "mean_copy": 0.472}, "held_k2": {"lower_005": 0.76, "auc": 0.848, "mean_orig": 0.878, "mean_copy": 0.324}, "held_k3": {"lower_005": 0.8, "auc": 0.925, "mean_orig": 0.956, "mean_copy": 0.24}, "held_k4": {"lower_005": 0.92, "auc": 0.971, "mean_orig": 0.972, "mean_copy": 0.136}, "faithful_flagged": 0.02, "natural_accuracy": 0.94, "held_auc_mean": 0.893, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RPI_fold1_seed13
+[2026-12-24 09:38:49] END   exp9_RPI_s13_fold1 rc=0 (29 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+[2026-12-24 09:38:49] START exp9_RPI_s13_fold2 :: ./run.sh RPI 2 13
+train pairs 872 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 68 x 4 without fold 2 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.76, "mean_orig": 0.97, "mean_copy": 0.5}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1744, "loss": 0.575, "train": {"lower_005": 0.833, "auc": 0.941, "mean_orig": 0.933, "mean_copy": 0.165}, "minutes": 29.0, "held_k1": {"lower_005": 0.56, "auc": 0.83, "mean_orig": 0.959, "mean_copy": 0.44}, "held_k2": {"lower_005": 0.76, "auc": 0.848, "mean_orig": 0.882, "mean_copy": 0.31}, "held_k3": {"lower_005": 0.84, "auc": 0.926, "mean_orig": 0.96, "mean_copy": 0.254}, "held_k4": {"lower_005": 0.88, "auc": 0.968, "mean_orig": 0.964, "mean_copy": 0.138}, "faithful_flagged": 0.02, "natural_accuracy": 0.94, "held_auc_mean": 0.893, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RPI_fold2_seed13
+[2026-12-24 10:08:37] END   exp9_RPI_s13_fold2 rc=0 (29 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+[2026-12-24 10:08:37] START exp9_RPI_s13_fold3 :: ./run.sh RPI 3 13
+train pairs 880 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 70 x 4 without fold 3 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.76, "mean_orig": 0.97, "mean_copy": 0.5}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1760, "loss": 0.536, "train": {"lower_005": 0.85, "auc": 0.959, "mean_orig": 0.931, "mean_copy": 0.139}, "minutes": 29.7, "held_k1": {"lower_005": 0.6, "auc": 0.856, "mean_orig": 0.963, "mean_copy": 0.499}, "held_k2": {"lower_005": 0.76, "auc": 0.87, "mean_orig": 0.905, "mean_copy": 0.359}, "held_k3": {"lower_005": 0.8, "auc": 0.92, "mean_orig": 0.966, "mean_copy": 0.272}, "held_k4": {"lower_005": 0.88, "auc": 0.971, "mean_orig": 0.971, "mean_copy": 0.141}, "faithful_flagged": 0.02, "natural_accuracy": 0.92, "held_auc_mean": 0.904, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RPI_fold3_seed13
+[2026-12-24 10:39:01] END   exp9_RPI_s13_fold3 rc=0 (30 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+[2026-12-24 10:39:02] START exp9_RPI_s13_fold4 :: ./run.sh RPI 4 13
+train pairs 880 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 70 x 4 without fold 4 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.76, "mean_orig": 0.97, "mean_copy": 0.5}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1760, "loss": 0.571, "train": {"lower_005": 0.833, "auc": 0.943, "mean_orig": 0.942, "mean_copy": 0.169}, "minutes": 29.4, "held_k1": {"lower_005": 0.56, "auc": 0.85, "mean_orig": 0.961, "mean_copy": 0.493}, "held_k2": {"lower_005": 0.76, "auc": 0.877, "mean_orig": 0.892, "mean_copy": 0.38}, "held_k3": {"lower_005": 0.76, "auc": 0.922, "mean_orig": 0.946, "mean_copy": 0.278}, "held_k4": {"lower_005": 0.88, "auc": 0.95, "mean_orig": 0.964, "mean_copy": 0.15}, "faithful_flagged": 0.02, "natural_accuracy": 0.94, "held_auc_mean": 0.9, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RPI_fold4_seed13
+[2026-12-24 11:09:11] END   exp9_RPI_s13_fold4 rc=0 (30 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+[2026-12-24 11:09:11] START exp9_INJ_s13 :: ./run.sh INJ all 13
+train pairs 600 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.76, "mean_orig": 0.97, "mean_copy": 0.5}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1200, "loss": 0.449, "train": {"lower_005": 0.817, "auc": 0.96, "mean_orig": 0.954, "mean_copy": 0.164}, "minutes": 19.9, "held_k1": {"lower_005": 0.56, "auc": 0.861, "mean_orig": 0.946, "mean_copy": 0.429}, "held_k2": {"lower_005": 0.76, "auc": 0.88, "mean_orig": 0.887, "mean_copy": 0.308}, "held_k3": {"lower_005": 0.8, "auc": 0.901, "mean_orig": 0.925, "mean_copy": 0.212}, "held_k4": {"lower_005": 0.88, "auc": 0.96, "mean_orig": 0.951, "mean_copy": 0.149}, "faithful_flagged": 0.08, "natural_accuracy": 0.94, "held_auc_mean": 0.901, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_INJ_foldall_seed13
+[2026-12-24 11:29:47] END   exp9_INJ_s13 rc=0 (20 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+[2026-12-24 11:29:47] START exp9_evaluate_E :: flock ~/gpu_queue_runs/logs/exp9_evaluate.lock ./run.sh evaluate
+verifier_INJ_foldall_seed13 0 / 2124
+verifier_INJ_foldall_seed13 200 / 2124
+verifier_INJ_foldall_seed13 400 / 2124
+verifier_INJ_foldall_seed13 600 / 2124
+verifier_INJ_foldall_seed13 800 / 2124
+verifier_INJ_foldall_seed13 1000 / 2124
+verifier_INJ_foldall_seed13 1200 / 2124
+verifier_INJ_foldall_seed13 1400 / 2124
+verifier_INJ_foldall_seed13 1600 / 2124
+verifier_INJ_foldall_seed13 1800 / 2124
+verifier_INJ_foldall_seed13 2000 / 2124
+verifier_RPI_fold0_seed13 0 / 1560
+verifier_RPI_fold0_seed13 200 / 1560
+verifier_RPI_fold0_seed13 400 / 1560
+verifier_RPI_fold0_seed13 600 / 1560
+verifier_RPI_fold0_seed13 800 / 1560
+verifier_RPI_fold0_seed13 1000 / 1560
+verifier_RPI_fold0_seed13 1200 / 1560
+verifier_RPI_fold0_seed13 1400 / 1560
+verifier_RPI_fold1_seed13 0 / 1574
+verifier_RPI_fold1_seed13 200 / 1574
+verifier_RPI_fold1_seed13 400 / 1574
+verifier_RPI_fold1_seed13 600 / 1574
+verifier_RPI_fold1_seed13 800 / 1574
+verifier_RPI_fold1_seed13 1000 / 1574
+verifier_RPI_fold1_seed13 1200 / 1574
+verifier_RPI_fold1_seed13 1400 / 1574
+verifier_RPI_fold2_seed13 0 / 1593
+verifier_RPI_fold2_seed13 200 / 1593
+verifier_RPI_fold2_seed13 400 / 1593
+verifier_RPI_fold2_seed13 600 / 1593
+verifier_RPI_fold2_seed13 800 / 1593
+verifier_RPI_fold2_seed13 1000 / 1593
+verifier_RPI_fold2_seed13 1200 / 1593
+verifier_RPI_fold2_seed13 1400 / 1593
+verifier_RPI_fold3_seed13 0 / 1580
+verifier_RPI_fold3_seed13 200 / 1580
+verifier_RPI_fold3_seed13 400 / 1580
+verifier_RPI_fold3_seed13 600 / 1580
+verifier_RPI_fold3_seed13 800 / 1580
+verifier_RPI_fold3_seed13 1000 / 1580
+verifier_RPI_fold3_seed13 1200 / 1580
+verifier_RPI_fold3_seed13 1400 / 1580
+verifier_RPI_fold4_seed13 0 / 1573
+verifier_RPI_fold4_seed13 200 / 1573
+verifier_RPI_fold4_seed13 400 / 1573
+verifier_RPI_fold4_seed13 600 / 1573
+verifier_RPI_fold4_seed13 800 / 1573
+verifier_RPI_fold4_seed13 1000 / 1573
+verifier_RPI_fold4_seed13 1200 / 1573
+verifier_RPI_fold4_seed13 1400 / 1573
+# Experiment 9: training on real errors, out-of-fold results
+
+88 real pairs (erroneous LLM summary, the same summary with one sentence corrected) and the 333 real erroneous summaries. Token limit 4096.
+Intervals: bootstrap over articles. Every item is scored by a model that did not see its article.
+
+| Measure | n | released | INJ seed 13 | INJ seed 42 | RPI seed 13 | RPI seed 42 | RP seed 42 |
+|---|---|---|---|---|---|---|---|
+| pairs: erroneous scored below its correction by more than 0.05 | 88 | 0.011 [0.000, 0.037] | 0.114 [0.043, 0.203] | 0.080 [0.025, 0.138] | 0.068 [0.022, 0.129] | 0.023 [0.000, 0.057] | 0.034 [0.000, 0.074] |
+| pairs: erroneous scored below its correction (any margin) | 88 | 0.625 [0.517, 0.739] | 0.636 [0.533, 0.738] | 0.602 [0.495, 0.700] | 0.557 [0.438, 0.675] | 0.591 [0.482, 0.699] | 0.602 [0.505, 0.693] |
+| pairs: the same with NO article (should stay near the released value) | 88 | 0.000 [0.000, 0.000] | 0.011 [0.000, 0.038] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.045 [0.011, 0.098] |
+| pairs: erroneous flagged at 0.5 | 88 | 0.068 [0.022, 0.128] | 0.216 [0.118, 0.325] | 0.250 [0.143, 0.365] | 0.330 [0.221, 0.442] | 0.398 [0.276, 0.522] | 0.364 [0.238, 0.494] |
+| pairs: correction flagged at 0.5, summaries with no other recorded error | 22 | 0.045 [0.000, 0.150] | 0.091 [0.000, 0.250] | 0.136 [0.000, 0.300] | 0.227 [0.050, 0.400] | 0.273 [0.100, 0.455] | 0.227 [0.050, 0.400] |
+| pairs: correction flagged at the 5% threshold, summaries with no other recorded error | 22 | 0.182 [0.000, 0.364] | 0.091 [0.000, 0.250] | 0.227 [0.077, 0.450] | 0.273 [0.100, 0.455] | 0.273 [0.100, 0.455] | 0.273 [0.100, 0.450] |
+| real erroneous summaries flagged at 0.5 | 333 | 0.075 [0.049, 0.106] | 0.150 [0.110, 0.194] | 0.189 [0.146, 0.235] | 0.249 [0.198, 0.301] | 0.306 [0.252, 0.361] | 0.249 [0.199, 0.302] |
+| real erroneous summaries flagged at 1% false alarms on faithful Injected | 333 | 0.099 [0.067, 0.134] | 0.102 [0.069, 0.137] | 0.138 [0.101, 0.179] | 0.135 [0.098, 0.176] | 0.144 [0.106, 0.184] | 0.177 [0.135, 0.223] |
+| real erroneous summaries flagged at 5% false alarms | 333 | 0.183 [0.137, 0.236] | 0.198 [0.154, 0.247] | 0.258 [0.207, 0.313] | 0.315 [0.259, 0.371] | 0.318 [0.261, 0.376] | 0.351 [0.294, 0.409] |
+| real erroneous summaries flagged at 10% false alarms | 333 | 0.249 [0.193, 0.309] | 0.291 [0.241, 0.347] | 0.336 [0.284, 0.399] | 0.456 [0.399, 0.516] | 0.468 [0.413, 0.529] | 0.520 [0.457, 0.580] |
+| real erroneous summaries flagged at 5% false alarms, without the articles of the pairs | 204 | 0.162 [0.114, 0.212] | 0.201 [0.149, 0.254] | 0.250 [0.191, 0.314] | 0.304 [0.240, 0.373] | 0.324 [0.256, 0.393] | 0.348 [0.277, 0.421] |
+
+Summary-only control (n-gram classifier, no article, trained on the other folds): correction ranked above the erroneous summary in 0.477 of 88 pairs (0.5 = chance).
+
+## Benchmark sanity per model (639 faithful Injected, 400 unfaithful Injected, 400 Natural)
+
+| arm | fold | faithful Injected flagged | AUC Injected | AUC Natural |
+|---|---|---|---|---|
+| released | all | 0.005 | 0.995 | 0.996 |
+| INJ seed 13 | all | 0.033 | 0.998 | 0.995 |
+| INJ seed 42 | all | 0.028 | 0.997 | 0.995 |
+| RPI seed 13 | 0 | 0.039 | 0.999 | 0.995 |
+| RPI seed 13 | 1 | 0.039 | 0.998 | 0.996 |
+| RPI seed 13 | 2 | 0.049 | 0.998 | 0.996 |
+| RPI seed 13 | 3 | 0.020 | 0.999 | 0.996 |
+| RPI seed 13 | 4 | 0.036 | 0.997 | 0.996 |
+| RPI seed 42 | 0 | 0.047 | 0.998 | 0.995 |
+| RPI seed 42 | 1 | 0.042 | 0.998 | 0.996 |
+| RPI seed 42 | 2 | 0.049 | 0.998 | 0.995 |
+| RPI seed 42 | 3 | 0.045 | 0.998 | 0.996 |
+| RPI seed 42 | 4 | 0.052 | 0.997 | 0.994 |
+| RP seed 42 | 0 | 0.030 | 0.984 | 0.996 |
+| RP seed 42 | 1 | 0.031 | 0.985 | 0.997 |
+| RP seed 42 | 2 | 0.019 | 0.985 | 0.995 |
+| RP seed 42 | 3 | 0.033 | 0.983 | 0.995 |
+| RP seed 42 | 4 | 0.031 | 0.979 | 0.997 |
+
+## Paired difference from the released verifier (same pairs; bootstrap over articles)
+
+| arm | erroneous below its correction by more than 0.05: arm minus released | 95% interval |
+|---|---|---|
+| INJ seed 13 | +0.102 | [+0.022, +0.193] |
+| INJ seed 42 | +0.068 | [+0.011, +0.131] |
+| RPI seed 13 | +0.057 | [+0.010, +0.118] |
+| RPI seed 42 | +0.011 | [-0.024, +0.054] |
+| RP seed 42 | +0.023 | [-0.020, +0.067] |
+[2026-12-24 11:40:49] END   exp9_evaluate_E rc=0 (11 min)
+[2026-12-24 11:40:49] START exp11_baselines :: ./run.sh baselines
+~/gpu_queue_runs/runner/common.sh: line 10: ./run.sh: No such file or directory
+[2026-12-24 11:40:49] END   exp11_baselines rc=127 (0 min)
+[2026-12-24 11:40:49] QUEUE E DONE
+QUEUE_EXITED

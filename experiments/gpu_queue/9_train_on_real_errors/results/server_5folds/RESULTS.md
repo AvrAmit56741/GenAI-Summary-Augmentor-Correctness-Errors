@@ -1,5 +1,14 @@
 # Experiment 9 results: training on real errors, all 5 folds (server run, 23-24 Dec 2026)
 
+**Update 24 Dec 11:40: second seed (13) for INJ and RPI.** Real erroneous flagged at 5% false alarms:
+RPI seed 13 0.315 [0.259, 0.371] vs seed 42 0.318; INJ seed 13 0.198 [0.154, 0.247] vs seed 42 0.258.
+Same, articles outside the pairs: RPI 0.304 / 0.324, INJ 0.201 / 0.250. 10% false alarms: RPI 0.456 / 0.468.
+Paired difference from released (erroneous below its correction by > 0.05): INJ seed 13 +0.102 [+0.022, +0.193],
+RPI seed 13 +0.057 [+0.010, +0.118]. Benchmark AUC Injected 0.997-0.999, Natural 0.995-0.996; faithful Injected
+flagged 0.020-0.049. **The RPI gain repeats almost exactly; the INJ-only gain is smaller and seed-dependent**, so
+the gain beyond INJ is attributable to the real pairs. RP seed 13 and a third seed (7) are running; all seeds are
+in `real_cv_summary.md`.
+
 Arms, seed 42: `INJ` (control: injected pairs only, one model), `RPI` (real pairs + injected, folds 0-4),
 `RP` (real pairs only, folds 0-4). 88 real pairs, 333 real erroneous summaries; every item is scored by a model
 that did not see its article. Trained on an RTX 6000 (about 20-30 min per model); evaluated with
@@ -32,7 +41,7 @@ RPI +0.011 [-0.024, +0.054], RP +0.023 [-0.020, +0.067]. Summary-only n-gram con
    above released with an interval above 0, and it uses no real pairs. This agrees with the Mac fold-3 result.
 3. **Part of the gain comes from the injected data alone** (`INJ` 25.8%), the rest from the real pairs (RPI 31.8%,
    RP 35.1%). The RP no-article row (0.045) shows a small summary-only signal in RP.
-4. One seed. A second seed would make the 35% claim safer.
+4. Seed 42 for all arms; seed 13 for INJ and RPI confirms RPI (see the update at the top). RP seed 13 pending.
 
 ## Files
 
@@ -40,4 +49,4 @@ RPI +0.011 [-0.024, +0.054], RP +0.023 [-0.020, +0.067]. Summary-only n-gram con
 - `scores_*.jsonl`: raw out-of-fold scores (key, probability) for every model and the released verifier.
 - `models/verifier_*/`: `all_results.json`, `config.json`, `training_log.jsonl` per model. No weights.
 - `training_logs/`: learning curves (`*.jsonl`, held-out checks every 1000 steps) and console logs per model.
-- `logs/`: queue B step and console logs.
+- `logs/`: queue B (seed 42) and queue E (seed 13) step and console logs.
