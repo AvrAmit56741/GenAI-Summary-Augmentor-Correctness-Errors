@@ -2,6 +2,8 @@
 Usage (in the data folder): retrieval_variants.py <dense retriever hub id> name=<verifier folder> ...
 Reads real_pairs_articles.csv (fid, premise, s_plus, s_minus). For each sentence of a pair the evidence is the top 3 article
 sentences by: character n-gram TF-IDF (the paper's setting), a dense multilingual retriever, or the two ranks combined.
+Last row, an upper bound that uses the correction: the evidence of the corrected sentence, with one sentence swapped in so that
+it holds a corrected word whenever the article has one; both versions read this same evidence.
 Reports, per retrieval and verifier: how often the corrected words are in the evidence, the flag rates of the erroneous and
 corrected sentences, their AUC, and how often the erroneous sentence is scored below its correction."""
 import os, sys, re, numpy as np, pandas as pd, torch
@@ -30,12 +32,16 @@ def ranks(a, q):
     rl, rd = np.argsort(np.argsort(-lex)), np.argsort(np.argsort(-den))
     return s, {"char n-gram TF-IDF (paper)": -rl.astype(float), "dense": -rd.astype(float), "hybrid (sum of ranks)": -(rl + rd).astype(float)}
 def top(s, score): return " ".join(s[i] for i in sorted(np.argsort(-score)[:K]))
-EV = {}
+EV = {}; ORACLE = "oracle (evidence of the corrected sentence, forced to hold a corrected word when the article has one; same for both versions)"; words = lambda t: re.findall(r"\w+", str(t))
 for r in d.itertuples():
     for which, q in (("cor", r.s_plus), ("err", r.s_minus)):
         s, R = ranks(r.premise, q)
         for name, sc in R.items(): EV.setdefault(name, {}).setdefault(which, []).append(top(s, sc))
-words = lambda t: re.findall(r"\w+", str(t))
+    w = [x for x in words(r.s_plus) if x not in words(r.s_minus)]; s, R = ranks(r.premise, r.s_plus); o = list(np.argsort(-R["char n-gram TF-IDF (paper)"])); keep = o[:K]
+    has = [i for i in o if any(x in s[i] for x in w)]      # article sentences that hold a corrected word, best first
+    if has and not set(has) & set(keep): keep = o[:K - 1] + [has[0]]      # the evidence of the corrected sentence, with one sentence swapped in when none holds a corrected word
+    ev = " ".join(s[i] for i in sorted(keep))
+    for which in ("cor", "err"): EV.setdefault(ORACLE, {}).setdefault(which, []).append(ev)      # upper bound: uses the correction, and both versions read this same evidence
 def covered(sp, sm, ev): w = [x for x in words(sp) if x not in words(sm)]; return bool(w) and any(x in ev for x in w)      # at least one corrected word is in the evidence of the corrected sentence (as evidence_coverage_split.py)
 auc = lambda pos, neg: float(np.mean([(p > n) + 0.5 * (p == n) for p in pos for n in neg]))
 print(f"Dense retriever: {HUB}. {len(d)} sentence pairs of the real errors, top {K} article sentences.\n\n| Verifier | Retrieval | Corrected words in the evidence | Err / corr flagged | AUC | Err below corr |\n|---|---|---|---|---|---|")
