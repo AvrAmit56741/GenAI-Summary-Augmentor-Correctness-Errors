@@ -15,7 +15,7 @@ for d in sorted(glob.glob(f"{ROOT}/*")):
     if not os.path.exists(f"{d}/done"): continue
     name = os.path.basename(d); m = re.match(r"(.+)_(seed|fold)(\d+)$", name); arm, kind, idx = (m.group(1), m.group(2), int(m.group(3))) if m else (name, "", 0)
     runs.setdefault(arm, []).append((kind, idx, d))
-CT = {}; SE = {}; RS = {}; RQ = {}
+CT = {}; SE = {}; RS = {}; RQ = {}; MO = {}
 print("| Arm | Runs | Two sources AUC | Pairs: err / corr flagged | Pairs AUC | Err below corr | Err flagged when 20% of corr are | In families (47) | Outside (41) | Sentences: err / other flagged | Sentences AUC |"); print("|---|---|---|---|---|---|---|---|---|---|---|")
 for arm, rr in runs.items():
     two, P, S = [], [], []
@@ -25,6 +25,7 @@ for arm, rr in runs.items():
         if "evidence_only_original_above_edited_auc" in L: CT.setdefault(arm, []).append((q.get("auc_generic_edits"), q.get("auc_hebrew_specific_edits"), L["evidence_only_original_above_edited_auc"], se.get("erroneous_flagged"), se.get("corrected_flagged"), se.get("auc"), se.get("err_below_cor")))
         if "single_edit" in lg[-1]: SE.setdefault(arm, []).append(lg[-1]["single_edit"])
         if "role_swap" in lg[-1]: RS.setdefault(arm, []).append(lg[-1]["role_swap"])
+        if "misleading_overlap" in lg[-1]: MO.setdefault(arm, []).append(lg[-1]["misleading_overlap"])
         if "real_four_row" in lg[-1]: RQ.setdefault(arm, []).append(lg[-1]["real_four_row"])
         f = last(d, "real_scores_step*.csv")
         if f: x = pd.read_csv(f); P.append(x[x.fold == idx] if kind == "fold" else x.assign(run=idx))
@@ -60,3 +61,9 @@ if RS:
 if RQ:
     print("\nTwo sources on REAL errors (the evidence edited to state the erroneous sentence; means over runs).\n\n| Arm | Items | Two-sources AUC | Preference reverses | All four rows right |\n|---|---|---|---|---|")
     for arm, v in RQ.items(): print(f"| {arm} | {v[0]['n']} | {np.mean([x['two_sources_auc'] for x in v]):.2f} | {100 * np.mean([x['preference_reverses'] for x in v]):.0f}% | {100 * np.mean([x['all_four_right'] for x in v]):.0f}% |")
+
+if MO:
+    kinds = sorted({k for v in MO.values() for x in v for k in x if k != "all"}); mean = lambda v, k, f: np.mean([x[k][f] for x in v if k in x])
+    print("\nMisleading overlap (48 hand-written items: the evidence says the fact in other words, and a distractor holds the word of the unsupported sentence, so word matching favours the wrong one). Two-sources AUC / share (%) of items whose preference reverses with the evidence, means over runs.\n")
+    print("| Arm | " + " | ".join(["All"] + kinds) + " |"); print("|---|" + "---|" * (len(kinds) + 1))
+    for arm, v in MO.items(): print(f"| {arm} | " + " | ".join(f"{mean(v, k, 'two_sources_auc'):.2f} / {100 * mean(v, k, 'preference_reverses'):.0f}" for k in ["all"] + kinds) + " |")

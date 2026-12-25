@@ -51,9 +51,12 @@ arm() {
     clean_two_row) : "${CLEAN:?set CLEAN}"; train "clean_two_row_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;      # the two-row control from the clean start (the main model's own ablation)
     clean_fam_generic|clean_fam_hebrew|clean_fam_both) : "${CLEAN:?set CLEAN}"
                   train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#clean_fam_}" N_QUADS=400 N_PAIRS=500 ;;      # the family comparison from the clean start
+    clean_without_gender|clean_without_tense|clean_without_root) : "${CLEAN:?set CLEAN}"      # held-out family: as clean_fam_both, with no training row of the named Hebrew-specific families
+                  case "$a" in *gender) h="verb_gender_swap+noun_gender_swap+homographic_gender_errors";; *tense) h="verb_tense_swap";; *) h="hebrew_root_pattern_confusion";; esac
+                  train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="without:$h" N_QUADS=400 N_PAIRS=500 ;;
     clean_fam_generic_two_row|clean_fam_hebrew_two_row) : "${CLEAN:?set CLEAN}"; f="${a#clean_fam_}"; f="${f%_two_row}"
                   train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="$f" N_QUADS=400 N_PAIRS=500 TWO_ROW=1 ;;      # the 2x2: kind of injected error x edited-evidence rows
-    clean_swap|clean_swap_a|clean_swap_b) : "${CLEAN:?set CLEAN}"; t="evq_train_swap${a#clean_swap}.csv"; [ -f "$DATA/$t" ] || { echo "no $t: run ./run.sh prepare" >&2; return 1; }
+    clean_swap|clean_swap_a|clean_swap_b|clean_robust|clean_robust_a|clean_robust_b) : "${CLEAN:?set CLEAN}"; t="evq_train_${a#clean_}.csv"; [ -f "$DATA/$t" ] || { echo "no $t: run ./run.sh prepare" >&2; return 1; }
                   train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 TRAIN_FILE="$t" ;;      # four-row training plus same-words items (all kinds; _a and _b: three kinds each, the other three unseen in the test)
     fam_generic|fam_hebrew|fam_both)
                   train "${a}_seed$x"          INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#fam_}" N_QUADS=400 N_PAIRS=500 ;;   # same number of distinct items in the three arms
@@ -69,7 +72,7 @@ arm() {
 
 case "${1:-}" in
   prepare) cd "$DATA"; "$PYTHON" "$EXP/build_evidence_rows.py"; "$PYTHON" "$EXP/build_real_sentence_test.py"; cp "$EXP/../../../thesisdatasets/finetune_datasets/8_real_error_pairs/real_folds.csv" "$DATA/"
-    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_four_row_test build_same_words_train; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
+    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_four_row_test build_misleading_overlap_test build_same_words_train; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
     ls -la "$DATA" ;;
   smoke)      need_released; rm -rf "$OUT_ROOT/smoke"; train "smoke" INIT="$(released)" STEPS=20 EVERY=20; rm -f "$OUT_ROOT/smoke/done"; tail -n 2 "$OUT_ROOT/smoke/console.log" ;;
   smoke_qwen) train "smoke_qwen" BACKEND=llm DTYPE=bf16 INIT="${QWEN:-Qwen/Qwen3-8B}" STEPS=20 EVERY=20 LR=5e-5; rm -f "$OUT_ROOT/smoke_qwen/done"; tail -n 2 "$OUT_ROOT/smoke_qwen/console.log" ;;
@@ -79,7 +82,7 @@ case "${1:-}" in
     for s in $SEEDS; do run four_row "$s"; run two_row "$s"; done
     # clean start: from the clean-data checkpoint. (clean_base is not in the queue: in a 1,500-step test the base encoder did not start to learn.)
     if [ -n "${CLEAN:-}" ]; then for s in $SEEDS; do run clean_cj "$s"; run clean_two_row "$s"; done; for s in $SEEDS; do run clean_fam_generic "$s"; run clean_fam_hebrew "$s"; run clean_fam_both "$s"; done
-      for s in $SEEDS; do run clean_swap "$s"; run clean_swap_a "$s"; run clean_swap_b "$s"; run clean_fam_generic_two_row "$s"; run clean_fam_hebrew_two_row "$s"; done
+      for s in $SEEDS; do run clean_swap "$s"; run clean_swap_a "$s"; run clean_swap_b "$s"; run clean_robust "$s"; run clean_robust_a "$s"; run clean_robust_b "$s"; run clean_fam_generic_two_row "$s"; run clean_fam_hebrew_two_row "$s"; run clean_without_gender "$s"; run clean_without_tense "$s"; run clean_without_root "$s"; done
     else echo "WARNING: CLEAN is not set, so the clean-start runs (clean_cj) are skipped. Set CLEAN=<folder of verifier_CJ_seed42> to run them."; fi
     for s in $SEEDS; do run two_row_matched "$s"; run two_row_ce "$s"; run no_margin "$s"; run no_unrelated "$s"; done
     for s in $SEEDS; do run nli_start "$s"; run nli_start_two_row "$s"; done
@@ -108,9 +111,9 @@ case "${1:-}" in
     ( cd "$DATA" && "$PYTHON" "$HERE/retrieval_variants.py" "${DENSE:-BAAI/bge-m3}" "Sent=$OUT_ROOT/four_row_keep_seed42/model" "Doc_sentence_input=$RELEASED" ) | tee "$HERE/results/RETRIEVAL.md" ;;
   fluent)     ( cd "$DATA" && { [ -f evq_train_fluent.csv ] || "$PYTHON" "$HERE/make_fluent_evidence.py" "${QWEN:-Qwen/Qwen3-8B}"; } ) ;;      # grammatical edited evidence for the four_row_fluent arm
   speed)      need_released; ( cd "$DATA" && "$PYTHON" "$HERE/speed.py" "encoder=$RELEASED" "llm=${QWEN:-Qwen/Qwen3-8B}" ) | tee "$HERE/results/SPEED.md" ;;
-  aggregate) "$PYTHON" "$HERE/aggregate_arms.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" | tee "$HERE/results/RESULTS.md"
-              "$PYTHON" "$HERE/summary_level.py" "$OUT_ROOT" | tee "$HERE/results/SUMMARY_LEVEL.md"
-              q="$OUT_ROOT/qwen_zero/real_scores_step0.csv"; ( cd "$DATA" && "$PYTHON" "$HERE/scope_and_ensemble.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" $([ -f "$q" ] && echo "Qwen3-8B_zero-shot=$q") ) | tee "$HERE/results/SCOPE.md" ;;      # real pairs by kind of error, and combinations
+  aggregate) "$PYTHON" "$HERE/aggregate_arms.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" | tee "$HERE/results/RESULTS${RESULTS_TAG:-}.md"
+              "$PYTHON" "$HERE/summary_level.py" "$OUT_ROOT" | tee "$HERE/results/SUMMARY_LEVEL${RESULTS_TAG:-}.md"
+              q="$OUT_ROOT/qwen_zero/real_scores_step0.csv"; ( cd "$DATA" && "$PYTHON" "$HERE/scope_and_ensemble.py" "$OUT_ROOT" "$EXP/results/real_pair_reading.json" $([ -f "$q" ] && echo "Qwen3-8B_zero-shot=$q") ) | tee "$HERE/results/SCOPE${RESULTS_TAG:-}.md" ;;      # real pairs by kind of error, and combinations
   "") sed -n 2,9p "$0" ;;
   *) arm "$@" ;;
 esac

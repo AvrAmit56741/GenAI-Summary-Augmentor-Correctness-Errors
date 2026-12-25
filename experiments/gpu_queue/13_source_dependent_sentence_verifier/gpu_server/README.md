@@ -231,3 +231,47 @@ rm -rf outputs/clean_swap_seed* outputs/clean_swap_b_seed*      # results of the
 for s in 42 13 7; do ./run.sh clean_swap $s; ./run.sh clean_swap_b $s; done
 ./run.sh aggregate
 ```
+
+## 26 Dec: word matching, second test, and wider evidence (reviews of v36)
+
+**Misleading-overlap test** (`../build_misleading_overlap_test.py`, built by `prepare`, scored at the end of every run as
+`misleading_overlap`): 48 hand-written items in which the evidence says the fact in other words and a distractor holds
+the exact word of the unsupported sentence, so word matching favours the wrong sentence. On the Mac the four-row models
+from the released verifier are at chance (AUC 0.51-0.52); with the same-words training items 0.80. New arms:
+
+| Arm | Training data |
+|---|---|
+| `clean_robust` | four-row + the 600 same-words items + misleading-overlap training items (4 kinds; other frames and words than the test, checked by the builder) |
+| `clean_robust_a`, `clean_robust_b` | the same with two of the four misleading-overlap kinds each, so two kinds of the test are unseen in training |
+
+**Wider evidence.** GPT-5.4 reaches an AUC of 0.63 on the real pairs with the three evidence sentences and 0.72 with the
+whole article. The four-row model of the Mac, trained with three sentences, goes from 0.61 to 0.65 when it is given six.
+So train with six: a second data folder built with `K=6` and the same arms.
+
+```bash
+git pull
+cd experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server
+./run.sh prepare                                                   # adds misleading_overlap_test.csv and evq_train_robust*.csv
+for s in 42 13 7; do ./run.sh clean_robust $s; ./run.sh clean_robust_a $s; ./run.sh clean_robust_b $s; done
+# wider evidence: its own data and output folders
+export K=6 MAXLEN=768 DATA=$PWD/data_k6 OUT_ROOT=$PWD/outputs_k6 RESULTS_TAG=_k6
+./run.sh prepare
+for s in 42 13 7; do ./run.sh clean_cj $s; ./run.sh clean_two_row $s; ./run.sh clean_robust $s; done
+./run.sh aggregate; unset K MAXLEN DATA OUT_ROOT RESULTS_TAG
+```
+To score the new test on runs that are already finished, delete their output folders first (as before).
+
+**Held-out families** (does training on other Hebrew-specific families help on a family never seen?). Arms
+`clean_without_gender`, `clean_without_tense`, `clean_without_root`: as `clean_fam_both` (200 + 200 four-row and
+250 + 250 two-row items), but no Hebrew-specific training row comes from a summary copy that holds the named families
+(`FAMILY_SET=without:<family>+<family>` in `train.py`). Read the held-out kind in the one-word table of `RESULTS.md`
+(columns gender, tense, root_pattern) against `clean_fam_generic` (no Hebrew-specific family) and `clean_fam_both` (all).
+
+```bash
+for s in 42 13 7; do ./run.sh clean_without_gender $s; ./run.sh clean_without_tense $s; ./run.sh clean_without_root $s; done
+./run.sh aggregate
+```
+
+Local gate of 26 Dec (Mac, released start, seed 42, `evq_train_robust_a.csv`: misleading-overlap training on gender and
+number only): misleading-overlap AUC 0.86 (0.51 without), gender and number 100%, tense (unseen) 66%, negation (unseen)
+0%; same-words test 100% of items; two-sources 0.89, real pairs 0.60, one-word 0.82 (unchanged).

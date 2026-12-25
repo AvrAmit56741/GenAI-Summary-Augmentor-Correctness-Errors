@@ -3,7 +3,7 @@ import os, sys, json, time, random, numpy as np, pandas as pd, torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 INIT = os.environ.get("INIT", os.path.expanduser("~/.cache/morphevalheb_models/NLI-hebrew-binary-correctness-metric"))
 OUT = os.environ["OUT"]; LR = float(os.environ.get("LR", 1e-5)); STEPS = int(os.environ.get("STEPS", 6000)); EVERY = int(os.environ.get("EVERY", 500))
-M = float(os.environ.get("MARGIN", 2.0)); SEED = int(os.environ.get("SEED", 42)); MAXLEN = 512; EVAL_ONLY = os.environ.get("EVAL_ONLY") == "1"
+M = float(os.environ.get("MARGIN", 2.0)); SEED = int(os.environ.get("SEED", 42)); MAXLEN = int(os.environ.get("MAXLEN", 512)); EVAL_ONLY = os.environ.get("EVAL_ONLY") == "1"
 QUADS_ONLY = os.environ.get("QUADS_ONLY") == "1"; HOLD_FOLD = int(os.environ.get("HOLD_FOLD", -1)); REAL_REP = int(os.environ.get("REAL_REP", 0))
 random.seed(SEED); torch.manual_seed(SEED); os.makedirs(OUT, exist_ok=True)
 dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
@@ -94,6 +94,10 @@ def evaluate(step):
         rw = pd.read_csv("role_swap_test.csv"); rw = rw.assign(a=score(list(rw.E), list(rw.s_plus)), b=score(list(rw.E), list(rw.s_minus)), c=score(list(rw.E_cf), list(rw.s_minus)), d=score(list(rw.E_cf), list(rw.s_plus)))
         sw = lambda x: dict(n=len(x), two_sources_auc=auc(np.r_[x.a.values, x.c.values], np.r_[x.d.values, x.b.values]), preference_reverses=float(((x.a > x.b) & (x.c > x.d)).mean()), all_four_right=float(((x.a >= .5) & (x.b < .5) & (x.c >= .5) & (x.d < .5)).mean()))
         r["role_swap"] = dict(all=sw(rw), **{k: sw(x) for k, x in rw.groupby("kind")}); rw[["kind", "a", "b", "c", "d"]].to_csv(f"{OUT}/role_swap_step{step}.csv", index=False)
+    if (EVAL_ONLY or step == STEPS) and os.path.exists("misleading_overlap_test.csv"):      # matching words favours the unsupported sentence: the evidence says the fact in other words and a distractor holds the wrong word
+        mo = pd.read_csv("misleading_overlap_test.csv"); mo = mo.assign(a=score(list(mo.E), list(mo.s_plus)), b=score(list(mo.E), list(mo.s_minus)), c=score(list(mo.E_cf), list(mo.s_minus)), d=score(list(mo.E_cf), list(mo.s_plus)))
+        sw = lambda x: dict(n=len(x), two_sources_auc=auc(np.r_[x.a.values, x.c.values], np.r_[x.d.values, x.b.values]), preference_reverses=float(((x.a > x.b) & (x.c > x.d)).mean()), all_four_right=float(((x.a >= .5) & (x.b < .5) & (x.c >= .5) & (x.d < .5)).mean()))
+        r["misleading_overlap"] = dict(all=sw(mo), **{k: sw(x) for k, x in mo.groupby("kind")}); mo[["kind", "a", "b", "c", "d"]].to_csv(f"{OUT}/misleading_overlap_step{step}.csv", index=False)
     if (EVAL_ONLY or step == STEPS) and os.path.exists("real_four_row_test.csv"):      # the two-sources test on real errors: the evidence edited to state the erroneous sentence
         rq = pd.read_csv("real_four_row_test.csv"); rq = rq.assign(a=score(list(rq.E), list(rq.s_plus)), b=score(list(rq.E), list(rq.s_minus)), c=score(list(rq.E_cf), list(rq.s_minus)), d=score(list(rq.E_cf), list(rq.s_plus)))
         r["real_four_row"] = dict(n=len(rq), two_sources_auc=auc(np.r_[rq.a.values, rq.c.values], np.r_[rq.d.values, rq.b.values]), preference_reverses=float(((rq.a > rq.b) & (rq.c > rq.d)).mean()), all_four_right=float(((rq.a >= .5) & (rq.b < .5) & (rq.c >= .5) & (rq.d < .5)).mean()), original_evidence_auc=auc(rq.a.values, rq.b.values), edited_evidence_auc=auc(rq.c.values, rq.d.values))
@@ -114,7 +118,11 @@ if FAMILY_SET:
     NQ, NP = int(os.environ.get("N_QUADS", 400)), int(os.environ.get("N_PAIRS", 500))
     def take(d, nq, np_): return pd.concat([d[d.E_cf.notna()].sample(nq, random_state=SEED), d[d.E_cf.isna()].sample(np_, random_state=SEED)])
     g_, h_ = uniq(tr.gen), uniq(tr.heb); assert not set(map(tuple, g_[KEY].values)) & set(map(tuple, h_[KEY].values))
-    tr = {"generic": lambda: take(g_, NQ, NP), "hebrew": lambda: take(h_, NQ, NP), "both": lambda: pd.concat([take(g_, NQ // 2, NP // 2), take(h_, NQ - NQ // 2, NP - NP // 2)])}[FAMILY_SET]()
+    if FAMILY_SET.startswith("without:"):      # "without:fam1+fam2": as "both", but no Hebrew-specific row comes from a summary copy that holds one of the named families (held-out families)
+        out_ = set(FAMILY_SET[8:].split("+")); assert out_ <= set(f for l in fs for f in l) - GENERIC, "unknown or generic family in FAMILY_SET"
+        h_ = h_[~h_.family.fillna("").str.split(",").apply(lambda f: bool(set(f) & out_))]; tr = pd.concat([take(g_, NQ // 2, NP // 2), take(h_, NQ - NQ // 2, NP - NP // 2)])
+        assert not tr.family.fillna("").str.split(",").apply(lambda f: bool(set(f) & out_)).any()
+    else: tr = {"generic": lambda: take(g_, NQ, NP), "hebrew": lambda: take(h_, NQ, NP), "both": lambda: pd.concat([take(g_, NQ // 2, NP // 2), take(h_, NQ - NQ // 2, NP - NP // 2)])}[FAMILY_SET]()
     print("family set", FAMILY_SET, "four-row items", int(tr.E_cf.notna().sum()), "two-row items", int(tr.E_cf.isna().sum()), "articles", tr.doc_id.nunique(), flush=True)
 items = [("q", r) for r in tr[tr.E_cf.notna()].itertuples()] + ([] if QUADS_ONLY or EVIDENCE_ONLY else [("p", r) for r in (tr[tr.E_cf.isna()] if FAMILY_SET else tr[tr.E_cf.isna()].sample(3000, random_state=SEED)).itertuples()])
 rtrain = real[real.fold != HOLD_FOLD] if REAL_REP else real.iloc[:0]

@@ -12,6 +12,6 @@ n = lambda x: " ".join(str(x).split())
 P = pd.concat([pd.read_csv(ROOT + f"/thesisdatasets/finetune_datasets/9_sentence_pairs/{f}") for f in os.listdir(ROOT + "/thesisdatasets/finetune_datasets/9_sentence_pairs") if f.endswith(".csv")])
 used = set(P.premise.map(n)) if "premise" in P else set(); real = set(pd.read_csv(ROOT + "/paper/results/eval/real_error_summaries.csv").premise.map(n))
 keep = d[~d.premise.map(n).isin(used | real)]
-rows = [dict(sid=int(r.uid), sentence=s, E=b.evidence(r.premise, s, 3)) for r in keep.itertuples() for s in scored_sentences(r.hypothesis)]
+rows = [dict(sid=int(r.uid), sentence=s, E=b.evidence(r.premise, s, b.K)) for r in keep.itertuples() for s in scored_sentences(r.hypothesis)]
 pd.DataFrame(rows).to_csv("faithful_sent_test.csv", index=False)
 print("faithful reference summaries", len(d), "| after removing articles of the sentence-pair data and of the real errors", len(keep), "| sentences", len(rows))

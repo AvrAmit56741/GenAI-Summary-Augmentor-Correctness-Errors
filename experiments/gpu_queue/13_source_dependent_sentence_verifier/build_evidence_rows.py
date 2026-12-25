@@ -9,7 +9,7 @@ sys.path.insert(0, ROOT + "/experiments/gpu_queue/common")
 from sentences import split_sentences
 from sklearn.feature_extraction.text import TfidfVectorizer
 D = ROOT + "/thesisdatasets/finetune_datasets/9_sentence_pairs/"
-K = 3
+K = int(os.environ.get("K", "3"))      # evidence sentences per summary sentence (K=6: the wider-evidence runs)
 _cache = {}
 def art(article):
     if article not in _cache:

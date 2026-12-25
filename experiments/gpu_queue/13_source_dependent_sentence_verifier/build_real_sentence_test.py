@@ -22,6 +22,6 @@ for si, r in enumerate(real.itertuples()):
         sc = [sim(s, x.false_claim) for s in sents]; j = int(np.argmax(sc))
         if sc[j] >= 0.6: lab[j] = x.finding_id; matched += 1
     if not any(l is not None for l in lab): continue           # the findings of this article belong to another model's summary
-    for s, l in zip(sents, lab): rows.append(dict(sid=si, doc_id=r.doc_id, group=r.group, sentence=s, finding_id=l, y=int(l is not None), E=b.evidence(r.premise, s, 3)))
+    for s, l in zip(sents, lab): rows.append(dict(sid=si, doc_id=r.doc_id, group=r.group, sentence=s, finding_id=l, y=int(l is not None), E=b.evidence(r.premise, s, b.K)))
 d = pd.DataFrame(rows); d.to_csv("real_sent_test.csv", index=False)
 print("summaries with a located finding", d.sid.nunique(), "| sentences", len(d), "| erroneous", int(d.y.sum()), "| other", int((1 - d.y).sum()), "| findings located", matched, "| by group", d.groupby("group").y.agg(["size", "sum"]).to_dict())

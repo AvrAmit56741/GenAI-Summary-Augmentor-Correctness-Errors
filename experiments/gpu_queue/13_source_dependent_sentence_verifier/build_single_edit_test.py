@@ -15,6 +15,6 @@ rows = []
 for x in u.itertuples():
     art = g.premise[w.doc_id[x.unit_id]]; sp, sm = w.gold_sent[x.unit_id], p.minimal_sent[x.unit_id]
     if n(art) in used or sp == sm: continue
-    rows.append(dict(unit_id=x.unit_id, kind=x.kind, s_plus=sp, s_minus=sm, E=b.evidence(art, sp, 3), E_minus=b.evidence(art, sm, 3)))
+    rows.append(dict(unit_id=x.unit_id, kind=x.kind, s_plus=sp, s_minus=sm, E=b.evidence(art, sp, b.K), E_minus=b.evidence(art, sm, b.K)))
 d = pd.DataFrame(rows); d.to_csv("single_edit_test.csv", index=False)
 print("single edits", len(u), "| kept", len(d), "| by kind", d.kind.value_counts().to_dict())
