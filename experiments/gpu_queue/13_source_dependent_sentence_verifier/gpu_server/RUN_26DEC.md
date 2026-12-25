@@ -124,3 +124,35 @@ On the 36 selected pairs that are among the first 92 (server scores of 25 Dec; t
 Differences on the selected 36 (bootstrap over pairs): main minus untrained HebNLI +0.13 [0.03, 0.23]; four-row minus
 two-row +0.06 [0.00, 0.11]; both kinds minus generic only +0.07 [0.01, 0.15]; main minus GPT-5.4 -0.01 [-0.10, 0.07].
 Report both sets in the paper, with the selection rule.
+
+## Block 5: every row of the paper's tables on the new real-error sets
+
+The runs of 24 and 25 Dec scored only the first 92 pairs, and their weights were not kept, so each row of the paper's
+tables needs its run again to get the second real pairs and the selected 81. Same commands as before; delete the old
+output folder of a run first. `KEEP_MODEL=1` keeps the weights of the main model (about 1.4 GB a run), so a later test
+set is scored with `EVAL_ONLY=1` in minutes instead of a new training.
+
+```bash
+cd experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server
+export CLEAN=<folder of verifier_CJ_seed42>
+# main model, with the weights kept (replaces step 4 above for clean_cj)
+rm -rf outputs/clean_cj_seed*;      for s in 42 13 7; do KEEP_MODEL=1 ./run.sh clean_cj $s; done
+# its controls and the family table (clean start)
+rm -rf outputs/clean_two_row_seed* outputs/clean_fam_*_seed*
+for s in 42 13 7; do ./run.sh clean_two_row $s; for a in clean_fam_generic clean_fam_hebrew clean_fam_both clean_fam_generic_two_row clean_fam_hebrew_two_row; do ./run.sh $a $s; done; done
+# the other start checkpoints of the ablation table
+rm -rf outputs/four_row_seed* outputs/two_row_seed* outputs/nli_start_seed* outputs/nli_start_two_row_seed*
+for s in 42 13 7; do ./run.sh four_row $s; ./run.sh two_row $s; ./run.sh nli_start $s; ./run.sh nli_start_two_row $s; done
+# models that are only scored, no training: the NLI baselines and Qwen3 8B
+rm -rf outputs/base_* outputs/qwen_zero;  ./run.sh baselines;  ./run.sh qwen_zero
+# more evidence for the main model: ten sentences (the six-sentence block is above)
+export K=10 MAXLEN=1280 DATA=$PWD/data_k10 OUT_ROOT=$PWD/outputs_k10 RESULTS_TAG=_k10
+./run.sh prepare;  for s in 42 13 7; do ./run.sh clean_cj $s; done;  ./run.sh aggregate;  unset K MAXLEN DATA OUT_ROOT RESULTS_TAG
+./run.sh aggregate
+```
+
+33 training runs and 4 scoring-only runs. Order if time is short: the main model with kept weights, the six- and
+ten-sentence blocks, `clean_two_row`, the baselines and Qwen, then the family table, then the other start checkpoints.
+
+Reference from OpenRouter (26 Dec), same three-sentence input, selected 81: GPT-5.4-mini 0.67, GPT-5.4 0.71 (newer
+LLMs 0.75, older 0.69); GPT-5.4 with the whole article 0.81. The local four-row model from the released start: 0.64.
