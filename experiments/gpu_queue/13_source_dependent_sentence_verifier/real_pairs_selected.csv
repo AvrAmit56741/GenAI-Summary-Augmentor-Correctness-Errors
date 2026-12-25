@@ -1,0 +1,82 @@
+finding_id,family_by_reading,source,group,model,article
+31,entity_event,new_87,older,GPT-3.5-Turbo,culture-8587384
+32,root_pattern,new_87,older,GPT-3.5-Turbo,business-11034367
+37,entity_title,new_87,older,GPT-3.5-Turbo,business-13371570
+44,negation,first_88,older,GPT-3.5-Turbo,magazine-13238862
+45,directional_preposition,first_88,older,GPT-3.5-Turbo,business-10728355
+51,root_pattern,new_87,older,GPT-3.5-Turbo,food-13430735
+54,root_pattern,first_88,older,GPT-3.5-Turbo,celebrities-7916308
+55,root_pattern,first_88,older,GPT-3.5-Turbo,celebrities-7916308
+62,construct_state,new_87,older,GPT-3.5-Turbo,business-232919
+66,negation,new_87,older,GPT-3.5-Turbo,you-may-find-interesting-13312676
+68,number,first_88,older,DictaLM 2.0,business-7851243
+73,entity_title,first_88,older,DictaLM 2.0,culture-13217869
+74,specificity_shift,new_87,older,DictaLM 2.0,celebrities-8932596
+91,entity_organization,first_88,older,DictaLM 2.0,business-7443367
+119,number,first_88,older,DictaLM 2.0,culture-10115736
+125,entity_organization,first_88,older,DictaLM 2.0,food-6139057
+129,verb_tense,new_87,older,DictaLM 2.0,general-13339510
+131,entity_organization,first_88,older,DictaLM 2.0,business-13769923
+132,entity_organization,first_88,older,DictaLM 2.0,business-13769923
+142,entity_organization,new_87,older,DictaLM 2.0,business-14197358
+151,verb_tense,new_87,older,DictaLM 2.0,business-4616256
+156,negation,new_87,older,DictaLM 2.0,business-7443185
+174,entity_person,new_87,older,DictaLM 2.0,culture-3665096
+179,number,first_88,older,DictaLM 2.0,general-13571129
+187,entity_person,new_87,older,DictaLM 2.0,business-13308507
+197,negation,first_88,older,DictaLM 2.0,business-7516139
+204,entity_person,new_87,older,DictaLM 2.0,sport-2880669
+209,entity_person,new_87,older,DictaLM 2.0,culture-13182727
+211,entity_event,first_88,older,DictaLM 2.0,animals-8321545
+218,pronoun_reference,new_87,older,DictaLM 2.0,culture-1931686
+221,entity_organization,new_87,older,DictaLM 2.0,opinions-3632623
+227,entity_event,first_88,older,Gemma-3-12B,food-13831833
+228,entity_event,new_87,older,Gemma-3-12B,food-13831833
+231,verb_gender,first_88,older,Gemma-3-12B,celebrities-7495006
+245,entity_person,first_88,older,Gemma-3-12B,culture-8078890
+249,verb_tense,first_88,older,Gemma-3-12B,business-13488077
+250,entity_location,first_88,older,Gemma-3-12B,business-7443367
+253,specificity_shift,first_88,older,Gemma-3-12B,health-13135433
+260,entity_title,first_88,older,Gemma-3-12B,business-11034367
+328,entity_event,first_88,older,gpt-oss-20B,lifestyle-6630611
+331,pronoun_reference,first_88,older,gpt-oss-20B,business-7418083
+333,root_pattern,first_88,older,gpt-oss-20B,magazine-13161714
+355,verb_tense,first_88,older,gpt-oss-20B,business-14277563
+358,verb_tense,first_88,older,gpt-oss-20B,business-382915
+370,verb_gender,first_88,older,Qwen3-14B,general-14061589
+372,number,first_88,older,Qwen3-14B,animals-7318578
+401,verb_gender,first_88,older,Qwen3-14B,animals-8643125
+412,verb_gender,first_88,older,Qwen3-14B,animals-8561883
+414,number,first_88,older,Qwen3-14B,animals-8561883
+424,verb_gender,first_88,older,Qwen3-14B,business-7442975
+430,directional_preposition,first_88,older,Qwen3-14B,general-14092848
+444,noun_gender,first_88,older,Qwen3-14B,celebrities-8575484
+446,entity_location,first_88,older,Qwen3-14B,food-13398396
+451,connective,new_87,newer,DictaLM 3.0 1.7B-Instruct,218050
+452,construct_state,new_87,newer,GLM-4.7-Flash,news-3418430
+453,pronoun_reference,new_87,newer,GLM-4.7-Flash,business-13371570
+454,pronoun_reference,new_87,newer,GLM-4.7-Flash,celebrities-7495006
+460,pronoun_reference,new_87,newer,Qwen3-32B-v1.0,food-14044992
+461,pronoun_reference,new_87,newer,GLM-4.7-Flash,celebrities-8902699
+462,noun_gender,new_87,newer,GLM-4.7-Flash,culture-8232575
+463,root_pattern,new_87,newer,GLM-4.7-Flash,culture-10230151
+465,pronoun_reference,new_87,newer,GPT-5.6-Luna,food-14044992
+468,construct_state,new_87,newer,GLM-4.7-Flash,news-3418430
+471,root_pattern,new_87,newer,Ministral-3-14B-Instruct,general-14268637
+473,pronoun_reference,new_87,newer,GPT-5.6-Luna,general-14268637
+476,noun_gender,new_87,newer,GLM-4.7-Flash,animals-6829845
+478,verb_gender,new_87,newer,Ministral-3-14B-Instruct,culture-10173038
+488,directional_preposition,new_87,newer,Qwen3.8-Flash,magazine-7774873
+489,verb_gender,new_87,newer,Qwen3.8-Flash,celebrities-8932596
+493,noun_gender,new_87,newer,DeepSeek V4 Pro 0813,general-13160920
+500,connective,new_87,newer,Kimi K2.6,business-13265098
+502,noun_gender,new_87,newer,Ministral-3-14B-Instruct,animals-7457479
+503,verb_gender,new_87,newer,Qwen3-32B-v1.0,73088
+509,noun_gender,new_87,newer,Qwen3.8-Flash,animals-6829845
+514,pronoun_reference,new_87,newer,Claude Haiku 4.5,culture-5856607
+517,homographic_gender,new_87,newer,GPT-5.6-Luna,business-13488077
+520,construct_state,new_87,newer,Ministral-3-14B-Instruct,culture-4533684
+522,root_pattern,new_87,newer,Ministral-3-14B-Instruct,celebrities-1896448
+523,root_pattern,new_87,newer,Claude Haiku 4.5,celebrities-1896448
+524,root_pattern,new_87,newer,GPT-5.6-Luna,culture-4678045
+525,pronoun_reference,new_87,newer,Qwen3-32B-v1.0,business-11034696

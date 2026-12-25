@@ -36,11 +36,11 @@ cd experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server
 export CLEAN=<folder of verifier_CJ_seed42>          # as in the earlier clean-start runs
 
 # 1. data and checks (three evidence sentences)
-./run.sh prepare                                     # ends with "22 of 22 checks passed"; do not train if a check fails
+./run.sh prepare                                     # ends with "24 of 24 checks passed"; do not train if a check fails
 
 # 2. six evidence sentences: the runs aimed at the real-error AUC. Run these first.
 export K=6 MAXLEN=768 DATA=$PWD/data_k6 OUT_ROOT=$PWD/outputs_k6 RESULTS_TAG=_k6
-./run.sh prepare                                     # the same 22 checks on the six-sentence data
+./run.sh prepare                                     # the same 24 checks on the six-sentence data
 for s in 42 13 7; do ./run.sh clean_cj $s; ./run.sh clean_two_row $s; ./run.sh clean_robust $s; done
 ./run.sh aggregate                                   # -> results/RESULTS_k6.md
 unset K MAXLEN DATA OUT_ROOT RESULTS_TAG
@@ -61,7 +61,7 @@ are not finished. Send back `results/RESULTS.md`, `results/RESULTS_k6.md` and th
 
 ## Checks on the server
 
-- `./run.sh prepare` and `./run.sh validate` run `validate_data.py`: 22 checks, among them article disjointness of
+- `./run.sh prepare` and `./run.sh validate` run `validate_data.py`: 24 checks, among them article disjointness of
   training, validation and both real-pair tests; that the second real pairs are screened findings, are not among the
   first 88 and change one to five words; that word overlap never favours the supported sentence of the
   misleading-overlap test; that no template training item equals a test text; that enough items remain for each
@@ -100,3 +100,27 @@ are not finished. Send back `results/RESULTS.md`, `results/RESULTS_k6.md` and th
    `clean_without_<family>` and `clean_fam_both`. Clearly above generic: the Hebrew-specific training carries over to an
    unseen family. At the generic level: each family has to be injected to be learned, which supports the wide
    family set of the pipeline.
+
+## Added later on 26 Dec: the selected real pairs
+
+The first 88 real pairs were the pairs that existed (older LLMs only, unchecked family labels, typos and weak
+differences among them); they were never chosen as a test. `real_pairs_selected.csv` lists 81 errors chosen from all
+175 real pairs by reading each one without model scores: a clear factual error of an injected family, at most two per
+article, the newer LLMs preferred (28 of 81; 14 LLMs; 17 families). It is also the item set of the human annotation.
+`./run.sh aggregate` prints a table "Selected real pairs" from the per-pair score files, so no run is repeated for it;
+a run needs both `real_scores_step*.csv` and `real_new_step*.csv`, which every run started after this pull writes.
+
+On the 36 selected pairs that are among the first 92 (server scores of 25 Dec; the rest needs the new runs):
+
+| Model | All 92 | Selected 36 | Removed 56 |
+|---|---|---|---|
+| MorphEvalHeb-Sent, clean start | 0.63 | 0.67 | 0.61 |
+| two-row control | 0.62 | 0.62 | 0.61 |
+| generic errors only / both kinds | 0.56 / 0.63 | 0.60 / 0.68 | 0.53 / 0.59 |
+| HebNLI, untrained | 0.53 | 0.54 | 0.52 |
+| Qwen3 8B / GPT-5.4-mini / GPT-5.4 (same input) | 0.62 / 0.63 / 0.63 | 0.65 / 0.69 / 0.69 | 0.59 / 0.59 / 0.59 |
+| GPT-5.4, whole article | 0.72 | 0.80 | 0.65 |
+
+Differences on the selected 36 (bootstrap over pairs): main minus untrained HebNLI +0.13 [0.03, 0.23]; four-row minus
+two-row +0.06 [0.00, 0.11]; both kinds minus generic only +0.07 [0.01, 0.15]; main minus GPT-5.4 -0.01 [-0.10, 0.07].
+Report both sets in the paper, with the selection rule.

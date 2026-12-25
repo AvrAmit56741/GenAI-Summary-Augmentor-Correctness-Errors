@@ -74,3 +74,28 @@ if RN:
     print("\nSecond real-pair test (87 pairs from all 15 LLMs, 42 from the newer ones; corrections accepted by two blinded LLM judges). Means over runs.\n")
     print("| Arm | AUC | Erroneous / corrected flagged | Ranked | Ranked by 0.05 | AUC newer LLMs | AUC older LLMs |\n|---|---|---|---|---|---|---|")
     for arm, v in RN.items(): print(f"| {arm} | {m(v, 'all', 'auc'):.3f} | {100 * m(v, 'all', 'err_flagged'):.0f}% / {100 * m(v, 'all', 'cor_flagged'):.0f}% | {100 * m(v, 'all', 'ranked'):.0f}% | {100 * m(v, 'all', 'ranked_05'):.0f}% | {m(v, 'newer', 'auc'):.2f} | {m(v, 'older', 'auc'):.2f} |")
+
+# Selected real pairs (real_pairs_selected.csv): chosen by reading all 175 real pairs without model scores: a clear factual error of an
+# injected family, typos and weak differences left out, at most two per article, newer LLMs preferred. Scores come from the two
+# per-pair files every run writes (first real pairs and second real pairs), so no run has to be repeated for this table.
+SEL_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "real_pairs_selected.csv")
+if os.path.exists(SEL_F):
+    import pandas as pd
+    sel = pd.read_csv(SEL_F); ids = set(sel.finding_id.astype(int)); newer = set(sel[sel.group == "newer"].finding_id.astype(int)); rows_ = []
+    au = lambda x: float(np.mean([(c > e) + .5 * (c == e) for c in x.cor.values for e in x.err.values])) if len(x) else float("nan")
+    for arm, rr in runs.items():
+        per = []
+        for kind, idx, d in rr:
+            if kind == "fold": continue
+            a = sorted(f for f in glob.glob(f"{d}/real_scores_step*.csv") if "step0" not in f) or sorted(glob.glob(f"{d}/real_scores_step*.csv")); b = sorted(f for f in glob.glob(f"{d}/real_new_step*.csv") if "step0" not in f) or sorted(glob.glob(f"{d}/real_new_step*.csv"))
+            if not a or not b: continue
+            x = pd.read_csv(a[-1]).rename(columns={"fid": "finding_id"}); y = pd.read_csv(b[-1]); art = y[["finding_id", "doc_id"]]
+            per.append(pd.concat([x[["finding_id", "cor", "err"]], y[["finding_id", "cor", "err"]]], ignore_index=True))
+        if not per: continue
+        z = per[0][["finding_id"]].copy(); z["cor"] = np.mean([p.cor.values for p in per], 0); z["err"] = np.mean([p.err.values for p in per], 0); z["finding_id"] = z.finding_id.astype(int)
+        s = z[z.finding_id.isin(ids)]; rng = np.random.default_rng(0); bs = [au(s.iloc[rng.integers(0, len(s), len(s))]) for _ in range(1000)]
+        rows_.append(f"| {arm} | {len(per)} | {au(z):.3f} | {au(s):.3f} [{np.percentile(bs, 2.5):.2f}, {np.percentile(bs, 97.5):.2f}] | {100 * (s.err < .5).mean():.0f}% / {100 * (s.cor < .5).mean():.0f}% | {100 * (s.err < s.cor).mean():.0f}% | {100 * (s.cor - s.err > .05).mean():.0f}% | {au(s[s.finding_id.isin(newer)]):.2f} | {au(s[~s.finding_id.isin(newer)]):.2f} | {au(z[~z.finding_id.isin(ids)]):.2f} |")
+    if rows_:
+        print(f"\nSelected real pairs ({len(ids)} errors, {len(newer)} from the newer LLMs, chosen by reading without model scores: clear factual error of an injected family, no typos or weak differences, at most two per article). Scores are means over the seeds of an arm; the interval is a bootstrap over pairs.\n")
+        print("| Arm | Runs | AUC, all 175 errors | AUC, selected | Selected: erroneous / corrected flagged | Ranked | Ranked by 0.05 | AUC selected, newer LLMs | AUC selected, older LLMs | AUC, not selected |\n|---|---|---|---|---|---|---|---|---|---|")
+        print("\n".join(rows_))

@@ -23,6 +23,9 @@ c = [ch(a, b) for a, b in zip(rn.s_minus, rn.s_plus)]; check("second real pairs:
 check("second real pairs: no article is a training article", not (tr_docs & set(rn.doc_id.astype(str))), len(tr_docs & set(rn.doc_id.astype(str))))
 check("second real pairs: newer and older LLMs both present", rn.group.value_counts().to_dict() == {"older": 45, "newer": 42}, rn.group.value_counts().to_dict())
 check("second real pairs: evidence present for both sentences", rn.E.notna().all() and rn.E_minus.notna().all())
+sl = pd.read_csv(os.path.join(EXP, "real_pairs_selected.csv")); both = set(rp.fid.astype(int)) | set(rn.finding_id.astype(int))
+check("selected real pairs: every one is scored by a run (first or second real pairs)", set(sl.finding_id.astype(int)) <= both and sl.finding_id.is_unique, f"{len(sl)} errors, {int((sl.group == 'newer').sum())} from the newer LLMs, {sl.family_by_reading.nunique()} families")
+check("selected real pairs: at most two per article", sl.article.value_counts().max() <= 2, int(sl.article.value_counts().max()))
 # word-matching tests
 mo, rs = rd("misleading_overlap_test.csv"), rd("role_swap_test.csv"); ws = lambda t: re.findall(r"[\u0590-\u05ff]+|\d+", str(t)); ov = lambda E, s: sum(w in set(ws(E)) for w in ws(s)) / len(ws(s))
 check("misleading-overlap test: 48 items, 12 per kind", len(mo) == 48 and set(mo.kind.value_counts()) == {12}, mo.kind.value_counts().to_dict())
