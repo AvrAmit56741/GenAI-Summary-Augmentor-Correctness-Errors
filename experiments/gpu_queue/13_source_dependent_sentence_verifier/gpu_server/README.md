@@ -215,3 +215,19 @@ matching out; the same-words test does, and there the models started from our ow
 
 The same-words training items use other sentence frames than the test and share no name, verb, object or city with it
 (the builder stops if they do). `./run.sh prepare` builds them; the arms are in the queue after `clean_fam_*`.
+
+## 25 Dec, after the clean-start results: rerun of the same-words arms
+
+In `results/server_25dec_clean_start/`, every run that trained on the direction items of the same-words data scores
+0-12% on the direction kind of the role-swap test (87% without them). Cause: those training sentences only stated the
+destination ("travelled to Y"), so the model learnt "the city after 'to'", and the test states the origin. The builder
+now writes half of the direction items with the origin. `clean_swap_a` holds no direction items and is unaffected.
+
+```bash
+git pull
+cd experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server
+./run.sh prepare                                   # rebuilds evq_train_swap*.csv
+rm -rf outputs/clean_swap_seed* outputs/clean_swap_b_seed*      # results of the first version are in results/server_25dec_clean_start/
+for s in 42 13 7; do ./run.sh clean_swap $s; ./run.sh clean_swap_b $s; done
+./run.sh aggregate
+```

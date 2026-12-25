@@ -28,7 +28,8 @@ def agent_patient():
     return f"{o} {a} {v} את {b}.", f"{o} {b} {v} את {a}.", f"{a} {v} את {b}.", f"{b} {v} את {a}."
 def direction_prefix():
     (s, v), (x, y) = rnd.choice(VEH), rnd.sample(CITY, 2)
-    return f"{s} {v} מ{x} ל{y}.", f"{s} {v} מ{y} ל{x}.", f"{s} {v} ל{y}.", f"{s} {v} ל{x}."
+    if rnd.random() < .5: return f"{s} {v} מ{x} ל{y}.", f"{s} {v} מ{y} ל{x}.", f"{s} {v} ל{y}.", f"{s} {v} ל{x}."      # the sentence states the destination
+    return f"{s} {v} מ{x} ל{y}.", f"{s} {v} מ{y} ל{x}.", f"{s} {v} מ{x}.", f"{s} {v} מ{y}."                                 # or the origin (with the destination alone a model learns "the city after 'to'")
 def gender_pronoun():
     m, f, (vm, vf), (o1, o2) = rnd.choice(M), rnd.choice(F), rnd.choice(VG), rnd.sample(OBJ, 2)
     return f"{m} {vm} את {o1} ו{f} {vf} את {o2}.", f"{m} {vm} את {o2} ו{f} {vf} את {o1}.", f"הוא {vm} את {o1}.", f"היא {vf} את {o1}."
