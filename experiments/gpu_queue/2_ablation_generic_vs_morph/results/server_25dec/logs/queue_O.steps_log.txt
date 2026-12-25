@@ -1,0 +1,156 @@
+[2026-12-24 16:28:26] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25844414
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 16:28:26] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+[2026-12-24 16:37:13] END   exp13_real_pairs_s13_f0 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 16:37:13] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1
+[2026-12-24 16:46:03] END   exp13_real_pairs_s13_f1 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 16:46:03] START exp13_real_pairs_s13_f2 :: env SEED=13 ./run.sh real_pairs 2
+[2026-12-24 16:54:52] END   exp13_real_pairs_s13_f2 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 16:54:52] START exp13_real_pairs_s13_f3 :: env SEED=13 ./run.sh real_pairs 3
+[2026-12-24 17:03:38] END   exp13_real_pairs_s13_f3 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:03:38] START exp13_real_pairs_s13_f4 :: env SEED=13 ./run.sh real_pairs 4
+[2026-12-24 17:12:27] END   exp13_real_pairs_s13_f4 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:12:27] START exp13_real_pairs_s7_f0 :: env SEED=7 ./run.sh real_pairs 0
+[2026-12-24 17:21:13] END   exp13_real_pairs_s7_f0 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:21:13] START exp13_real_pairs_s7_f1 :: env SEED=7 ./run.sh real_pairs 1
+[2026-12-24 17:30:01] END   exp13_real_pairs_s7_f1 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:30:01] START exp13_real_pairs_s7_f2 :: env SEED=7 ./run.sh real_pairs 2
+[2026-12-24 17:38:46] END   exp13_real_pairs_s7_f2 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:38:46] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
+[2026-12-24 17:43:15] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25851060
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f0 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f1 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f2 :: env SEED=13 ./run.sh real_pairs 2
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f2 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f3 :: env SEED=13 ./run.sh real_pairs 3
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f3 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s13_f4 :: env SEED=13 ./run.sh real_pairs 4
+[2026-12-24 17:43:15] END   exp13_real_pairs_s13_f4 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s7_f0 :: env SEED=7 ./run.sh real_pairs 0
+[2026-12-24 17:43:15] END   exp13_real_pairs_s7_f0 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s7_f1 :: env SEED=7 ./run.sh real_pairs 1
+[2026-12-24 17:43:15] END   exp13_real_pairs_s7_f1 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s7_f2 :: env SEED=7 ./run.sh real_pairs 2
+[2026-12-24 17:43:15] END   exp13_real_pairs_s7_f2 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 17:43:15] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
+[2026-12-24 18:35:10] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25851060
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 18:35:10] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+[2026-12-24 18:35:10] END   exp13_real_pairs_s13_f0 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:35:10] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1
+[2026-12-24 18:35:11] END   exp13_real_pairs_s13_f1 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:35:11] START exp13_real_pairs_s13_f2 :: env SEED=13 ./run.sh real_pairs 2
+[2026-12-24 18:35:11] END   exp13_real_pairs_s13_f2 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:35:11] START exp13_real_pairs_s13_f3 :: env SEED=13 ./run.sh real_pairs 3
+[2026-12-24 18:35:11] END   exp13_real_pairs_s13_f3 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:35:11] START exp13_real_pairs_s13_f4 :: env SEED=13 ./run.sh real_pairs 4
+[2026-12-24 18:35:11] END   exp13_real_pairs_s13_f4 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:35:11] START exp13_real_pairs_s7_f0 :: env SEED=7 ./run.sh real_pairs 0
+[2026-12-24 18:35:11] END   exp13_real_pairs_s7_f0 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:35:11] START exp13_real_pairs_s7_f1 :: env SEED=7 ./run.sh real_pairs 1
+[2026-12-24 18:35:11] END   exp13_real_pairs_s7_f1 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:35:11] START exp13_real_pairs_s7_f2 :: env SEED=7 ./run.sh real_pairs 2
+[2026-12-24 18:35:11] END   exp13_real_pairs_s7_f2 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:35:11] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
+[2026-12-24 18:44:01] END   exp13_real_pairs_s7_f3 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:44:01] START exp13_real_pairs_s7_f4 :: env SEED=7 ./run.sh real_pairs 4
+[2026-12-24 18:52:35] END   exp13_real_pairs_s7_f4 rc=0 (8 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 18:52:35] START exp13_retrieval :: ./run.sh retrieval
+[2026-12-24 19:03:56] queue O on <node>, CUDA_VISIBLE_DEVICES=0, job 25851060
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-24 19:03:56] START exp13_real_pairs_s13_f0 :: env SEED=13 ./run.sh real_pairs 0
+[2026-12-24 19:03:56] END   exp13_real_pairs_s13_f0 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:56] START exp13_real_pairs_s13_f1 :: env SEED=13 ./run.sh real_pairs 1
+[2026-12-24 19:03:56] END   exp13_real_pairs_s13_f1 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:56] START exp13_real_pairs_s13_f2 :: env SEED=13 ./run.sh real_pairs 2
+[2026-12-24 19:03:56] END   exp13_real_pairs_s13_f2 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:56] START exp13_real_pairs_s13_f3 :: env SEED=13 ./run.sh real_pairs 3
+[2026-12-24 19:03:57] END   exp13_real_pairs_s13_f3 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:57] START exp13_real_pairs_s13_f4 :: env SEED=13 ./run.sh real_pairs 4
+[2026-12-24 19:03:57] END   exp13_real_pairs_s13_f4 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f0 :: env SEED=7 ./run.sh real_pairs 0
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f0 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f1 :: env SEED=7 ./run.sh real_pairs 1
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f1 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f2 :: env SEED=7 ./run.sh real_pairs 2
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f2 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f3 :: env SEED=7 ./run.sh real_pairs 3
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f3 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:57] START exp13_real_pairs_s7_f4 :: env SEED=7 ./run.sh real_pairs 4
+[2026-12-24 19:03:57] END   exp13_real_pairs_s7_f4 rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:03:57] START exp13_retrieval :: ./run.sh retrieval
+[2026-12-24 19:11:28] END   exp13_retrieval rc=0 (7 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:11:29] START exp13_aggregate_O :: ./run.sh aggregate
+[2026-12-24 19:11:34] END   exp13_aggregate_O rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 19:11:34] START exp2_PA27_train :: ./run.sh pairwise PA2 7
+[2026-12-24 20:44:48] END   exp2_PA27_train rc=0 (93 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 20:44:48] START exp2_PA17_train :: ./run.sh pairwise PA1 7
+[2026-12-24 22:27:56] END   exp2_PA17_train rc=0 (103 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-24 22:27:56] START exp2_PA37_train :: ./run.sh pairwise PA3 7
+[2026-12-25 00:05:19] END   exp2_PA37_train rc=0 (97 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 02:41:20] START exp2_evaluate_seeds :: ./run.sh pairwise-evaluate
+[2026-12-25 03:44:35] END   exp2_evaluate_seeds rc=0 (63 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 03:44:35] START exp2_PA213_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA2_seed13 PA2_seed13
+[2026-12-25 03:45:39] END   exp2_PA213_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 03:45:39] START exp2_PA113_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA1_seed13 PA1_seed13
+[2026-12-25 03:46:42] END   exp2_PA113_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 03:46:42] START exp2_PA313_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA3_seed13 PA3_seed13
+[2026-12-25 03:47:46] END   exp2_PA313_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 03:47:46] START exp2_PA27_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA2_seed7 PA2_seed7
+[2026-12-25 03:48:50] END   exp2_PA27_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 03:48:50] START exp2_PA17_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA1_seed7 PA1_seed7
+[2026-12-25 03:49:54] END   exp2_PA17_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 03:49:54] START exp2_PA37_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA3_seed7 PA3_seed7
+[2026-12-25 03:50:58] END   exp2_PA37_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[] QUEUE O DONE

@@ -1,0 +1,6 @@
+[2026-12-25 01:38:41] queue QG on <node>, CUDA_VISIBLE_DEVICES=0, job 25881556
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-25 01:38:41] START exp13gc_smoke_qwen :: ./run.sh smoke_qwen
+[2026-12-25 01:56:51] END   exp13gc_smoke_qwen rc=0 (18 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-25 01:56:51] START exp13gc_qwen_four_row_s42 :: ./run.sh qwen_four_row 42

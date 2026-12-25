@@ -1,0 +1,21 @@
+[2026-12-25 01:39:40] queue C2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25852228
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-25 01:39:40] START exp13_clean_fam_generic_two_row_s42 :: ./run.sh clean_fam_generic_two_row 42
+[2026-12-25 01:51:38] END   exp13_clean_fam_generic_two_row_s42 rc=1 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 01:51:38] START exp13_clean_fam_hebrew_two_row_s42 :: ./run.sh clean_fam_hebrew_two_row 42
+[2026-12-25 02:03:11] END   exp13_clean_fam_hebrew_two_row_s42 rc=0 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 02:03:11] START exp13_clean_fam_generic_two_row_s13 :: ./run.sh clean_fam_generic_two_row 13
+[2026-12-25 02:14:55] END   exp13_clean_fam_generic_two_row_s13 rc=0 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 02:14:55] START exp13_clean_fam_hebrew_two_row_s13 :: ./run.sh clean_fam_hebrew_two_row 13
+[2026-12-25 02:26:31] END   exp13_clean_fam_hebrew_two_row_s13 rc=0 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 02:26:31] START exp13_clean_fam_generic_two_row_s7 :: ./run.sh clean_fam_generic_two_row 7
+[2026-12-25 02:38:12] END   exp13_clean_fam_generic_two_row_s7 rc=1 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 02:38:12] START exp13_clean_fam_hebrew_two_row_s7 :: ./run.sh clean_fam_hebrew_two_row 7
+[2026-12-25 02:49:46] END   exp13_clean_fam_hebrew_two_row_s7 rc=0 (11 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 02:49:46] QUEUE C2 DONE

@@ -1,0 +1,6 @@
+model ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA2_seed42 | file eval_balanced_heldout.csv | 105 faithful summaries, threshold P(faithful) < 0.0152 (5% false alarms)
+macro average over families (single errors): nan over 0 families; nan over the 0 families with n >= 30
+
+set family   n  articles  flagged_5fa  ci_lo  ci_hi  flagged_05   auc
+ k2    all 200        68        0.685  0.618  0.745       0.765 0.892
+ k3    all 200        60        0.825  0.766  0.871       0.860 0.930

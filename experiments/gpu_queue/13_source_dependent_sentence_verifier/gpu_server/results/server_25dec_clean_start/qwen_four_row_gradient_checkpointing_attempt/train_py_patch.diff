@@ -1,0 +1,3 @@
+15a16,17
+>     if not EVAL_ONLY and os.environ.get("GRAD_CKPT") == "1":      # server copy only (25 Dec): gradient checkpointing, same maths, less memory
+>         lm.config.use_cache = False; lm.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); lm.enable_input_require_grads(); print("gradient checkpointing on", flush=True)

@@ -1,0 +1,6 @@
+model ~/gpu_queue_runs/repo_A/experiments/gpu_queue/4_pairwise_margin/outputs/verifier_PWF_seed13 | file eval_balanced_heldout.csv | 105 faithful summaries, threshold P(faithful) < 0.0055 (5% false alarms)
+macro average over families (single errors): nan over 0 families; nan over the 0 families with n >= 30
+
+set family   n  articles  flagged_5fa  ci_lo  ci_hi  flagged_05   auc
+ k2    all 200        68         0.84  0.783  0.884       0.885 0.944
+ k3    all 200        60         0.90  0.851  0.934       0.930 0.960

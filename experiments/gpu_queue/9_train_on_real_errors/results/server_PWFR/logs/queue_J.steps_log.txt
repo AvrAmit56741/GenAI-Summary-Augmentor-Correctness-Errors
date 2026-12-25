@@ -1,0 +1,20 @@
+[2026-12-24 13:57:57] queue J on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 13:57:57] START PWFR_fold0 :: ./run.sh RPI 0 42
+[2026-12-24 16:19:53] QUEUE J STOPPED: home disk quota exceeded ~15:07; runs failed, see note
+[2026-12-24 16:27:46] queue J on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 16:27:46] START PWFR_fold0 :: ./run.sh RPI 0 42
+[2026-12-24 17:59:22] END   PWFR_fold0 rc=1 (91 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 17:59:22] START PWFR_fold1 :: ./run.sh RPI 1 42
+[2026-12-24 18:12:27] NOTE PWFR_fold0 rc=1 came from tee hitting the disk quota at 16:27 (pipefail); training finished at step 4584, so the model was finalised by hand from repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs_PWFR/work_RPI_fold0_seed42
+[2026-12-24 19:33:47] END   PWFR_fold1 rc=0 (94 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 19:33:47] START PWFR_fold2 :: ./run.sh RPI 2 42
+[2026-12-24 21:02:18] END   PWFR_fold2 rc=0 (88 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-24 21:09:19] START PWFR_evaluate :: env RESULTS_DIR=~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/results_PWFR ./run.sh evaluate
+[2026-12-24 21:28:44] END   PWFR_evaluate rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 16490 MiB
+[2026-12-24 21:28:44] QUEUE J DONE

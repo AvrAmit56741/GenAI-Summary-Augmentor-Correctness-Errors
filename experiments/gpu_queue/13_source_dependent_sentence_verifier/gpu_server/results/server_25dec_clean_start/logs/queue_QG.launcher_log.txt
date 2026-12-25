@@ -1,0 +1,13 @@
+------------------------------------
+Fri 25 Dec 2026 01:38:41 IST
+SLURM_JOBID:		25881556
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25881556
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	4
+Running as <user> from <account> account with  QOS
+------------------------------------
+tmux QG started on <node> job 25881556 socket /tmp/gq-<user>-25881556-QG at Fri 25 Dec 2026 01:38:41 IST
+[2026-12-25T02:14:08.158] error: *** STEP 25881556.0 ON <node> CANCELLED AT 2026-12-25T02:14:08 DUE TO PREEMPTION ***
+srun: Job step aborted: Waiting up to 302 seconds for job step to finish.
+srun: error: <node>: task 0: Terminated

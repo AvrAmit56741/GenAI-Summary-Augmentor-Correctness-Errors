@@ -1,0 +1,273 @@
+[2026-12-24 09:11:30] queue H on <node>, CUDA_VISIBLE_DEVICES=0, job 25851647
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-24 09:11:30] START exp2_PA242_train :: ./run.sh pairwise PA2 42
+train pairs 2000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2837 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.267, "auc": 0.726, "mean_orig": 0.935, "mean_copy": 0.745}, "minutes": 0.1, "held_k1": {"lower_005": 0.24, "auc": 0.692, "mean_orig": 0.993, "mean_copy": 0.767}, "held_k2": {"lower_005": 0.5, "auc": 0.801, "mean_orig": 0.98, "mean_copy": 0.568}, "held_k3": {"lower_005": 0.64, "auc": 0.872, "mean_orig": 0.983, "mean_copy": 0.379}, "held_k4": {"lower_005": 0.72, "auc": 0.879, "mean_orig": 0.984, "mean_copy": 0.311}, "faithful_flagged": 0.0, "natural_accuracy": 0.95, "held_auc_mean": 0.811}
+{"step": 400, "loss": 1.097, "train": {"lower_005": 0.633, "auc": 0.792, "mean_orig": 0.715, "mean_copy": 0.363}, "minutes": 7.2}
+GATE PASSED
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 0.486, "train": {"lower_005": 0.75, "auc": 0.893, "mean_orig": 0.868, "mean_copy": 0.296}, "minutes": 16.3, "held_k1": {"lower_005": 0.45, "auc": 0.72, "mean_orig": 0.929, "mean_copy": 0.654}, "held_k2": {"lower_005": 0.73, "auc": 0.864, "mean_orig": 0.939, "mean_copy": 0.455}, "held_k3": {"lower_005": 0.88, "auc": 0.918, "mean_orig": 0.923, "mean_copy": 0.282}, "held_k4": {"lower_005": 0.93, "auc": 0.95, "mean_orig": 0.931, "mean_copy": 0.225}, "faithful_flagged": 0.014, "natural_accuracy": 0.97, "held_auc_mean": 0.863, "saved_best": true}
+{"step": 2000, "loss": 0.348, "train": {"lower_005": 0.817, "auc": 0.93, "mean_orig": 0.944, "mean_copy": 0.202}, "minutes": 32.8, "held_k1": {"lower_005": 0.48, "auc": 0.765, "mean_orig": 0.933, "mean_copy": 0.634}, "held_k2": {"lower_005": 0.73, "auc": 0.878, "mean_orig": 0.936, "mean_copy": 0.408}, "held_k3": {"lower_005": 0.86, "auc": 0.916, "mean_orig": 0.914, "mean_copy": 0.256}, "held_k4": {"lower_005": 0.95, "auc": 0.956, "mean_orig": 0.938, "mean_copy": 0.195}, "faithful_flagged": 0.014, "natural_accuracy": 0.96, "held_auc_mean": 0.879, "saved_best": true}
+{"step": 3000, "loss": 0.282, "train": {"lower_005": 0.867, "auc": 0.947, "mean_orig": 0.962, "mean_copy": 0.138}, "minutes": 49.2, "held_k1": {"lower_005": 0.44, "auc": 0.767, "mean_orig": 0.944, "mean_copy": 0.638}, "held_k2": {"lower_005": 0.7, "auc": 0.876, "mean_orig": 0.962, "mean_copy": 0.366}, "held_k3": {"lower_005": 0.8, "auc": 0.914, "mean_orig": 0.948, "mean_copy": 0.241}, "held_k4": {"lower_005": 0.89, "auc": 0.948, "mean_orig": 0.942, "mean_copy": 0.184}, "faithful_flagged": 0.028, "natural_accuracy": 0.965, "held_auc_mean": 0.876}
+{"step": 4000, "loss": 0.259, "train": {"lower_005": 0.867, "auc": 0.952, "mean_orig": 0.927, "mean_copy": 0.101}, "minutes": 65.4, "held_k1": {"lower_005": 0.37, "auc": 0.737, "mean_orig": 0.876, "mean_copy": 0.574}, "held_k2": {"lower_005": 0.64, "auc": 0.857, "mean_orig": 0.899, "mean_copy": 0.334}, "held_k3": {"lower_005": 0.74, "auc": 0.897, "mean_orig": 0.873, "mean_copy": 0.213}, "held_k4": {"lower_005": 0.8, "auc": 0.931, "mean_orig": 0.87, "mean_copy": 0.158}, "faithful_flagged": 0.056, "natural_accuracy": 0.95, "held_auc_mean": 0.855}
+{"step": 5000, "loss": 0.189, "train": {"lower_005": 0.917, "auc": 0.961, "mean_orig": 0.981, "mean_copy": 0.092}, "minutes": 81.9, "held_k1": {"lower_005": 0.4, "auc": 0.757, "mean_orig": 0.871, "mean_copy": 0.541}, "held_k2": {"lower_005": 0.67, "auc": 0.873, "mean_orig": 0.889, "mean_copy": 0.293}, "held_k3": {"lower_005": 0.74, "auc": 0.91, "mean_orig": 0.872, "mean_copy": 0.177}, "held_k4": {"lower_005": 0.85, "auc": 0.946, "mean_orig": 0.846, "mean_copy": 0.102}, "faithful_flagged": 0.083, "natural_accuracy": 0.965, "held_auc_mean": 0.871}
+{"step": 6000, "loss": 0.199, "train": {"lower_005": 0.883, "auc": 0.966, "mean_orig": 0.988, "mean_copy": 0.113}, "minutes": 98.2, "held_k1": {"lower_005": 0.37, "auc": 0.765, "mean_orig": 0.925, "mean_copy": 0.602}, "held_k2": {"lower_005": 0.66, "auc": 0.884, "mean_orig": 0.952, "mean_copy": 0.327}, "held_k3": {"lower_005": 0.78, "auc": 0.922, "mean_orig": 0.932, "mean_copy": 0.203}, "held_k4": {"lower_005": 0.85, "auc": 0.95, "mean_orig": 0.919, "mean_copy": 0.155}, "faithful_flagged": 0.042, "natural_accuracy": 0.965, "held_auc_mean": 0.88, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA2_seed42
+[2026-12-24 10:51:09] END   exp2_PA242_train rc=0 (99 min)
+trimmed ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/work_PA2_seed42
+[2026-12-24 10:51:09] START exp2_PA142_train :: ./run.sh pairwise PA1 42
+train pairs 2000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2834 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.55, "auc": 0.864, "mean_orig": 0.982, "mean_copy": 0.454}, "minutes": 0.2, "held_k1": {"lower_005": 0.24, "auc": 0.692, "mean_orig": 0.993, "mean_copy": 0.767}, "held_k2": {"lower_005": 0.5, "auc": 0.801, "mean_orig": 0.98, "mean_copy": 0.568}, "held_k3": {"lower_005": 0.64, "auc": 0.872, "mean_orig": 0.983, "mean_copy": 0.379}, "held_k4": {"lower_005": 0.72, "auc": 0.879, "mean_orig": 0.984, "mean_copy": 0.311}, "faithful_flagged": 0.0, "natural_accuracy": 0.95, "held_auc_mean": 0.811}
+{"step": 400, "loss": 0.826, "train": {"lower_005": 0.867, "auc": 0.944, "mean_orig": 0.922, "mean_copy": 0.194}, "minutes": 8.0}
+GATE PASSED
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 0.309, "train": {"lower_005": 0.8, "auc": 0.932, "mean_orig": 0.985, "mean_copy": 0.204}, "minutes": 18.3, "held_k1": {"lower_005": 0.44, "auc": 0.807, "mean_orig": 0.991, "mean_copy": 0.621}, "held_k2": {"lower_005": 0.64, "auc": 0.883, "mean_orig": 0.992, "mean_copy": 0.422}, "held_k3": {"lower_005": 0.76, "auc": 0.938, "mean_orig": 0.989, "mean_copy": 0.303}, "held_k4": {"lower_005": 0.74, "auc": 0.937, "mean_orig": 0.99, "mean_copy": 0.288}, "faithful_flagged": 0.0, "natural_accuracy": 0.97, "held_auc_mean": 0.891, "saved_best": true}
+{"step": 2000, "loss": 0.284, "train": {"lower_005": 0.867, "auc": 0.978, "mean_orig": 0.916, "mean_copy": 0.087}, "minutes": 36.5, "held_k1": {"lower_005": 0.48, "auc": 0.8, "mean_orig": 0.93, "mean_copy": 0.512}, "held_k2": {"lower_005": 0.66, "auc": 0.869, "mean_orig": 0.935, "mean_copy": 0.351}, "held_k3": {"lower_005": 0.74, "auc": 0.925, "mean_orig": 0.885, "mean_copy": 0.193}, "held_k4": {"lower_005": 0.75, "auc": 0.942, "mean_orig": 0.932, "mean_copy": 0.227}, "faithful_flagged": 0.028, "natural_accuracy": 0.95, "held_auc_mean": 0.884}
+{"step": 3000, "loss": 0.184, "train": {"lower_005": 0.95, "auc": 0.996, "mean_orig": 0.934, "mean_copy": 0.037}, "minutes": 54.6, "held_k1": {"lower_005": 0.44, "auc": 0.798, "mean_orig": 0.945, "mean_copy": 0.527}, "held_k2": {"lower_005": 0.65, "auc": 0.882, "mean_orig": 0.928, "mean_copy": 0.356}, "held_k3": {"lower_005": 0.78, "auc": 0.942, "mean_orig": 0.91, "mean_copy": 0.224}, "held_k4": {"lower_005": 0.78, "auc": 0.953, "mean_orig": 0.919, "mean_copy": 0.218}, "faithful_flagged": 0.042, "natural_accuracy": 0.96, "held_auc_mean": 0.894, "saved_best": true}
+{"step": 4000, "loss": 0.154, "train": {"lower_005": 0.95, "auc": 0.998, "mean_orig": 0.983, "mean_copy": 0.04}, "minutes": 72.9, "held_k1": {"lower_005": 0.5, "auc": 0.79, "mean_orig": 0.848, "mean_copy": 0.419}, "held_k2": {"lower_005": 0.68, "auc": 0.866, "mean_orig": 0.843, "mean_copy": 0.263}, "held_k3": {"lower_005": 0.71, "auc": 0.922, "mean_orig": 0.797, "mean_copy": 0.154}, "held_k4": {"lower_005": 0.75, "auc": 0.939, "mean_orig": 0.836, "mean_copy": 0.158}, "faithful_flagged": 0.125, "natural_accuracy": 0.945, "held_auc_mean": 0.879}
+{"step": 5000, "loss": 0.129, "train": {"lower_005": 0.95, "auc": 0.998, "mean_orig": 0.996, "mean_copy": 0.063}, "minutes": 91.2, "held_k1": {"lower_005": 0.46, "auc": 0.795, "mean_orig": 0.965, "mean_copy": 0.543}, "held_k2": {"lower_005": 0.69, "auc": 0.885, "mean_orig": 0.945, "mean_copy": 0.339}, "held_k3": {"lower_005": 0.78, "auc": 0.936, "mean_orig": 0.905, "mean_copy": 0.22}, "held_k4": {"lower_005": 0.8, "auc": 0.946, "mean_orig": 0.942, "mean_copy": 0.225}, "faithful_flagged": 0.042, "natural_accuracy": 0.97, "held_auc_mean": 0.891}
+{"step": 6000, "loss": 0.1, "train": {"lower_005": 0.967, "auc": 0.999, "mean_orig": 0.989, "mean_copy": 0.038}, "minutes": 109.4, "held_k1": {"lower_005": 0.48, "auc": 0.795, "mean_orig": 0.893, "mean_copy": 0.446}, "held_k2": {"lower_005": 0.67, "auc": 0.879, "mean_orig": 0.867, "mean_copy": 0.262}, "held_k3": {"lower_005": 0.73, "auc": 0.935, "mean_orig": 0.819, "mean_copy": 0.165}, "held_k4": {"lower_005": 0.79, "auc": 0.947, "mean_orig": 0.865, "mean_copy": 0.176}, "faithful_flagged": 0.083, "natural_accuracy": 0.965, "held_auc_mean": 0.889}
+done
+done: ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA1_seed42
+[2026-12-24 12:42:00] END   exp2_PA142_train rc=0 (110 min)
+trimmed ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/work_PA1_seed42
+trimmed ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/work_PA2_seed42
+[2026-12-24 12:42:00] START exp2_PA342_train :: ./run.sh pairwise PA3 42
+train pairs 2000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2699 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.483, "auc": 0.795, "mean_orig": 0.996, "mean_copy": 0.576}, "minutes": 0.2, "held_k1": {"lower_005": 0.24, "auc": 0.692, "mean_orig": 0.993, "mean_copy": 0.767}, "held_k2": {"lower_005": 0.5, "auc": 0.801, "mean_orig": 0.98, "mean_copy": 0.568}, "held_k3": {"lower_005": 0.64, "auc": 0.872, "mean_orig": 0.983, "mean_copy": 0.379}, "held_k4": {"lower_005": 0.72, "auc": 0.879, "mean_orig": 0.984, "mean_copy": 0.311}, "faithful_flagged": 0.0, "natural_accuracy": 0.95, "held_auc_mean": 0.811}
+{"step": 400, "loss": 0.947, "train": {"lower_005": 0.733, "auc": 0.849, "mean_orig": 0.732, "mean_copy": 0.281}, "minutes": 7.7}
+GATE PASSED
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 0.472, "train": {"lower_005": 0.8, "auc": 0.918, "mean_orig": 0.883, "mean_copy": 0.25}, "minutes": 17.4, "held_k1": {"lower_005": 0.61, "auc": 0.848, "mean_orig": 0.894, "mean_copy": 0.487}, "held_k2": {"lower_005": 0.8, "auc": 0.916, "mean_orig": 0.9, "mean_copy": 0.306}, "held_k3": {"lower_005": 0.9, "auc": 0.955, "mean_orig": 0.881, "mean_copy": 0.187}, "held_k4": {"lower_005": 0.93, "auc": 0.965, "mean_orig": 0.903, "mean_copy": 0.161}, "faithful_flagged": 0.014, "natural_accuracy": 0.96, "held_auc_mean": 0.921, "saved_best": true}
+{"step": 2000, "loss": 0.358, "train": {"lower_005": 0.867, "auc": 0.961, "mean_orig": 0.917, "mean_copy": 0.153}, "minutes": 34.4, "held_k1": {"lower_005": 0.62, "auc": 0.841, "mean_orig": 0.858, "mean_copy": 0.403}, "held_k2": {"lower_005": 0.86, "auc": 0.925, "mean_orig": 0.865, "mean_copy": 0.223}, "held_k3": {"lower_005": 0.94, "auc": 0.96, "mean_orig": 0.847, "mean_copy": 0.139}, "held_k4": {"lower_005": 0.95, "auc": 0.959, "mean_orig": 0.851, "mean_copy": 0.112}, "faithful_flagged": 0.056, "natural_accuracy": 0.96, "held_auc_mean": 0.921}
+{"step": 3000, "loss": 0.272, "train": {"lower_005": 0.883, "auc": 0.979, "mean_orig": 0.947, "mean_copy": 0.125}, "minutes": 51.6, "held_k1": {"lower_005": 0.53, "auc": 0.835, "mean_orig": 0.944, "mean_copy": 0.494}, "held_k2": {"lower_005": 0.8, "auc": 0.923, "mean_orig": 0.947, "mean_copy": 0.258}, "held_k3": {"lower_005": 0.85, "auc": 0.947, "mean_orig": 0.917, "mean_copy": 0.135}, "held_k4": {"lower_005": 0.88, "auc": 0.958, "mean_orig": 0.928, "mean_copy": 0.122}, "faithful_flagged": 0.028, "natural_accuracy": 0.965, "held_auc_mean": 0.916}
+{"step": 4000, "loss": 0.239, "train": {"lower_005": 0.933, "auc": 0.983, "mean_orig": 0.97, "mean_copy": 0.087}, "minutes": 68.6, "held_k1": {"lower_005": 0.58, "auc": 0.861, "mean_orig": 0.959, "mean_copy": 0.482}, "held_k2": {"lower_005": 0.82, "auc": 0.942, "mean_orig": 0.963, "mean_copy": 0.26}, "held_k3": {"lower_005": 0.85, "auc": 0.967, "mean_orig": 0.957, "mean_copy": 0.161}, "held_k4": {"lower_005": 0.94, "auc": 0.983, "mean_orig": 0.968, "mean_copy": 0.1}, "faithful_flagged": 0.0, "natural_accuracy": 0.965, "held_auc_mean": 0.938, "saved_best": true}
+{"step": 5000, "loss": 0.188, "train": {"lower_005": 0.95, "auc": 0.995, "mean_orig": 0.987, "mean_copy": 0.062}, "minutes": 85.9, "held_k1": {"lower_005": 0.55, "auc": 0.836, "mean_orig": 0.899, "mean_copy": 0.419}, "held_k2": {"lower_005": 0.79, "auc": 0.927, "mean_orig": 0.913, "mean_copy": 0.215}, "held_k3": {"lower_005": 0.84, "auc": 0.956, "mean_orig": 0.883, "mean_copy": 0.111}, "held_k4": {"lower_005": 0.89, "auc": 0.971, "mean_orig": 0.887, "mean_copy": 0.074}, "faithful_flagged": 0.028, "natural_accuracy": 0.965, "held_auc_mean": 0.922}
+{"step": 6000, "loss": 0.203, "train": {"lower_005": 0.933, "auc": 0.994, "mean_orig": 0.994, "mean_copy": 0.072}, "minutes": 102.8, "held_k1": {"lower_005": 0.55, "auc": 0.842, "mean_orig": 0.905, "mean_copy": 0.445}, "held_k2": {"lower_005": 0.79, "auc": 0.927, "mean_orig": 0.923, "mean_copy": 0.243}, "held_k3": {"lower_005": 0.83, "auc": 0.957, "mean_orig": 0.888, "mean_copy": 0.143}, "held_k4": {"lower_005": 0.9, "auc": 0.971, "mean_orig": 0.907, "mean_copy": 0.101}, "faithful_flagged": 0.042, "natural_accuracy": 0.97, "held_auc_mean": 0.924}
+done
+done: ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA3_seed42
+[2026-12-24 14:26:12] END   exp2_PA342_train rc=0 (104 min)
+trimmed ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/work_PA1_seed42
+trimmed ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/work_PA2_seed42
+trimmed ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/work_PA3_seed42
+[2026-12-24 14:26:12] START exp2_evaluate :: ./run.sh pairwise-evaluate
+=== released verifier on the held-out file
+=== PA1_seed42
+~/gpu_queue_runs/repo_H/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+=== PA2_seed42
+~/gpu_queue_runs/repo_H/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+=== PA3_seed42
+~/gpu_queue_runs/repo_H/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PA1 | 1 | 0.446 [0.399, 0.496] | 0.680 [0.592, 0.760] | 0.830 [0.756, 0.896] | 0.930 [0.879, 0.973] | 0.630 [0.578, 0.679] | 0.100 [0.069, 0.131] | 0.506 [0.422, 0.594] | 0.885 [0.826, 0.934] | 0.397 [0.319, 0.474] | 0.254 [0.202, 0.308] |
+| PA2 | 1 | 0.487 [0.432, 0.543] | 0.740 [0.659, 0.814] | 0.840 [0.761, 0.909] | 0.845 [0.754, 0.924] | 0.648 [0.586, 0.705] | 0.398 [0.315, 0.475] | 0.310 [0.227, 0.390] | 0.769 [0.690, 0.842] | 0.484 [0.406, 0.558] | 0.365 [0.307, 0.424] |
+| PA3 | 1 | 0.558 [0.513, 0.605] | 0.795 [0.722, 0.862] | 0.885 [0.825, 0.937] | 0.940 [0.892, 0.980] | 0.716 [0.673, 0.757] | 0.351 [0.287, 0.419] | 0.544 [0.460, 0.637] | 0.863 [0.807, 0.916] | 0.557 [0.488, 0.624] | 0.424 [0.372, 0.481] |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PA1 | 1 | 0.761 [0.736, 0.789] | 0.888 [0.844, 0.927] | 0.926 [0.888, 0.962] | 0.971 [0.947, 0.990] | 0.845 [0.819, 0.870] | 0.596 [0.571, 0.624] | 0.814 [0.766, 0.869] | 0.958 [0.932, 0.982] | 0.743 [0.701, 0.785] | 0.677 [0.647, 0.712] |
+| PA2 | 1 | 0.775 [0.750, 0.804] | 0.889 [0.847, 0.928] | 0.937 [0.902, 0.968] | 0.962 [0.936, 0.985] | 0.856 [0.831, 0.881] | 0.735 [0.695, 0.781] | 0.722 [0.677, 0.772] | 0.904 [0.871, 0.937] | 0.789 [0.750, 0.830] | 0.723 [0.693, 0.760] |
+| PA3 | 1 | 0.804 [0.780, 0.830] | 0.922 [0.879, 0.959] | 0.941 [0.906, 0.971] | 0.986 [0.970, 0.998] | 0.880 [0.855, 0.902] | 0.705 [0.661, 0.749] | 0.807 [0.758, 0.856] | 0.951 [0.925, 0.973] | 0.804 [0.763, 0.843] | 0.745 [0.711, 0.779] |
+| released | 1 | 0.711 [0.685, 0.740] | 0.835 [0.788, 0.884] | 0.892 [0.850, 0.935] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.638] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.632 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PA1 | 1 | 0.751 | 0.871 | 0.920 | 0.950 | 0.832 | 0.593 | 0.799 | 0.933 | 0.739 | 0.671 |
+| PA2 | 1 | 0.792 | 0.892 | 0.930 | 0.949 | 0.858 | 0.781 | 0.688 | 0.897 | 0.801 | 0.746 |
+| PA3 | 1 | 0.821 | 0.923 | 0.937 | 0.969 | 0.882 | 0.746 | 0.813 | 0.934 | 0.823 | 0.771 |
+| released | 1 | 0.727 | 0.834 | 0.899 | 0.921 | 0.806 | 0.657 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PA1 | 1 | 0.497 | 0.745 | 0.850 | 0.945 | 0.672 | 0.174 | 0.582 | 0.885 | 0.471 | 0.329 |
+| PA2 | 1 | 0.447 | 0.685 | 0.825 | 0.840 | 0.616 | 0.390 | 0.234 | 0.714 | 0.455 | 0.331 |
+| PA3 | 1 | 0.564 | 0.795 | 0.900 | 0.935 | 0.721 | 0.363 | 0.557 | 0.857 | 0.569 | 0.436 |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| PA1 | 42 | nan | 0.200 |
+| PA2 | 42 | nan | 0.226 |
+| PA3 | 42 | nan | 0.175 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| PA2 minus PA1 | hebrew_specific | +0.297 | [+0.219, +0.373] | +0.138 | [+0.096, +0.183] | 1 vs 1 |
+| PA2 minus PA1 | generic | -0.196 | [-0.288, -0.120] | -0.092 | [-0.143, -0.047] | 1 vs 1 |
+| PA2 minus PA1 | all_no_negation | +0.088 | [+0.017, +0.166] | +0.046 | [+0.008, +0.084] | 1 vs 1 |
+| PA2 minus PA1 | k1_no_negation | +0.110 | [+0.046, +0.180] | +0.046 | [+0.007, +0.086] | 1 vs 1 |
+| PA3 minus PA1 | hebrew_specific | +0.251 | [+0.194, +0.310] | +0.108 | [+0.073, +0.141] | 1 vs 1 |
+| PA3 minus PA1 | generic | +0.038 | [-0.007, +0.099] | -0.007 | [-0.056, +0.041] | 1 vs 1 |
+| PA3 minus PA1 | all_no_negation | +0.160 | [+0.108, +0.219] | +0.061 | [+0.027, +0.094] | 1 vs 1 |
+| PA3 minus PA1 | k1_no_negation | +0.170 | [+0.122, +0.221] | +0.068 | [+0.034, +0.101] | 1 vs 1 |
+| PA3 minus PA2 | hebrew_specific | -0.046 | [-0.125, +0.047] | -0.030 | [-0.075, +0.009] | 1 vs 1 |
+| PA3 minus PA2 | generic | +0.234 | [+0.143, +0.347] | +0.085 | [+0.044, +0.132] | 1 vs 1 |
+| PA3 minus PA2 | all_no_negation | +0.073 | [+0.002, +0.151] | +0.014 | [-0.020, +0.051] | 1 vs 1 |
+| PA3 minus PA2 | k1_no_negation | +0.060 | [-0.005, +0.131] | +0.021 | [-0.013, +0.057] | 1 vs 1 |
+| PA1 minus released | all_no_negation | +0.150 | [+0.099, +0.206] | +0.042 | [+0.003, +0.080] | 1 vs 1 |
+| PA1 minus released | k1_no_negation | +0.132 | [+0.088, +0.180] | +0.045 | [+0.016, +0.071] | 1 vs 1 |
+| PA1 minus released | hebrew_specific | +0.008 | [-0.022, +0.039] | -0.008 | [-0.031, +0.009] | 1 vs 1 |
+| PA1 minus released | all | +0.116 | [+0.078, +0.157] | +0.046 | [+0.021, +0.071] | 1 vs 1 |
+| PA2 minus released | all_no_negation | +0.238 | [+0.168, +0.306] | +0.088 | [+0.051, +0.125] | 1 vs 1 |
+| PA2 minus released | k1_no_negation | +0.242 | [+0.177, +0.306] | +0.091 | [+0.058, +0.124] | 1 vs 1 |
+| PA2 minus released | hebrew_specific | +0.305 | [+0.214, +0.386] | +0.130 | [+0.086, +0.172] | 1 vs 1 |
+| PA2 minus released | all | +0.134 | [+0.086, +0.185] | +0.057 | [+0.029, +0.086] | 1 vs 1 |
+| PA3 minus released | all_no_negation | +0.311 | [+0.259, +0.362] | +0.103 | [+0.065, +0.138] | 1 vs 1 |
+| PA3 minus released | k1_no_negation | +0.302 | [+0.258, +0.348] | +0.112 | [+0.081, +0.140] | 1 vs 1 |
+| PA3 minus released | hebrew_specific | +0.259 | [+0.202, +0.316] | +0.100 | [+0.065, +0.128] | 1 vs 1 |
+| PA3 minus released | all | +0.202 | [+0.161, +0.243] | +0.081 | [+0.053, +0.105] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | PA1 (1) | PA2 (1) | PA3 (1) |
+|---|---|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.997 pass | 0.996 pass | 0.999 pass |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.993 pass | 0.995 pass | 0.994 pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.230 fail | 0.430 fail | 0.436 fail |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.603 fail | 0.602 fail | 0.630 fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.774 | 0.900 | 0.892 |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.762 | 0.874 | 0.890 |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.129 | 0.255 | 0.174 |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.132 | 0.176 | 0.162 |
+| 88 real pairs: erroneous summary scored below its correction by more than 0.05 | reported |  | 0.011 | 0.068 | 0.102 |
+| 88 real pairs: erroneous summary scored below its correction (any margin) | 0.5 = chance |  | 0.477 | 0.580 | 0.534 |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.033 pass | 0.052 fail | 0.038 pass |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.630 | 0.648 | 0.716 |
+|   one error | reported | 0.332 | 0.446 | 0.487 | 0.558 |
+|   two errors | reported | 0.560 | 0.680 | 0.740 | 0.795 |
+|   three errors | reported | 0.735 | 0.830 | 0.840 | 0.885 |
+|   four errors | reported | 0.790 | 0.930 | 0.845 | 0.940 |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.100 | 0.398 | 0.351 |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.845 | 0.856 | 0.880 |
+[2026-12-24 14:59:03] END   exp2_evaluate rc=0 (32 min)
+[2026-12-24 14:59:03] START exp2_PA242_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA2_seed42 PA2_seed42
+model: PA2_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 25.5%
+  older: n=265  released 9.1%  new 27.5%
+  newer: n=68  released 1.5%  new 17.6%
+  article in the released training file: n=128  released 4.7%  new 20.3%
+  article not in it: n=205  released 9.3%  new 28.8%
+  not in it, older: n=164  released 11.6%  new 29.9%
+  not in it, newer: n=41  released 0.0%  new 24.4%
+  faithful Injected flagged: released 0.5%  new 5.2%; original references only: released 1.4%  new 8.1%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 12.6%   (thresholds 0.982 / 0.001)
+  false alarms 1%, article not in the released training file: released 11.7%  new 15.6%   (thresholds 0.982 / 0.001)
+  false alarms 5%, all: released 18.0%  new 25.5%   (thresholds 0.996 / 0.467)
+  false alarms 5%, article not in the released training file: released 19.5%  new 28.8%   (thresholds 0.996 / 0.467)
+  false alarms 10%, all: released 24.9%  new 35.1%   (thresholds 0.997 / 0.969)
+  false alarms 10%, article not in the released training file: released 27.3%  new 38.0%   (thresholds 0.997 / 0.969)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 14.7%   (thresholds 0.146 / 0.001)
+  false alarms 1%, article not in the released training file: released 7.8%  new 18.0%   (thresholds 0.146 / 0.001)
+  false alarms 5%, all: released 11.1%  new 21.0%   (thresholds 0.992 / 0.079)
+  false alarms 5%, article not in the released training file: released 13.7%  new 24.4%   (thresholds 0.992 / 0.079)
+  false alarms 10%, all: released 17.1%  new 28.8%   (thresholds 0.996 / 0.789)
+  false alarms 10%, article not in the released training file: released 18.5%  new 32.7%   (thresholds 0.996 / 0.789)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.718   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.674   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 15:00:11] END   exp2_PA242_matched_fpr rc=0 (1 min)
+[2026-12-24 15:00:11] START exp2_PA142_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA1_seed42 PA1_seed42
+model: PA1_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 12.9%
+  older: n=265  released 9.1%  new 12.8%
+  newer: n=68  released 1.5%  new 13.2%
+  article in the released training file: n=128  released 4.7%  new 8.6%
+  article not in it: n=205  released 9.3%  new 15.6%
+  not in it, older: n=164  released 11.6%  new 15.2%
+  not in it, newer: n=41  released 0.0%  new 17.1%
+  faithful Injected flagged: released 0.5%  new 3.3%; original references only: released 1.4%  new 4.8%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 3.6%   (thresholds 0.982 / 0.001)
+  false alarms 1%, article not in the released training file: released 11.7%  new 3.9%   (thresholds 0.982 / 0.001)
+  false alarms 5%, all: released 18.0%  new 17.4%   (thresholds 0.996 / 0.967)
+  false alarms 5%, article not in the released training file: released 19.5%  new 20.0%   (thresholds 0.996 / 0.967)
+  false alarms 10%, all: released 24.9%  new 28.8%   (thresholds 0.997 / 0.995)
+  false alarms 10%, article not in the released training file: released 27.3%  new 31.2%   (thresholds 0.997 / 0.995)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 4.8%   (thresholds 0.146 / 0.002)
+  false alarms 1%, article not in the released training file: released 7.8%  new 5.4%   (thresholds 0.146 / 0.002)
+  false alarms 5%, all: released 11.1%  new 16.2%   (thresholds 0.992 / 0.927)
+  false alarms 5%, article not in the released training file: released 13.7%  new 18.5%   (thresholds 0.992 / 0.927)
+  false alarms 10%, all: released 17.1%  new 22.8%   (thresholds 0.996 / 0.990)
+  false alarms 10%, article not in the released training file: released 18.5%  new 25.4%   (thresholds 0.996 / 0.990)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.627   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.590   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 15:01:17] END   exp2_PA142_matched_fpr rc=0 (1 min)
+[2026-12-24 15:01:17] START exp2_PA342_matched_fpr :: matched ~/gpu_queue_runs/repo_H/experiments/gpu_queue/2_ablation_generic_vs_morph/outputs/verifier_PA3_seed42 PA3_seed42
+model: PA3_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 17.4%
+  older: n=265  released 9.1%  new 17.7%
+  newer: n=68  released 1.5%  new 16.2%
+  article in the released training file: n=128  released 4.7%  new 12.5%
+  article not in it: n=205  released 9.3%  new 20.5%
+  not in it, older: n=164  released 11.6%  new 21.3%
+  not in it, newer: n=41  released 0.0%  new 17.1%
+  faithful Injected flagged: released 0.5%  new 3.8%; original references only: released 1.4%  new 3.3%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 10.8%   (thresholds 0.982 / 0.008)
+  false alarms 1%, article not in the released training file: released 11.7%  new 13.2%   (thresholds 0.982 / 0.008)
+  false alarms 5%, all: released 18.0%  new 25.5%   (thresholds 0.996 / 0.920)
+  false alarms 5%, article not in the released training file: released 19.5%  new 27.8%   (thresholds 0.996 / 0.920)
+  false alarms 10%, all: released 24.9%  new 32.4%   (thresholds 0.997 / 0.975)
+  false alarms 10%, article not in the released training file: released 27.3%  new 32.7%   (thresholds 0.997 / 0.975)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 14.1%   (thresholds 0.146 / 0.043)
+  false alarms 1%, article not in the released training file: released 7.8%  new 17.6%   (thresholds 0.146 / 0.043)
+  false alarms 5%, all: released 11.1%  new 25.2%   (thresholds 0.992 / 0.912)
+  false alarms 5%, article not in the released training file: released 13.7%  new 27.3%   (thresholds 0.992 / 0.912)
+  false alarms 10%, all: released 17.1%  new 31.5%   (thresholds 0.996 / 0.972)
+  false alarms 10%, article not in the released training file: released 18.5%  new 32.7%   (thresholds 0.996 / 0.972)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.701   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.660   (different articles and writers; not a clean discrimination figure)
+[2026-12-24 15:02:23] END   exp2_PA342_matched_fpr rc=0 (1 min)
+[2026-12-24 15:02:23] QUEUE H DONE
+QUEUE_EXITED

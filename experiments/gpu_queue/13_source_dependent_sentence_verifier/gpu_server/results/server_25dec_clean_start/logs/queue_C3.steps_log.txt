@@ -1,0 +1,31 @@
+[2026-12-25 01:39:40] queue C3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-25 01:39:40] START exp13_clean_swap_s42 :: ./run.sh clean_swap 42
+[2026-12-25 01:51:55] END   exp13_clean_swap_s42 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 2258 MiB
+[2026-12-25 01:51:55] START exp13_clean_swap_a_s42 :: ./run.sh clean_swap_a 42
+[2026-12-25 02:04:12] END   exp13_clean_swap_a_s42 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 7800 MiB
+[2026-12-25 02:04:12] START exp13_clean_swap_b_s42 :: ./run.sh clean_swap_b 42
+[2026-12-25 02:16:35] END   exp13_clean_swap_b_s42 rc=1 (12 min)
+NVIDIA RTX 6000 Ada Generation, 9986 MiB
+[2026-12-25 02:16:35] START exp13_clean_swap_s13 :: ./run.sh clean_swap 13
+[2026-12-25 02:29:01] END   exp13_clean_swap_s13 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 8006 MiB
+[2026-12-25 02:29:01] START exp13_clean_swap_a_s13 :: ./run.sh clean_swap_a 13
+[2026-12-25 02:41:20] END   exp13_clean_swap_a_s13 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 9986 MiB
+[2026-12-25 02:41:20] START exp13_clean_swap_b_s13 :: ./run.sh clean_swap_b 13
+[2026-12-25 02:53:43] END   exp13_clean_swap_b_s13 rc=1 (12 min)
+NVIDIA RTX 6000 Ada Generation, 8986 MiB
+[2026-12-25 02:53:43] START exp13_clean_swap_s7 :: ./run.sh clean_swap 7
+[2026-12-25 03:05:51] END   exp13_clean_swap_s7 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 8106 MiB
+[2026-12-25 03:05:51] START exp13_clean_swap_a_s7 :: ./run.sh clean_swap_a 7
+[2026-12-25 03:17:54] END   exp13_clean_swap_a_s7 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 9846 MiB
+[2026-12-25 03:17:54] START exp13_clean_swap_b_s7 :: ./run.sh clean_swap_b 7
+[2026-12-25 03:30:12] END   exp13_clean_swap_b_s7 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 9966 MiB
+[2026-12-25 03:30:12] QUEUE C3 DONE
+[2026-12-25 08:16:05] NOTE: 5 rc=1 runs were NFS rm failures after step 3000; model removed, done marked by hand

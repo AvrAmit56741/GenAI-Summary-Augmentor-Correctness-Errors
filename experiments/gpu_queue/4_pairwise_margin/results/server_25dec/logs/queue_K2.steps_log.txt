@@ -1,0 +1,6 @@
+[2026-12-25 00:57:22] queue K2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25851647
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-25 00:57:22] START exp4_evaluate_K2 :: ./4_pairwise_margin/run.sh evaluate
+[2026-12-25 00:58:48] END   exp4_evaluate_K2 rc=0 (1 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-25 00:58:48] QUEUE K2 DONE

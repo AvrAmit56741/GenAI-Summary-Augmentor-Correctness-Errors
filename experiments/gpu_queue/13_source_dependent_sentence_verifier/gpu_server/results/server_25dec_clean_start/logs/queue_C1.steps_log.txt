@@ -1,0 +1,40 @@
+[2026-12-25 01:39:40] queue C1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25847885
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-25 01:39:40] START exp13_clean_two_row_s42 :: ./run.sh clean_two_row 42
+[2026-12-25 01:51:41] END   exp13_clean_two_row_s42 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 10606 MiB
+[2026-12-25 01:51:41] START exp13_clean_two_row_s13 :: ./run.sh clean_two_row 13
+[2026-12-25 02:03:13] END   exp13_clean_two_row_s13 rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 10868 MiB
+[2026-12-25 02:03:13] START exp13_clean_two_row_s7 :: ./run.sh clean_two_row 7
+[2026-12-25 02:14:48] END   exp13_clean_two_row_s7 rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 10866 MiB
+[2026-12-25 02:14:48] START exp13_clean_fam_generic_s42 :: ./run.sh clean_fam_generic 42
+[2026-12-25 02:27:07] END   exp13_clean_fam_generic_s42 rc=1 (12 min)
+NVIDIA RTX 6000 Ada Generation, 9568 MiB
+[2026-12-25 02:27:07] START exp13_clean_fam_hebrew_s42 :: ./run.sh clean_fam_hebrew 42
+[2026-12-25 02:39:02] END   exp13_clean_fam_hebrew_s42 rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 10346 MiB
+[2026-12-25 02:39:02] START exp13_clean_fam_both_s42 :: ./run.sh clean_fam_both 42
+[2026-12-25 02:51:07] END   exp13_clean_fam_both_s42 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 10346 MiB
+[2026-12-25 02:51:07] START exp13_clean_fam_generic_s13 :: ./run.sh clean_fam_generic 13
+[2026-12-25 03:03:24] END   exp13_clean_fam_generic_s13 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 10206 MiB
+[2026-12-25 03:03:24] START exp13_clean_fam_hebrew_s13 :: ./run.sh clean_fam_hebrew 13
+[2026-12-25 03:15:32] END   exp13_clean_fam_hebrew_s13 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 10188 MiB
+[2026-12-25 03:15:32] START exp13_clean_fam_both_s13 :: ./run.sh clean_fam_both 13
+[2026-12-25 03:27:45] END   exp13_clean_fam_both_s13 rc=0 (12 min)
+NVIDIA RTX 6000 Ada Generation, 10188 MiB
+[2026-12-25 03:27:45] START exp13_clean_fam_generic_s7 :: ./run.sh clean_fam_generic 7
+[2026-12-25 03:36:18] END   exp13_clean_fam_generic_s7 rc=0 (8 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-25 03:36:18] START exp13_clean_fam_hebrew_s7 :: ./run.sh clean_fam_hebrew 7
+[2026-12-25 03:43:48] END   exp13_clean_fam_hebrew_s7 rc=0 (7 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-25 03:43:48] START exp13_clean_fam_both_s7 :: ./run.sh clean_fam_both 7
+[2026-12-25 03:51:29] END   exp13_clean_fam_both_s7 rc=0 (7 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-25 03:51:29] QUEUE C1 DONE
+[2026-12-25 08:16:05] NOTE: 5 rc=1 runs were NFS rm failures after step 3000; model removed, done marked by hand

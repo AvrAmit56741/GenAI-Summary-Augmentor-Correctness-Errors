@@ -1,0 +1,10 @@
+[2026-12-24 16:27:46] START PWFR_fold0 :: ./run.sh RPI 0 42
+train pairs 4584 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 73tee: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs_PWFR/train_RPI_fold0_seed42.log: Disk quota exceeded
+ x 8 without fold 0 faithful replay every 1 steps from 2661 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.533, "auc": 0.812, "mean_orig": 0.968, "mean_copy": 0.504}, "minutes": 0.2, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 4584, "loss": 0.401, "train": {"lower_005": 0.933, "auc": 0.988, "mean_orig": 0.986, "mean_copy": 0.08}, "minutes": 90.8, "held_k1": {"lower_005": 0.6, "auc": 0.872, "mean_orig": 0.93, "mean_copy": 0.401}, "held_k2": {"lower_005": 0.88, "auc": 0.949, "mean_orig": 0.933, "mean_copy": 0.205}, "held_k3": {"lower_005": 0.92, "auc": 0.979, "mean_orig": 0.932, "mean_copy": 0.156}, "held_k4": {"lower_005": 0.96, "auc": 0.987, "mean_orig": 0.965, "mean_copy": 0.096}, "faithful_flagged": 0.02, "natural_accuracy": 0.92, "held_auc_mean": 0.947, "saved_best": true}
+done
+[2026-12-24 17:59:22] END   PWFR_fold0 rc=1 (91 min)
