@@ -72,8 +72,9 @@ arm() {
 
 case "${1:-}" in
   prepare) cd "$DATA"; "$PYTHON" "$EXP/build_evidence_rows.py"; "$PYTHON" "$EXP/build_real_sentence_test.py"; cp "$EXP/../../../thesisdatasets/finetune_datasets/8_real_error_pairs/real_folds.csv" "$DATA/"
-    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_four_row_test build_misleading_overlap_test build_same_words_train; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
-    ls -la "$DATA" ;;
+    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_four_row_test build_misleading_overlap_test build_real_new_test build_same_words_train; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
+    ls -la "$DATA"; "$PYTHON" "$HERE/validate_data.py" "$DATA" "$EXP" ;;
+  validate) "$PYTHON" "$HERE/validate_data.py" "$DATA" "$EXP" ;;
   smoke)      need_released; rm -rf "$OUT_ROOT/smoke"; train "smoke" INIT="$(released)" STEPS=20 EVERY=20; rm -f "$OUT_ROOT/smoke/done"; tail -n 2 "$OUT_ROOT/smoke/console.log" ;;
   smoke_qwen) train "smoke_qwen" BACKEND=llm DTYPE=bf16 INIT="${QWEN:-Qwen/Qwen3-8B}" STEPS=20 EVERY=20 LR=5e-5; rm -f "$OUT_ROOT/smoke_qwen/done"; tail -n 2 "$OUT_ROOT/smoke_qwen/console.log" ;;
   queue)

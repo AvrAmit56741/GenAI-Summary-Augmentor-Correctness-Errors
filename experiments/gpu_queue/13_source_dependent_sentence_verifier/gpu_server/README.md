@@ -275,3 +275,10 @@ for s in 42 13 7; do ./run.sh clean_without_gender $s; ./run.sh clean_without_te
 Local gate of 26 Dec (Mac, released start, seed 42, `evq_train_robust_a.csv`: misleading-overlap training on gender and
 number only): misleading-overlap AUC 0.86 (0.51 without), gender and number 100%, tense (unseen) 66%, negation (unseen)
 0%; same-words test 100% of items; two-sources 0.89, real pairs 0.60, one-word 0.82 (unchanged).
+
+**Second real-pair test** (`real_pairs_new.csv`, built by `../extend_real_pairs.py`; `prepare` writes `real_new_test.csv`
+and every run scores it as `real_new`): 87 further real errors with a minimal correction, 42 of them from the newer
+LLMs. Of 200 screened errors without a correction (newer LLMs first), the writer declined 50 (44 "not an error", 6 "no
+minimal fix"), 2 changed too many words, the first judge rejected 25 and the second 14, and 22 calls failed; all
+decisions are in `real_pairs_new_candidates.csv`. On the Mac the four-row models from the released verifier reach an
+AUC of 0.60 on them (newer LLMs 0.63), as on the first real pairs (0.61). 114 screened errors were not processed yet.

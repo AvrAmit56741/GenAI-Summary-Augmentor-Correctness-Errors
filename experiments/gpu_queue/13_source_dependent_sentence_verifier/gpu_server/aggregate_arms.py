@@ -15,7 +15,7 @@ for d in sorted(glob.glob(f"{ROOT}/*")):
     if not os.path.exists(f"{d}/done"): continue
     name = os.path.basename(d); m = re.match(r"(.+)_(seed|fold)(\d+)$", name); arm, kind, idx = (m.group(1), m.group(2), int(m.group(3))) if m else (name, "", 0)
     runs.setdefault(arm, []).append((kind, idx, d))
-CT = {}; SE = {}; RS = {}; RQ = {}; MO = {}
+CT = {}; SE = {}; RS = {}; RQ = {}; MO = {}; RN = {}
 print("| Arm | Runs | Two sources AUC | Pairs: err / corr flagged | Pairs AUC | Err below corr | Err flagged when 20% of corr are | In families (47) | Outside (41) | Sentences: err / other flagged | Sentences AUC |"); print("|---|---|---|---|---|---|---|---|---|---|---|")
 for arm, rr in runs.items():
     two, P, S = [], [], []
@@ -25,6 +25,7 @@ for arm, rr in runs.items():
         if "evidence_only_original_above_edited_auc" in L: CT.setdefault(arm, []).append((q.get("auc_generic_edits"), q.get("auc_hebrew_specific_edits"), L["evidence_only_original_above_edited_auc"], se.get("erroneous_flagged"), se.get("corrected_flagged"), se.get("auc"), se.get("err_below_cor")))
         if "single_edit" in lg[-1]: SE.setdefault(arm, []).append(lg[-1]["single_edit"])
         if "role_swap" in lg[-1]: RS.setdefault(arm, []).append(lg[-1]["role_swap"])
+        if "real_new" in lg[-1]: RN.setdefault(arm, []).append(lg[-1]["real_new"])
         if "misleading_overlap" in lg[-1]: MO.setdefault(arm, []).append(lg[-1]["misleading_overlap"])
         if "real_four_row" in lg[-1]: RQ.setdefault(arm, []).append(lg[-1]["real_four_row"])
         f = last(d, "real_scores_step*.csv")
@@ -67,3 +68,9 @@ if MO:
     print("\nMisleading overlap (48 hand-written items: the evidence says the fact in other words, and a distractor holds the word of the unsupported sentence, so word matching favours the wrong one). Two-sources AUC / share (%) of items whose preference reverses with the evidence, means over runs.\n")
     print("| Arm | " + " | ".join(["All"] + kinds) + " |"); print("|---|" + "---|" * (len(kinds) + 1))
     for arm, v in MO.items(): print(f"| {arm} | " + " | ".join(f"{mean(v, k, 'two_sources_auc'):.2f} / {100 * mean(v, k, 'preference_reverses'):.0f}" for k in ["all"] + kinds) + " |")
+
+if RN:
+    m = lambda v, k, f: np.mean([x[k][f] for x in v if k in x])
+    print("\nSecond real-pair test (87 pairs from all 15 LLMs, 42 from the newer ones; corrections accepted by two blinded LLM judges). Means over runs.\n")
+    print("| Arm | AUC | Erroneous / corrected flagged | Ranked | Ranked by 0.05 | AUC newer LLMs | AUC older LLMs |\n|---|---|---|---|---|---|---|")
+    for arm, v in RN.items(): print(f"| {arm} | {m(v, 'all', 'auc'):.3f} | {100 * m(v, 'all', 'err_flagged'):.0f}% / {100 * m(v, 'all', 'cor_flagged'):.0f}% | {100 * m(v, 'all', 'ranked'):.0f}% | {100 * m(v, 'all', 'ranked_05'):.0f}% | {m(v, 'newer', 'auc'):.2f} | {m(v, 'older', 'auc'):.2f} |")
