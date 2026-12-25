@@ -1,0 +1,10 @@
+[2026-12-25 23:18:16] queue Y2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25942656
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 23:18:16] Y2: starting exp 3 rest / qwen_zero tasks
+[2026-12-25 23:18:16] START exp13_qwen_zero :: env PYTHON=~/gpu_queue_runs/envs/qwen/bin/python PATH=~/gpu_queue_runs/envs/qwen/bin:~/.conda/envs/mfact/bin:~/.local/bin:~/bin:/storage/modules/bin:/storage/modules/packages/anaconda/condabin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/storage/cluster/slurm/bin:/storage/scripts:~/corenlp/stanford-corenlp-full-2018-02-27 DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh qwen_zero
+[2026-12-25 23:27:46] END   exp13_qwen_zero rc=0 (9 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 23:27:46] START exp13_aggregate_26dec_with_qwen :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec RESULTS_TAG=_26dec ./run.sh aggregate
+[2026-12-25 23:38:08] END   exp13_aggregate_26dec_with_qwen rc=0 (10 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 23:38:09] START exp3_B1_s7 :: ./run_v2.sh B1 7

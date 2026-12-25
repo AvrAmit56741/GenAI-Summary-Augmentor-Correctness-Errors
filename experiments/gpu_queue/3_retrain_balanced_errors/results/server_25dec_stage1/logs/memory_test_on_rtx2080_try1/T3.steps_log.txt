@@ -1,0 +1,6 @@
+[2026-12-25 15:01:32] queue T3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25914131
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-25 15:01:32] START exp3_memtest :: env OUT_ROOT=~/gpu_queue_runs/exp3_smoke RUNS=~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/runs_v2.tsv HP=~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/hyperparameters_v2.args EXTRA_ARGS=--max_train_samples 480 --max_steps 30 --eval_steps 1000 --save_steps 1000 --do_eval False --do_predict False --load_best_model_at_end False ./run_finetune.sh B1 42
+[2026-12-25 15:02:59] END   exp3_memtest rc=1 (1 min)
+NVIDIA GeForce RTX 2080 Ti, 1 MiB
+[2026-12-25 15:02:59] QUEUE T3 DONE

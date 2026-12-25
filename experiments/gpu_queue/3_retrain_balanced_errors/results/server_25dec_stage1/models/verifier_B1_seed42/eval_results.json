@@ -1,0 +1,18 @@
+{
+    "epoch": 2.997548758392838,
+    "eval_accuracy": 0.9032921810699589,
+    "eval_f1": 0.8443708609271524,
+    "eval_loss": 0.28504619002342224,
+    "eval_paired_auc": 0.87530625,
+    "eval_paired_margin": 0.815,
+    "eval_paired_margin_k1": 0.6,
+    "eval_paired_margin_k2": 0.83,
+    "eval_paired_margin_k3": 0.89,
+    "eval_paired_margin_k4": 0.94,
+    "eval_precision": 0.75,
+    "eval_recall": 0.9659090909090909,
+    "eval_runtime": 46.5474,
+    "eval_samples": 972,
+    "eval_samples_per_second": 20.882,
+    "eval_steps_per_second": 2.621
+}

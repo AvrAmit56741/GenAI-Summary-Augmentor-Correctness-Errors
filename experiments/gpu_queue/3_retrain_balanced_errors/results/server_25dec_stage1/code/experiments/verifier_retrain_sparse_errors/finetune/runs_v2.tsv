@@ -1,0 +1,3 @@
+run	train_file	validation_file	seeds	priority	purpose
+B1	6_verifier_retrain_balanced_errors/train_B1.csv	6_verifier_retrain_balanced_errors/validation_pairs.csv	42 13 7	1	one to four errors in equal numbers, with dense and Natural rows. Seed 42 is stage 1 and must pass before the other seeds
+B2	6_verifier_retrain_balanced_errors/train_B2.csv	6_verifier_retrain_balanced_errors/validation_pairs.csv	42	2	B1 + wrong-article rows (does the model use the article); after B1 passes

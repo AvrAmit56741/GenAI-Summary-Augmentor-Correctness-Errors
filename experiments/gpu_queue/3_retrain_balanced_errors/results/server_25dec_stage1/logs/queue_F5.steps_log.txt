@@ -1,0 +1,9 @@
+[2026-12-25 15:11:48] queue F5 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901191
+NVIDIA GeForce RTX 4090, 15340 MiB, 24564 MiB
+[2026-12-25 17:07:48] START exp3_validate_data :: ~/.conda/envs/mfact/bin/python validate_data.py
+[2026-12-25 17:11:51] END   exp3_validate_data rc=0 (4 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 17:11:51] START exp3_stage1 :: ./run.sh stage1
+[2026-12-25 19:36:26] END   exp3_stage1 rc=0 (144 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 19:36:26] QUEUE F5 DONE

@@ -1,0 +1,110 @@
+[2026-12-25 15:01:32] queue T3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25914131
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-25 15:01:32] START exp3_memtest :: env OUT_ROOT=~/gpu_queue_runs/exp3_smoke RUNS=~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/runs_v2.tsv HP=~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/hyperparameters_v2.args EXTRA_ARGS=--max_train_samples 480 --max_steps 30 --eval_steps 1000 --save_steps 1000 --do_eval False --do_predict False --load_best_model_at_end False ./run_finetune.sh B1 42
+=== B1 seed 42 -> ~/gpu_queue_runs/exp3_smoke/verifier_B1_seed42
+hello
+12/25/2026 15:01:44 - WARNING - __main__ - Process rank: 0, device: cuda:0, n_gpu: 1distributed training: True, 16-bits training: False
+
+Casting to class labels:   0%|          | 0/18766 [00:00<?, ? examples/s]
+Casting to class labels:  59%|█████▊    | 11000/18766 [00:00<00:00, 101794.29 examples/s]
+Casting to class labels: 100%|██████████| 18766/18766 [00:00<00:00, 98155.14 examples/s] 
+
+Casting to class labels:   0%|          | 0/972 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 972/972 [00:00<00:00, 98313.48 examples/s]
+The label list is ['contradiction', 'entailment']
+[WARNING|modeling_utils.py:4972] 2026-12-25 15:01:51,238 >> Some weights of NeoBERTForSequenceClassification were not initialized from the model checkpoint at dicta-il/neodictabert and are newly initialized: ['classifier.bias', 'classifier.weight', 'dense.bias', 'dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+==================================================
+TRAINING CONFIGURATION
+==================================================
+GPU: NVIDIA GeForce RTX 2080 Ti
+Model: dicta-il/neodictabert
+Output dir: ~/gpu_queue_runs/exp3_smoke/verifier_B1_seed42
+Batch size: 1
+Learning rate: 2e-05
+Epochs: 3.0
+Max seq length: 4096
+Labels: ['contradiction', 'entailment']
+==================================================
+
+✅ Arguments saved to ~/gpu_queue_runs/exp3_smoke/verifier_B1_seed42/training_info_args.json
+
+
+Running tokenizer on train dataset:   0%|          | 0/480 [00:00<?, ? examples/s]
+Running tokenizer on train dataset: 100%|██████████| 480/480 [00:13<00:00, 36.33 examples/s]
+Running tokenizer on train dataset: 100%|██████████| 480/480 [00:13<00:00, 36.31 examples/s]
+Sample of the training set: [row text removed]
+Sample of the training set: [row text removed]
+Sample of the training set: [row text removed]
+
+Running tokenizer on validation dataset:   0%|          | 0/972 [00:00<?, ? examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 972/972 [00:38<00:00, 25.35 examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 972/972 [00:38<00:00, 25.34 examples/s]
+Dataset sizes - Train: 480, Val: 972, Test: 0
+Train file: ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/train_B1.csv
+Val file: ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/validation_pairs.csv
+
+Paired metric: 400 negatives of the validation file have their own original in it
+~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py:526: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+wandb: WARNING The `run_name` is currently set to the same value as `TrainingArguments.output_dir`. If this was not intended, please specify a different run name by setting the `TrainingArguments.run_name` parameter.
+wandb: Currently logged in as: <wandb-user> (<wandb-entity>) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run cedbefc4
+wandb: Tracking run with wandb version 0.23.0
+wandb: Run data is saved locally in ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/wandb/run-20261225_150249-cedbefc4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run ~/gpu_queue_runs/exp3_smoke/verifier_B1_seed42
+wandb: ⭐️ View project at https://wandb.ai/<wandb-entity>/...
+wandb: 🚀 View run at https://wandb.ai/<wandb-entity>/...
+wandb: Detected [huggingface_hub.inference] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  3%|▎         | 1/30 [00:04<02:11,  4.54s/it]Traceback (most recent call last):
+  File "~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py", line 645, in <module>
+    main()
+  File "~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py", line 551, in main
+    train_result = trainer.train(resume_from_checkpoint=checkpoint)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/trainer.py", line 2241, in train
+    return inner_training_loop(
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/trainer.py", line 2548, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/trainer.py", line 3698, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/trainer.py", line 3759, in compute_loss
+    outputs = model(**inputs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/.cache/huggingface/modules/transformers_modules/dicta-il/neodictabert/9052b2e47fe3e615931563bb2a74b26df6e028a3/modeling_neobert.py", line 566, in forward
+    output = self.model.forward(
+  File "~/.cache/huggingface/modules/transformers_modules/dicta-il/neodictabert/9052b2e47fe3e615931563bb2a74b26df6e028a3/modeling_neobert.py", line 376, in forward
+    x, attn = layer(x, attention_mask, freqs, output_attentions, max_seqlen, cu_seqlens)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/.cache/huggingface/modules/transformers_modules/dicta-il/neodictabert/9052b2e47fe3e615931563bb2a74b26df6e028a3/modeling_neobert.py", line 231, in forward
+    x = x + self.ffn(self.ffn_norm(x))
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/.cache/huggingface/modules/transformers_modules/dicta-il/neodictabert/9052b2e47fe3e615931563bb2a74b26df6e028a3/modeling_neobert.py", line 71, in forward
+    return self.w3(hidden)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 10.57 GiB of which 14.12 MiB is free. Including non-PyTorch memory, this process has 10.55 GiB memory in use. Of the allocated memory 10.26 GiB is allocated by PyTorch, and 97.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+wandb: 
+wandb: 🚀 View run ~/gpu_queue_runs/exp3_smoke/verifier_B1_seed42 at: 
+wandb: Find logs at: wandb/run-20261225_150249-cedbefc4/logs
+[2026-12-25 15:02:59] END   exp3_memtest rc=1 (1 min)
+[2026-12-25 15:02:59] QUEUE T3 DONE
+QUEUE_EXITED

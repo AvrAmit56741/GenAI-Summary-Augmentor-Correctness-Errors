@@ -1,0 +1,120 @@
+[2026-12-25 19:12:18] queue B1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901191
+NVIDIA GeForce RTX 4090, 15502 MiB, 24564 MiB
+[2026-12-25 19:37:18] B1: GPU free (QUEUE F5 DONE), starting exp 13 block 5
+[2026-12-25 19:37:18] START exp13b5_prepare_k10 :: env K=10 MAXLEN=1280 DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_k10 OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_k10 ./run.sh prepare
+sent_train.csv {'pairs': 9947, 'quads': 4807} median evidence words 214 same evidence for both sentences 0.401
+sent_validation.csv {'pairs': 1026, 'quads': 544} median evidence words 218 same evidence for both sentences 0.471
+sent_real_pairs.csv {'pairs': 92, 'quads': 0} median evidence words 207 same evidence for both sentences 0.293
+summaries with a located finding 294 | sentences 5531 | erroneous 424 | other 5107 | findings located 450 | by group {'size': {'newer': 2591, 'older': 2940}, 'sum': {'newer': 71, 'older': 353}}
+real pairs with articles 92 | articles 70
+faithful reference summaries 209 | after removing articles of the sentence-pair data and of the real errors 201 | sentences 1962
+single edits 214 | kept 200 | by kind {'root_pattern': 25, 'definiteness': 25, 'letter_swap': 24, 'number_digit': 24, 'entity': 23, 'gender': 23, 'pronoun_suffix': 18, 'tense': 18, 'prefix': 15, 'construct': 5}
+role-swap items 48 | by kind {'gender_pronoun': 8, 'agent_patient': 8, 'direction_prefix': 8, 'negation': 8, 'number': 8, 'tense': 8} | passages with exactly the same word list: 40
+real four-row items 22 of 92 real pairs | articles 21 | one replaced span 20
+misleading-overlap items 48 | by kind {'gender': 12, 'tense': 12, 'number': 12, 'negation': 12} | evidence sides where word overlap favours the unsupported sentence: 60 of 96 (a tie in the rest)
+new real pairs 87 | by group {'older': 45, 'newer': 42} | articles 63
+content words shared with the role-swap test: []
+content words shared with the misleading-overlap test: []
+evq_train_swap.csv rows 10547 | same-words items 600 kinds ['agent_patient', 'direction_prefix', 'gender_pronoun', 'negation', 'number', 'tense']
+evq_train_swap_a.csv rows 10247 | same-words items 300 kinds ['agent_patient', 'negation', 'tense']
+evq_train_swap_b.csv rows 10247 | same-words items 300 kinds ['direction_prefix', 'gender_pronoun', 'number']
+evq_train_robust.csv rows 10871 | same-words items 924 kinds ['agent_patient', 'direction_prefix', 'gender_pronoun', 'negation', 'number', 'tense', 'mis_gender', 'mis_tense', 'mis_number', 'mis_negation']
+evq_train_robust_a.csv rows 10747 | same-words items 800 kinds ['agent_patient', 'direction_prefix', 'gender_pronoun', 'negation', 'number', 'tense', 'mis_gender', 'mis_number']
+evq_train_robust_b.csv rows 10671 | same-words items 724 kinds ['agent_patient', 'direction_prefix', 'gender_pronoun', 'negation', 'number', 'tense', 'mis_tense', 'mis_negation']
+total 60368
+drwxr-xr-x  2 <user> domain users       21 Dec 25 19:38 .
+drwxr-xr-x 14 <user> domain users       28 Dec 25 19:37 ..
+-rw-r--r--  1 <user> domain users   451552 Dec 25 19:37 evq_real_pairs.csv
+-rw-r--r--  1 <user> domain users 62210903 Dec 25 19:37 evq_train.csv
+-rw-r--r--  1 <user> domain users 62480276 Dec 25 19:38 evq_train_robust_a.csv
+-rw-r--r--  1 <user> domain users 62446301 Dec 25 19:38 evq_train_robust_b.csv
+-rw-r--r--  1 <user> domain users 62524065 Dec 25 19:38 evq_train_robust.csv
+-rw-r--r--  1 <user> domain users 62307698 Dec 25 19:38 evq_train_swap_a.csv
+-rw-r--r--  1 <user> domain users 62305717 Dec 25 19:38 evq_train_swap_b.csv
+-rw-r--r--  1 <user> domain users 62402512 Dec 25 19:38 evq_train_swap.csv
+-rw-r--r--  1 <user> domain users  6899657 Dec 25 19:37 evq_validation.csv
+-rw-r--r--  1 <user> domain users  5176786 Dec 25 19:38 faithful_sent_test.csv
+-rw-r--r--  1 <user> domain users    11126 Dec 25 19:38 misleading_overlap_test.csv
+-rw-r--r--  1 <user> domain users     3827 Dec 25 19:38 real_folds.csv
+-rw-r--r--  1 <user> domain users   108858 Dec 25 19:38 real_four_row_test.csv
+-rw-r--r--  1 <user> domain users   472968 Dec 25 19:38 real_new_test.csv
+-rw-r--r--  1 <user> domain users  1047591 Dec 25 19:38 real_pairs_articles.csv
+-rw-r--r--  1 <user> domain users 13662020 Dec 25 19:38 real_sent_test.csv
+-rw-r--r--  1 <user> domain users    10811 Dec 25 19:38 role_swap_test.csv
+-rw-r--r--  1 <user> domain users     4464 Dec 25 19:38 same_words_train_sample.csv
+-rw-r--r--  1 <user> domain users  1002581 Dec 25 19:38 single_edit_test.csv
+PASS  first real pairs: 92 sentence pairs | 92
+PASS  training and validation articles are disjoint | 0
+PASS  no first-real-pair article is a training article | 0
+PASS  second real pairs: 87 rows, one per finding | 87
+PASS  second real pairs: none is one of the first 88 findings
+PASS  second real pairs: every finding is in the screened list
+PASS  second real pairs: the erroneous sentence is found in a stored summary of its article | 87
+PASS  second real pairs: 1 to 5 changed words | median 2, max 5
+PASS  second real pairs: no article is a training article | 0
+PASS  second real pairs: newer and older LLMs both present | {'older': 45, 'newer': 42}
+PASS  second real pairs: evidence present for both sentences
+PASS  selected real pairs: every one is scored by a run (first or second real pairs) | 81 errors, 28 from the newer LLMs, 17 families
+PASS  selected real pairs: at most two per article | 2
+PASS  misleading-overlap test: 48 items, 12 per kind | {'gender': 12, 'tense': 12, 'number': 12, 'negation': 12}
+PASS  misleading-overlap test: word overlap never favours the supported sentence
+PASS  same-words test: both passages of an item hold the same letters | 48 of 48; same words in 40
+PASS  evq_train_robust.csv: holds every row of evq_train.csv plus template items, none equal to a test text | added rows 924, misleading-overlap kinds 4
+PASS  evq_train_robust_a.csv: holds every row of evq_train.csv plus template items, none equal to a test text | added rows 800, misleading-overlap kinds 2
+PASS  evq_train_robust_b.csv: holds every row of evq_train.csv plus template items, none equal to a test text | added rows 724, misleading-overlap kinds 2
+PASS  evq_train_swap.csv: holds every row of evq_train.csv plus template items, none equal to a test text | added rows 600, misleading-overlap kinds 0
+PASS  held-out gender: enough Hebrew-specific items remain (200 four-row, 250 two-row) | 372 four-row, 509 two-row
+PASS  held-out tense: enough Hebrew-specific items remain (200 four-row, 250 two-row) | 408 four-row, 495 two-row
+PASS  held-out root: enough Hebrew-specific items remain (200 four-row, 250 two-row) | 238 four-row, 370 two-row
+PASS  evidence size K=10: real-pair evidence is longer with a larger K | median characters: train 1259, first real pairs 1211, second real pairs 1322, one-word test 1263
+
+24 of 24 checks passed
+[2026-12-25 19:38:45] END   exp13b5_prepare_k10 rc=0 (1 min)
+[2026-12-25 19:38:45] START exp13b5_k10_clean_cj_s42 :: env K=10 MAXLEN=1280 DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_k10 OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_k10 ./run.sh clean_cj 42
+== clean_cj_seed42  25 Dec 19:38
+[2026-12-25 19:48:55] END   exp13b5_k10_clean_cj_s42 rc=0 (10 min)
+[2026-12-25 19:48:55] START exp13b5_k10_clean_cj_s7 :: env K=10 MAXLEN=1280 DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_k10 OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_k10 ./run.sh clean_cj 7
+== clean_cj_seed7  25 Dec 19:48
+[2026-12-25 19:59:05] END   exp13b5_k10_clean_cj_s7 rc=0 (10 min)
+[2026-12-25 19:59:05] START exp13b5_clean_fam_generic_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_generic 13
+== clean_fam_generic_seed13  25 Dec 19:59
+[2026-12-25 20:06:00] END   exp13b5_clean_fam_generic_s13 rc=0 (6 min)
+[2026-12-25 20:06:00] START exp13b5_clean_fam_hebrew_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_hebrew 42
+== clean_fam_hebrew_seed42  25 Dec 20:06
+[2026-12-25 20:12:50] END   exp13b5_clean_fam_hebrew_s42 rc=0 (6 min)
+[2026-12-25 20:12:50] START exp13b5_clean_fam_hebrew_s7 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_hebrew 7
+== clean_fam_hebrew_seed7  25 Dec 20:12
+[2026-12-25 20:19:39] END   exp13b5_clean_fam_hebrew_s7 rc=0 (6 min)
+[2026-12-25 20:19:39] START exp13b5_clean_fam_both_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_both 13
+== clean_fam_both_seed13  25 Dec 20:19
+[2026-12-25 20:26:36] END   exp13b5_clean_fam_both_s13 rc=0 (6 min)
+[2026-12-25 20:26:36] START exp13b5_clean_fam_generic_two_row_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_generic_two_row 42
+== clean_fam_generic_two_row_seed42  25 Dec 20:26
+[2026-12-25 20:33:25] END   exp13b5_clean_fam_generic_two_row_s42 rc=0 (6 min)
+[2026-12-25 20:33:25] START exp13b5_clean_fam_generic_two_row_s7 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_generic_two_row 7
+== clean_fam_generic_two_row_seed7  25 Dec 20:33
+[2026-12-25 20:40:12] END   exp13b5_clean_fam_generic_two_row_s7 rc=0 (6 min)
+[2026-12-25 20:40:12] START exp13b5_clean_fam_hebrew_two_row_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_hebrew_two_row 13
+== clean_fam_hebrew_two_row_seed13  25 Dec 20:40
+[2026-12-25 20:47:03] END   exp13b5_clean_fam_hebrew_two_row_s13 rc=0 (6 min)
+[2026-12-25 20:47:03] START exp13b5_four_row_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh four_row 42
+== four_row_seed42  25 Dec 20:47
+[2026-12-25 20:53:56] END   exp13b5_four_row_s42 rc=0 (6 min)
+[2026-12-25 20:53:56] START exp13b5_four_row_s7 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh four_row 7
+== four_row_seed7  25 Dec 20:53
+[2026-12-25 21:00:45] END   exp13b5_four_row_s7 rc=0 (6 min)
+[2026-12-25 21:00:45] START exp13b5_two_row_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh two_row 13
+== two_row_seed13  25 Dec 21:00
+[2026-12-25 21:07:25] END   exp13b5_two_row_s13 rc=0 (6 min)
+[2026-12-25 21:07:25] START exp13b5_nli_start_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh nli_start 42
+== nli_start_seed42  25 Dec 21:07
+[2026-12-25 21:14:31] END   exp13b5_nli_start_s42 rc=0 (7 min)
+[2026-12-25 21:14:31] START exp13b5_nli_start_s7 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh nli_start 7
+== nli_start_seed7  25 Dec 21:14
+[2026-12-25 21:21:35] END   exp13b5_nli_start_s7 rc=0 (7 min)
+[2026-12-25 21:21:35] START exp13b5_nli_start_two_row_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh nli_start_two_row 13
+== nli_start_two_row_seed13  25 Dec 21:21
+[2026-12-25 21:28:27] END   exp13b5_nli_start_two_row_s13 rc=0 (6 min)
+[2026-12-25 21:28:27] B1: no unclaimed task left
+[2026-12-25 21:28:27] QUEUE B1 DONE
+QUEUE_EXITED

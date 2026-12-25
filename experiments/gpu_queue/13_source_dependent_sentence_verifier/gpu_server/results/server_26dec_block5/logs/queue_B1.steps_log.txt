@@ -1,0 +1,53 @@
+[2026-12-25 19:12:18] queue B1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901191
+NVIDIA GeForce RTX 4090, 15502 MiB, 24564 MiB
+[2026-12-25 19:37:18] B1: GPU free (QUEUE F5 DONE), starting exp 13 block 5
+[2026-12-25 19:37:18] START exp13b5_prepare_k10 :: env K=10 MAXLEN=1280 DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_k10 OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_k10 ./run.sh prepare
+[2026-12-25 19:38:45] END   exp13b5_prepare_k10 rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 19:38:45] START exp13b5_k10_clean_cj_s42 :: env K=10 MAXLEN=1280 DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_k10 OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_k10 ./run.sh clean_cj 42
+[2026-12-25 19:48:55] END   exp13b5_k10_clean_cj_s42 rc=0 (10 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 19:48:55] START exp13b5_k10_clean_cj_s7 :: env K=10 MAXLEN=1280 DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_k10 OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_k10 ./run.sh clean_cj 7
+[2026-12-25 19:59:05] END   exp13b5_k10_clean_cj_s7 rc=0 (10 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 19:59:05] START exp13b5_clean_fam_generic_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_generic 13
+[2026-12-25 20:06:00] END   exp13b5_clean_fam_generic_s13 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 20:06:00] START exp13b5_clean_fam_hebrew_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_hebrew 42
+[2026-12-25 20:12:50] END   exp13b5_clean_fam_hebrew_s42 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 20:12:50] START exp13b5_clean_fam_hebrew_s7 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_hebrew 7
+[2026-12-25 20:19:39] END   exp13b5_clean_fam_hebrew_s7 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 20:19:39] START exp13b5_clean_fam_both_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_both 13
+[2026-12-25 20:26:36] END   exp13b5_clean_fam_both_s13 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 20:26:36] START exp13b5_clean_fam_generic_two_row_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_generic_two_row 42
+[2026-12-25 20:33:25] END   exp13b5_clean_fam_generic_two_row_s42 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 20:33:25] START exp13b5_clean_fam_generic_two_row_s7 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_generic_two_row 7
+[2026-12-25 20:40:12] END   exp13b5_clean_fam_generic_two_row_s7 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 20:40:12] START exp13b5_clean_fam_hebrew_two_row_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_fam_hebrew_two_row 13
+[2026-12-25 20:47:03] END   exp13b5_clean_fam_hebrew_two_row_s13 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 20:47:03] START exp13b5_four_row_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh four_row 42
+[2026-12-25 20:53:56] END   exp13b5_four_row_s42 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 20:53:56] START exp13b5_four_row_s7 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh four_row 7
+[2026-12-25 21:00:45] END   exp13b5_four_row_s7 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 21:00:45] START exp13b5_two_row_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh two_row 13
+[2026-12-25 21:07:25] END   exp13b5_two_row_s13 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 21:07:25] START exp13b5_nli_start_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh nli_start 42
+[2026-12-25 21:14:31] END   exp13b5_nli_start_s42 rc=0 (7 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 21:14:31] START exp13b5_nli_start_s7 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh nli_start 7
+[2026-12-25 21:21:35] END   exp13b5_nli_start_s7 rc=0 (7 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 21:21:35] START exp13b5_nli_start_two_row_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh nli_start_two_row 13
+[2026-12-25 21:28:27] END   exp13b5_nli_start_two_row_s13 rc=0 (6 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 21:28:27] B1: no unclaimed task left
+[2026-12-25 21:28:27] QUEUE B1 DONE

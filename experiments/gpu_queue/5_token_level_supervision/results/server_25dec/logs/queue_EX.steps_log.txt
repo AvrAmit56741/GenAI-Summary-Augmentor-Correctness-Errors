@@ -1,0 +1,11 @@
+[2026-12-25 14:56:40] queue EX on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 14:56:40] EX: GPU free (X2 stopped after), starting exp 10 / exp 5 tasks
+[2026-12-25 14:56:40] START exp5_smoke :: env OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/5_token_level_supervision/outputs_smoke PAIRS=8 EPOCHS=1 PW_HELD=2 PW_GATE_STEP=99 ./run.sh TK 42
+[2026-12-25 14:57:13] END   exp5_smoke rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 14:57:14] START exp5_TK_s42 :: ./run.sh TK 42
+[2026-12-25 17:35:44] END   exp5_TK_s42 rc=0 (158 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 17:35:44] EX: no unclaimed task left
+[2026-12-25 17:35:44] QUEUE EX DONE

@@ -1,0 +1,6 @@
+[2026-12-25 19:01:59] queue V5 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 19:01:59] START exp5_evaluate :: ./run.sh evaluate
+[2026-12-25 19:23:05] END   exp5_evaluate rc=0 (21 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 19:23:05] QUEUE V5 DONE

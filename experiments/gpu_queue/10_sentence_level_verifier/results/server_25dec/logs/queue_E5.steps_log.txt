@@ -1,0 +1,23 @@
+[2026-12-25 14:56:27] queue E5 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901191
+NVIDIA GeForce RTX 4090, 9880 MiB, 24564 MiB
+[2026-12-25 15:04:27] E5: GPU free (QUEUE M5 DONE), starting exp 10 / exp 5 tasks
+[2026-12-25 15:04:27] START exp10_SRPI_fold2 :: ./run.sh SRPI 2
+[2026-12-25 15:28:47] END   exp10_SRPI_fold2 rc=0 (24 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 15:28:47] START exp10_SRP_fold2 :: ./run.sh SRP 2
+[2026-12-25 15:44:41] END   exp10_SRP_fold2 rc=0 (15 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 15:44:41] START exp10_SRPI_fold3 :: ./run.sh SRPI 3
+[2026-12-25 16:09:24] END   exp10_SRPI_fold3 rc=0 (24 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 16:09:24] START exp10_SRP_fold3 :: ./run.sh SRP 3
+[2026-12-25 16:26:17] END   exp10_SRP_fold3 rc=0 (16 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 16:26:17] START exp10_SRPI_fold4 :: ./run.sh SRPI 4
+[2026-12-25 16:50:58] END   exp10_SRPI_fold4 rc=0 (24 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 16:50:58] START exp10_SRP_fold4 :: ./run.sh SRP 4
+[2026-12-25 17:07:41] END   exp10_SRP_fold4 rc=0 (16 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 17:07:42] E5: no unclaimed task left
+[2026-12-25 17:07:42] QUEUE E5 DONE

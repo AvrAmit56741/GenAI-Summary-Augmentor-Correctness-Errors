@@ -1,0 +1,13 @@
+diff --git a/experiments/gpu_queue/13_source_dependent_sentence_verifier/train.py b/experiments/gpu_queue/13_source_dependent_sentence_verifier/train.py
+index 7574bf7..65e2427 100644
+--- a/experiments/gpu_queue/13_source_dependent_sentence_verifier/train.py
++++ b/experiments/gpu_queue/13_source_dependent_sentence_verifier/train.py
+@@ -14,7 +14,7 @@ if BACKEND == "llm":
+     PROMPT = "לפניכם קטע מכתבה ואחריו משפט. האם כל פרט במשפט (שמות, מספרים, מי עשה מה, זמן, כיוון) נתמך בקטע? ענו במילה אחת: כן או לא.\n\nקטע:\n{e}\n\nמשפט:\n{s}"
+     tok = AutoTokenizer.from_pretrained(INIT); lm = AutoModelForCausalLM.from_pretrained(INIT, torch_dtype=torch.bfloat16 if os.environ.get("DTYPE") == "bf16" else torch.float32).to(dev)
+     model = lm if EVAL_ONLY else get_peft_model(lm, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], task_type="CAUSAL_LM"))
+-    if os.environ.get("DTYPE") == "bf16":
++    if os.environ.get("DTYPE") == "bf16" and not EVAL_ONLY:  # server patch 25 Dec: scoring only needs no fp32 copy (8B in fp32 does not fit 24 GB)
+         for p_ in model.parameters():
+             if p_.requires_grad: p_.data = p_.data.float()
+     YES = tok("כן", add_special_tokens=False).input_ids[0]; NO = tok("לא", add_special_tokens=False).input_ids[0]; assert YES != NO

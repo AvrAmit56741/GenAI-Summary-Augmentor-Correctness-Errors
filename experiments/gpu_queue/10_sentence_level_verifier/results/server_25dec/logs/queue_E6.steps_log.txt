@@ -1,0 +1,11 @@
+[2026-12-25 14:56:27] queue E6 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901192
+NVIDIA GeForce RTX 4090, 7998 MiB, 24564 MiB
+[2026-12-25 15:01:27] E6: GPU free (QUEUE M6 DONE), starting exp 10 / exp 5 tasks
+[2026-12-25 15:01:27] START exp5_TKPW_s42 :: ./run.sh TKPW 42
+[2026-12-25 17:38:42] END   exp5_TKPW_s42 rc=0 (157 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 17:38:42] E6: no unclaimed task left
+[2026-12-25 17:38:42] START exp10_evaluate :: ./run.sh evaluate
+[2026-12-25 22:02:45] END   exp10_evaluate rc=0 (264 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 22:02:45] QUEUE E6 DONE

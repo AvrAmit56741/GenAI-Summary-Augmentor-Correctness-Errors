@@ -1,0 +1,117 @@
+[2026-12-25 14:56:27] queue E5 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901191
+NVIDIA GeForce RTX 4090, 9880 MiB, 24564 MiB
+[2026-12-25 15:04:27] E5: GPU free (QUEUE M5 DONE), starting exp 10 / exp 5 tasks
+[2026-12-25 15:04:27] START exp10_SRPI_fold2 :: ./run.sh SRPI 2
+train pairs 880 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 70 x 4 without fold 2 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.433, "auc": 0.806, "mean_orig": 0.98, "mean_copy": 0.656}, "minutes": 0.1, "held_k1": {"lower_005": 0.44, "auc": 0.802, "mean_orig": 0.958, "mean_copy": 0.631}, "held_k2": {"lower_005": 0.44, "auc": 0.773, "mean_orig": 0.989, "mean_copy": 0.65}, "held_k3": {"lower_005": 0.48, "auc": 0.781, "mean_orig": 0.941, "mean_copy": 0.523}, "held_k4": {"lower_005": 0.44, "auc": 0.816, "mean_orig": 0.957, "mean_copy": 0.627}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.793}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1760, "loss": 0.503, "train": {"lower_005": 0.95, "auc": 0.983, "mean_orig": 0.894, "mean_copy": 0.099}, "minutes": 23.6, "held_k1": {"lower_005": 0.84, "auc": 0.917, "mean_orig": 0.898, "mean_copy": 0.27}, "held_k2": {"lower_005": 0.8, "auc": 0.872, "mean_orig": 0.8, "mean_copy": 0.21}, "held_k3": {"lower_005": 0.72, "auc": 0.838, "mean_orig": 0.691, "mean_copy": 0.234}, "held_k4": {"lower_005": 0.8, "auc": 0.885, "mean_orig": 0.805, "mean_copy": 0.235}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.878, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/verifier_SRPI_fold2_seed42
+[2026-12-25 15:28:47] END   exp10_SRPI_fold2 rc=0 (24 min)
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SINJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold2_seed42
+[2026-12-25 15:28:47] START exp10_SRP_fold2 :: ./run.sh SRP 2
+train pairs 560 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 70 x 8 without fold 2 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.067, "auc": 0.536, "mean_orig": 0.937, "mean_copy": 0.911}, "minutes": 0.1, "held_k1": {"lower_005": 0.44, "auc": 0.802, "mean_orig": 0.958, "mean_copy": 0.631}, "held_k2": {"lower_005": 0.44, "auc": 0.773, "mean_orig": 0.989, "mean_copy": 0.65}, "held_k3": {"lower_005": 0.48, "auc": 0.781, "mean_orig": 0.941, "mean_copy": 0.523}, "held_k4": {"lower_005": 0.44, "auc": 0.816, "mean_orig": 0.957, "mean_copy": 0.627}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.793}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1120, "loss": 0.584, "train": {"lower_005": 0.917, "auc": 0.989, "mean_orig": 0.921, "mean_copy": 0.133}, "minutes": 15.3, "held_k1": {"lower_005": 0.72, "auc": 0.832, "mean_orig": 0.862, "mean_copy": 0.363}, "held_k2": {"lower_005": 0.52, "auc": 0.763, "mean_orig": 0.714, "mean_copy": 0.308}, "held_k3": {"lower_005": 0.48, "auc": 0.766, "mean_orig": 0.762, "mean_copy": 0.372}, "held_k4": {"lower_005": 0.64, "auc": 0.816, "mean_orig": 0.84, "mean_copy": 0.361}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.794, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/verifier_SRP_fold2_seed42
+[2026-12-25 15:44:41] END   exp10_SRP_fold2 rc=0 (15 min)
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SINJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold2_seed42
+[2026-12-25 15:44:41] START exp10_SRPI_fold3 :: ./run.sh SRPI 3
+train pairs 888 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 72 x 4 without fold 3 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.433, "auc": 0.806, "mean_orig": 0.98, "mean_copy": 0.656}, "minutes": 0.1, "held_k1": {"lower_005": 0.44, "auc": 0.802, "mean_orig": 0.958, "mean_copy": 0.631}, "held_k2": {"lower_005": 0.44, "auc": 0.773, "mean_orig": 0.989, "mean_copy": 0.65}, "held_k3": {"lower_005": 0.48, "auc": 0.781, "mean_orig": 0.941, "mean_copy": 0.523}, "held_k4": {"lower_005": 0.44, "auc": 0.816, "mean_orig": 0.957, "mean_copy": 0.627}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.793}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1776, "loss": 0.498, "train": {"lower_005": 0.933, "auc": 0.973, "mean_orig": 0.886, "mean_copy": 0.086}, "minutes": 24.1, "held_k1": {"lower_005": 0.76, "auc": 0.914, "mean_orig": 0.881, "mean_copy": 0.257}, "held_k2": {"lower_005": 0.76, "auc": 0.866, "mean_orig": 0.757, "mean_copy": 0.212}, "held_k3": {"lower_005": 0.72, "auc": 0.866, "mean_orig": 0.802, "mean_copy": 0.289}, "held_k4": {"lower_005": 0.72, "auc": 0.878, "mean_orig": 0.786, "mean_copy": 0.207}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.881, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/verifier_SRPI_fold3_seed42
+[2026-12-25 16:09:24] END   exp10_SRPI_fold3 rc=0 (24 min)
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SINJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold3_seed42
+[2026-12-25 16:09:24] START exp10_SRP_fold3 :: ./run.sh SRP 3
+train pairs 576 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 72 x 8 without fold 3 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.083, "auc": 0.536, "mean_orig": 0.934, "mean_copy": 0.915}, "minutes": 0.1, "held_k1": {"lower_005": 0.44, "auc": 0.802, "mean_orig": 0.958, "mean_copy": 0.631}, "held_k2": {"lower_005": 0.44, "auc": 0.773, "mean_orig": 0.989, "mean_copy": 0.65}, "held_k3": {"lower_005": 0.48, "auc": 0.781, "mean_orig": 0.941, "mean_copy": 0.523}, "held_k4": {"lower_005": 0.44, "auc": 0.816, "mean_orig": 0.957, "mean_copy": 0.627}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.793}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1152, "loss": 0.553, "train": {"lower_005": 0.867, "auc": 0.989, "mean_orig": 0.923, "mean_copy": 0.114}, "minutes": 16.3, "held_k1": {"lower_005": 0.64, "auc": 0.838, "mean_orig": 0.822, "mean_copy": 0.279}, "held_k2": {"lower_005": 0.48, "auc": 0.742, "mean_orig": 0.74, "mean_copy": 0.337}, "held_k3": {"lower_005": 0.52, "auc": 0.784, "mean_orig": 0.745, "mean_copy": 0.381}, "held_k4": {"lower_005": 0.6, "auc": 0.784, "mean_orig": 0.802, "mean_copy": 0.345}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.787, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/verifier_SRP_fold3_seed42
+[2026-12-25 16:26:17] END   exp10_SRP_fold3 rc=0 (16 min)
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SINJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold3_seed42
+[2026-12-25 16:26:17] START exp10_SRPI_fold4 :: ./run.sh SRPI 4
+train pairs 896 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 74 x 4 without fold 4 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.433, "auc": 0.806, "mean_orig": 0.98, "mean_copy": 0.656}, "minutes": 0.1, "held_k1": {"lower_005": 0.44, "auc": 0.802, "mean_orig": 0.958, "mean_copy": 0.631}, "held_k2": {"lower_005": 0.44, "auc": 0.773, "mean_orig": 0.989, "mean_copy": 0.65}, "held_k3": {"lower_005": 0.48, "auc": 0.781, "mean_orig": 0.941, "mean_copy": 0.523}, "held_k4": {"lower_005": 0.44, "auc": 0.816, "mean_orig": 0.957, "mean_copy": 0.627}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.793}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1792, "loss": 0.465, "train": {"lower_005": 0.9, "auc": 0.955, "mean_orig": 0.848, "mean_copy": 0.084}, "minutes": 24.0, "held_k1": {"lower_005": 0.8, "auc": 0.904, "mean_orig": 0.853, "mean_copy": 0.239}, "held_k2": {"lower_005": 0.8, "auc": 0.866, "mean_orig": 0.768, "mean_copy": 0.217}, "held_k3": {"lower_005": 0.72, "auc": 0.842, "mean_orig": 0.751, "mean_copy": 0.3}, "held_k4": {"lower_005": 0.76, "auc": 0.87, "mean_orig": 0.787, "mean_copy": 0.216}, "faithful_flagged": 0.0, "natural_accuracy": 0.94, "held_auc_mean": 0.871, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/verifier_SRPI_fold4_seed42
+[2026-12-25 16:50:58] END   exp10_SRPI_fold4 rc=0 (24 min)
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SINJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold4_seed42
+[2026-12-25 16:50:58] START exp10_SRP_fold4 :: ./run.sh SRP 4
+train pairs 592 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 74 x 8 without fold 4 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.1, "auc": 0.568, "mean_orig": 0.952, "mean_copy": 0.917}, "minutes": 0.1, "held_k1": {"lower_005": 0.44, "auc": 0.802, "mean_orig": 0.958, "mean_copy": 0.631}, "held_k2": {"lower_005": 0.44, "auc": 0.773, "mean_orig": 0.989, "mean_copy": 0.65}, "held_k3": {"lower_005": 0.48, "auc": 0.781, "mean_orig": 0.941, "mean_copy": 0.523}, "held_k4": {"lower_005": 0.44, "auc": 0.816, "mean_orig": 0.957, "mean_copy": 0.627}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.793}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1184, "loss": 0.487, "train": {"lower_005": 0.917, "auc": 0.996, "mean_orig": 0.971, "mean_copy": 0.086}, "minutes": 16.1, "held_k1": {"lower_005": 0.6, "auc": 0.845, "mean_orig": 0.875, "mean_copy": 0.364}, "held_k2": {"lower_005": 0.52, "auc": 0.752, "mean_orig": 0.782, "mean_copy": 0.326}, "held_k3": {"lower_005": 0.44, "auc": 0.773, "mean_orig": 0.744, "mean_copy": 0.389}, "held_k4": {"lower_005": 0.6, "auc": 0.798, "mean_orig": 0.836, "mean_copy": 0.316}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.792, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/verifier_SRP_fold4_seed42
+[2026-12-25 17:07:41] END   exp10_SRP_fold4 rc=0 (16 min)
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SINJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_M/experiments/gpu_queue/10_sentence_level_verifier/outputs/work_SRPI_fold4_seed42
+[2026-12-25 17:07:42] E5: no unclaimed task left
+[2026-12-25 17:07:42] QUEUE E5 DONE
+QUEUE_EXITED

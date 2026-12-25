@@ -1,0 +1,69 @@
+arm,fold,kind,faithful_injected_flagged,auc_injected,auc_natural,held_pairs_lower,measure,n,value,ci,partial
+released,all,sanity,0.15023474178403756,0.9795422535211268,0.99585,0.58,,,,,
+released,,result,,,,,pairs: erroneous scored below its correction by more than 0.05,88.0,0.03409090909090909,"[0.000, 0.078]",False
+released,,result,,,,,pairs: erroneous scored below its correction (any margin),88.0,0.11363636363636363,"[0.056, 0.185]",False
+released,,result,,,,,pairs: the same with NO article (should stay near the released value),88.0,0.0,"[0.000, 0.000]",False
+released,,result,,,,,pairs: erroneous flagged at 0.5,88.0,0.42045454545454547,"[0.301, 0.549]",False
+released,,result,,,,,changed sentence alone: erroneous sentence scored below the corrected one by more than 0.05,88.0,0.10227272727272728,"[0.043, 0.177]",False
+released,,result,,,,,changed sentence alone: erroneous sentence flagged at 0.5,88.0,0.09090909090909091,"[0.034, 0.158]",False
+released,,result,,,,,changed sentence alone: corrected sentence flagged at 0.5,88.0,0.056818181818181816,"[0.011, 0.113]",False
+released,,result,,,,,"pairs: correction flagged at 0.5, summaries with no other recorded error",22.0,0.13636363636363635,"[0.000, 0.273]",False
+released,,result,,,,,"pairs: correction flagged at the 5% threshold, summaries with no other recorded error",22.0,0.09090909090909091,"[0.000, 0.200]",False
+released,,result,,,,,real erroneous summaries flagged at 0.5,333.0,0.4294294294294294,"[0.367, 0.502]",False
+released,,result,,,,,real erroneous summaries flagged at 1% false alarms on faithful Injected,333.0,0.16816816816816818,"[0.125, 0.213]",False
+released,,result,,,,,real erroneous summaries flagged at 5% false alarms,333.0,0.2672672672672673,"[0.213, 0.326]",False
+released,,result,,,,,real erroneous summaries flagged at 10% false alarms,333.0,0.3783783783783784,"[0.313, 0.447]",False
+released,,result,,,,,"real erroneous summaries flagged at 5% false alarms, without the articles of the pairs",204.0,0.24019607843137256,"[0.172, 0.313]",False
+SINJ seed 42,all,sanity,0.6447574334898278,0.9906885758998435,0.996375,0.505,,,,,
+SINJ seed 42,,result,,,,,pairs: erroneous scored below its correction by more than 0.05,88.0,0.03409090909090909,"[0.000, 0.077]",False
+SINJ seed 42,,result,,,,,pairs: erroneous scored below its correction (any margin),88.0,0.14772727272727273,"[0.072, 0.227]",False
+SINJ seed 42,,result,,,,,pairs: the same with NO article (should stay near the released value),88.0,0.0,"[0.000, 0.000]",False
+SINJ seed 42,,result,,,,,pairs: erroneous flagged at 0.5,88.0,0.8068181818181818,"[0.707, 0.895]",False
+SINJ seed 42,,result,,,,,changed sentence alone: erroneous sentence scored below the corrected one by more than 0.05,88.0,0.32954545454545453,"[0.230, 0.429]",False
+SINJ seed 42,,result,,,,,changed sentence alone: erroneous sentence flagged at 0.5,88.0,0.38636363636363635,"[0.280, 0.494]",False
+SINJ seed 42,,result,,,,,changed sentence alone: corrected sentence flagged at 0.5,88.0,0.32954545454545453,"[0.234, 0.419]",False
+SINJ seed 42,,result,,,,,"pairs: correction flagged at 0.5, summaries with no other recorded error",22.0,0.7272727272727273,"[0.542, 0.900]",False
+SINJ seed 42,,result,,,,,"pairs: correction flagged at the 5% threshold, summaries with no other recorded error",22.0,0.09090909090909091,"[0.000, 0.227]",False
+SINJ seed 42,,result,,,,,real erroneous summaries flagged at 0.5,333.0,0.7207207207207207,"[0.667, 0.776]",False
+SINJ seed 42,,result,,,,,real erroneous summaries flagged at 1% false alarms on faithful Injected,333.0,0.1021021021021021,"[0.067, 0.139]",False
+SINJ seed 42,,result,,,,,real erroneous summaries flagged at 5% false alarms,333.0,0.2222222222222222,"[0.174, 0.272]",False
+SINJ seed 42,,result,,,,,real erroneous summaries flagged at 10% false alarms,333.0,0.3003003003003003,"[0.242, 0.361]",False
+SINJ seed 42,,result,,,,,"real erroneous summaries flagged at 5% false alarms, without the articles of the pairs",204.0,0.20588235294117646,"[0.150, 0.263]",False
+SRPI seed 42,0,sanity,0.6697965571205008,0.990199530516432,0.9957,0.5,,,,,
+SRPI seed 42,1,sanity,0.6306729264475743,0.9914827856025039,0.99665,0.525,,,,,
+SRPI seed 42,2,sanity,0.6384976525821596,0.9880320813771518,0.996975,0.545,,,,,
+SRPI seed 42,3,sanity,0.6807511737089202,0.9908763693270736,0.99625,0.48,,,,,
+SRPI seed 42,4,sanity,0.6697965571205008,0.9900234741784038,0.9961,0.46,,,,,
+SRPI seed 42,,result,,,,,pairs: erroneous scored below its correction by more than 0.05,88.0,0.022727272727272728,"[0.000, 0.059]",False
+SRPI seed 42,,result,,,,,pairs: erroneous scored below its correction (any margin),88.0,0.10227272727272728,"[0.045, 0.169]",False
+SRPI seed 42,,result,,,,,pairs: the same with NO article (should stay near the released value),88.0,0.0,"[0.000, 0.000]",False
+SRPI seed 42,,result,,,,,pairs: erroneous flagged at 0.5,88.0,0.7954545454545454,"[0.698, 0.889]",False
+SRPI seed 42,,result,,,,,changed sentence alone: erroneous sentence scored below the corrected one by more than 0.05,88.0,0.3522727272727273,"[0.256, 0.456]",False
+SRPI seed 42,,result,,,,,changed sentence alone: erroneous sentence flagged at 0.5,88.0,0.4318181818181818,"[0.319, 0.547]",False
+SRPI seed 42,,result,,,,,changed sentence alone: corrected sentence flagged at 0.5,88.0,0.3181818181818182,"[0.225, 0.411]",False
+SRPI seed 42,,result,,,,,"pairs: correction flagged at 0.5, summaries with no other recorded error",22.0,0.7272727272727273,"[0.542, 0.900]",False
+SRPI seed 42,,result,,,,,"pairs: correction flagged at the 5% threshold, summaries with no other recorded error",22.0,0.13636363636363635,"[0.000, 0.273]",False
+SRPI seed 42,,result,,,,,real erroneous summaries flagged at 0.5,333.0,0.7747747747747747,"[0.726, 0.821]",False
+SRPI seed 42,,result,,,,,real erroneous summaries flagged at 1% false alarms on faithful Injected,333.0,0.10510510510510511,"[0.068, 0.144]",False
+SRPI seed 42,,result,,,,,real erroneous summaries flagged at 5% false alarms,333.0,0.26426426426426425,"[0.211, 0.322]",False
+SRPI seed 42,,result,,,,,real erroneous summaries flagged at 10% false alarms,333.0,0.37537537537537535,"[0.314, 0.439]",False
+SRPI seed 42,,result,,,,,"real erroneous summaries flagged at 5% false alarms, without the articles of the pairs",204.0,0.2549019607843137,"[0.187, 0.327]",False
+SRP seed 42,0,sanity,0.676056338028169,0.9220657276995305,0.99575,0.25,,,,,
+SRP seed 42,1,sanity,0.5179968701095462,0.95891627543036,0.996,0.325,,,,,
+SRP seed 42,2,sanity,0.49608763693270735,0.9345774647887324,0.9967,0.36,,,,,
+SRP seed 42,3,sanity,0.5336463223787168,0.9415101721439749,0.996225,0.33,,,,,
+SRP seed 42,4,sanity,0.5571205007824727,0.9310993740219092,0.9967,0.32,,,,,
+SRP seed 42,,result,,,,,pairs: erroneous scored below its correction by more than 0.05,88.0,0.022727272727272728,"[0.000, 0.056]",False
+SRP seed 42,,result,,,,,pairs: erroneous scored below its correction (any margin),88.0,0.125,"[0.059, 0.196]",False
+SRP seed 42,,result,,,,,pairs: the same with NO article (should stay near the released value),88.0,0.0,"[0.000, 0.000]",False
+SRP seed 42,,result,,,,,pairs: erroneous flagged at 0.5,88.0,0.8295454545454546,"[0.730, 0.918]",False
+SRP seed 42,,result,,,,,changed sentence alone: erroneous sentence scored below the corrected one by more than 0.05,88.0,0.20454545454545456,"[0.129, 0.292]",False
+SRP seed 42,,result,,,,,changed sentence alone: erroneous sentence flagged at 0.5,88.0,0.3522727272727273,"[0.253, 0.453]",False
+SRP seed 42,,result,,,,,changed sentence alone: corrected sentence flagged at 0.5,88.0,0.23863636363636365,"[0.145, 0.330]",False
+SRP seed 42,,result,,,,,"pairs: correction flagged at 0.5, summaries with no other recorded error",22.0,0.6818181818181818,"[0.500, 0.864]",False
+SRP seed 42,,result,,,,,"pairs: correction flagged at the 5% threshold, summaries with no other recorded error",22.0,0.18181818181818182,"[0.042, 0.364]",False
+SRP seed 42,,result,,,,,real erroneous summaries flagged at 0.5,333.0,0.7327327327327328,"[0.677, 0.788]",False
+SRP seed 42,,result,,,,,real erroneous summaries flagged at 1% false alarms on faithful Injected,333.0,0.14114114114114115,"[0.097, 0.186]",False
+SRP seed 42,,result,,,,,real erroneous summaries flagged at 5% false alarms,333.0,0.29429429429429427,"[0.238, 0.352]",False
+SRP seed 42,,result,,,,,real erroneous summaries flagged at 10% false alarms,333.0,0.3633633633633634,"[0.304, 0.426]",False
+SRP seed 42,,result,,,,,"real erroneous summaries flagged at 5% false alarms, without the articles of the pairs",204.0,0.2647058823529412,"[0.200, 0.330]",False

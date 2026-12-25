@@ -1,0 +1,1 @@
+ade7148a91a7d3f2df35a35cbc9a80b8dc6449f4 Fri Dec 25 19:07:30 2026 +0200 Experiment 13: run guide block 5, every table row on the new real-error sets, main model weights kept, ten-sentence evidence

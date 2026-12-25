@@ -1,0 +1,1 @@
+B1 seed 42 passed; see results/retrain_v2_summary.md

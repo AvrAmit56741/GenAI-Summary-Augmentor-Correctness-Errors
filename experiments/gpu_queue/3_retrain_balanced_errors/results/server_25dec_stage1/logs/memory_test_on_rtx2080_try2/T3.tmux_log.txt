@@ -1,0 +1,65 @@
+[2026-12-25 15:07:49] queue T3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25914131
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-25 15:07:49] START exp3_memtest :: env OUT_ROOT=~/gpu_queue_runs/exp3_smoke RUNS=~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/runs_v2.tsv HP=~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/hyperparameters_v2.args EXTRA_ARGS=--max_train_samples 480 --max_steps 30 --eval_steps 1000 --save_steps 1000 --do_eval False --do_predict False --load_best_model_at_end False --gradient_checkpointing True ./run_finetune.sh B1 42
+=== B1 seed 42 -> ~/gpu_queue_runs/exp3_smoke/verifier_B1_seed42
+hello
+12/25/2026 15:08:00 - WARNING - __main__ - Process rank: 0, device: cuda:0, n_gpu: 1distributed training: True, 16-bits training: False
+
+Casting to class labels:   0%|          | 0/18766 [00:00<?, ? examples/s]
+Casting to class labels:  69%|██████▉   | 13000/18766 [00:00<00:00, 124294.65 examples/s]
+Casting to class labels: 100%|██████████| 18766/18766 [00:00<00:00, 106094.45 examples/s]
+
+Casting to class labels:   0%|          | 0/972 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 972/972 [00:00<00:00, 101112.69 examples/s]
+The label list is ['contradiction', 'entailment']
+[WARNING|modeling_utils.py:4972] 2026-12-25 15:08:04,766 >> Some weights of NeoBERTForSequenceClassification were not initialized from the model checkpoint at dicta-il/neodictabert and are newly initialized: ['classifier.bias', 'classifier.weight', 'dense.bias', 'dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+==================================================
+TRAINING CONFIGURATION
+==================================================
+GPU: NVIDIA GeForce RTX 2080 Ti
+Model: dicta-il/neodictabert
+Output dir: ~/gpu_queue_runs/exp3_smoke/verifier_B1_seed42
+Batch size: 1
+Learning rate: 2e-05
+Epochs: 3.0
+Max seq length: 4096
+Labels: ['contradiction', 'entailment']
+==================================================
+
+✅ Arguments saved to ~/gpu_queue_runs/exp3_smoke/verifier_B1_seed42/training_info_args.json
+
+
+Running tokenizer on train dataset:   0%|          | 0/480 [00:00<?, ? examples/s]
+Running tokenizer on train dataset: 100%|██████████| 480/480 [00:13<00:00, 35.18 examples/s]
+Running tokenizer on train dataset: 100%|██████████| 480/480 [00:13<00:00, 35.15 examples/s]
+Sample of the training set: [row text removed]
+Sample of the training set: [row text removed]
+Sample of the training set: [row text removed]
+
+Running tokenizer on validation dataset:   0%|          | 0/972 [00:00<?, ? examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 972/972 [00:40<00:00, 24.28 examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 972/972 [00:40<00:00, 24.26 examples/s]
+Dataset sizes - Train: 480, Val: 972, Test: 0
+Train file: ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/train_B1.csv
+Val file: ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/validation_pairs.csv
+
+Paired metric: 400 negatives of the validation file have their own original in it
+~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py:526: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+Traceback (most recent call last):
+  File "~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py", line 645, in <module>
+    main()
+  File "~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py", line 551, in main
+    train_result = trainer.train(resume_from_checkpoint=checkpoint)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/trainer.py", line 2241, in train
+    return inner_training_loop(
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/trainer.py", line 2336, in _inner_training_loop
+    self.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs=args.gradient_checkpointing_kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/modeling_utils.py", line 2588, in gradient_checkpointing_enable
+    raise ValueError(f"{self.__class__.__name__} does not support gradient checkpointing.")
+ValueError: NeoBERTForSequenceClassification does not support gradient checkpointing.
+[2026-12-25 15:09:04] END   exp3_memtest rc=1 (1 min)
+[2026-12-25 15:09:04] QUEUE T3 DONE
+QUEUE_EXITED

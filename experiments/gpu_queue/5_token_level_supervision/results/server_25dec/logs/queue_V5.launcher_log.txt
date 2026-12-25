@@ -1,0 +1,11 @@
+------------------------------------
+Fri 25 Dec 2026 19:01:59 IST
+SLURM_JOBID:		25901193
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25901193
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	0
+Running as <user> from <account> account with  QOS
+------------------------------------
+tmux V5 started on <node> job 25901193 socket /tmp/gq-<user>-25901193-V5 at Fri 25 Dec 2026 19:01:59 IST
+tmux V5 ended Fri 25 Dec 2026 19:34:00 IST
