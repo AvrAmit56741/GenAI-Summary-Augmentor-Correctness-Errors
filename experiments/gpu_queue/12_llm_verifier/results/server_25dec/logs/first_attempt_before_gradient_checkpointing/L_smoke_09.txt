@@ -1,0 +1,59 @@
+------------------------------------
+Fri 25 Dec 2026 09:07:01 IST
+SLURM_JOBID:		25901189
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25901189
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	1
+Running as <user> from <account> account with  QOS
+------------------------------------
+train pairs 81 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init DictaLM-3.0-1.7B-Instruct extra pairs 73 x 1 without fold 0 faithful replay every 1 steps from 3257 rows
+`torch_dtype` is deprecated! Use `dtype` instead!
+gradient checkpointing on
+Traceback (most recent call last):
+  File "~/gpu_queue_runs/exp12_gc/experiments/gpu_queue/12_llm_verifier/../../../experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py", line 135, in <module>
+    T0 = time.time(); start = report(0, None); step = 0; tot = []
+  File "~/gpu_queue_runs/exp12_gc/experiments/gpu_queue/12_llm_verifier/../../../experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py", line 129, in report
+    r = dict(step=step, loss=loss, train=paired(train[:60]), minutes=round((time.time() - T0) / 60, 1))
+  File "~/gpu_queue_runs/exp12_gc/experiments/gpu_queue/12_llm_verifier/../../../experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py", line 120, in paired
+    po.append(float(torch.softmax(model(**enc(a, o)).logits.float(), -1)[0, 1])); pn.append(float(torch.softmax(model(**enc(a, c)).logits.float(), -1)[0, 1]))
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/exp12_gc/experiments/verifier_ablation_morph_vs_generic/pilot/../../gpu_queue/common/llm_verifier.py", line 41, in forward
+    h = self.decoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state[:, -1]      # the vocabulary is projected for the last position only
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 260, in forward
+    hidden_states, _ = self.self_attn(
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 205, in forward
+    query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 115, in apply_rotary_pos_emb
+    q_embed = (q * cos) + (rotate_half(q) * sin)
+RuntimeError: CUDA error: an illegal memory access was encountered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+srun: error: <node>: task 0: Exited with exit code 1

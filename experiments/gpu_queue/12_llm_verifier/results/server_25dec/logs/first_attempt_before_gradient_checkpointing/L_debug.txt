@@ -1,0 +1,53 @@
+------------------------------------
+Fri 25 Dec 2026 08:56:20 IST
+SLURM_JOBID:		25901189
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25901189
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	1
+Running as <user> from <account> account with  QOS
+------------------------------------
+train pairs 81 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init DictaLM-3.0-1.7B-Instruct extra pairs 73 x 1 without fold 0 faithful replay every 1 steps from 3257 rows
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"step": 0, "loss": null, "train": {"lower_005": 0.033, "auc": 0.511, "mean_orig": 0.987, "mean_copy": 0.981}, "minutes": 0.5, "held_k1": {"lower_005": 0.0, "auc": 0.375, "mean_orig": 0.995, "mean_copy": 0.995}, "held_k2": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.991, "mean_copy": 0.968}, "held_k3": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.991, "mean_copy": 0.8}, "held_k4": {"lower_005": 0.0, "auc": 0.75, "mean_orig": 0.979, "mean_copy": 0.961}, "faithful_flagged": 0.25, "natural_accuracy": 0.5, "held_auc_mean": 0.656}
+Traceback (most recent call last):
+  File "~/gpu_queue_runs/repo_M/experiments/gpu_queue/12_llm_verifier/../../../experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py", line 143, in <module>
+    e = enc(a, sp); lg = model(**e).logits; zp = z(lg.float()); zp0 = float(zp)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/repo_M/experiments/verifier_ablation_morph_vs_generic/pilot/../../gpu_queue/common/llm_verifier.py", line 41, in forward
+    h = self.decoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state[:, -1]      # the vocabulary is projected for the last position only
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 275, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 82, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/peft/tuners/lora/layer.py", line 1102, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 108.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 43.75 MiB is free. Including non-PyTorch memory, this process has 23.47 GiB memory in use. Of the allocated memory 22.91 GiB is allocated by PyTorch, and 105.70 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+srun: error: <node>: task 0: Exited with exit code 1

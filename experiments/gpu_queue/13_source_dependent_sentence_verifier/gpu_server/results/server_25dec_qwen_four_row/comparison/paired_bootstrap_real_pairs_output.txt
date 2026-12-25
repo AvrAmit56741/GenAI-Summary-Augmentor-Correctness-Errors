@@ -1,0 +1,6 @@
+command: python paired_bootstrap_real_pairs.py <this folder>/runs server_24dec/runs server_25dec_clean_start/runs   (run from gpu_server/results)
+qwen_four_row: AUC 0.649 [0.603, 0.700]
+four_row (encoder, 24 Dec): AUC 0.610 [0.565, 0.658]
+clean_cj (encoder, 24 Dec runs, files in server_25dec_clean_start): AUC 0.626 [0.580, 0.677]
+qwen_four_row minus four_row (encoder, 24 Dec): +0.040 [-0.012, +0.092]  (n=92 pairs, 2000 resamples, seed 0)
+qwen_four_row minus clean_cj (encoder, 24 Dec runs, files in server_25dec_clean_start): +0.023 [-0.023, +0.070]  (n=92 pairs, 2000 resamples, seed 0)

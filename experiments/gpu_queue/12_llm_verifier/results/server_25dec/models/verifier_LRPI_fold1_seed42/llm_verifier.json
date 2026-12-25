@@ -1,0 +1,8 @@
+{
+ "base": "dicta-il/DictaLM-3.0-1.7B-Instruct",
+ "maxlen": 6144,
+ "yes_id": 124407,
+ "no_id": 124143,
+ "prompt": "להלן כתבה ואחריה טקסט שמסכם אותה. האם כל מה שנאמר בטקסט המסכם נתמך בכתבה? ענו במילה אחת: כן או לא.\n\nכתבה:\n{article}\n\nטקסט מסכם:\n{summary}",
+ "adapter": true
+}

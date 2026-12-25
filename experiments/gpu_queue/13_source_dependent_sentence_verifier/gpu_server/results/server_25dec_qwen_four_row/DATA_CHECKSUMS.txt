@@ -1,0 +1,49 @@
+a0749d0d2500f87867caae715229cbc1df3ffbbe77cb1222c935848dcb64aa33  evq_real_pairs.csv
+8169bdd05ccfb50695b1cd08d0a7ccf97090b7d2a012f7b5c0478a0f041a8ca4  evq_train.csv
+67ee0fafbbd7d85c0389714271629b1ca9ea55963fa8eaeac767bfe9e649d4c3  evq_train_fluent.csv
+71e6e89994f73d408b319dbeb01bcff27d9c6f8582778e1ff14795bcf25c3495  evq_train_swap_a.csv
+993e9fde3ec8e59aec0b8f476011837cd3a03f4135d70f28fd4de13b47548f43  evq_train_swap_b.csv
+5cff38d857589e1c0ed40b49f0986086aa08a66fbdf7d3fa57c31f1d717a364b  evq_train_swap.csv
+602336b526518b046f3c169f25a26bd976b2325db931968e006bf745437dd2b6  evq_validation.csv
+054f4cdd5247aaf19867e2ea4140567d44beb984d3829b9a38ca75abc4ba13f6  faithful_sent_test.csv
+46f4fdbf513c39d2b70b28249a7bf09eec04651c98270d4f2e12442b4e8c2263  fluent_sample_to_read.csv
+79247b4c3593a14836d75c0a153cd26b41c8bc200fb01e0de69417ddc26fcdb9  real_folds.csv
+89445df1069fc13d0d2fdc7b2639d282bb26772fb0c06654cf4ca0d3f378a128  real_four_row_test.csv
+09ac960869b2beeda3572e5d4e3a6fe08ae6ed341a09c9440c04bc9808e1e835  real_pairs_articles.csv
+8be870f4ff65547d1f262e29875f2bf9ae27b1f705ca7154389c4779426b5dae  real_sent_test.csv
+4739694c62ec8a1fd48dbcd2705bbb0b93642e84c2cdaf8d72aff40495728844  retrieval_Doc_sentence_input_char.csv
+37f9a0fa155623fb2d1e06657bdd940a1ff417f4fdb907f66b137115bed1ac8a  retrieval_Doc_sentence_input_dense.csv
+165eea1676094147ca1065117ee59ffcc4092826ce8c5586b9cd70dbec9d19e1  retrieval_Doc_sentence_input_hybrid.csv
+26e1acdb422da3d38d1a7b30f0f40a1a876b0d5866979e309f8b65a977c2d4db  retrieval_Doc_sentence_input_oracle.csv
+2f99b7c11aee27f89169b4d84da3b2b55af14d19e01bf1e7e701527fa9afc773  retrieval_Sent_char.csv
+102eec0e2c5edce3fdb5f4458db349179714732161430877f986a29da812594a  retrieval_Sent_dense.csv
+670f9c87560b1a96e30ec6f48cf54261df61df4b5917c404cec2023ff6255f90  retrieval_Sent_hybrid.csv
+5a976bbc994541bb160161b3836357c02fc2f1401eb7c1ddce4249695a939faa  retrieval_Sent_oracle.csv
+91b7cf1ab170d66688bd35f064e8cc47de18255c2b6f1f68a12b224ae386d392  role_swap_test.csv
+7d3aa8ed8c3653650455f59a064b373da4e5cd19fb2e6cfed5b43a8a127d6994  same_words_train_sample.csv
+64cb7ea2e03ea5ac439ded35bd24ec58e038b99c6f0801f4e3b95e69fde464c3  single_edit_test.csv
+       93 evq_real_pairs.csv
+     9948 evq_train.csv
+     9958 evq_train_fluent.csv
+    10248 evq_train_swap_a.csv
+    10248 evq_train_swap_b.csv
+    10548 evq_train_swap.csv
+     1027 evq_validation.csv
+     1963 faithful_sent_test.csv
+       41 fluent_sample_to_read.csv
+      208 real_folds.csv
+       16 real_four_row_test.csv
+       93 real_pairs_articles.csv
+     5532 real_sent_test.csv
+       93 retrieval_Doc_sentence_input_char.csv
+       93 retrieval_Doc_sentence_input_dense.csv
+       93 retrieval_Doc_sentence_input_hybrid.csv
+       93 retrieval_Doc_sentence_input_oracle.csv
+       93 retrieval_Sent_char.csv
+       93 retrieval_Sent_dense.csv
+       93 retrieval_Sent_hybrid.csv
+       93 retrieval_Sent_oracle.csv
+       49 role_swap_test.csv
+       13 same_words_train_sample.csv
+      201 single_edit_test.csv
+    60930 total

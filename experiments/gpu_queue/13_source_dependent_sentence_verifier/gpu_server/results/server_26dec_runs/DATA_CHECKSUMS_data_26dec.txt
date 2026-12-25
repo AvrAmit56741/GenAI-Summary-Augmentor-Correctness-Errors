@@ -1,0 +1,39 @@
+a0749d0d2500f87867caae715229cbc1df3ffbbe77cb1222c935848dcb64aa33  evq_real_pairs.csv
+8169bdd05ccfb50695b1cd08d0a7ccf97090b7d2a012f7b5c0478a0f041a8ca4  evq_train.csv
+b5e355670eb8cbc31b2d6a996816e67062be279b414058dd2ce41d6c1495d94c  evq_train_robust_a.csv
+13ce126743035ed1b1332af0b857b48ab5f1858372a49d274e2424fadab942b1  evq_train_robust_b.csv
+52a76e9b8e746047359573264020b881c0d0c4aff21d252d7552a3f6e6c35a67  evq_train_robust.csv
+426781d96bd99e963ba5a9ada91ac1f74923601a1730a312670a2cd30fa84b84  evq_train_swap_a.csv
+09613e75c0b0efe9ada076f11333dbb345523be67b8b00a71d6d58b91c6d14a9  evq_train_swap_b.csv
+3b0f745c4c73c3db925468089cb30f693600455e1a8b2691862b2e3665779fcb  evq_train_swap.csv
+602336b526518b046f3c169f25a26bd976b2325db931968e006bf745437dd2b6  evq_validation.csv
+054f4cdd5247aaf19867e2ea4140567d44beb984d3829b9a38ca75abc4ba13f6  faithful_sent_test.csv
+58b2d1b14ed71c7e63b77aa842efdb16a1e69f2b0905743939b8b2b8da3e4afe  misleading_overlap_test.csv
+79247b4c3593a14836d75c0a153cd26b41c8bc200fb01e0de69417ddc26fcdb9  real_folds.csv
+89445df1069fc13d0d2fdc7b2639d282bb26772fb0c06654cf4ca0d3f378a128  real_four_row_test.csv
+41bd3e7b9d45f5cb57e62e1b0030c4907fa348781bb61ad625ac093bd8a5dbdc  real_new_test.csv
+09ac960869b2beeda3572e5d4e3a6fe08ae6ed341a09c9440c04bc9808e1e835  real_pairs_articles.csv
+8be870f4ff65547d1f262e29875f2bf9ae27b1f705ca7154389c4779426b5dae  real_sent_test.csv
+91b7cf1ab170d66688bd35f064e8cc47de18255c2b6f1f68a12b224ae386d392  role_swap_test.csv
+18b19dd894f9e6fdf7c5b7c1536577814ba3e8e824d98063730344f6fa55f9ba  same_words_train_sample.csv
+64cb7ea2e03ea5ac439ded35bd24ec58e038b99c6f0801f4e3b95e69fde464c3  single_edit_test.csv
+       93 evq_real_pairs.csv
+     9948 evq_train.csv
+    10748 evq_train_robust_a.csv
+    10672 evq_train_robust_b.csv
+    10872 evq_train_robust.csv
+    10248 evq_train_swap_a.csv
+    10248 evq_train_swap_b.csv
+    10548 evq_train_swap.csv
+     1027 evq_validation.csv
+     1963 faithful_sent_test.csv
+       49 misleading_overlap_test.csv
+      208 real_folds.csv
+       16 real_four_row_test.csv
+       88 real_new_test.csv
+       93 real_pairs_articles.csv
+     5532 real_sent_test.csv
+       49 role_swap_test.csv
+       21 same_words_train_sample.csv
+      201 single_edit_test.csv
+    82624 total

@@ -1,0 +1,7 @@
+# diff of train.py: commit 0dea559 (left) -> the server copy that ran (right). Only two additions: GRAD_CKPT=1 and PROGRESS=<n>.
+0dea559 Experiment 13: real pairs by kind of error, and model combinations
+15a16,17
+>     if not EVAL_ONLY and os.environ.get("GRAD_CKPT") == "1":      # server copy only (25 Dec): gradient checkpointing, same maths, less memory
+>         lm.config.use_cache = False; lm.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); lm.enable_input_require_grads(); print("gradient checkpointing on", flush=True)
+138a141
+>     if os.environ.get("PROGRESS") and step % int(os.environ["PROGRESS"]) == 0: print(f"progress step {step} minutes {(time.time() - t0) / 60:.2f} tokens {sum(len(x) for x in E) + sum(len(x) for x in S)} chars gpu_GB {torch.cuda.max_memory_allocated() / 1e9:.1f}", flush=True)      # server copy only: timing

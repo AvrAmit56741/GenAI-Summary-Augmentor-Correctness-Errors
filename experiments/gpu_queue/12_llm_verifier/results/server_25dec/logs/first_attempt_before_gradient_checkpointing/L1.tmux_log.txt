@@ -1,0 +1,51 @@
+[2026-12-25 08:51:33] queue L1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901189
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 08:51:33] START exp12_smoke :: env OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/12_llm_verifier/outputs_smoke PAIRS=8 EPOCHS=1 PW_HELD=2 PW_EXTRA_REPEAT=1 PW_GATE_STEP=999999 ./run.sh LRPI 0
+train pairs 81 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init DictaLM-3.0-1.7B-Instruct extra pairs 73 x 1 without fold 0 faithful replay every 1 steps from 3257 rows
+`torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "~/gpu_queue_runs/repo_M/experiments/gpu_queue/12_llm_verifier/../../../experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py", line 135, in <module>
+    T0 = time.time(); start = report(0, None); step = 0; tot = []
+  File "~/gpu_queue_runs/repo_M/experiments/gpu_queue/12_llm_verifier/../../../experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py", line 129, in report
+    r = dict(step=step, loss=loss, train=paired(train[:60]), minutes=round((time.time() - T0) / 60, 1))
+  File "~/gpu_queue_runs/repo_M/experiments/gpu_queue/12_llm_verifier/../../../experiments/verifier_ablation_morph_vs_generic/pilot/pairwise_margin_run.py", line 120, in paired
+    po.append(float(torch.softmax(model(**enc(a, o)).logits.float(), -1)[0, 1])); pn.append(float(torch.softmax(model(**enc(a, c)).logits.float(), -1)[0, 1]))
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/repo_M/experiments/verifier_ablation_morph_vs_generic/pilot/../../gpu_queue/common/llm_verifier.py", line 41, in forward
+    h = self.decoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state[:, -1]      # the vocabulary is projected for the last position only
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 258, in forward
+    hidden_states = self.input_layernorm(hidden_states)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "~/.conda/envs/mfact/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "~/gpu_queue_runs/envs/qwen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 63, in forward
+    hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
+RuntimeError: CUDA error: an illegal instruction was encountered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[2026-12-25 08:52:25] END   exp12_smoke rc=1 (0 min)
+[2026-12-25 08:52:25] SMOKE FAILED: no real runs started
+[2026-12-25 08:52:25] QUEUE L1 DONE
+QUEUE_EXITED

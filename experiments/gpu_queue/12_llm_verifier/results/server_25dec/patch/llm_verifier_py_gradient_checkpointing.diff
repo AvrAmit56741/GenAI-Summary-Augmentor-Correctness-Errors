@@ -1,0 +1,13 @@
+diff --git a/experiments/gpu_queue/common/llm_verifier.py b/experiments/gpu_queue/common/llm_verifier.py
+index 9fbce97..6e66bd6 100644
+--- a/experiments/gpu_queue/common/llm_verifier.py
++++ b/experiments/gpu_queue/common/llm_verifier.py
+@@ -58,6 +58,8 @@ def load_for_training(init, dev, maxlen):
+     if os.path.exists(meta):
+         m = json.load(open(meta)); model = LLMVerifier(m["base"], adapter=init if m.get("adapter") else None, lora=True, maxlen=maxlen, dev=dev)
+     else: model = LLMVerifier(init, lora=True, maxlen=maxlen, dev=dev)
++    if os.environ.get("LLM_GRAD_CKPT") == "1":      # server copy only (25 Dec): gradient checkpointing, same maths, less memory
++        core = model.lm.get_base_model() if model.peft else model.lm; core.config.use_cache = False; core.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); core.enable_input_require_grads(); print("gradient checkpointing on", flush=True)
+     return model.tok, model, model.enc
+ def load_scorer(path, dev, maxlen=None):
+     """f(article, summary) -> P(faithful) for a folder written by save_pretrained."""

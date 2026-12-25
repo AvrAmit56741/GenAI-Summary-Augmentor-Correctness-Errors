@@ -1,0 +1,24 @@
+[2026-12-25 13:49:34] queue M7 on <node>, CUDA_VISIBLE_DEVICES=0, job 25914131
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB
+[2026-12-25 13:49:34] M7: GPU free (keeper on), starting exp 13 runs of 26 Dec
+[2026-12-25 13:49:34] START exp13_26dec_clean_robust_a_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_robust_a 42
+== clean_robust_a_seed42  25 Dec 13:49
+[2026-12-25 14:01:31] END   exp13_26dec_clean_robust_a_s42 rc=0 (11 min)
+[2026-12-25 14:01:31] START exp13_26dec_clean_robust_b_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_robust_b 13
+== clean_robust_b_seed13  25 Dec 14:01
+[2026-12-25 14:13:19] END   exp13_26dec_clean_robust_b_s13 rc=0 (11 min)
+[2026-12-25 14:13:19] START exp13_26dec_clean_without_gender_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_without_gender 42
+== clean_without_gender_seed42  25 Dec 14:13
+[2026-12-25 14:24:58] END   exp13_26dec_clean_without_gender_s42 rc=0 (11 min)
+[2026-12-25 14:24:58] START exp13_26dec_clean_without_root_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_without_root 13
+== clean_without_root_seed13  25 Dec 14:24
+[2026-12-25 14:36:35] END   exp13_26dec_clean_without_root_s13 rc=0 (11 min)
+[2026-12-25 14:36:35] START exp13_26dec_clean_two_row_s42 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_two_row 42
+== clean_two_row_seed42  25 Dec 14:36
+[2026-12-25 14:47:26] END   exp13_26dec_clean_two_row_s42 rc=0 (10 min)
+[2026-12-25 14:47:26] START exp13_26dec_clean_two_row_s13 :: env DATA=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/data_26dec OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server/outputs_26dec ./run.sh clean_two_row 13
+== clean_two_row_seed13  25 Dec 14:47
+[2026-12-25 14:58:20] END   exp13_26dec_clean_two_row_s13 rc=0 (10 min)
+[2026-12-25 14:58:20] M7: no unclaimed task left
+[2026-12-25 14:58:20] QUEUE M7 DONE
+QUEUE_EXITED

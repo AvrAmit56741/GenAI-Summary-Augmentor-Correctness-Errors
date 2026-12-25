@@ -1,0 +1,7 @@
+[2026-12-25 08:51:33] queue L1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901189
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 08:51:33] START exp12_smoke :: env OUT_ROOT=~/gpu_queue_runs/repo_M/experiments/gpu_queue/12_llm_verifier/outputs_smoke PAIRS=8 EPOCHS=1 PW_HELD=2 PW_EXTRA_REPEAT=1 PW_GATE_STEP=999999 ./run.sh LRPI 0
+[2026-12-25 08:52:25] END   exp12_smoke rc=1 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 08:52:25] SMOKE FAILED: no real runs started
+[2026-12-25 08:52:25] QUEUE L1 DONE

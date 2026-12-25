@@ -1,0 +1,16 @@
+------------------------------------
+Fri 25 Dec 2026 08:58:47 IST
+SLURM_JOBID:		25901191
+SLURM_JOB_NODELIST:	<node>
+SLURM_SCRATCH_DIR:	/scratch/<user>/25901191
+Allocated Resouces:	cpu - 8 / mem - 61440 MB / gpu - 1
+SLURM_GPU_INDEX:	0
+Running as <user> from <account> account with  QOS
+------------------------------------
+train pairs 81 selection pairs {'k1': 2, 'k2': 2, 'k3': 2, 'k4': 2} device cuda init DictaLM-3.0-1.7B-Instruct extra pairs 73 x 1 without fold 0 faithful replay every 1 steps from 3257 rows
+`torch_dtype` is deprecated! Use `dtype` instead!
+gradient checkpointing on
+{"step": 0, "loss": null, "train": {"lower_005": 0.033, "auc": 0.511, "mean_orig": 0.987, "mean_copy": 0.981}, "minutes": 0.5, "held_k1": {"lower_005": 0.0, "auc": 0.375, "mean_orig": 0.995, "mean_copy": 0.995}, "held_k2": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.991, "mean_copy": 0.968}, "held_k3": {"lower_005": 0.5, "auc": 1.0, "mean_orig": 0.991, "mean_copy": 0.8}, "held_k4": {"lower_005": 0.0, "auc": 0.75, "mean_orig": 0.979, "mean_copy": 0.961}, "faithful_flagged": 0.25, "natural_accuracy": 0.5, "held_auc_mean": 0.656}
+{"step": 81, "loss": 1.39, "train": {"lower_005": 0.167, "auc": 0.522, "mean_orig": 0.429, "mean_copy": 0.417}, "minutes": 7.2, "held_k1": {"lower_005": 0.5, "auc": 0.625, "mean_orig": 0.472, "mean_copy": 0.441}, "held_k2": {"lower_005": 0.5, "auc": 0.75, "mean_orig": 0.321, "mean_copy": 0.272}, "held_k3": {"lower_005": 1.0, "auc": 0.75, "mean_orig": 0.528, "mean_copy": 0.303}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.472, "mean_copy": 0.226}, "faithful_flagged": 0.5, "natural_accuracy": 0.75, "held_auc_mean": 0.781, "saved_best": true}
+done
+done: ~/gpu_queue_runs/exp12_gc/experiments/gpu_queue/12_llm_verifier/outputs_smoke/verifier_LRPI_fold0_seed42

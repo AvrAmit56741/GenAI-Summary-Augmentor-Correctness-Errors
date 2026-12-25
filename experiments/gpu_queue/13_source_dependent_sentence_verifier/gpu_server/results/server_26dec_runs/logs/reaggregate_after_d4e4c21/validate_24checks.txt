@@ -1,0 +1,6 @@
+PASS  evidence size K=6: real-pair evidence is longer with a larger K | median characters: train 742, first real pairs 750, second real pairs 765, one-word test 744
+
+24 of 24 checks passed
+PASS  evidence size K=3: real-pair evidence is longer with a larger K | median characters: train 351, first real pairs 357, second real pairs 375, one-word test 358
+
+24 of 24 checks passed

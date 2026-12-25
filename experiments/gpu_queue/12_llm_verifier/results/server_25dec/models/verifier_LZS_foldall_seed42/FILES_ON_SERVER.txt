@@ -1,0 +1,3 @@
+Files of this model folder on the server (weights are not in git):
+64 bytes  all_results.json
+367 bytes  llm_verifier.json

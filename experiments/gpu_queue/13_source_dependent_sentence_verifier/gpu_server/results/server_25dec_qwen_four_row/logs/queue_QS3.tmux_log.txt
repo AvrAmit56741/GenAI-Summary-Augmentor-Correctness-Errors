@@ -1,0 +1,13 @@
+[2026-12-25 09:09:00] queue QS3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900382
+NVIDIA L40S, 0 MiB, 46068 MiB
+[2026-12-25 09:09:00] START exp13gc_qwen_four_row_s42 :: timeout 3h ./run.sh qwen_four_row 42
+== qwen_four_row_seed42  25 Dec 09:09
+[2026-12-25 10:17:11] END   exp13gc_qwen_four_row_s42 rc=0 (68 min)
+[2026-12-25 10:17:11] START exp13gc_qwen_four_row_s13 :: timeout 3h ./run.sh qwen_four_row 13
+== qwen_four_row_seed13  25 Dec 10:17
+[2026-12-25 11:16:11] END   exp13gc_qwen_four_row_s13 rc=0 (59 min)
+[2026-12-25 11:16:11] START exp13gc_qwen_four_row_s7 :: timeout 3h ./run.sh qwen_four_row 7
+== qwen_four_row_seed7  25 Dec 11:16
+[2026-12-25 12:15:06] END   exp13gc_qwen_four_row_s7 rc=0 (58 min)
+[2026-12-25 12:15:06] QUEUE QS3 DONE
+QUEUE_EXITED

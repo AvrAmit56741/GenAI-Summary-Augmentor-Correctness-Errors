@@ -1,0 +1,4 @@
+[2026-12-25 08:51:33] queue L2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901191
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 08:52:33] smoke failed on L1: nothing run
+[2026-12-25 08:52:33] QUEUE L2 DONE

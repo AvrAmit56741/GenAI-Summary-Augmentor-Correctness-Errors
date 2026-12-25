@@ -1,0 +1,18 @@
+[2026-12-25 09:09:00] queue L2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901192
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 09:09:00] START exp12_LZS :: ./run.sh LZS all
+[2026-12-25 09:09:27] END   exp12_LZS rc=0 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 09:09:27] START exp12_LRPI_fold2 :: ./run.sh LRPI 2
+[2026-12-25 10:35:29] END   exp12_LRPI_fold2 rc=0 (86 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 10:35:29] START exp12_LRPI_fold3 :: ./run.sh LRPI 3
+[2026-12-25 12:02:15] END   exp12_LRPI_fold3 rc=0 (86 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 12:02:15] START exp12_LRPI_fold4 :: ./run.sh LRPI 4
+[2026-12-25 13:27:54] END   exp12_LRPI_fold4 rc=0 (85 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 13:27:54] START exp12_evaluate :: ./run.sh evaluate
+[2026-12-25 13:28:03] END   exp12_evaluate rc=1 (0 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 13:28:03] QUEUE L2 DONE

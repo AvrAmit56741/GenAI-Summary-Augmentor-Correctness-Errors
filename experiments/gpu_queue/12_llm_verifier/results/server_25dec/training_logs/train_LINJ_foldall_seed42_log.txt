@@ -1,0 +1,8 @@
+train pairs 600 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init DictaLM-3.0-1.7B-Instruct extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2886 rows
+`torch_dtype` is deprecated! Use `dtype` instead!
+gradient checkpointing on
+{"step": 0, "loss": null, "train": {"lower_005": 0.15, "auc": 0.557, "mean_orig": 0.958, "mean_copy": 0.927}, "minutes": 0.3, "held_k1": {"lower_005": 0.08, "auc": 0.582, "mean_orig": 0.952, "mean_copy": 0.943}, "held_k2": {"lower_005": 0.04, "auc": 0.546, "mean_orig": 0.97, "mean_copy": 0.961}, "held_k3": {"lower_005": 0.16, "auc": 0.621, "mean_orig": 0.941, "mean_copy": 0.899}, "held_k4": {"lower_005": 0.2, "auc": 0.778, "mean_orig": 0.965, "mean_copy": 0.93}, "faithful_flagged": 0.06, "natural_accuracy": 0.72, "held_auc_mean": 0.632}
+{"step": 300, "loss": 0.932, "train": {"lower_005": 0.767, "auc": 0.878, "mean_orig": 0.944, "mean_copy": 0.497}, "minutes": 15.2}
+GATE PASSED
+{"step": 1200, "loss": 0.353, "train": {"lower_005": 0.933, "auc": 0.968, "mean_orig": 0.938, "mean_copy": 0.152}, "minutes": 57.4, "held_k1": {"lower_005": 0.6, "auc": 0.794, "mean_orig": 0.882, "mean_copy": 0.426}, "held_k2": {"lower_005": 0.76, "auc": 0.89, "mean_orig": 0.817, "mean_copy": 0.216}, "held_k3": {"lower_005": 1.0, "auc": 0.986, "mean_orig": 0.938, "mean_copy": 0.113}, "held_k4": {"lower_005": 1.0, "auc": 1.0, "mean_orig": 0.923, "mean_copy": 0.004}, "faithful_flagged": 0.08, "natural_accuracy": 0.9, "held_auc_mean": 0.917, "saved_best": true}
+done

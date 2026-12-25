@@ -1,0 +1,1 @@
+d4e4c214ab29b956a19540d88cc8639d5fa20d4e Fri Dec 25 15:09:19 2026 +0200 Experiment 13: selected real pairs (81 errors chosen by reading, newer LLMs included) scored in the aggregate from the per-pair files
