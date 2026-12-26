@@ -156,3 +156,56 @@ ten-sentence blocks, `clean_two_row`, the baselines and Qwen, then the family ta
 
 Reference from OpenRouter (26 Dec), same three-sentence input, selected 81: GPT-5.4-mini 0.67, GPT-5.4 0.71 (newer
 LLMs 0.75, older 0.69); GPT-5.4 with the whole article 0.81. The local four-row model from the released start: 0.64.
+
+## Block 6: whole-article evidence
+
+Why: GPT-5.4 goes from 0.71 to 0.81 on the selected 81 when it reads the whole article instead of three sentences, so
+the missing signal is in the article outside the retrieved sentences. Six sentences gave the encoder +0.04 on all 175
+errors and ten gave nothing, and scoring a three-sentence model on whole articles without retraining gave 0.59, so the
+model has to be trained on the input it is scored on. The encoder accepts 4,096 tokens; articles have a median of
+1,300 tokens and none is above 3,400.
+
+Two evidence forms, set by `EVIDENCE` at `prepare` time (every training row and every test file is built with it; the
+hand-written word tests keep their own evidence):
+
+| `EVIDENCE` | Evidence given with the sentence |
+|---|---|
+| `focus_article` | the three retrieved sentences, then ` || `, then the whole article (run this first) |
+| `article` | the whole article only, no retrieval |
+
+The counterfactual evidence of the four-row items is the same text with the faithful words replaced everywhere, so the
+edit also changes the article part. `AMP=1` halves the memory (bfloat16); `EVAL_BS=4` keeps scoring within 24 GB.
+
+```bash
+cd experiments/gpu_queue/13_source_dependent_sentence_verifier/gpu_server
+export CLEAN=<folder of verifier_CJ_seed42>
+for m in focus_article article; do
+  export EVIDENCE=$m MAXLEN=4096 AMP=1 EVAL_BS=4 DATA=$PWD/data_$m OUT_ROOT=$PWD/outputs_$m RESULTS_TAG=_$m
+  ./run.sh prepare                      # must end with "25 of 25 checks passed"
+  for s in 42 13 7; do KEEP_MODEL=1 ./run.sh clean_cj $s; ./run.sh clean_two_row $s; ./run.sh clean_robust $s; done
+  ./run.sh aggregate
+done
+unset EVIDENCE MAXLEN AMP EVAL_BS DATA OUT_ROOT RESULTS_TAG
+```
+
+18 runs. If time is short: `focus_article` with `clean_cj` on three seeds, then `clean_robust`, then the rest.
+If a run stops with out-of-memory, set `MAXLEN=3072` (11 rows in 300 are longer and lose their tail).
+
+Server checks: `prepare` prints "median evidence words" near 1,000; `console.log` of a run shows the loss falling in
+the first 500 steps; step time is several times that of the three-sentence runs.
+
+How to read it (table "Selected real pairs" in `results/RESULTS_<mode>.md`, against `results/RESULTS.md`):
+
+| Outcome on the selected 81 (three sentences: 0.64) | Reading |
+|---|---|
+| 0.70 or more on all three seeds, two-sources AUC kept at 0.88 or more | the evidence was the limit; whole-article evidence becomes the main model |
+| 0.66 to 0.69 | a gain of the size of six sentences; report as an evidence-size row |
+| 0.64 or less, or two-sources AUC below 0.85 | the encoder does not use the wider context; keep six sentences |
+
+Also read: two-sources AUC and the Hebrew-specific column (source dependence must not drop), the misleading-overlap
+and role-swap tables for `clean_robust`, and the false alarms on the corrected sentences.
+
+Local gate (Mac, released start, `focus_article`, input cut to 1,024 tokens for memory, 400 steps): loss 2.32 at step
+200 and 1.80 at step 400; two-sources AUC 0.66 before training, 0.76 at step 200, 0.79 at step 400 (Hebrew-specific
+edits 0.61, 0.69, 0.71). The model learns on this input. The full-length run does not fit the Mac (out of memory at
+2,048 tokens), so the comparison with six sentences is the server's.

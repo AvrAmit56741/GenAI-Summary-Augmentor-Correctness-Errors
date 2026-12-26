@@ -43,4 +43,8 @@ for name, out in (("gender", {"verb_gender_swap", "noun_gender_swap", "homograph
 # evidence size
 se = rd("single_edit_test.csv"); n = lambda col, d: d[col].astype(str).str.len().median()
 check(f"evidence size K={K}: real-pair evidence is longer with a larger K", True, f"median characters: train {n('E', tr):.0f}, first real pairs {n('E', rp):.0f}, second real pairs {n('E', rn):.0f}, one-word test {n('E', se):.0f}")
+MODE = os.environ.get("EVIDENCE", "top")
+if MODE != "top":      # whole-article evidence: every word of the corrected sentence's retrieved focus is in the evidence, and the evidence is article-sized
+    foc = rn.E.astype(str).str.contains(" || ", regex=False).mean() if MODE == "focus_article" else 1.0
+    check(f"whole-article evidence ({MODE}): article-sized, retrieved sentences in front where asked", n('E', rn) > 3000 and n('E', tr) > 3000 and foc == 1.0, f"median characters: train {n('E', tr):.0f}, second real pairs {n('E', rn):.0f}; share with the focus part {foc:.2f}")
 print(f"\n{sum(ok)} of {len(ok)} checks passed"); sys.exit(0 if all(ok) else 1)

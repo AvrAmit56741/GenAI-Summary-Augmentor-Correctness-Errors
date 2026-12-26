@@ -16,9 +16,11 @@ def art(article):
         s = [x for x in split_sentences(article) if len(x.split()) >= 3] or [str(article)]
         v = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True).fit(s); _cache[article] = (s, v, v.transform(s))
     return _cache[article]
+MODE = os.environ.get("EVIDENCE", "top")   # top: the K retrieved sentences; article: the whole article; focus_article: the K retrieved sentences, then the whole article
 def evidence(article, query, k=K):
     s, v, m = art(article); sim = (m @ v.transform([query]).T).toarray().ravel(); top = sorted(np.argsort(-sim)[:k])
-    return " ".join(s[i] for i in top)
+    focus = " ".join(s[i] for i in top)
+    return focus if MODE == "top" else " ".join(s) if MODE == "article" else focus + " || " + " ".join(s)
 def spans(a, b):
     """(faithful words, injected words) for every replaced span."""
     A, B = a.split(), b.split(); out = []

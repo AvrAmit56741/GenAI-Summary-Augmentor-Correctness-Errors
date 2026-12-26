@@ -35,11 +35,12 @@ else:
     assert ENTAIL is not None or (model.config.num_labels == 2 and not ("entail" in _lab.get(0, "") or "contra" in _lab.get(1, ""))), f"class 1 must be the faithful class, got {_lab} (for an NLI model set ENTAIL_INDEX)"
     def logits(E, S):
         e = tok([str(x) for x in E], [str(x) for x in S], return_tensors="pt", truncation="only_first", max_length=MAXLEN, padding=True).to(dev)
-        lg = model(**e).logits.float()
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(dev == "cuda" and os.environ.get("AMP") == "1")): lg = model(**e).logits   # AMP=1: half the memory, for whole-article evidence
+        lg = lg.float()
         if ENTAIL is None: return lg
         k = int(ENTAIL); rest = [i for i in range(lg.shape[1]) if i != k]; return torch.stack([torch.logsumexp(lg[:, rest], -1), lg[:, k]], -1)
 z = lambda lg: lg[:, 1] - lg[:, 0]
-def score(E, S, bs=16):
+def score(E, S, bs=int(os.environ.get("EVAL_BS", 16))):
     model.eval(); out = []
     with torch.no_grad():
         for i in range(0, len(E), bs): out += torch.softmax(logits(E[i:i + bs], S[i:i + bs]), -1)[:, 1].tolist()
