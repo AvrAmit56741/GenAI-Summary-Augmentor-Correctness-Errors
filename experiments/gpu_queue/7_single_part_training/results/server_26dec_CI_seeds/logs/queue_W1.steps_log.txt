@@ -1,0 +1,22 @@
+[2026-12-25 23:51:15] queue W1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 4 MiB, 24564 MiB
+[2026-12-26 02:07:16] W1: GPU free (QUEUE Y1 DONE), starting backlog tasks
+[2026-12-26 02:07:16] START exp7_CI13_train :: ./7_single_part_training/run.sh CI 13
+[2026-12-26 03:11:40] END   exp7_CI13_train rc=0 (64 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 03:11:41] START exp7_CI7_train :: ./7_single_part_training/run.sh CI 7
+[2026-12-26 04:13:33] END   exp7_CI7_train rc=0 (61 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 04:13:34] START exp7_evaluate :: ./7_single_part_training/run.sh evaluate
+[2026-12-26 04:37:29] END   exp7_evaluate rc=0 (23 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 04:37:29] START exp7_CI13_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CI_seed13 CI_seed13
+[2026-12-26 04:38:33] END   exp7_CI13_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 04:38:33] START exp7_CI7_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/released_recipe/outputs/verifier_CI_seed7 CI_seed7
+[2026-12-26 04:39:37] END   exp7_CI7_matched_fpr rc=0 (1 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 04:39:37] START exp9_RP_s7_fold3 :: ./run.sh RP 3 7
+[2026-12-26 04:59:06] END   exp9_RP_s7_fold3 rc=0 (19 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 04:59:07] QUEUE W1 DONE

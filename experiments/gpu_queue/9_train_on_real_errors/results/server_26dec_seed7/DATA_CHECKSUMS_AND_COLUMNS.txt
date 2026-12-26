@@ -1,0 +1,8 @@
+79247b4c3593a14836d75c0a153cd26b41c8bc200fb01e0de69417ddc26fcdb9  8_real_error_pairs/real_folds.csv
+e411a3c3f38d657c7b9c1683a8fcb0173f26498dc17b28df701a5fbc4cf8c457  8_real_error_pairs/real_pairs.csv
+35b05c2367b6f5ffbe7239a756b001f4318f75214423203fd64b7218d1771ff5  6_verifier_retrain_balanced_errors/train_B2.csv
+
+file<TAB>rows<TAB>columns
+8_real_error_pairs/real_folds.csv	207	doc_id,fold
+8_real_error_pairs/real_pairs.csv	88	finding_id,doc_id,model,family,edit,premise,hypothesis,original_hypothesis,n_errors_in_summary,clean_original,fold
+6_verifier_retrain_balanced_errors/train_B2.csv	19766	premise,hypothesis,label,len_group,doc_id,source,error_types,method,original_hypothesis,index,premise_len,hypothesis_len,premise_bin,hypothesis_bin,stratify_key,neg_type,n_errors,summary_doc_id

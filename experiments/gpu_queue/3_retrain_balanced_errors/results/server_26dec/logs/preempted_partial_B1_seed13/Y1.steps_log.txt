@@ -1,0 +1,4 @@
+[2026-12-25 23:16:41] queue Y1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 23:16:41] Y1: starting exp 3 rest / qwen_zero tasks
+[2026-12-25 23:16:41] START exp3_B1_s13 :: ./run_v2.sh B1 13

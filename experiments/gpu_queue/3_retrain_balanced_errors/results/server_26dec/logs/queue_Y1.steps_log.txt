@@ -1,0 +1,13 @@
+[2026-12-25 23:16:41] queue Y1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 23:16:41] Y1: starting exp 3 rest / qwen_zero tasks
+[2026-12-25 23:16:41] START exp3_B1_s13 :: ./run_v2.sh B1 13
+[2026-12-25 23:43:58] job 25901193 preempted ~23:33 (Restarts=3), B1 seed 13 and Z1 restarted
+[2026-12-25 23:43:58] queue Y1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 23:43:58] Y1: starting exp 3 rest / qwen_zero tasks
+[2026-12-25 23:43:58] START exp3_B1_s13 :: ./run_v2.sh B1 13
+[2026-12-26 02:06:53] END   exp3_B1_s13 rc=0 (142 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 02:06:54] Y1: no unclaimed task left
+[2026-12-26 02:06:54] QUEUE Y1 DONE

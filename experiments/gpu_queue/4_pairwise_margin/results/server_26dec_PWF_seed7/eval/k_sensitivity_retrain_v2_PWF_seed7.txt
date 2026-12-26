@@ -1,0 +1,37 @@
+threshold (5% false alarms on 134 accepted references): P(faithful) < 0.9862
+
+                   set version   n  articles  flagged_5fa  ci_lo  ci_hi  flagged_05  median_p
+          all articles    gold 134       134        0.052  0.026  0.104       0.000     0.999
+          all articles  single 625       134        0.586  0.547  0.624       0.494     0.558
+          all articles      k1 134       134        0.522  0.438  0.605       0.425     0.961
+          all articles      k2 122       122        0.762  0.679  0.829       0.689     0.000
+          all articles      k3 106       106        0.868  0.790  0.920       0.840     0.000
+          all articles      k5  69        69        0.986  0.922  0.997       0.986     0.000
+          all articles      k7  24        24        1.000  0.862  1.000       1.000     0.000
+          all articles      k9   9         9        1.000  0.701  1.000       1.000     0.000
+          all articles   multi 134       134        1.000  0.972  1.000       1.000     0.000
+articles with 9+ edits    gold   9         9        0.000  0.000  0.299       0.000     0.999
+articles with 9+ edits  single  89         9        0.539  0.436  0.639       0.416     0.972
+articles with 9+ edits      k1   9         9        0.778  0.453  0.937       0.556     0.229
+articles with 9+ edits      k2   9         9        0.778  0.453  0.937       0.556     0.009
+articles with 9+ edits      k3   9         9        0.889  0.565  0.980       0.889     0.000
+articles with 9+ edits      k5   9         9        1.000  0.701  1.000       1.000     0.000
+articles with 9+ edits      k7   9         9        1.000  0.701  1.000       1.000     0.000
+articles with 9+ edits      k9   9         9        1.000  0.701  1.000       1.000     0.000
+articles with 9+ edits   multi   9         9        1.000  0.701  1.000       1.000     0.000
+
+single edits by kind
+          kind    n  flagged_5fa  flagged_05
+   letter_swap 68.0        0.721       0.662
+        entity 78.0        0.692       0.564
+        gender 65.0        0.692       0.646
+pronoun_suffix 69.0        0.652       0.536
+       lexical 96.0        0.615       0.490
+  number_digit 72.0        0.583       0.514
+  root_pattern 60.0        0.500       0.350
+         tense 44.0        0.500       0.455
+  definiteness 44.0        0.341       0.295
+        prefix 13.0        0.231       0.154
+   number_infl  5.0        0.200       0.200
+     construct 10.0        0.100       0.000
+        person  1.0        0.000       0.000

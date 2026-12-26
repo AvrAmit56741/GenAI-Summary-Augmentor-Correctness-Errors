@@ -1,0 +1,2 @@
+MorphEvalHeb: All AUC 0.992 [0.99,1.00] BAcc 0.969 tau 0.689 | Injected AUC 0.995 BAcc 0.980 | Natural AUC 0.995 BAcc 0.968
+B1_seed42: All AUC 0.994 [0.99,1.00] BAcc 0.975 tau 0.691 | Injected AUC 0.997 BAcc 0.978 | Natural AUC 0.995 BAcc 0.970 | Holm p vs MorphEvalHeb: all 0.779, Injected 0.907, Natural 0.416

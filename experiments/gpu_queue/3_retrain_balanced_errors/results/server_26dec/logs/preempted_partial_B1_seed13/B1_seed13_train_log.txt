@@ -1,0 +1,340 @@
+hello
+12/25/2026 23:17:03 - WARNING - __main__ - Process rank: 0, device: cuda:0, n_gpu: 1distributed training: True, 16-bits training: False
+
+Casting to class labels:   0%|          | 0/18766 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 18766/18766 [00:00<00:00, 150950.86 examples/s]
+Casting to class labels: 100%|██████████| 18766/18766 [00:00<00:00, 146103.44 examples/s]
+
+Casting to class labels:   0%|          | 0/972 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 972/972 [00:00<00:00, 119950.08 examples/s]
+
+Casting to class labels:   0%|          | 0/2918 [00:00<?, ? examples/s]
+Casting to class labels: 100%|██████████| 2918/2918 [00:00<00:00, 194950.29 examples/s]
+The label list is ['contradiction', 'entailment']
+[WARNING|modeling_utils.py:4972] 2026-12-25 23:17:22,377 >> Some weights of NeoBERTForSequenceClassification were not initialized from the model checkpoint at dicta-il/neodictabert and are newly initialized: ['classifier.bias', 'classifier.weight', 'dense.bias', 'dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+==================================================
+TRAINING CONFIGURATION
+==================================================
+GPU: NVIDIA GeForce RTX 4090
+Model: dicta-il/neodictabert
+Output dir: ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B1_seed13
+Batch size: 1
+Learning rate: 2e-05
+Epochs: 3.0
+Max seq length: 4096
+Labels: ['contradiction', 'entailment']
+==================================================
+
+✅ Arguments saved to ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B1_seed13/training_info_args.json
+
+
+Running tokenizer on train dataset:   0%|          | 0/18766 [00:00<?, ? examples/s]
+Running tokenizer on train dataset:   5%|▌         | 1000/18766 [00:24<07:17, 40.61 examples/s]
+Running tokenizer on train dataset:   5%|▌         | 1000/18766 [00:35<07:17, 40.61 examples/s]
+Running tokenizer on train dataset:  11%|█         | 2000/18766 [00:49<06:59, 39.97 examples/s]
+Running tokenizer on train dataset:  11%|█         | 2000/18766 [01:05<06:59, 39.97 examples/s]
+Running tokenizer on train dataset:  16%|█▌        | 3000/18766 [01:16<06:44, 38.96 examples/s]
+Running tokenizer on train dataset:  16%|█▌        | 3000/18766 [01:35<06:44, 38.96 examples/s]
+Running tokenizer on train dataset:  21%|██▏       | 4000/18766 [01:42<06:20, 38.81 examples/s]
+Running tokenizer on train dataset:  21%|██▏       | 4000/18766 [01:55<06:20, 38.81 examples/s]
+Running tokenizer on train dataset:  27%|██▋       | 5000/18766 [02:08<05:55, 38.77 examples/s]
+Running tokenizer on train dataset:  27%|██▋       | 5000/18766 [02:25<05:55, 38.77 examples/s]
+Running tokenizer on train dataset:  32%|███▏      | 6000/18766 [02:34<05:33, 38.33 examples/s]
+Running tokenizer on train dataset:  32%|███▏      | 6000/18766 [02:45<05:33, 38.33 examples/s]
+Running tokenizer on train dataset:  37%|███▋      | 7000/18766 [03:00<05:04, 38.58 examples/s]
+Running tokenizer on train dataset:  37%|███▋      | 7000/18766 [03:15<05:04, 38.58 examples/s]
+Running tokenizer on train dataset:  43%|████▎     | 8000/18766 [03:25<04:37, 38.75 examples/s]
+Running tokenizer on train dataset:  43%|████▎     | 8000/18766 [03:45<04:37, 38.75 examples/s]
+Running tokenizer on train dataset:  48%|████▊     | 9000/18766 [03:52<04:13, 38.59 examples/s]
+Running tokenizer on train dataset:  48%|████▊     | 9000/18766 [04:05<04:13, 38.59 examples/s]
+Running tokenizer on train dataset:  53%|█████▎    | 10000/18766 [04:18<03:47, 38.53 examples/s]
+Running tokenizer on train dataset:  53%|█████▎    | 10000/18766 [04:35<03:47, 38.53 examples/s]
+Running tokenizer on train dataset:  59%|█████▊    | 11000/18766 [04:49<03:34, 36.28 examples/s]
+Running tokenizer on train dataset:  59%|█████▊    | 11000/18766 [05:05<03:34, 36.28 examples/s]
+Running tokenizer on train dataset:  64%|██████▍   | 12000/18766 [05:19<03:12, 35.10 examples/s]
+Running tokenizer on train dataset:  64%|██████▍   | 12000/18766 [05:35<03:12, 35.10 examples/s]
+Running tokenizer on train dataset:  69%|██████▉   | 13000/18766 [05:45<02:39, 36.06 examples/s]
+Running tokenizer on train dataset:  69%|██████▉   | 13000/18766 [06:05<02:39, 36.06 examples/s]
+Running tokenizer on train dataset:  75%|███████▍  | 14000/18766 [06:11<02:08, 37.04 examples/s]
+Running tokenizer on train dataset:  75%|███████▍  | 14000/18766 [06:25<02:08, 37.04 examples/s]
+Running tokenizer on train dataset:  80%|███████▉  | 15000/18766 [06:37<01:40, 37.46 examples/s]
+Running tokenizer on train dataset:  80%|███████▉  | 15000/18766 [06:55<01:40, 37.46 examples/s]
+Running tokenizer on train dataset:  85%|████████▌ | 16000/18766 [07:04<01:13, 37.40 examples/s]
+Running tokenizer on train dataset:  85%|████████▌ | 16000/18766 [07:15<01:13, 37.40 examples/s]
+Running tokenizer on train dataset:  91%|█████████ | 17000/18766 [07:30<00:47, 37.54 examples/s]
+Running tokenizer on train dataset:  91%|█████████ | 17000/18766 [07:45<00:47, 37.54 examples/s]
+Running tokenizer on train dataset:  96%|█████████▌| 18000/18766 [07:55<00:20, 38.18 examples/s]
+Running tokenizer on train dataset:  96%|█████████▌| 18000/18766 [08:15<00:20, 38.18 examples/s]
+Running tokenizer on train dataset: 100%|██████████| 18766/18766 [08:18<00:00, 36.90 examples/s]
+Running tokenizer on train dataset: 100%|██████████| 18766/18766 [08:18<00:00, 37.64 examples/s]
+Sample of the training set: [row text removed]
+Sample of the training set: [row text removed]
+Sample of the training set: [row text removed]
+
+Running tokenizer on validation dataset:   0%|          | 0/972 [00:00<?, ? examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 972/972 [00:32<00:00, 30.25 examples/s]
+Running tokenizer on validation dataset: 100%|██████████| 972/972 [00:32<00:00, 30.23 examples/s]
+
+Running tokenizer on prediction dataset:   0%|          | 0/2918 [00:00<?, ? examples/s]
+Running tokenizer on prediction dataset:  34%|███▍      | 1000/2918 [00:51<01:38, 19.45 examples/s]
+Running tokenizer on prediction dataset:  34%|███▍      | 1000/2918 [01:04<01:38, 19.45 examples/s]
+Running tokenizer on prediction dataset:  69%|██████▊   | 2000/2918 [01:29<00:39, 23.06 examples/s]
+Running tokenizer on prediction dataset: 100%|██████████| 2918/2918 [01:38<00:00, 34.62 examples/s]
+Running tokenizer on prediction dataset: 100%|██████████| 2918/2918 [01:38<00:00, 29.64 examples/s]
+Dataset sizes - Train: 18766, Val: 972, Test: 2918
+Train file: ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/train_B1.csv
+Val file: ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/6_verifier_retrain_balanced_errors/validation_pairs.csv
+Test file: ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/../../../thesisdatasets/finetune_datasets/1_binary_verifier_RELEASED_041225/test.csv
+
+Paired metric: 400 negatives of the validation file have their own original in it
+~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/finetune_binary_verifier.py:526: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+wandb: WARNING The `run_name` is currently set to the same value as `TrainingArguments.output_dir`. If this was not intended, please specify a different run name by setting the `TrainingArguments.run_name` parameter.
+wandb: Currently logged in as: <wandb-user> (<wandb-entity>) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run yx2hkime
+wandb: Tracking run with wandb version 0.23.0
+wandb: Run data is saved locally in ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/wandb/run-20261225_232800-yx2hkime
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B1_seed13
+wandb: ⭐️ View project at https://wandb.ai/<wandb-entity>/...
+wandb: 🚀 View run at https://wandb.ai/<wandb-entity>/...
+wandb: Detected [huggingface_hub.inference] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+
+  0%|          | 0/3516 [00:00<?, ?it/s]
+  0%|          | 1/3516 [00:02<2:05:46,  2.15s/it]
+  0%|          | 2/3516 [00:04<1:59:23,  2.04s/it]
+  0%|          | 3/3516 [00:05<1:49:42,  1.87s/it]
+  0%|          | 4/3516 [00:07<1:53:46,  1.94s/it]
+  0%|          | 5/3516 [00:09<1:55:05,  1.97s/it]
+  0%|          | 6/3516 [00:11<1:52:14,  1.92s/it]
+  0%|          | 7/3516 [00:13<1:52:58,  1.93s/it]
+  0%|          | 8/3516 [00:15<1:49:22,  1.87s/it]
+  0%|          | 9/3516 [00:17<1:45:00,  1.80s/it]
+  0%|          | 10/3516 [00:18<1:44:36,  1.79s/it]
+                                                   
+{'loss': 0.629, 'grad_norm': 14.661161422729492, 'learning_rate': 5.681818181818182e-07, 'epoch': 0.01}
+
+  0%|          | 10/3516 [00:18<1:44:36,  1.79s/it]
+  0%|          | 11/3516 [00:20<1:42:22,  1.75s/it]
+  0%|          | 12/3516 [00:22<1:45:10,  1.80s/it]
+  0%|          | 13/3516 [00:23<1:41:57,  1.75s/it]
+  0%|          | 14/3516 [00:25<1:44:27,  1.79s/it]
+  0%|          | 15/3516 [00:28<1:52:35,  1.93s/it]
+  0%|          | 16/3516 [00:29<1:51:37,  1.91s/it]
+  0%|          | 17/3516 [00:31<1:53:06,  1.94s/it]
+  1%|          | 18/3516 [00:33<1:52:51,  1.94s/it]
+  1%|          | 19/3516 [00:35<1:50:36,  1.90s/it]
+  1%|          | 20/3516 [00:37<1:54:25,  1.96s/it]
+                                                   
+{'loss': 0.6825, 'grad_norm': 17.103788375854492, 'learning_rate': 1.1363636363636364e-06, 'epoch': 0.02}
+
+  1%|          | 20/3516 [00:37<1:54:25,  1.96s/it]
+  1%|          | 21/3516 [00:39<1:53:19,  1.95s/it]
+  1%|          | 22/3516 [00:41<1:54:13,  1.96s/it]
+  1%|          | 23/3516 [00:43<1:57:25,  2.02s/it]
+  1%|          | 24/3516 [00:45<1:52:11,  1.93s/it]
+  1%|          | 25/3516 [00:47<1:53:38,  1.95s/it]
+  1%|          | 26/3516 [00:49<1:55:43,  1.99s/it]
+  1%|          | 27/3516 [00:51<1:56:20,  2.00s/it]
+  1%|          | 28/3516 [00:53<1:57:51,  2.03s/it]
+  1%|          | 29/3516 [00:55<1:54:28,  1.97s/it]
+  1%|          | 30/3516 [00:58<2:01:03,  2.08s/it]
+                                                   
+{'loss': 0.673, 'grad_norm': 13.949814796447754, 'learning_rate': 1.7045454545454546e-06, 'epoch': 0.03}
+
+  1%|          | 30/3516 [00:58<2:01:03,  2.08s/it]
+  1%|          | 31/3516 [01:00<2:05:16,  2.16s/it]
+  1%|          | 32/3516 [01:02<1:57:04,  2.02s/it]
+  1%|          | 33/3516 [01:03<1:53:00,  1.95s/it]
+  1%|          | 34/3516 [01:05<1:48:06,  1.86s/it]
+  1%|          | 35/3516 [01:07<1:54:14,  1.97s/it]
+  1%|          | 36/3516 [01:10<2:00:09,  2.07s/it]
+  1%|          | 37/3516 [01:11<1:58:29,  2.04s/it]
+  1%|          | 38/3516 [01:13<1:54:01,  1.97s/it]
+  1%|          | 39/3516 [01:15<1:57:25,  2.03s/it]
+  1%|          | 40/3516 [01:17<1:53:58,  1.97s/it]
+                                                   
+{'loss': 0.6285, 'grad_norm': 19.484346389770508, 'learning_rate': 2.2727272727272728e-06, 'epoch': 0.03}
+
+  1%|          | 40/3516 [01:17<1:53:58,  1.97s/it]
+  1%|          | 41/3516 [01:19<1:49:06,  1.88s/it]
+  1%|          | 42/3516 [01:21<1:48:15,  1.87s/it]
+  1%|          | 43/3516 [01:23<1:46:07,  1.83s/it]
+  1%|▏         | 44/3516 [01:24<1:43:27,  1.79s/it]
+  1%|▏         | 45/3516 [01:26<1:51:30,  1.93s/it]
+  1%|▏         | 46/3516 [01:28<1:51:33,  1.93s/it]
+  1%|▏         | 47/3516 [01:31<1:55:08,  1.99s/it]
+  1%|▏         | 48/3516 [01:33<1:56:55,  2.02s/it]
+  1%|▏         | 49/3516 [01:35<2:01:20,  2.10s/it]
+  1%|▏         | 50/3516 [01:37<2:01:05,  2.10s/it]
+                                                   
+{'loss': 0.607, 'grad_norm': 27.801748275756836, 'learning_rate': 2.8409090909090916e-06, 'epoch': 0.04}
+
+  1%|▏         | 50/3516 [01:37<2:01:05,  2.10s/it]
+  1%|▏         | 51/3516 [01:39<1:57:38,  2.04s/it]
+  1%|▏         | 52/3516 [01:41<2:03:18,  2.14s/it]
+  2%|▏         | 53/3516 [01:43<2:00:03,  2.08s/it]
+  2%|▏         | 54/3516 [01:45<1:56:12,  2.01s/it]
+  2%|▏         | 55/3516 [01:47<1:56:40,  2.02s/it]
+  2%|▏         | 56/3516 [01:49<1:50:32,  1.92s/it]
+  2%|▏         | 57/3516 [01:51<1:51:51,  1.94s/it]
+  2%|▏         | 58/3516 [01:53<1:51:03,  1.93s/it]
+  2%|▏         | 59/3516 [01:55<1:52:24,  1.95s/it]
+  2%|▏         | 60/3516 [01:56<1:49:43,  1.90s/it]
+                                                   
+{'loss': 0.6156, 'grad_norm': 11.428717613220215, 'learning_rate': 3.409090909090909e-06, 'epoch': 0.05}
+
+  2%|▏         | 60/3516 [01:57<1:49:43,  1.90s/it]
+  2%|▏         | 61/3516 [01:58<1:41:49,  1.77s/it]
+  2%|▏         | 62/3516 [02:00<1:40:50,  1.75s/it]
+  2%|▏         | 63/3516 [02:01<1:35:01,  1.65s/it]
+  2%|▏         | 64/3516 [02:03<1:41:12,  1.76s/it]
+  2%|▏         | 65/3516 [02:05<1:42:24,  1.78s/it]
+  2%|▏         | 66/3516 [02:07<1:40:28,  1.75s/it]
+  2%|▏         | 67/3516 [02:08<1:35:00,  1.65s/it]
+  2%|▏         | 68/3516 [02:10<1:37:30,  1.70s/it]
+  2%|▏         | 69/3516 [02:12<1:41:54,  1.77s/it]
+  2%|▏         | 70/3516 [02:14<1:48:36,  1.89s/it]
+                                                   
+{'loss': 0.5956, 'grad_norm': 11.906694412231445, 'learning_rate': 3.9772727272727275e-06, 'epoch': 0.06}
+
+  2%|▏         | 70/3516 [02:14<1:48:36,  1.89s/it]
+  2%|▏         | 71/3516 [02:15<1:40:48,  1.76s/it]
+  2%|▏         | 72/3516 [02:17<1:41:30,  1.77s/it]
+  2%|▏         | 73/3516 [02:19<1:38:45,  1.72s/it]
+  2%|▏         | 74/3516 [02:20<1:31:09,  1.59s/it]
+  2%|▏         | 75/3516 [02:22<1:34:30,  1.65s/it]
+  2%|▏         | 76/3516 [02:24<1:34:44,  1.65s/it]
+  2%|▏         | 77/3516 [02:25<1:35:36,  1.67s/it]
+  2%|▏         | 78/3516 [02:27<1:36:55,  1.69s/it]
+  2%|▏         | 79/3516 [02:28<1:33:24,  1.63s/it]
+  2%|▏         | 80/3516 [02:30<1:33:39,  1.64s/it]
+                                                   
+{'loss': 0.5865, 'grad_norm': 14.450495719909668, 'learning_rate': 4.5454545454545455e-06, 'epoch': 0.07}
+
+  2%|▏         | 80/3516 [02:30<1:33:39,  1.64s/it]
+  2%|▏         | 81/3516 [02:32<1:35:01,  1.66s/it]
+  2%|▏         | 82/3516 [02:33<1:33:53,  1.64s/it]
+  2%|▏         | 83/3516 [02:35<1:31:31,  1.60s/it]
+  2%|▏         | 84/3516 [02:36<1:28:27,  1.55s/it]
+  2%|▏         | 85/3516 [02:38<1:33:20,  1.63s/it]
+  2%|▏         | 86/3516 [02:40<1:32:05,  1.61s/it]
+  2%|▏         | 87/3516 [02:42<1:36:47,  1.69s/it]
+  3%|▎         | 88/3516 [02:44<1:43:03,  1.80s/it]
+  3%|▎         | 89/3516 [02:46<1:45:10,  1.84s/it]
+  3%|▎         | 90/3516 [02:47<1:45:26,  1.85s/it]
+                                                   
+{'loss': 0.5611, 'grad_norm': 17.312585830688477, 'learning_rate': 5.113636363636364e-06, 'epoch': 0.08}
+
+  3%|▎         | 90/3516 [02:47<1:45:26,  1.85s/it]
+  3%|▎         | 91/3516 [02:49<1:45:31,  1.85s/it]
+  3%|▎         | 92/3516 [02:51<1:48:01,  1.89s/it]
+  3%|▎         | 93/3516 [02:53<1:48:46,  1.91s/it]
+  3%|▎         | 94/3516 [02:56<1:57:11,  2.05s/it]
+  3%|▎         | 95/3516 [02:58<1:58:10,  2.07s/it]
+  3%|▎         | 96/3516 [03:00<1:58:39,  2.08s/it]
+  3%|▎         | 97/3516 [03:02<1:58:20,  2.08s/it]
+  3%|▎         | 98/3516 [03:04<1:52:24,  1.97s/it]
+  3%|▎         | 99/3516 [03:05<1:47:19,  1.88s/it]
+  3%|▎         | 100/3516 [03:07<1:48:53,  1.91s/it]
+                                                    
+{'loss': 0.6014, 'grad_norm': 14.1242094039917, 'learning_rate': 5.681818181818183e-06, 'epoch': 0.09}
+
+  3%|▎         | 100/3516 [03:07<1:48:53,  1.91s/it]
+  3%|▎         | 101/3516 [03:09<1:46:11,  1.87s/it]
+  3%|▎         | 102/3516 [03:11<1:42:39,  1.80s/it]
+  3%|▎         | 103/3516 [03:13<1:45:07,  1.85s/it]
+  3%|▎         | 104/3516 [03:15<1:44:46,  1.84s/it]
+  3%|▎         | 105/3516 [03:16<1:46:56,  1.88s/it]
+  3%|▎         | 106/3516 [03:18<1:46:20,  1.87s/it]
+  3%|▎         | 107/3516 [03:20<1:46:28,  1.87s/it]
+  3%|▎         | 108/3516 [03:22<1:43:10,  1.82s/it]
+  3%|▎         | 109/3516 [03:24<1:42:03,  1.80s/it]
+  3%|▎         | 110/3516 [03:26<1:44:12,  1.84s/it]
+                                                    
+{'loss': 0.5415, 'grad_norm': 18.04029083251953, 'learning_rate': 6.25e-06, 'epoch': 0.09}
+
+  3%|▎         | 110/3516 [03:26<1:44:12,  1.84s/it]
+  3%|▎         | 111/3516 [03:27<1:45:38,  1.86s/it]
+  3%|▎         | 112/3516 [03:29<1:40:12,  1.77s/it]
+  3%|▎         | 113/3516 [03:31<1:37:20,  1.72s/it]
+  3%|▎         | 114/3516 [03:32<1:39:40,  1.76s/it]
+  3%|▎         | 115/3516 [03:34<1:37:23,  1.72s/it]
+  3%|▎         | 116/3516 [03:36<1:38:41,  1.74s/it]
+  3%|▎         | 117/3516 [03:38<1:39:05,  1.75s/it]
+  3%|▎         | 118/3516 [03:39<1:34:22,  1.67s/it]
+  3%|▎         | 119/3516 [03:41<1:35:04,  1.68s/it]
+  3%|▎         | 120/3516 [03:43<1:43:14,  1.82s/it]
+                                                    
+{'loss': 0.5812, 'grad_norm': 13.187554359436035, 'learning_rate': 6.818181818181818e-06, 'epoch': 0.1}
+
+  3%|▎         | 120/3516 [03:43<1:43:14,  1.82s/it]
+  3%|▎         | 121/3516 [03:45<1:45:52,  1.87s/it]
+  3%|▎         | 122/3516 [03:47<1:47:24,  1.90s/it]
+  3%|▎         | 123/3516 [03:49<1:43:45,  1.83s/it]
+  4%|▎         | 124/3516 [03:51<1:51:08,  1.97s/it]
+  4%|▎         | 125/3516 [03:53<1:53:49,  2.01s/it]
+  4%|▎         | 126/3516 [03:55<1:47:23,  1.90s/it]
+  4%|▎         | 127/3516 [03:56<1:45:25,  1.87s/it]
+  4%|▎         | 128/3516 [03:59<1:48:23,  1.92s/it]
+  4%|▎         | 129/3516 [04:00<1:47:55,  1.91s/it]
+  4%|▎         | 130/3516 [04:03<1:55:11,  2.04s/it]
+                                                    
+{'loss': 0.7276, 'grad_norm': 17.02507972717285, 'learning_rate': 7.386363636363637e-06, 'epoch': 0.11}
+
+  4%|▎         | 130/3516 [04:03<1:55:11,  2.04s/it]
+  4%|▎         | 131/3516 [04:04<1:46:18,  1.88s/it]
+  4%|▍         | 132/3516 [04:06<1:47:11,  1.90s/it]
+  4%|▍         | 133/3516 [04:08<1:51:14,  1.97s/it]
+  4%|▍         | 134/3516 [04:11<1:56:11,  2.06s/it]
+  4%|▍         | 135/3516 [04:13<2:02:57,  2.18s/it]
+  4%|▍         | 136/3516 [04:15<1:56:29,  2.07s/it]
+  4%|▍         | 137/3516 [04:17<1:59:08,  2.12s/it]
+  4%|▍         | 138/3516 [04:19<1:55:34,  2.05s/it]
+  4%|▍         | 139/3516 [04:21<1:53:40,  2.02s/it]
+  4%|▍         | 140/3516 [04:23<1:54:22,  2.03s/it]
+                                                    
+{'loss': 0.7246, 'grad_norm': 9.70279598236084, 'learning_rate': 7.954545454545455e-06, 'epoch': 0.12}
+
+  4%|▍         | 140/3516 [04:23<1:54:22,  2.03s/it]
+  4%|▍         | 141/3516 [04:25<1:48:16,  1.92s/it]
+  4%|▍         | 142/3516 [04:27<1:47:27,  1.91s/it]
+  4%|▍         | 143/3516 [04:29<1:49:52,  1.95s/it]
+  4%|▍         | 144/3516 [04:31<1:49:19,  1.95s/it]
+  4%|▍         | 145/3516 [04:33<1:55:56,  2.06s/it]
+  4%|▍         | 146/3516 [04:35<1:49:04,  1.94s/it]
+  4%|▍         | 147/3516 [04:37<1:57:50,  2.10s/it]
+  4%|▍         | 148/3516 [04:39<1:56:05,  2.07s/it]
+  4%|▍         | 149/3516 [04:41<2:00:25,  2.15s/it]
+  4%|▍         | 150/3516 [04:44<2:02:11,  2.18s/it]
+                                                    
+{'loss': 0.7147, 'grad_norm': 2.3228917121887207, 'learning_rate': 8.522727272727273e-06, 'epoch': 0.13}
+
+  4%|▍         | 150/3516 [04:44<2:02:11,  2.18s/it]
+  4%|▍         | 151/3516 [04:45<1:56:41,  2.08s/it]
+  4%|▍         | 152/3516 [04:47<1:48:36,  1.94s/it]
+  4%|▍         | 153/3516 [04:49<1:47:59,  1.93s/it]
+  4%|▍         | 154/3516 [04:51<1:44:07,  1.86s/it]
+  4%|▍         | 155/3516 [04:53<1:45:20,  1.88s/it]
+  4%|▍         | 156/3516 [04:55<1:47:13,  1.91s/it]
+  4%|▍         | 157/3516 [04:57<1:48:03,  1.93s/it]
+  4%|▍         | 158/3516 [04:58<1:42:22,  1.83s/it]
+  5%|▍         | 159/3516 [05:00<1:46:33,  1.90s/it]
+  5%|▍         | 160/3516 [05:02<1:49:06,  1.95s/it]
+                                                    
+{'loss': 0.7096, 'grad_norm': 22.71449851989746, 'learning_rate': 9.090909090909091e-06, 'epoch': 0.14}
+
+  5%|▍         | 160/3516 [05:02<1:49:06,  1.95s/it]
+  5%|▍         | 161/3516 [05:04<1:41:19,  1.81s/it]
+  5%|▍         | 162/3516 [05:06<1:40:05,  1.79s/it]
+  5%|▍         | 163/3516 [05:07<1:36:20,  1.72s/it]
+  5%|▍         | 164/3516 [05:08<1:30:50,  1.63s/it]
+  5%|▍         | 165/3516 [05:11<1:39:23,  1.78s/it]
+  5%|▍         | 166/3516 [05:13<1:47:09,  1.92s/it]
+  5%|▍         | 167/3516 [05:15<1:48:19,  1.94s/it]
+  5%|▍         | 168/3516 [05:16<1:40:50,  1.81s/it]
+  5%|▍         | 169/3516 [05:18<1:39:48,  1.79s/it]

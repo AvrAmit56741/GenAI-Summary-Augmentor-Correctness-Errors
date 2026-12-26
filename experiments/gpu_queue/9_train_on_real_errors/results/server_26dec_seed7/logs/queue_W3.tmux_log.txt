@@ -1,0 +1,308 @@
+[2026-12-25 23:56:46] queue W3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-25 23:56:46] W3: GPU free (step()), starting backlog tasks
+[2026-12-25 23:56:46] START exp4_PWF7_train :: ./4_pairwise_margin/run.sh PWF 7
+train pairs 4000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2661 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.533, "auc": 0.812, "mean_orig": 0.968, "mean_copy": 0.504}, "minutes": 0.2, "held_k1": {"lower_005": 0.24, "auc": 0.692, "mean_orig": 0.993, "mean_copy": 0.767}, "held_k2": {"lower_005": 0.5, "auc": 0.801, "mean_orig": 0.98, "mean_copy": 0.568}, "held_k3": {"lower_005": 0.64, "auc": 0.872, "mean_orig": 0.983, "mean_copy": 0.379}, "held_k4": {"lower_005": 0.72, "auc": 0.879, "mean_orig": 0.984, "mean_copy": 0.311}, "faithful_flagged": 0.0, "natural_accuracy": 0.95, "held_auc_mean": 0.811}
+{"step": 400, "loss": 1.041, "train": {"lower_005": 0.767, "auc": 0.878, "mean_orig": 0.752, "mean_copy": 0.218}, "minutes": 7.4}
+GATE PASSED
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 0.454, "train": {"lower_005": 0.833, "auc": 0.918, "mean_orig": 0.881, "mean_copy": 0.207}, "minutes": 17.0, "held_k1": {"lower_005": 0.6, "auc": 0.819, "mean_orig": 0.873, "mean_copy": 0.478}, "held_k2": {"lower_005": 0.82, "auc": 0.924, "mean_orig": 0.888, "mean_copy": 0.261}, "held_k3": {"lower_005": 0.82, "auc": 0.936, "mean_orig": 0.849, "mean_copy": 0.186}, "held_k4": {"lower_005": 0.91, "auc": 0.935, "mean_orig": 0.843, "mean_copy": 0.192}, "faithful_flagged": 0.042, "natural_accuracy": 0.965, "held_auc_mean": 0.903, "saved_best": true}
+{"step": 2000, "loss": 0.369, "train": {"lower_005": 0.833, "auc": 0.948, "mean_orig": 0.809, "mean_copy": 0.096}, "minutes": 33.8, "held_k1": {"lower_005": 0.64, "auc": 0.831, "mean_orig": 0.804, "mean_copy": 0.338}, "held_k2": {"lower_005": 0.84, "auc": 0.923, "mean_orig": 0.817, "mean_copy": 0.184}, "held_k3": {"lower_005": 0.86, "auc": 0.953, "mean_orig": 0.73, "mean_copy": 0.081}, "held_k4": {"lower_005": 0.91, "auc": 0.954, "mean_orig": 0.756, "mean_copy": 0.093}, "faithful_flagged": 0.111, "natural_accuracy": 0.95, "held_auc_mean": 0.915, "saved_best": true}
+{"step": 3000, "loss": 0.297, "train": {"lower_005": 0.883, "auc": 0.964, "mean_orig": 0.909, "mean_copy": 0.108}, "minutes": 50.7, "held_k1": {"lower_005": 0.61, "auc": 0.842, "mean_orig": 0.813, "mean_copy": 0.366}, "held_k2": {"lower_005": 0.85, "auc": 0.943, "mean_orig": 0.829, "mean_copy": 0.179}, "held_k3": {"lower_005": 0.92, "auc": 0.964, "mean_orig": 0.765, "mean_copy": 0.082}, "held_k4": {"lower_005": 0.98, "auc": 0.983, "mean_orig": 0.778, "mean_copy": 0.048}, "faithful_flagged": 0.083, "natural_accuracy": 0.96, "held_auc_mean": 0.933, "saved_best": true}
+{"step": 4000, "loss": 0.256, "train": {"lower_005": 0.883, "auc": 0.983, "mean_orig": 0.98, "mean_copy": 0.157}, "minutes": 67.3, "held_k1": {"lower_005": 0.41, "auc": 0.846, "mean_orig": 0.987, "mean_copy": 0.613}, "held_k2": {"lower_005": 0.71, "auc": 0.932, "mean_orig": 0.987, "mean_copy": 0.36}, "held_k3": {"lower_005": 0.8, "auc": 0.955, "mean_orig": 0.959, "mean_copy": 0.236}, "held_k4": {"lower_005": 0.84, "auc": 0.977, "mean_orig": 0.979, "mean_copy": 0.215}, "faithful_flagged": 0.014, "natural_accuracy": 0.95, "held_auc_mean": 0.927}
+{"step": 5000, "loss": 0.226, "train": {"lower_005": 0.867, "auc": 0.977, "mean_orig": 0.903, "mean_copy": 0.073}, "minutes": 84.1, "held_k1": {"lower_005": 0.63, "auc": 0.844, "mean_orig": 0.863, "mean_copy": 0.363}, "held_k2": {"lower_005": 0.8, "auc": 0.927, "mean_orig": 0.86, "mean_copy": 0.164}, "held_k3": {"lower_005": 0.85, "auc": 0.957, "mean_orig": 0.793, "mean_copy": 0.086}, "held_k4": {"lower_005": 0.92, "auc": 0.971, "mean_orig": 0.868, "mean_copy": 0.091}, "faithful_flagged": 0.097, "natural_accuracy": 0.97, "held_auc_mean": 0.925}
+{"step": 6000, "loss": 0.207, "train": {"lower_005": 0.867, "auc": 0.986, "mean_orig": 0.944, "mean_copy": 0.083}, "minutes": 100.8, "held_k1": {"lower_005": 0.51, "auc": 0.843, "mean_orig": 0.96, "mean_copy": 0.493}, "held_k2": {"lower_005": 0.75, "auc": 0.915, "mean_orig": 0.95, "mean_copy": 0.225}, "held_k3": {"lower_005": 0.78, "auc": 0.947, "mean_orig": 0.91, "mean_copy": 0.15}, "held_k4": {"lower_005": 0.88, "auc": 0.964, "mean_orig": 0.96, "mean_copy": 0.135}, "faithful_flagged": 0.028, "natural_accuracy": 0.945, "held_auc_mean": 0.917}
+{"step": 7000, "loss": 0.216, "train": {"lower_005": 0.933, "auc": 0.989, "mean_orig": 0.948, "mean_copy": 0.074}, "minutes": 117.5, "held_k1": {"lower_005": 0.57, "auc": 0.838, "mean_orig": 0.894, "mean_copy": 0.369}, "held_k2": {"lower_005": 0.73, "auc": 0.911, "mean_orig": 0.875, "mean_copy": 0.174}, "held_k3": {"lower_005": 0.77, "auc": 0.943, "mean_orig": 0.856, "mean_copy": 0.128}, "held_k4": {"lower_005": 0.83, "auc": 0.956, "mean_orig": 0.871, "mean_copy": 0.105}, "faithful_flagged": 0.069, "natural_accuracy": 0.96, "held_auc_mean": 0.912}
+{"step": 8000, "loss": 0.162, "train": {"lower_005": 0.95, "auc": 0.997, "mean_orig": 0.992, "mean_copy": 0.052}, "minutes": 134.1, "held_k1": {"lower_005": 0.54, "auc": 0.853, "mean_orig": 0.936, "mean_copy": 0.47}, "held_k2": {"lower_005": 0.77, "auc": 0.92, "mean_orig": 0.908, "mean_copy": 0.228}, "held_k3": {"lower_005": 0.79, "auc": 0.953, "mean_orig": 0.874, "mean_copy": 0.155}, "held_k4": {"lower_005": 0.88, "auc": 0.969, "mean_orig": 0.933, "mean_copy": 0.142}, "faithful_flagged": 0.056, "natural_accuracy": 0.965, "held_auc_mean": 0.924}
+{"step": 9000, "loss": 0.124, "train": {"lower_005": 0.95, "auc": 0.997, "mean_orig": 0.998, "mean_copy": 0.054}, "minutes": 150.7, "held_k1": {"lower_005": 0.52, "auc": 0.855, "mean_orig": 0.943, "mean_copy": 0.472}, "held_k2": {"lower_005": 0.75, "auc": 0.929, "mean_orig": 0.908, "mean_copy": 0.226}, "held_k3": {"lower_005": 0.79, "auc": 0.957, "mean_orig": 0.876, "mean_copy": 0.149}, "held_k4": {"lower_005": 0.87, "auc": 0.972, "mean_orig": 0.93, "mean_copy": 0.133}, "faithful_flagged": 0.042, "natural_accuracy": 0.96, "held_auc_mean": 0.928}
+{"step": 10000, "loss": 0.157, "train": {"lower_005": 0.95, "auc": 0.998, "mean_orig": 0.996, "mean_copy": 0.054}, "minutes": 167.4, "held_k1": {"lower_005": 0.6, "auc": 0.868, "mean_orig": 0.885, "mean_copy": 0.376}, "held_k2": {"lower_005": 0.8, "auc": 0.938, "mean_orig": 0.857, "mean_copy": 0.175}, "held_k3": {"lower_005": 0.87, "auc": 0.961, "mean_orig": 0.838, "mean_copy": 0.111}, "held_k4": {"lower_005": 0.94, "auc": 0.976, "mean_orig": 0.87, "mean_copy": 0.089}, "faithful_flagged": 0.069, "natural_accuracy": 0.955, "held_auc_mean": 0.936, "saved_best": true}
+{"step": 11000, "loss": 0.134, "train": {"lower_005": 0.967, "auc": 0.999, "mean_orig": 0.998, "mean_copy": 0.035}, "minutes": 184.4, "held_k1": {"lower_005": 0.6, "auc": 0.869, "mean_orig": 0.879, "mean_copy": 0.341}, "held_k2": {"lower_005": 0.74, "auc": 0.941, "mean_orig": 0.851, "mean_copy": 0.159}, "held_k3": {"lower_005": 0.8, "auc": 0.962, "mean_orig": 0.818, "mean_copy": 0.092}, "held_k4": {"lower_005": 0.89, "auc": 0.977, "mean_orig": 0.883, "mean_copy": 0.086}, "faithful_flagged": 0.069, "natural_accuracy": 0.955, "held_auc_mean": 0.937, "saved_best": true}
+{"step": 12000, "loss": 0.131, "train": {"lower_005": 0.967, "auc": 0.999, "mean_orig": 0.998, "mean_copy": 0.033}, "minutes": 201.1, "held_k1": {"lower_005": 0.59, "auc": 0.87, "mean_orig": 0.833, "mean_copy": 0.298}, "held_k2": {"lower_005": 0.74, "auc": 0.945, "mean_orig": 0.819, "mean_copy": 0.136}, "held_k3": {"lower_005": 0.8, "auc": 0.965, "mean_orig": 0.797, "mean_copy": 0.066}, "held_k4": {"lower_005": 0.9, "auc": 0.981, "mean_orig": 0.842, "mean_copy": 0.048}, "faithful_flagged": 0.097, "natural_accuracy": 0.96, "held_auc_mean": 0.94, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_A/experiments/gpu_queue/4_pairwise_margin/outputs/verifier_PWF_seed7
+[2026-12-26 03:19:23] END   exp4_PWF7_train rc=0 (202 min)
+trimmed ~/gpu_queue_runs/repo_A/experiments/gpu_queue/4_pairwise_margin/outputs/work_PWF_seed13
+trimmed ~/gpu_queue_runs/repo_A/experiments/gpu_queue/4_pairwise_margin/outputs/work_PWF_seed42
+trimmed ~/gpu_queue_runs/repo_A/experiments/gpu_queue/4_pairwise_margin/outputs/work_PWF_seed7
+[2026-12-26 03:19:23] START exp4_evaluate :: ./4_pairwise_margin/run.sh evaluate
+=== PWF_seed13
+~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+=== PWF_seed42
+~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+=== PWF_seed7
+~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PWF | 3 | 0.586 [0.529, 0.641] (0.573-0.594) | 0.827 [0.757, 0.888] (0.805-0.845) | 0.860 [0.766, 0.933] (0.850-0.875) | 0.932 [0.881, 0.975] (0.900-0.950) | 0.729 [0.671, 0.780] (0.722-0.741) | 0.399 [0.329, 0.473] (0.359-0.421) | 0.572 [0.487, 0.660] (0.563-0.589) | 0.864 [0.785, 0.933] (0.841-0.885) | 0.583 [0.509, 0.655] (0.560-0.602) | 0.464 [0.404, 0.527] (0.436-0.482) |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PWF | 3 | 0.825 [0.802, 0.851] (0.822-0.832) | 0.941 [0.907, 0.968] (0.937-0.944) | 0.961 [0.938, 0.982] (0.959-0.963) | 0.990 [0.980, 0.998] (0.990-0.991) | 0.896 [0.877, 0.916] (0.894-0.901) | 0.721 [0.687, 0.761] (0.711-0.727) | 0.817 [0.776, 0.864] (0.808-0.826) | 0.970 [0.951, 0.986] (0.965-0.972) | 0.816 [0.783, 0.850] (0.809-0.823) | 0.758 [0.732, 0.789] (0.751-0.768) |
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PWF | 3 | 0.840 (0.835-0.844) | 0.944 (0.942-0.946) | 0.960 (0.957-0.963) | 0.982 (0.980-0.985) | 0.901 (0.899-0.904) | 0.766 (0.745-0.779) | 0.823 (0.810-0.831) | 0.960 (0.948-0.967) | 0.841 (0.835-0.846) | 0.787 (0.778-0.793) |
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PWF | 3 | 0.598 (0.588-0.618) | 0.847 (0.840-0.855) | 0.908 (0.900-0.915) | 0.962 (0.960-0.965) | 0.752 (0.745-0.765) | 0.396 (0.367-0.444) | 0.559 (0.538-0.570) | 0.919 (0.907-0.929) | 0.592 (0.575-0.620) | 0.458 (0.439-0.492) |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| PWF | 7 | nan | 0.147 |
+| PWF | 13 | nan | 0.162 |
+| PWF | 42 | nan | 0.160 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| PWF minus released | all_no_negation | +0.336 | [+0.255, +0.410] | +0.115 | [+0.081, +0.151] | 3 vs 1 |
+| PWF minus released | k1_no_negation | +0.342 | [+0.284, +0.397] | +0.126 | [+0.100, +0.152] | 3 vs 1 |
+| PWF minus released | hebrew_specific | +0.306 | [+0.247, +0.366] | +0.116 | [+0.084, +0.145] | 3 vs 1 |
+| PWF minus released | all | +0.216 | [+0.155, +0.275] | +0.098 | [+0.072, +0.123] | 3 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | PWF (3) |
+|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.999 (0.999-0.999) pass |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.996 (0.996-0.996) pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.534 (0.522-0.541) pass |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.628 (0.621-0.632) fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.897 (0.859-0.932) |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.896 (0.838-0.955) |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.271 (0.228-0.294) |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.250 (0.235-0.279) |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.076 (0.041-0.103) fail |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.729 (0.722-0.741) |
+|   one error | reported | 0.332 | 0.586 (0.573-0.594) |
+|   two errors | reported | 0.560 | 0.827 (0.805-0.845) |
+|   three errors | reported | 0.735 | 0.860 (0.850-0.875) |
+|   four errors | reported | 0.790 | 0.932 (0.900-0.950) |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.399 (0.359-0.421) |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.896 (0.894-0.901) |
+[2026-12-26 03:31:06] END   exp4_evaluate rc=0 (11 min)
+[2026-12-26 03:31:06] START exp4_PWF7_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/4_pairwise_margin/outputs/verifier_PWF_seed7 PWF_seed7
+model: PWF_seed7; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 29.7%
+  older: n=265  released 9.1%  new 30.2%
+  newer: n=68  released 1.5%  new 27.9%
+  article in the released training file: n=128  released 4.7%  new 24.2%
+  article not in it: n=205  released 9.3%  new 33.2%
+  not in it, older: n=164  released 11.6%  new 32.3%
+  not in it, newer: n=41  released 0.0%  new 36.6%
+  faithful Injected flagged: released 0.5%  new 8.3%; original references only: released 1.4%  new 13.9%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 11.7%   (thresholds 0.982 / 0.000)
+  false alarms 1%, article not in the released training file: released 11.7%  new 14.1%   (thresholds 0.982 / 0.000)
+  false alarms 5%, all: released 18.0%  new 24.6%   (thresholds 0.996 / 0.024)
+  false alarms 5%, article not in the released training file: released 19.5%  new 27.8%   (thresholds 0.996 / 0.024)
+  false alarms 10%, all: released 24.9%  new 32.1%   (thresholds 0.997 / 0.845)
+  false alarms 10%, article not in the released training file: released 27.3%  new 34.6%   (thresholds 0.997 / 0.845)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 8.1%   (thresholds 0.146 / 0.000)
+  false alarms 1%, article not in the released training file: released 7.8%  new 9.8%   (thresholds 0.146 / 0.000)
+  false alarms 5%, all: released 11.1%  new 22.8%   (thresholds 0.992 / 0.006)
+  false alarms 5%, article not in the released training file: released 13.7%  new 26.3%   (thresholds 0.992 / 0.006)
+  false alarms 10%, all: released 17.1%  new 26.4%   (thresholds 0.996 / 0.067)
+  false alarms 10%, article not in the released training file: released 18.5%  new 30.7%   (thresholds 0.996 / 0.067)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.694   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.652   (different articles and writers; not a clean discrimination figure)
+[2026-12-26 03:32:13] END   exp4_PWF7_matched_fpr rc=0 (1 min)
+[2026-12-26 03:32:13] START exp9_INJ_s7 :: ./run.sh INJ all 7
+train pairs 600 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.5, "auc": 0.76, "mean_orig": 0.97, "mean_copy": 0.5}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1200, "loss": 0.455, "train": {"lower_005": 0.867, "auc": 0.959, "mean_orig": 0.929, "mean_copy": 0.126}, "minutes": 19.3, "held_k1": {"lower_005": 0.56, "auc": 0.835, "mean_orig": 0.96, "mean_copy": 0.469}, "held_k2": {"lower_005": 0.76, "auc": 0.894, "mean_orig": 0.908, "mean_copy": 0.315}, "held_k3": {"lower_005": 0.88, "auc": 0.947, "mean_orig": 0.966, "mean_copy": 0.205}, "held_k4": {"lower_005": 0.88, "auc": 0.957, "mean_orig": 0.961, "mean_copy": 0.127}, "faithful_flagged": 0.02, "natural_accuracy": 0.94, "held_auc_mean": 0.908, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_INJ_foldall_seed7
+[2026-12-26 03:52:07] END   exp9_INJ_s7 rc=0 (19 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed7
+[2026-12-26 03:52:07] START exp9_RP_s7_fold0 :: ./run.sh RP 0 7
+train pairs 584 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 73 x 8 without fold 0 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.017, "auc": 0.512, "mean_orig": 0.934, "mean_copy": 0.931}, "minutes": 0.2, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1168, "loss": 0.766, "train": {"lower_005": 0.383, "auc": 0.734, "mean_orig": 0.337, "mean_copy": 0.088}, "minutes": 19.7, "held_k1": {"lower_005": 0.36, "auc": 0.706, "mean_orig": 0.967, "mean_copy": 0.748}, "held_k2": {"lower_005": 0.52, "auc": 0.747, "mean_orig": 0.948, "mean_copy": 0.516}, "held_k3": {"lower_005": 0.76, "auc": 0.888, "mean_orig": 0.954, "mean_copy": 0.331}, "held_k4": {"lower_005": 0.8, "auc": 0.918, "mean_orig": 0.972, "mean_copy": 0.237}, "faithful_flagged": 0.0, "natural_accuracy": 0.96, "held_auc_mean": 0.815, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RP_fold0_seed7
+[2026-12-26 04:12:27] END   exp9_RP_s7_fold0 rc=0 (20 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed7
+[2026-12-26 04:12:27] START exp9_RP_s7_fold1 :: ./run.sh RP 1 7
+train pairs 568 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 71 x 8 without fold 1 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.017, "auc": 0.511, "mean_orig": 0.95, "mean_copy": 0.947}, "minutes": 0.2, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1136, "loss": 0.791, "train": {"lower_005": 0.333, "auc": 0.699, "mean_orig": 0.297, "mean_copy": 0.108}, "minutes": 19.0, "held_k1": {"lower_005": 0.4, "auc": 0.699, "mean_orig": 0.931, "mean_copy": 0.676}, "held_k2": {"lower_005": 0.56, "auc": 0.741, "mean_orig": 0.935, "mean_copy": 0.508}, "held_k3": {"lower_005": 0.76, "auc": 0.878, "mean_orig": 0.946, "mean_copy": 0.367}, "held_k4": {"lower_005": 0.8, "auc": 0.915, "mean_orig": 0.972, "mean_copy": 0.219}, "faithful_flagged": 0.0, "natural_accuracy": 0.94, "held_auc_mean": 0.808, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RP_fold1_seed7
+[2026-12-26 04:32:08] END   exp9_RP_s7_fold1 rc=0 (19 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed7
+[2026-12-26 04:32:09] START exp9_RP_s7_fold2 :: ./run.sh RP 2 7
+train pairs 544 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 68 x 8 without fold 2 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.0, "auc": 0.508, "mean_orig": 0.93, "mean_copy": 0.932}, "minutes": 0.2, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1088, "loss": 0.808, "train": {"lower_005": 0.317, "auc": 0.726, "mean_orig": 0.28, "mean_copy": 0.092}, "minutes": 18.9, "held_k1": {"lower_005": 0.36, "auc": 0.717, "mean_orig": 0.978, "mean_copy": 0.743}, "held_k2": {"lower_005": 0.48, "auc": 0.738, "mean_orig": 0.972, "mean_copy": 0.55}, "held_k3": {"lower_005": 0.64, "auc": 0.869, "mean_orig": 0.968, "mean_copy": 0.422}, "held_k4": {"lower_005": 0.8, "auc": 0.926, "mean_orig": 0.98, "mean_copy": 0.243}, "faithful_flagged": 0.0, "natural_accuracy": 0.94, "held_auc_mean": 0.812, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RP_fold2_seed7
+[2026-12-26 04:51:43] END   exp9_RP_s7_fold2 rc=0 (19 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed7
+[2026-12-26 04:51:43] QUEUE W3 DONE
+QUEUE_EXITED

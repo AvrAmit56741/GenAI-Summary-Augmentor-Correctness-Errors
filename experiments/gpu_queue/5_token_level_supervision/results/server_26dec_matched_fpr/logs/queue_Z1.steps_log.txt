@@ -1,0 +1,16 @@
+[2026-12-25 23:21:39] queue Z1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 4 MiB, 24564 MiB
+[2026-12-25 23:21:39] START exp5_TK_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/gpu_queue/5_token_level_supervision/outputs/verifier_TK_seed42 TK_seed42
+[2026-12-25 23:43:58] job 25901193 preempted ~23:33 (Restarts=3), B1 seed 13 and Z1 restarted
+[2026-12-25 23:43:58] queue Z1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 23:43:58] START exp5_TK_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/gpu_queue/5_token_level_supervision/outputs/verifier_TK_seed42 TK_seed42
+[2026-12-26 00:47:42] END   exp5_TK_matched_fpr rc=0 (63 min)
+NVIDIA GeForce RTX 4090, 15362 MiB
+[2026-12-26 00:47:42] START exp5_TKPW_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/gpu_queue/5_token_level_supervision/outputs/verifier_TKPW_seed42 TKPW_seed42
+[2026-12-26 01:50:47] END   exp5_TKPW_matched_fpr rc=0 (63 min)
+NVIDIA GeForce RTX 4090, 15504 MiB
+[2026-12-26 01:50:47] START exp3_B1_42_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B1_seed42 B1_seed42
+[2026-12-26 02:54:10] END   exp3_B1_42_matched_fpr rc=0 (63 min)
+NVIDIA GeForce RTX 4090, 15518 MiB
+[2026-12-26 02:54:10] QUEUE Z1 DONE

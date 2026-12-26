@@ -1,0 +1,11 @@
+{
+    "predict_accuracy": 0.8636052090472927,
+    "predict_f1": 0.857245337159254,
+    "predict_loss": 1.0219464302062988,
+    "predict_precision": 0.7611464968152867,
+    "predict_recall": 0.9811165845648604,
+    "predict_runtime": 112.8742,
+    "predict_samples": 2918,
+    "predict_samples_per_second": 25.852,
+    "predict_steps_per_second": 3.234
+}

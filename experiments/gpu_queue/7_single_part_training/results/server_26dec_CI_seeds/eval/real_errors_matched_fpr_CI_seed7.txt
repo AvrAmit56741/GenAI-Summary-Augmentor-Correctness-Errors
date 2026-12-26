@@ -1,0 +1,29 @@
+model: CI_seed7; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 5.7%
+  older: n=265  released 9.1%  new 5.7%
+  newer: n=68  released 1.5%  new 5.9%
+  article in the released training file: n=128  released 4.7%  new 3.9%
+  article not in it: n=205  released 9.3%  new 6.8%
+  not in it, older: n=164  released 11.6%  new 7.3%
+  not in it, newer: n=41  released 0.0%  new 4.9%
+  faithful Injected flagged: released 0.5%  new 0.2%; original references only: released 1.4%  new 0.5%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 9.9%   (thresholds 0.982 / 0.996)
+  false alarms 1%, article not in the released training file: released 11.7%  new 11.2%   (thresholds 0.982 / 0.996)
+  false alarms 5%, all: released 18.0%  new 15.6%   (thresholds 0.996 / 1.000)
+  false alarms 5%, article not in the released training file: released 19.5%  new 16.1%   (thresholds 0.996 / 1.000)
+  false alarms 10%, all: released 24.9%  new 25.5%   (thresholds 0.997 / 1.000)
+  false alarms 10%, article not in the released training file: released 27.3%  new 28.8%   (thresholds 0.997 / 1.000)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 9.0%   (thresholds 0.146 / 0.977)
+  false alarms 1%, article not in the released training file: released 7.8%  new 10.2%   (thresholds 0.146 / 0.977)
+  false alarms 5%, all: released 11.1%  new 11.7%   (thresholds 0.992 / 0.999)
+  false alarms 5%, article not in the released training file: released 13.7%  new 12.2%   (thresholds 0.992 / 0.999)
+  false alarms 10%, all: released 17.1%  new 15.9%   (thresholds 0.996 / 1.000)
+  false alarms 10%, article not in the released training file: released 18.5%  new 16.6%   (thresholds 0.996 / 1.000)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.723   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.648   (different articles and writers; not a clean discrimination figure)

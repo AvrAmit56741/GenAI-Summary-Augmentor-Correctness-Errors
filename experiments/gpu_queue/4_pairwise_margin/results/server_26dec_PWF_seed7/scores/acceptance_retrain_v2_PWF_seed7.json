@@ -1,0 +1,19 @@
+{
+ "tag": "retrain_v2_PWF_seed7",
+ "injected_auc_true_article": 0.9988111111111112,
+ "n_true": 600,
+ "injected_auc_empty_article": 0.8376222222222222,
+ "n_empty": 600,
+ "injected_auc_mismatch_article": 0.8991111111111111,
+ "n_mismatch": 600,
+ "real_flagged_all": 0.29429429429429427,
+ "real_n_all": 333,
+ "real_flagged_older": 0.2981132075471698,
+ "real_n_older": 265,
+ "real_flagged_newer": 0.27941176470588236,
+ "real_n_newer": 68,
+ "real_flagged_article_in_released_training": 0.234375,
+ "real_n_article_in_released_training": 128,
+ "real_flagged_article_not_in_released_training": 0.33170731707317075,
+ "real_n_article_not_in_released_training": 205
+}

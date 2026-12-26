@@ -1,0 +1,10 @@
+[2026-12-25 23:51:15] queue W2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25942656
+NVIDIA GeForce RTX 4090, 15122 MiB, 24564 MiB
+[2026-12-26 04:46:17] W2: GPU free (QUEUE Y2 DONE), starting backlog tasks
+[2026-12-26 04:46:17] START exp9_RP_s7_fold4 :: ./run.sh RP 4 7
+[2026-12-26 05:04:54] END   exp9_RP_s7_fold4 rc=0 (18 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 05:04:54] START exp9_evaluate :: flock ~/gpu_queue_runs/logs/exp9_evaluate.lock ./run.sh evaluate
+[2026-12-26 05:16:18] END   exp9_evaluate rc=0 (11 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 05:16:18] QUEUE W2 DONE

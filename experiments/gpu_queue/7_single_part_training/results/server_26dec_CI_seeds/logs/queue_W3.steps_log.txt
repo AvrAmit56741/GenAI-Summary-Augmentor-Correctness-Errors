@@ -1,0 +1,25 @@
+[2026-12-25 23:56:46] queue W3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-25 23:56:46] W3: GPU free (step()), starting backlog tasks
+[2026-12-25 23:56:46] START exp4_PWF7_train :: ./4_pairwise_margin/run.sh PWF 7
+[2026-12-26 03:19:23] END   exp4_PWF7_train rc=0 (202 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 03:19:23] START exp4_evaluate :: ./4_pairwise_margin/run.sh evaluate
+[2026-12-26 03:31:06] END   exp4_evaluate rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 03:31:06] START exp4_PWF7_matched_fpr :: matched ~/gpu_queue_runs/repo_A/experiments/gpu_queue/4_pairwise_margin/outputs/verifier_PWF_seed7 PWF_seed7
+[2026-12-26 03:32:13] END   exp4_PWF7_matched_fpr rc=0 (1 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 03:32:13] START exp9_INJ_s7 :: ./run.sh INJ all 7
+[2026-12-26 03:52:07] END   exp9_INJ_s7 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 03:52:07] START exp9_RP_s7_fold0 :: ./run.sh RP 0 7
+[2026-12-26 04:12:27] END   exp9_RP_s7_fold0 rc=0 (20 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 04:12:27] START exp9_RP_s7_fold1 :: ./run.sh RP 1 7
+[2026-12-26 04:32:08] END   exp9_RP_s7_fold1 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 04:32:09] START exp9_RP_s7_fold2 :: ./run.sh RP 2 7
+[2026-12-26 04:51:43] END   exp9_RP_s7_fold2 rc=0 (19 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 04:51:43] QUEUE W3 DONE

@@ -1,0 +1,174 @@
+[2026-12-25 23:51:15] queue W2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25942656
+NVIDIA GeForce RTX 4090, 15122 MiB, 24564 MiB
+[2026-12-26 04:46:17] W2: GPU free (QUEUE Y2 DONE), starting backlog tasks
+[2026-12-26 04:46:17] START exp9_RP_s7_fold4 :: ./run.sh RP 4 7
+train pairs 560 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 70 x 8 without fold 4 faithful replay every 1 steps from 3266 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.017, "auc": 0.513, "mean_orig": 0.921, "mean_copy": 0.915}, "minutes": 0.1, "held_k1": {"lower_005": 0.28, "auc": 0.776, "mean_orig": 0.998, "mean_copy": 0.719}, "held_k2": {"lower_005": 0.48, "auc": 0.709, "mean_orig": 0.947, "mean_copy": 0.594}, "held_k3": {"lower_005": 0.64, "auc": 0.906, "mean_orig": 0.998, "mean_copy": 0.364}, "held_k4": {"lower_005": 0.8, "auc": 0.958, "mean_orig": 0.998, "mean_copy": 0.231}, "faithful_flagged": 0.0, "natural_accuracy": 0.92, "held_auc_mean": 0.837}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1120, "loss": 0.766, "train": {"lower_005": 0.483, "auc": 0.777, "mean_orig": 0.318, "mean_copy": 0.07}, "minutes": 17.9, "held_k1": {"lower_005": 0.36, "auc": 0.704, "mean_orig": 0.974, "mean_copy": 0.738}, "held_k2": {"lower_005": 0.52, "auc": 0.752, "mean_orig": 0.968, "mean_copy": 0.537}, "held_k3": {"lower_005": 0.72, "auc": 0.896, "mean_orig": 0.96, "mean_copy": 0.365}, "held_k4": {"lower_005": 0.84, "auc": 0.923, "mean_orig": 0.979, "mean_copy": 0.263}, "faithful_flagged": 0.0, "natural_accuracy": 0.94, "held_auc_mean": 0.819, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/verifier_RP_fold4_seed7
+[2026-12-26 05:04:54] END   exp9_RP_s7_fold4 rc=0 (18 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_INJ_foldall_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold1_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold2_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold3_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RP_fold4_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold0_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold1_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold2_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold3_seed7
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed13
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed42
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs/work_RPI_fold4_seed7
+[2026-12-26 05:04:54] START exp9_evaluate :: flock ~/gpu_queue_runs/logs/exp9_evaluate.lock ./run.sh evaluate
+verifier_INJ_foldall_seed7 0 / 2124
+verifier_INJ_foldall_seed7 200 / 2124
+verifier_INJ_foldall_seed7 400 / 2124
+verifier_INJ_foldall_seed7 600 / 2124
+verifier_INJ_foldall_seed7 800 / 2124
+verifier_INJ_foldall_seed7 1000 / 2124
+verifier_INJ_foldall_seed7 1200 / 2124
+verifier_INJ_foldall_seed7 1400 / 2124
+verifier_INJ_foldall_seed7 1600 / 2124
+verifier_INJ_foldall_seed7 1800 / 2124
+verifier_INJ_foldall_seed7 2000 / 2124
+verifier_RP_fold0_seed7 0 / 1560
+verifier_RP_fold0_seed7 200 / 1560
+verifier_RP_fold0_seed7 400 / 1560
+verifier_RP_fold0_seed7 600 / 1560
+verifier_RP_fold0_seed7 800 / 1560
+verifier_RP_fold0_seed7 1000 / 1560
+verifier_RP_fold0_seed7 1200 / 1560
+verifier_RP_fold0_seed7 1400 / 1560
+verifier_RP_fold1_seed7 0 / 1574
+verifier_RP_fold1_seed7 200 / 1574
+verifier_RP_fold1_seed7 400 / 1574
+verifier_RP_fold1_seed7 600 / 1574
+verifier_RP_fold1_seed7 800 / 1574
+verifier_RP_fold1_seed7 1000 / 1574
+verifier_RP_fold1_seed7 1200 / 1574
+verifier_RP_fold1_seed7 1400 / 1574
+verifier_RP_fold2_seed7 0 / 1593
+verifier_RP_fold2_seed7 200 / 1593
+verifier_RP_fold2_seed7 400 / 1593
+verifier_RP_fold2_seed7 600 / 1593
+verifier_RP_fold2_seed7 800 / 1593
+verifier_RP_fold2_seed7 1000 / 1593
+verifier_RP_fold2_seed7 1200 / 1593
+verifier_RP_fold2_seed7 1400 / 1593
+verifier_RP_fold3_seed7 0 / 1580
+verifier_RP_fold3_seed7 200 / 1580
+verifier_RP_fold3_seed7 400 / 1580
+verifier_RP_fold3_seed7 600 / 1580
+verifier_RP_fold3_seed7 800 / 1580
+verifier_RP_fold3_seed7 1000 / 1580
+verifier_RP_fold3_seed7 1200 / 1580
+verifier_RP_fold3_seed7 1400 / 1580
+verifier_RP_fold4_seed7 0 / 1573
+verifier_RP_fold4_seed7 200 / 1573
+verifier_RP_fold4_seed7 400 / 1573
+verifier_RP_fold4_seed7 600 / 1573
+verifier_RP_fold4_seed7 800 / 1573
+verifier_RP_fold4_seed7 1000 / 1573
+verifier_RP_fold4_seed7 1200 / 1573
+verifier_RP_fold4_seed7 1400 / 1573
+# Experiment 9: training on real errors, out-of-fold results
+
+88 real pairs (erroneous LLM summary, the same summary with one sentence corrected) and the 333 real erroneous summaries. Token limit 4096.
+Intervals: bootstrap over articles. Every item is scored by a model that did not see its article.
+
+| Measure | n | released | INJ seed 13 | INJ seed 42 | INJ seed 7 | RPI seed 13 | RPI seed 42 | RPI seed 7 | RP seed 13 | RP seed 42 | RP seed 7 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| pairs: erroneous scored below its correction by more than 0.05 | 88 | 0.011 [0.000, 0.037] | 0.114 [0.043, 0.203] | 0.080 [0.025, 0.138] | 0.068 [0.022, 0.124] | 0.068 [0.022, 0.129] | 0.023 [0.000, 0.057] | 0.080 [0.032, 0.140] | 0.045 [0.011, 0.094] | 0.034 [0.000, 0.074] | 0.034 [0.000, 0.078] |
+| pairs: erroneous scored below its correction (any margin) | 88 | 0.625 [0.517, 0.739] | 0.636 [0.533, 0.738] | 0.602 [0.495, 0.700] | 0.580 [0.476, 0.678] | 0.557 [0.438, 0.675] | 0.591 [0.482, 0.699] | 0.545 [0.435, 0.651] | 0.625 [0.516, 0.733] | 0.602 [0.505, 0.693] | 0.557 [0.448, 0.657] |
+| pairs: the same with NO article (should stay near the released value) | 88 | 0.000 [0.000, 0.000] | 0.011 [0.000, 0.038] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.034 [0.000, 0.079] | 0.045 [0.011, 0.098] | 0.023 [0.000, 0.060] |
+| pairs: erroneous flagged at 0.5 | 88 | 0.068 [0.022, 0.128] | 0.216 [0.118, 0.325] | 0.250 [0.143, 0.365] | 0.261 [0.155, 0.375] | 0.330 [0.221, 0.442] | 0.398 [0.276, 0.522] | 0.398 [0.284, 0.520] | 0.227 [0.126, 0.338] | 0.364 [0.238, 0.494] | 0.250 [0.161, 0.352] |
+| pairs: correction flagged at 0.5, summaries with no other recorded error | 22 | 0.045 [0.000, 0.150] | 0.091 [0.000, 0.250] | 0.136 [0.000, 0.300] | 0.091 [0.000, 0.250] | 0.227 [0.050, 0.400] | 0.273 [0.100, 0.455] | 0.227 [0.050, 0.400] | 0.136 [0.000, 0.273] | 0.227 [0.050, 0.400] | 0.227 [0.050, 0.400] |
+| pairs: correction flagged at the 5% threshold, summaries with no other recorded error | 22 | 0.182 [0.000, 0.364] | 0.091 [0.000, 0.250] | 0.227 [0.077, 0.450] | 0.136 [0.000, 0.300] | 0.273 [0.100, 0.455] | 0.273 [0.100, 0.455] | 0.273 [0.100, 0.455] | 0.227 [0.050, 0.400] | 0.273 [0.100, 0.450] | 0.455 [0.250, 0.636] |
+| real erroneous summaries flagged at 0.5 | 333 | 0.075 [0.049, 0.106] | 0.150 [0.110, 0.194] | 0.189 [0.146, 0.235] | 0.168 [0.127, 0.210] | 0.249 [0.198, 0.301] | 0.306 [0.252, 0.361] | 0.255 [0.202, 0.309] | 0.216 [0.173, 0.262] | 0.249 [0.199, 0.302] | 0.231 [0.183, 0.284] |
+| real erroneous summaries flagged at 1% false alarms on faithful Injected | 333 | 0.099 [0.067, 0.134] | 0.102 [0.069, 0.137] | 0.138 [0.101, 0.179] | 0.120 [0.084, 0.160] | 0.135 [0.098, 0.176] | 0.144 [0.106, 0.184] | 0.159 [0.119, 0.204] | 0.150 [0.112, 0.188] | 0.177 [0.135, 0.223] | 0.180 [0.137, 0.223] |
+| real erroneous summaries flagged at 5% false alarms | 333 | 0.183 [0.137, 0.236] | 0.198 [0.154, 0.247] | 0.258 [0.207, 0.313] | 0.201 [0.157, 0.248] | 0.315 [0.259, 0.371] | 0.318 [0.261, 0.376] | 0.297 [0.243, 0.353] | 0.351 [0.293, 0.409] | 0.351 [0.294, 0.409] | 0.402 [0.341, 0.468] |
+| real erroneous summaries flagged at 10% false alarms | 333 | 0.249 [0.193, 0.309] | 0.291 [0.241, 0.347] | 0.336 [0.284, 0.399] | 0.300 [0.248, 0.354] | 0.456 [0.399, 0.516] | 0.468 [0.413, 0.529] | 0.453 [0.398, 0.512] | 0.489 [0.427, 0.550] | 0.520 [0.457, 0.580] | 0.492 [0.429, 0.559] |
+| real erroneous summaries flagged at 5% false alarms, without the articles of the pairs | 204 | 0.162 [0.114, 0.212] | 0.201 [0.149, 0.254] | 0.250 [0.191, 0.314] | 0.196 [0.144, 0.251] | 0.304 [0.240, 0.373] | 0.324 [0.256, 0.393] | 0.289 [0.221, 0.359] | 0.353 [0.282, 0.426] | 0.348 [0.277, 0.421] | 0.373 [0.296, 0.455] |
+
+Summary-only control (n-gram classifier, no article, trained on the other folds): correction ranked above the erroneous summary in 0.477 of 88 pairs (0.5 = chance).
+
+## Benchmark sanity per model (639 faithful Injected, 400 unfaithful Injected, 400 Natural)
+
+| arm | fold | faithful Injected flagged | AUC Injected | AUC Natural |
+|---|---|---|---|---|
+| released | all | 0.005 | 0.995 | 0.996 |
+| INJ seed 13 | all | 0.033 | 0.998 | 0.995 |
+| INJ seed 42 | all | 0.028 | 0.997 | 0.995 |
+| INJ seed 7 | all | 0.036 | 0.999 | 0.995 |
+| RPI seed 13 | 0 | 0.039 | 0.999 | 0.995 |
+| RPI seed 13 | 1 | 0.039 | 0.998 | 0.996 |
+| RPI seed 13 | 2 | 0.049 | 0.998 | 0.996 |
+| RPI seed 13 | 3 | 0.020 | 0.999 | 0.996 |
+| RPI seed 13 | 4 | 0.036 | 0.997 | 0.996 |
+| RPI seed 42 | 0 | 0.047 | 0.998 | 0.995 |
+| RPI seed 42 | 1 | 0.042 | 0.998 | 0.996 |
+| RPI seed 42 | 2 | 0.049 | 0.998 | 0.995 |
+| RPI seed 42 | 3 | 0.045 | 0.998 | 0.996 |
+| RPI seed 42 | 4 | 0.052 | 0.997 | 0.994 |
+| RPI seed 7 | 0 | 0.038 | 0.998 | 0.996 |
+| RPI seed 7 | 1 | 0.034 | 0.996 | 0.995 |
+| RPI seed 7 | 2 | 0.039 | 0.999 | 0.997 |
+| RPI seed 7 | 3 | 0.038 | 0.997 | 0.995 |
+| RPI seed 7 | 4 | 0.058 | 0.996 | 0.995 |
+| RP seed 13 | 0 | 0.016 | 0.986 | 0.996 |
+| RP seed 13 | 1 | 0.028 | 0.982 | 0.996 |
+| RP seed 13 | 2 | 0.008 | 0.988 | 0.995 |
+| RP seed 13 | 3 | 0.039 | 0.990 | 0.996 |
+| RP seed 13 | 4 | 0.023 | 0.986 | 0.995 |
+| RP seed 42 | 0 | 0.030 | 0.984 | 0.996 |
+| RP seed 42 | 1 | 0.031 | 0.985 | 0.997 |
+| RP seed 42 | 2 | 0.019 | 0.985 | 0.995 |
+| RP seed 42 | 3 | 0.033 | 0.983 | 0.995 |
+| RP seed 42 | 4 | 0.031 | 0.979 | 0.997 |
+| RP seed 7 | 0 | 0.034 | 0.984 | 0.996 |
+| RP seed 7 | 1 | 0.030 | 0.984 | 0.996 |
+| RP seed 7 | 2 | 0.022 | 0.978 | 0.996 |
+| RP seed 7 | 3 | 0.011 | 0.986 | 0.996 |
+| RP seed 7 | 4 | 0.019 | 0.986 | 0.996 |
+
+## Paired difference from the released verifier (same pairs; bootstrap over articles)
+
+| arm | erroneous below its correction by more than 0.05: arm minus released | 95% interval |
+|---|---|---|
+| INJ seed 13 | +0.102 | [+0.022, +0.193] |
+| INJ seed 42 | +0.068 | [+0.011, +0.131] |
+| INJ seed 7 | +0.057 | [+0.000, +0.115] |
+| RPI seed 13 | +0.057 | [+0.010, +0.118] |
+| RPI seed 42 | +0.011 | [-0.024, +0.054] |
+| RPI seed 7 | +0.068 | [+0.011, +0.132] |
+| RP seed 13 | +0.034 | [+0.000, +0.077] |
+| RP seed 42 | +0.023 | [-0.020, +0.067] |
+| RP seed 7 | +0.023 | [-0.021, +0.069] |
+[2026-12-26 05:16:18] END   exp9_evaluate rc=0 (11 min)
+[2026-12-26 05:16:18] QUEUE W2 DONE
+QUEUE_EXITED

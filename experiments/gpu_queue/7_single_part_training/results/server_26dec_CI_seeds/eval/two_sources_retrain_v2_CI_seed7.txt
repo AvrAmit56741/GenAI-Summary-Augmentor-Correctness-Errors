@@ -1,0 +1,11 @@
+           set   n  articles  same_summary_right_source_higher  same_summary_score_moves_over_0_01  auc_supported_vs_contradicted  accepted_supported  accepted_contradicted  same_source_gold_summary_higher
+           all 373       127                             0.586                               0.114                          0.559               0.932                  0.883                            0.769
+  definiteness  16        13                             0.562                               0.000                          0.516               1.000                  1.000                            0.500
+        entity  26        20                             0.673                               0.269                          0.575               0.923                  0.865                            0.808
+        gender  45        27                             0.667                               0.056                          0.516               0.911                  0.911                            0.911
+   letter_swap  48        32                             0.656                               0.156                          0.559               0.927                  0.875                            0.833
+       lexical  46        40                             0.652                               0.130                          0.565               0.935                  0.880                            0.783
+  number_digit  79        56                             0.614                               0.177                          0.628               0.842                  0.722                            0.810
+pronoun_suffix  35        24                             0.471                               0.043                          0.505               1.000                  0.986                            0.743
+  root_pattern  38        26                             0.553                               0.092                          0.547               0.987                  0.961                            0.737
+         tense  25        19                             0.340                               0.000                          0.496               1.000                  1.000                            0.520

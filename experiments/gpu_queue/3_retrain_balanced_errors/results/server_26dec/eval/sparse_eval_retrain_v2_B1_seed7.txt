@@ -1,0 +1,6 @@
+model ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/evaluate/../finetune/outputs/verifier_B1_seed7 | file eval_balanced_heldout.csv | 105 faithful summaries, threshold P(faithful) < 0.2246 (5% false alarms)
+macro average over families (single errors): nan over 0 families; nan over the 0 families with n >= 30
+
+set family   n  articles  flagged_5fa  ci_lo  ci_hi  flagged_05   auc
+ k2    all 200        68         0.72  0.654  0.778       0.780 0.908
+ k3    all 200        60         0.87  0.816  0.910       0.875 0.945
