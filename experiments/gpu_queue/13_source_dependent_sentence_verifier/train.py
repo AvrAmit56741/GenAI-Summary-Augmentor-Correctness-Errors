@@ -99,6 +99,16 @@ def evaluate(step):
         mo = pd.read_csv("misleading_overlap_test.csv"); mo = mo.assign(a=score(list(mo.E), list(mo.s_plus)), b=score(list(mo.E), list(mo.s_minus)), c=score(list(mo.E_cf), list(mo.s_minus)), d=score(list(mo.E_cf), list(mo.s_plus)))
         sw = lambda x: dict(n=len(x), two_sources_auc=auc(np.r_[x.a.values, x.c.values], np.r_[x.d.values, x.b.values]), preference_reverses=float(((x.a > x.b) & (x.c > x.d)).mean()), all_four_right=float(((x.a >= .5) & (x.b < .5) & (x.c >= .5) & (x.d < .5)).mean()))
         r["misleading_overlap"] = dict(all=sw(mo), **{k: sw(x) for k, x in mo.groupby("kind")}); mo[["kind", "a", "b", "c", "d"]].to_csv(f"{OUT}/misleading_overlap_step{step}.csv", index=False)
+    if EVAL_ONLY or step == STEPS:      # experiment 14: any xtest_<name>.csv in the data folder (kind, E, E_cf, s_plus, s_minus) is scored as a two-sources test
+        import glob as _g
+        for f_ in sorted(_g.glob("xtest_*.csv")):
+            xt = pd.read_csv(f_); xt = xt.assign(a=score(list(xt.E), list(xt.s_plus)), b=score(list(xt.E), list(xt.s_minus)), c=score(list(xt.E_cf), list(xt.s_minus)), d=score(list(xt.E_cf), list(xt.s_plus)))
+            sw = lambda x: dict(n=len(x), two_sources_auc=auc(np.r_[x.a.values, x.c.values], np.r_[x.d.values, x.b.values]), preference_reverses=float(((x.a > x.b) & (x.c > x.d)).mean()), all_four_right=float(((x.a >= .5) & (x.b < .5) & (x.c >= .5) & (x.d < .5)).mean()))
+            n_ = os.path.basename(f_)[:-4]; r[n_] = dict(all=sw(xt), **{k: sw(x) for k, x in xt.groupby("kind")}); xt[[c_ for c_ in ("id", "kind", "group", "a", "b", "c", "d") if c_ in xt]].to_csv(f"{OUT}/{n_}_step{step}.csv", index=False)
+        for f_ in sorted(_g.glob("xreal_*.csv")):      # experiment 14: real pairs in another form (fid, group, E, E_minus, s_plus, s_minus), scored as the real-pair tests
+            rh = pd.read_csv(f_); rh = rh.assign(cor=score(list(rh.E), list(rh.s_plus)), err=score(list(rh.E_minus), list(rh.s_minus)))
+            rs_ = lambda x: dict(n=len(x), auc=auc(x.cor.values, x.err.values), err_flagged=float((x.err < .5).mean()), cor_flagged=float((x.cor < .5).mean()), ranked=float((x.err < x.cor).mean()))
+            n_ = os.path.basename(f_)[:-4]; r[n_] = dict(all=rs_(rh), **{str(k): rs_(x) for k, x in rh.groupby("group")}); rh[["fid", "group", "cor", "err"]].to_csv(f"{OUT}/{n_}_step{step}.csv", index=False)
     if (EVAL_ONLY or step == STEPS) and os.path.exists("real_new_test.csv"):      # second real-pair test: errors of all 15 LLMs, corrections accepted by two blinded LLM judges
         rn = pd.read_csv("real_new_test.csv"); rn = rn.assign(cor=score(list(rn.E), list(rn.s_plus)), err=score(list(rn.E_minus), list(rn.s_minus)))
         rs = lambda x: dict(n=len(x), auc=auc(x.cor.values, x.err.values), err_flagged=float((x.err < .5).mean()), cor_flagged=float((x.cor < .5).mean()), ranked=float((x.err < x.cor).mean()), ranked_05=float((x.cor - x.err > .05).mean()))
@@ -106,7 +116,7 @@ def evaluate(step):
     if (EVAL_ONLY or step == STEPS) and os.path.exists("real_four_row_test.csv"):      # the two-sources test on real errors: the evidence edited to state the erroneous sentence
         rq = pd.read_csv("real_four_row_test.csv"); rq = rq.assign(a=score(list(rq.E), list(rq.s_plus)), b=score(list(rq.E), list(rq.s_minus)), c=score(list(rq.E_cf), list(rq.s_minus)), d=score(list(rq.E_cf), list(rq.s_plus)))
         r["real_four_row"] = dict(n=len(rq), two_sources_auc=auc(np.r_[rq.a.values, rq.c.values], np.r_[rq.d.values, rq.b.values]), preference_reverses=float(((rq.a > rq.b) & (rq.c > rq.d)).mean()), all_four_right=float(((rq.a >= .5) & (rq.b < .5) & (rq.c >= .5) & (rq.d < .5)).mean()), original_evidence_auc=auc(rq.a.values, rq.b.values), edited_evidence_auc=auc(rq.c.values, rq.d.values))
-        rq[["fid", "fold", "a", "b", "c", "d"]].to_csv(f"{OUT}/real_four_row_step{step}.csv", index=False)
+        rq[[c_ for c_ in ("fid", "fold", "source", "a", "b", "c", "d") if c_ in rq]].to_csv(f"{OUT}/real_four_row_step{step}.csv", index=False)
     print(json.dumps(r), flush=True); open(f"{OUT}/log.jsonl", "a").write(json.dumps(r) + "\n")
 evaluate(0)
 _s0 = json.loads(open(f"{OUT}/log.jsonl").read().strip().split("\n")[-1])["val_pairs"]["auc"]
@@ -129,6 +139,8 @@ if FAMILY_SET:
         assert not tr.family.fillna("").str.split(",").apply(lambda f: bool(set(f) & out_)).any()
     else: tr = {"generic": lambda: take(g_, NQ, NP), "hebrew": lambda: take(h_, NQ, NP), "both": lambda: pd.concat([take(g_, NQ // 2, NP // 2), take(h_, NQ - NQ // 2, NP - NP // 2)])}[FAMILY_SET]()
     print("family set", FAMILY_SET, "four-row items", int(tr.E_cf.notna().sum()), "two-row items", int(tr.E_cf.isna().sum()), "articles", tr.doc_id.nunique(), flush=True)
+if os.environ.get("ADD_CONTROLS") == "1":      # experiment 14 factorial: the word-matching control items on top of a family set
+    _c = pd.read_csv("evq_train_robust.csv"); _c = _c[_c.family.astype(str).str.startswith("same_words_")]; tr = pd.concat([tr, _c], ignore_index=True); print("control items added", len(_c), flush=True)
 items = [("q", r) for r in tr[tr.E_cf.notna()].itertuples()] + ([] if QUADS_ONLY or EVIDENCE_ONLY else [("p", r) for r in (tr[tr.E_cf.isna()] if FAMILY_SET else tr[tr.E_cf.isna()].sample(3000, random_state=SEED)).itertuples()])
 rtrain = real[real.fold != HOLD_FOLD] if REAL_REP else real.iloc[:0]
 items += [("r", r) for r in rtrain.itertuples()] * REAL_REP

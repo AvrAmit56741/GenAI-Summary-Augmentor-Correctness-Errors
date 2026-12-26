@@ -99,4 +99,7 @@ for name, keep in (("evq_train_swap.csv", list(KINDS)), ("evq_train_swap_a.csv",
                    ("evq_train_robust_a.csv", list(KINDS) + ["mis_gender", "mis_number"]), ("evq_train_robust_b.csv", list(KINDS) + ["mis_tense", "mis_negation"])):      # robust: plus misleading-overlap items (_a, _b: two of the four kinds, the other two unseen in the test)
     out = pd.concat([tr, add[add.family.str.replace("same_words_", "").isin(keep)]], ignore_index=True); out.to_csv(name, index=False)
     print(name, "rows", len(out), "| same-words items", int(out.family.astype(str).str.startswith("same_words_").sum()), "kinds", keep)
+for k_ in list(KINDS) + list(MIS):      # experiment 14: all control kinds but one, to test a construction that training never showed
+    out = pd.concat([tr, add[add.family.str.replace("same_words_", "") != k_]], ignore_index=True); out.to_csv(f"evq_train_robust_wo_{k_}.csv", index=False)
+print("leave-one-kind-out control files:", ", ".join(f"evq_train_robust_wo_{k_}.csv" for k_ in list(KINDS) + list(MIS)))
 sw.groupby("kind").head(2).to_csv("same_words_train_sample.csv", index=False)

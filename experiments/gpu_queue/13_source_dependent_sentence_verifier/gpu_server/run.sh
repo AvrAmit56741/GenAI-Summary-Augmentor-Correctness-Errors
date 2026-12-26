@@ -51,12 +51,15 @@ arm() {
     clean_two_row) : "${CLEAN:?set CLEAN}"; train "clean_two_row_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 TWO_ROW=1 ;;      # the two-row control from the clean start (the main model's own ablation)
     clean_fam_generic|clean_fam_hebrew|clean_fam_both) : "${CLEAN:?set CLEAN}"
                   train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#clean_fam_}" N_QUADS=400 N_PAIRS=500 ;;      # the family comparison from the clean start
-    clean_without_gender|clean_without_tense|clean_without_root) : "${CLEAN:?set CLEAN}"      # held-out family: as clean_fam_both, with no training row of the named Hebrew-specific families
-                  case "$a" in *gender) h="verb_gender_swap+noun_gender_swap+homographic_gender_errors";; *tense) h="verb_tense_swap";; *) h="hebrew_root_pattern_confusion";; esac
+    clean_without_gender|clean_without_tense|clean_without_root|clean_without_pronoun|clean_without_construct|clean_without_direction|clean_without_connective) : "${CLEAN:?set CLEAN}"      # held-out family: as clean_fam_both, with no training row of the named Hebrew-specific families
+                  case "$a" in *gender) h="verb_gender_swap+noun_gender_swap+homographic_gender_errors";; *tense) h="verb_tense_swap";; *root) h="hebrew_root_pattern_confusion";; *pronoun) h="pronoun_reference_errors";; *construct) h="construct_state_confusion";; *direction) h="directional_preposition_swap";; *) h="morphological_connective_confusion";; esac
                   train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="without:$h" N_QUADS=400 N_PAIRS=500 ;;
+    fx_g2n|fx_g2c|fx_g4n|fx_g4c|fx_h2n|fx_h2c|fx_h4n|fx_h4c) : "${CLEAN:?set CLEAN}"      # experiment 14 factorial: g = generic errors only, h = generic + Hebrew-specific; 2 = two rows, 4 = four rows; c = with word-matching control items, n = without
+                  c="${a#fx_}"; case "$c" in g*) f=generic;; *) f=both;; esac; t=0; case "$c" in ?2?) t=1;; esac; k=0; case "$c" in ??c) k=1;; esac
+                  train "${a}_seed$x" INIT="${FX_INIT:-$CLEAN}" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="$f" N_QUADS=400 N_PAIRS=500 TWO_ROW="$t" ADD_CONTROLS="$k" ;;
     clean_fam_generic_two_row|clean_fam_hebrew_two_row) : "${CLEAN:?set CLEAN}"; f="${a#clean_fam_}"; f="${f%_two_row}"
                   train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="$f" N_QUADS=400 N_PAIRS=500 TWO_ROW=1 ;;      # the 2x2: kind of injected error x edited-evidence rows
-    clean_swap|clean_swap_a|clean_swap_b|clean_robust|clean_robust_a|clean_robust_b) : "${CLEAN:?set CLEAN}"; t="evq_train_${a#clean_}.csv"; [ -f "$DATA/$t" ] || { echo "no $t: run ./run.sh prepare" >&2; return 1; }
+    clean_swap|clean_swap_a|clean_swap_b|clean_robust|clean_robust_a|clean_robust_b|clean_robust_wo_*) : "${CLEAN:?set CLEAN}"; t="evq_train_${a#clean_}.csv"; [ -f "$DATA/$t" ] || { echo "no $t: run ./run.sh prepare" >&2; return 1; }
                   train "${a}_seed$x" INIT="$CLEAN" SEED="$x" STEPS=3000 EVERY=3000 TRAIN_FILE="$t" ;;      # four-row training plus same-words items (all kinds; _a and _b: three kinds each, the other three unseen in the test)
     fam_generic|fam_hebrew|fam_both)
                   train "${a}_seed$x"          INIT="$(released)" SEED="$x" STEPS=3000 EVERY=3000 FAMILY_SET="${a#fam_}" N_QUADS=400 N_PAIRS=500 ;;   # same number of distinct items in the three arms
@@ -72,7 +75,7 @@ arm() {
 
 case "${1:-}" in
   prepare) cd "$DATA"; "$PYTHON" "$EXP/build_evidence_rows.py"; "$PYTHON" "$EXP/build_real_sentence_test.py"; cp "$EXP/../../../thesisdatasets/finetune_datasets/8_real_error_pairs/real_folds.csv" "$DATA/"
-    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_four_row_test build_misleading_overlap_test build_real_new_test build_same_words_train; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
+    for b in build_real_pairs_articles build_faithful_sentence_test build_single_edit_test build_role_swap_test build_real_new_test build_real_four_row_test build_misleading_overlap_test build_same_words_train; do "$PYTHON" "$EXP/$b.py" || echo "  -> $b failed: its test is skipped by the runs"; done      # extra test files (retrieval, summary level, one wrong word)
     ls -la "$DATA"; "$PYTHON" "$HERE/validate_data.py" "$DATA" "$EXP" ;;
   validate) "$PYTHON" "$HERE/validate_data.py" "$DATA" "$EXP" ;;
   smoke)      need_released; rm -rf "$OUT_ROOT/smoke"; train "smoke" INIT="$(released)" STEPS=20 EVERY=20; rm -f "$OUT_ROOT/smoke/done"; tail -n 2 "$OUT_ROOT/smoke/console.log" ;;

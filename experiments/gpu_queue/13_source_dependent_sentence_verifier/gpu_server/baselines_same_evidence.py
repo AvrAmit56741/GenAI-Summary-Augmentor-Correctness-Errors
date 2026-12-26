@@ -16,7 +16,7 @@ for spec in sys.argv[2:]:
         o = []
         with torch.no_grad():
             for i in range(0, len(E), bs):
-                e = tok([str(x) for x in E[i:i + bs]], [str(x) for x in S[i:i + bs]], return_tensors="pt", truncation="only_first", max_length=512, padding=True).to(dev)
+                e = tok([str(x) for x in E[i:i + bs]], [str(x) for x in S[i:i + bs]], return_tensors="pt", truncation="only_first", max_length=int(os.environ.get("MAXLEN", 512)), padding=True).to(dev)
                 o += torch.softmax(model(**e).logits.float(), -1)[:, int(idx)].tolist()
         return np.array(o)
     a, b, c, d = (score(list(vq[e]), list(vq[s])) for e, s in (("E", "s_plus"), ("E", "s_minus"), ("E_cf", "s_minus"), ("E_cf", "s_plus")))
@@ -33,6 +33,19 @@ for spec in sys.argv[2:]:
         sw = lambda x: dict(n=len(x), two_sources_auc=auc(np.r_[x.a.values, x.c.values], np.r_[x.d.values, x.b.values]), preference_reverses=float(((x.a > x.b) & (x.c > x.d)).mean()), all_four_right=float(((x.a >= .5) & (x.b < .5) & (x.c >= .5) & (x.d < .5)).mean()))
         r["role_swap"] = dict(all=sw(rw), **{k: sw(x) for k, x in rw.groupby("kind")})
     if os.path.exists("real_four_row_test.csv"):
-        rq = pd.read_csv("real_four_row_test.csv"); qa, qb, qc, qd = score(list(rq.E), list(rq.s_plus)), score(list(rq.E), list(rq.s_minus)), score(list(rq.E_cf), list(rq.s_minus)), score(list(rq.E_cf), list(rq.s_plus))
+        rq = pd.read_csv("real_four_row_test.csv"); qa, qb, qc, qd = score(list(rq.E), list(rq.s_plus)), score(list(rq.E), list(rq.s_minus)), score(list(rq.E_cf), list(rq.s_minus)), score(list(rq.E_cf), list(rq.s_plus)); rq.assign(a=qa, b=qb, c=qc, d=qd)[[c_ for c_ in ("fid", "fold", "source") if c_ in rq] + ["a", "b", "c", "d"]].to_csv(f"{out}/real_four_row_step0.csv", index=False)
         r["real_four_row"] = dict(n=len(rq), two_sources_auc=auc(np.r_[qa, qc], np.r_[qd, qb]), preference_reverses=float(((qa > qb) & (qc > qd)).mean()), all_four_right=float(((qa >= .5) & (qb < .5) & (qc >= .5) & (qd < .5)).mean()))
+    four = lambda x: dict(n=len(x), two_sources_auc=auc(np.r_[x.a.values, x.c.values], np.r_[x.d.values, x.b.values]), preference_reverses=float(((x.a > x.b) & (x.c > x.d)).mean()), all_four_right=float(((x.a >= .5) & (x.b < .5) & (x.c >= .5) & (x.d < .5)).mean()))
+    import glob as _g
+    for f_ in ["misleading_overlap_test.csv"] + sorted(_g.glob("xtest_*.csv")):      # the word-matching test and the tests of experiment 14, in the format of train.py
+        if not os.path.exists(f_): continue
+        xt = pd.read_csv(f_); xt = xt.assign(a=score(list(xt.E), list(xt.s_plus)), b=score(list(xt.E), list(xt.s_minus)), c=score(list(xt.E_cf), list(xt.s_minus)), d=score(list(xt.E_cf), list(xt.s_plus)))
+        n_ = os.path.basename(f_)[:-4].replace("_test", ""); r[n_] = dict(all=four(xt), **{k: four(x) for k, x in xt.groupby("kind")}); xt[[c_ for c_ in ("id", "kind", "a", "b", "c", "d") if c_ in xt]].to_csv(f"{out}/{n_}_step0.csv", index=False)
+    pr = lambda x: dict(n=len(x), auc=auc(x.cor.values, x.err.values), err_flagged=float((x.err < .5).mean()), cor_flagged=float((x.cor < .5).mean()), ranked=float((x.err < x.cor).mean()), ranked_05=float((x.cor - x.err > .05).mean()))
+    if os.path.exists("real_new_test.csv"):      # the second real pairs
+        rn = pd.read_csv("real_new_test.csv"); rn = rn.assign(cor=score(list(rn.E), list(rn.s_plus)), err=score(list(rn.E_minus), list(rn.s_minus)))
+        r["real_new"] = dict(all=pr(rn), **{k: pr(x) for k, x in rn.groupby("group")}); rn[["finding_id", "doc_id", "group", "cor", "err"]].to_csv(f"{out}/real_new_step0.csv", index=False)
+    for f_ in sorted(_g.glob("xreal_*.csv")):      # experiment 14: real pairs in another form
+        rh = pd.read_csv(f_); rh = rh.assign(cor=score(list(rh.E), list(rh.s_plus)), err=score(list(rh.E_minus), list(rh.s_minus)))
+        n_ = os.path.basename(f_)[:-4]; r[n_] = dict(all=pr(rh), **{str(k): pr(x) for k, x in rh.groupby("group")}); rh[["fid", "group", "cor", "err"]].to_csv(f"{out}/{n_}_step0.csv", index=False)
     open(f"{out}/log.jsonl", "w").write(json.dumps(r) + "\n"); open(f"{out}/done", "w").close(); print(json.dumps(r), flush=True); del model
