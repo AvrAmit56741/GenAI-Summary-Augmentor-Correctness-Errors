@@ -1,0 +1,16 @@
+[2026-12-26 08:33:46] queue X1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-26 08:33:46] X1: starting exp5/exp6 tasks (job 25900391, 4h minimum left per task)
+[2026-12-26 08:33:46] START exp6_SPW42_train :: ./6_from_scratch_pairwise_token/run.sh SPW 42
+[2026-12-26 10:53:59] quota hit ~10:20-10:45: SPW42, TKPW13, exp9cj RPI f0 s42 died; partial logs in quota_hit_2612_1030, claims reset
+[2026-12-26 10:57:00] queue X1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-26 10:57:00] X1: starting exp5/exp6 tasks (job 25900391, 4h minimum left per task)
+[2026-12-26 10:57:00] START exp6_SPW42_train :: ./6_from_scratch_pairwise_token/run.sh SPW 42
+[2026-12-26 13:51:42] END   exp6_SPW42_train rc=0 (174 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 13:51:42] START exp6_evaluate_gate :: flock ~/gpu_queue_runs/logs/exp6_evaluate.lock ./6_from_scratch_pairwise_token/run.sh evaluate
+[2026-12-26 14:03:25] END   exp6_evaluate_gate rc=0 (11 min)
+NVIDIA RTX 6000 Ada Generation, 2 MiB
+[2026-12-26 14:03:25] GATE exp6 SPW42: Injected AUC=0.9891179968701095 -> GO
+[2026-12-26 14:03:25] START exp5_TK_s7 :: ./run.sh TK 7

@@ -37,15 +37,17 @@ B1 seed 42 that was promised in the stage-1 write-up.
 
 ## Real errors at a matched false-alarm rate (rule 1 of the README)
 
-`eval/real_errors_matched_fpr_B1_seed42.txt` (63 min on CPU):
+`eval/real_errors_matched_fpr_<model>.txt` (about 1 hour per model on CPU; B1 seed 42 on 25-26 Dec, queue Z1;
+the other three on 26 Dec, queue Z2, `logs/queue_Z2.steps_log.txt`):
 
-| Threshold set on | false alarms | released | B1 seed 42 |
-|---|---|---|---|
-| all 639 faithful Injected summaries | 1% | 9.9% | 6.9% |
-| all 639 faithful Injected summaries | 5% | 18.0% | **18.0%** |
-| original references only (209) | 5% | 11.1% | 12.0% |
+| Threshold set on | false alarms | released | B1 s42 | B1 s13 | B1 s7 | B2 s42 |
+|---|---|---|---|---|---|---|
+| all 639 faithful Injected summaries | 5% | 18.0% | **18.0%** | **18.3%** | **12.3%** | **16.8%** |
+| original references only (209) | 5% | 11.1% | 12.0% | 9.9% | 7.2% | 13.2% |
 
-The matched scoring was not run for B1 seeds 13 and 7 or B2 seed 42 (it was queued only for the stage-1 model).
+Paired bootstrap of the difference from the released verifier at 5% false alarms (resampling articles and the faithful
+summaries that set the threshold; `../../../analysis_paired_matched_fpr/results_26dec/paired_matched_exp3_exp5_exp1.txt`):
+B1, mean of three seeds, -0.018 [-0.076, +0.033]; B2 -0.012 [-0.080, +0.095]. No model is different from the released verifier.
 
 ## Conclusions
 
@@ -55,7 +57,7 @@ The matched scoring was not run for B1 seeds 13 and 7 or B2 seed 42 (it was queu
 | No run passes the one-edit test (0.34-0.42, target 0.50), the two-sources test (0.57-0.60, target 0.75) or the false-alarm test (0.055-0.121, target 0.05). | same file |
 | The B1 models do not read the article: with the wrong article or with no article they still separate Injected summaries (AUC 0.94-0.99). | `wrong_article_auc`, `no_article_auc` |
 | The 1,000 wrong-article faithful rows of B2 make the model more dependent on the article (wrong article 0.853, no article 0.697, against 0.99 for B1 seed 42), at no cost on the benchmark; it is still far from 0.5. One seed only. | B2 column |
-| On the 333 real erroneous summaries, B1 seed 42 flags exactly as many as the released verifier at the same 5% false-alarm rate (18.0% each). The higher share flagged at 0.5 (0.13-0.27) comes with more false alarms, not with better detection. | `eval/real_errors_matched_fpr_B1_seed42.txt` |
+| On the 333 real erroneous summaries, no model flags more than the released verifier at the same 5% false-alarm rate (B1 12.3-18.3%, B2 16.8%, released 18.0%; bootstrap intervals include zero). The higher share flagged at 0.5 (0.13-0.27) comes with more false alarms, not with better detection. | `eval/real_errors_matched_fpr_*.txt`, bootstrap file above |
 | On the 88 real pairs no run is clearly above chance (any margin 0.50-0.60). | `real_pairs_*` columns |
 
 The result for the paper: balanced sparse-error retraining improves the injected paired measure but does not make the

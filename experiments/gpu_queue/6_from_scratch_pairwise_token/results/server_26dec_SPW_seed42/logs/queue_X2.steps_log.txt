@@ -1,0 +1,24 @@
+[2026-12-25 13:36:37] queue X2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25901193
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-25 13:36:37] START exp12_evaluate :: env PYTHON=~/gpu_queue_runs/envs/qwen/bin/python PATH=~/gpu_queue_runs/envs/qwen/bin:~/.conda/envs/mfact/bin:~/.local/bin:~/bin:/storage/modules/bin:/storage/modules/packages/anaconda/condabin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/storage/cluster/slurm/bin:/storage/scripts:~/corenlp/stanford-corenlp-full-2018-02-27 ./run.sh evaluate
+[2026-12-25 14:14:22] END   exp12_evaluate rc=0 (37 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 14:14:22] START exp10_SRPI_fold1 :: ./run.sh SRPI 1
+[2026-12-25 14:39:25] END   exp10_SRPI_fold1 rc=0 (25 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 14:39:26] START exp10_SRP_fold1 :: ./run.sh SRP 1
+[2026-12-25 14:56:23] END   exp10_SRP_fold1 rc=0 (16 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-25 14:56:23] START exp10_SRPI_fold2 :: ./run.sh SRPI 2
+[2026-12-25 14:56:40] X2 stopped after exp10 SRP fold 1 by queue EX (work moved to the shared exp10/exp5 list)
+[2026-12-26 08:34:07] queue X2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25942656
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+[2026-12-26 08:34:07] X2: starting exp5/exp6 tasks (job 25942656, 4h minimum left per task)
+[2026-12-26 08:34:07] START exp5_TK_s13 :: ./run.sh TK 13
+[2026-12-26 11:10:26] END   exp5_TK_s13 rc=0 (156 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 11:10:28] START exp5_TKPW_s13 :: ./run.sh TKPW 13
+[2026-12-26 13:46:09] END   exp5_TKPW_s13 rc=0 (155 min)
+NVIDIA GeForce RTX 4090, 1 MiB
+[2026-12-26 13:46:09] X2: job has less than 4h left, not claiming more
+[2026-12-26 13:46:09] QUEUE X2 DONE

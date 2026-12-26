@@ -1,0 +1,4 @@
+[2026-12-26 08:33:46] queue X1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-26 08:33:46] X1: starting exp5/exp6 tasks (job 25900391, 4h minimum left per task)
+[2026-12-26 08:33:46] START exp6_SPW42_train :: ./6_from_scratch_pairwise_token/run.sh SPW 42

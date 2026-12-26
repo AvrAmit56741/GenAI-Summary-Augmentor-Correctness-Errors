@@ -1,0 +1,181 @@
+[2026-12-26 09:11:45] queue Z2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 16046 MiB, 49140 MiB
+[2026-12-26 09:11:45] START exp3_B1_seed13_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B1_seed13 B1_seed13
+model: B1_seed13; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 25.8%
+  older: n=265  released 9.1%  new 23.8%
+  newer: n=68  released 1.5%  new 33.8%
+  article in the released training file: n=128  released 4.7%  new 20.3%
+  article not in it: n=205  released 9.3%  new 29.3%
+  not in it, older: n=164  released 11.6%  new 28.0%
+  not in it, newer: n=41  released 0.0%  new 34.1%
+  faithful Injected flagged: released 0.5%  new 8.6%; original references only: released 1.4%  new 18.7%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 8.1%   (thresholds 0.982 / 0.064)
+  false alarms 1%, article not in the released training file: released 11.7%  new 9.3%   (thresholds 0.982 / 0.064)
+  false alarms 5%, all: released 18.0%  new 18.3%   (thresholds 0.996 / 0.262)
+  false alarms 5%, article not in the released training file: released 19.5%  new 21.0%   (thresholds 0.996 / 0.262)
+  false alarms 10%, all: released 24.9%  new 30.6%   (thresholds 0.997 / 0.679)
+  false alarms 10%, article not in the released training file: released 27.3%  new 33.7%   (thresholds 0.997 / 0.679)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 6.6%   (thresholds 0.146 / 0.053)
+  false alarms 1%, article not in the released training file: released 7.8%  new 7.8%   (thresholds 0.146 / 0.053)
+  false alarms 5%, all: released 11.1%  new 9.9%   (thresholds 0.992 / 0.079)
+  false alarms 5%, article not in the released training file: released 13.7%  new 11.7%   (thresholds 0.992 / 0.079)
+  false alarms 10%, all: released 17.1%  new 18.3%   (thresholds 0.996 / 0.255)
+  false alarms 10%, article not in the released training file: released 18.5%  new 21.0%   (thresholds 0.996 / 0.255)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.738   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.624   (different articles and writers; not a clean discrimination figure)
+[2026-12-26 10:10:26] END   exp3_B1_seed13_matched_fpr rc=0 (58 min)
+[2026-12-26 10:10:26] START exp3_B1_seed7_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B1_seed7 B1_seed7
+model: B1_seed7; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 12.6%
+  older: n=265  released 9.1%  new 12.5%
+  newer: n=68  released 1.5%  new 13.2%
+  article in the released training file: n=128  released 4.7%  new 7.0%
+  article not in it: n=205  released 9.3%  new 16.1%
+  not in it, older: n=164  released 11.6%  new 15.9%
+  not in it, newer: n=41  released 0.0%  new 17.1%
+  faithful Injected flagged: released 0.5%  new 5.6%; original references only: released 1.4%  new 10.5%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 1.5%   (thresholds 0.982 / 0.026)
+  false alarms 1%, article not in the released training file: released 11.7%  new 2.0%   (thresholds 0.982 / 0.026)
+  false alarms 5%, all: released 18.0%  new 12.3%   (thresholds 0.996 / 0.449)
+  false alarms 5%, article not in the released training file: released 19.5%  new 16.1%   (thresholds 0.996 / 0.449)
+  false alarms 10%, all: released 24.9%  new 17.1%   (thresholds 0.997 / 0.894)
+  false alarms 10%, article not in the released training file: released 27.3%  new 20.5%   (thresholds 0.997 / 0.894)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 1.2%   (thresholds 0.146 / 0.022)
+  false alarms 1%, article not in the released training file: released 7.8%  new 1.5%   (thresholds 0.146 / 0.022)
+  false alarms 5%, all: released 11.1%  new 7.2%   (thresholds 0.992 / 0.109)
+  false alarms 5%, article not in the released training file: released 13.7%  new 9.3%   (thresholds 0.992 / 0.109)
+  false alarms 10%, all: released 17.1%  new 12.3%   (thresholds 0.996 / 0.453)
+  false alarms 10%, article not in the released training file: released 18.5%  new 16.1%   (thresholds 0.996 / 0.453)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.625   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.564   (different articles and writers; not a clean discrimination figure)
+[2026-12-26 11:06:22] END   exp3_B1_seed7_matched_fpr rc=0 (55 min)
+[2026-12-26 11:06:22] START exp3_B2_seed42_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B2_seed42 B2_seed42
+model: B2_seed42; real erroneous summaries: 333; faithful Injected summaries: 639 (of them original references: 209)
+
+At the fixed threshold 0.5:
+  all: n=333  released 7.5%  new 19.2%
+  older: n=265  released 9.1%  new 19.6%
+  newer: n=68  released 1.5%  new 17.6%
+  article in the released training file: n=128  released 4.7%  new 11.7%
+  article not in it: n=205  released 9.3%  new 23.9%
+  not in it, older: n=164  released 11.6%  new 24.4%
+  not in it, newer: n=41  released 0.0%  new 22.0%
+  faithful Injected flagged: released 0.5%  new 5.5%; original references only: released 1.4%  new 8.6%
+
+At the same false-alarm rate, threshold set on all faithful Injected summaries:
+  false alarms 1%, all: released 9.9%  new 7.2%   (thresholds 0.982 / 0.064)
+  false alarms 1%, article not in the released training file: released 11.7%  new 10.2%   (thresholds 0.982 / 0.064)
+  false alarms 5%, all: released 18.0%  new 16.8%   (thresholds 0.996 / 0.387)
+  false alarms 5%, article not in the released training file: released 19.5%  new 21.5%   (thresholds 0.996 / 0.387)
+  false alarms 10%, all: released 24.9%  new 28.2%   (thresholds 0.997 / 0.908)
+  false alarms 10%, article not in the released training file: released 27.3%  new 32.2%   (thresholds 0.997 / 0.908)
+
+At the same false-alarm rate, threshold set on original reference summaries only:
+  false alarms 1%, all: released 5.7%  new 5.1%   (thresholds 0.146 / 0.038)
+  false alarms 1%, article not in the released training file: released 7.8%  new 7.3%   (thresholds 0.146 / 0.038)
+  false alarms 5%, all: released 11.1%  new 13.2%   (thresholds 0.992 / 0.177)
+  false alarms 5%, article not in the released training file: released 13.7%  new 16.1%   (thresholds 0.992 / 0.177)
+  false alarms 10%, all: released 17.1%  new 21.9%   (thresholds 0.996 / 0.620)
+  false alarms 10%, article not in the released training file: released 18.5%  new 25.9%   (thresholds 0.996 / 0.620)
+AUC, all faithful Injected summaries against the real erroneous summaries: released 0.634  new 0.671   (different articles and writers; not a clean discrimination figure)
+AUC, original references against the real erroneous summaries: released 0.570  new 0.602   (different articles and writers; not a clean discrimination figure)
+[2026-12-26 12:04:00] END   exp3_B2_seed42_matched_fpr rc=0 (57 min)
+[2026-12-26 12:04:00] START boot_exp9 :: ~/.conda/envs/mfact/bin/python ~/gpu_queue_runs/runner/paired_matched_bootstrap.py exp9 ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/results ~/gpu_queue_runs/analysis_26dec/paired_matched_exp9.txt INJ RPI RP
+Paired matched-false-alarm bootstrap, experiment 9 out-of-fold (paired_matched_exp9.txt)
+real erroneous summaries: 333 (207 articles); faithful Injected: 639; bootstrap replicates: 2000
+
+| arm | seeds | false alarms | released | arm (mean over seeds) | difference | 95% interval | share of replicates with difference <= 0 |
+|---|---|---|---|---|---|---|---|
+| INJ | 3 | 1% | 0.099 | 0.120 | +0.021 | [-0.016, +0.061] | 0.144 |
+| INJ | 3 | 5% | 0.183 | 0.219 | +0.036 | [-0.025, +0.098] | 0.102 |
+| INJ | 3 | 10% | 0.249 | 0.309 | +0.060 | [-0.010, +0.135] | 0.045 |
+| INJ model 1 alone | 1 | 5% | 0.183 | 0.198 | +0.015 | [-0.049, +0.074] | 0.292 |
+| INJ model 2 alone | 1 | 5% | 0.183 | 0.258 | +0.075 | [+0.006, +0.147] | 0.018 |
+| INJ model 3 alone | 1 | 5% | 0.183 | 0.201 | +0.018 | [-0.047, +0.094] | 0.257 |
+| RPI | 3 | 1% | 0.099 | 0.146 | +0.047 | [+0.006, +0.097] | 0.017 |
+| RPI | 3 | 5% | 0.183 | 0.310 | +0.127 | [+0.058, +0.203] | 0.000 |
+| RPI | 3 | 10% | 0.249 | 0.459 | +0.210 | [+0.139, +0.274] | 0.000 |
+| RPI model 1 alone | 1 | 5% | 0.183 | 0.315 | +0.132 | [+0.049, +0.201] | 0.001 |
+| RPI model 2 alone | 1 | 5% | 0.183 | 0.318 | +0.135 | [+0.061, +0.214] | 0.000 |
+| RPI model 3 alone | 1 | 5% | 0.183 | 0.297 | +0.114 | [+0.055, +0.208] | 0.001 |
+| RP | 3 | 1% | 0.099 | 0.169 | +0.070 | [+0.018, +0.113] | 0.004 |
+| RP | 3 | 5% | 0.183 | 0.368 | +0.185 | [+0.107, +0.260] | 0.000 |
+| RP | 3 | 10% | 0.249 | 0.501 | +0.251 | [+0.185, +0.312] | 0.000 |
+| RP model 1 alone | 1 | 5% | 0.183 | 0.351 | +0.168 | [+0.099, +0.246] | 0.000 |
+| RP model 2 alone | 1 | 5% | 0.183 | 0.351 | +0.168 | [+0.079, +0.264] | 0.000 |
+| RP model 3 alone | 1 | 5% | 0.183 | 0.402 | +0.219 | [+0.128, +0.286] | 0.000 |
+[2026-12-26 12:04:30] END   boot_exp9 rc=0 (0 min)
+[2026-12-26 12:04:30] START boot_repoA :: ~/.conda/envs/mfact/bin/python ~/gpu_queue_runs/runner/paired_matched_bootstrap.py matched ~/gpu_queue_runs/repo_A/paper/results/eval ~/gpu_queue_runs/analysis_26dec/paired_matched_exp4_exp6_exp7_exp8.txt PWF=PWF_seed42,PWF_seed13,PWF_seed7 CI=CI_seed42,CI_seed13,CI_seed7 CJ=CJ_seed42,CJ_seed13,CJ_seed7 CPWF=CPWF_seed42
+Paired matched-false-alarm bootstrap (paired_matched_exp4_exp6_exp7_exp8.txt)
+real erroneous summaries: 333 (207 articles); faithful Injected: 639; bootstrap replicates: 2000
+
+| arm | seeds | false alarms | released | arm (mean over seeds) | difference | 95% interval | share of replicates with difference <= 0 |
+|---|---|---|---|---|---|---|---|
+| PWF | 3 | 1% | 0.099 | 0.117 | +0.018 | [-0.037, +0.054] | 0.318 |
+| PWF | 3 | 5% | 0.180 | 0.242 | +0.062 | [-0.004, +0.126] | 0.034 |
+| PWF | 3 | 10% | 0.249 | 0.309 | +0.060 | [-0.017, +0.135] | 0.065 |
+| PWF model 1 alone | 1 | 5% | 0.180 | 0.273 | +0.093 | [-0.000, +0.160] | 0.030 |
+| PWF model 2 alone | 1 | 5% | 0.180 | 0.207 | +0.027 | [-0.037, +0.101] | 0.158 |
+| PWF model 3 alone | 1 | 5% | 0.180 | 0.246 | +0.066 | [-0.006, +0.138] | 0.035 |
+| CI | 3 | 1% | 0.099 | 0.075 | -0.024 | [-0.055, +0.012] | 0.913 |
+| CI | 3 | 5% | 0.180 | 0.144 | -0.036 | [-0.078, +0.013] | 0.922 |
+| CI | 3 | 10% | 0.249 | 0.224 | -0.025 | [-0.086, +0.024] | 0.852 |
+| CI model 1 alone | 1 | 5% | 0.180 | 0.177 | -0.003 | [-0.052, +0.052] | 0.546 |
+| CI model 2 alone | 1 | 5% | 0.180 | 0.099 | -0.081 | [-0.136, -0.034] | 1.000 |
+| CI model 3 alone | 1 | 5% | 0.180 | 0.156 | -0.024 | [-0.066, +0.042] | 0.709 |
+| CJ | 3 | 1% | 0.099 | 0.070 | -0.029 | [-0.070, +0.002] | 0.971 |
+| CJ | 3 | 5% | 0.180 | 0.152 | -0.028 | [-0.075, +0.041] | 0.685 |
+| CJ | 3 | 10% | 0.249 | 0.298 | +0.049 | [-0.028, +0.095] | 0.118 |
+| CJ model 1 alone | 1 | 5% | 0.180 | 0.168 | -0.012 | [-0.068, +0.069] | 0.488 |
+| CJ model 2 alone | 1 | 5% | 0.180 | 0.141 | -0.039 | [-0.093, +0.076] | 0.671 |
+| CJ model 3 alone | 1 | 5% | 0.180 | 0.147 | -0.033 | [-0.090, +0.026] | 0.843 |
+| CPWF | 1 | 1% | 0.099 | 0.135 | +0.036 | [-0.015, +0.088] | 0.102 |
+| CPWF | 1 | 5% | 0.180 | 0.222 | +0.042 | [-0.024, +0.136] | 0.093 |
+| CPWF | 1 | 10% | 0.249 | 0.348 | +0.099 | [-0.003, +0.195] | 0.029 |
+[2026-12-26 12:04:41] END   boot_repoA rc=0 (0 min)
+[2026-12-26 12:04:42] START boot_repoM :: ~/.conda/envs/mfact/bin/python ~/gpu_queue_runs/runner/paired_matched_bootstrap.py matched ~/gpu_queue_runs/repo_M/paper/results/eval ~/gpu_queue_runs/analysis_26dec/paired_matched_exp3_exp5_exp1.txt B1=B1_seed42,B1_seed13,B1_seed7 B2=B2_seed42 TK=TK_seed42 TKPW=TKPW_seed42 R0=R0_seed13 R2=R2_seed42,R2_seed13,R2_seed7
+Paired matched-false-alarm bootstrap (paired_matched_exp3_exp5_exp1.txt)
+real erroneous summaries: 333 (207 articles); faithful Injected: 639; bootstrap replicates: 2000
+
+| arm | seeds | false alarms | released | arm (mean over seeds) | difference | 95% interval | share of replicates with difference <= 0 |
+|---|---|---|---|---|---|---|---|
+| B1 | 3 | 1% | 0.099 | 0.055 | -0.044 | [-0.079, -0.012] | 0.994 |
+| B1 | 3 | 5% | 0.180 | 0.162 | -0.018 | [-0.076, +0.033] | 0.722 |
+| B1 | 3 | 10% | 0.249 | 0.238 | -0.011 | [-0.085, +0.055] | 0.608 |
+| B1 model 1 alone | 1 | 5% | 0.180 | 0.180 | +0.000 | [-0.062, +0.054] | 0.520 |
+| B1 model 2 alone | 1 | 5% | 0.180 | 0.183 | +0.003 | [-0.066, +0.070] | 0.446 |
+| B1 model 3 alone | 1 | 5% | 0.180 | 0.123 | -0.057 | [-0.118, +0.003] | 0.974 |
+| B2 | 1 | 1% | 0.099 | 0.072 | -0.027 | [-0.102, +0.024] | 0.874 |
+| B2 | 1 | 5% | 0.180 | 0.168 | -0.012 | [-0.080, +0.095] | 0.498 |
+| B2 | 1 | 10% | 0.249 | 0.282 | +0.033 | [-0.047, +0.131] | 0.199 |
+| TK | 1 | 1% | 0.099 | 0.078 | -0.021 | [-0.068, +0.019] | 0.880 |
+| TK | 1 | 5% | 0.180 | 0.168 | -0.012 | [-0.086, +0.095] | 0.519 |
+| TK | 1 | 10% | 0.249 | 0.288 | +0.039 | [-0.043, +0.132] | 0.167 |
+| TKPW | 1 | 1% | 0.099 | 0.060 | -0.039 | [-0.088, +0.006] | 0.968 |
+| TKPW | 1 | 5% | 0.180 | 0.165 | -0.015 | [-0.089, +0.067] | 0.600 |
+| TKPW | 1 | 10% | 0.249 | 0.261 | +0.012 | [-0.077, +0.105] | 0.402 |
+| R0 | 1 | 1% | 0.099 | 0.126 | +0.027 | [-0.009, +0.097] | 0.082 |
+| R0 | 1 | 5% | 0.180 | 0.330 | +0.150 | [+0.074, +0.248] | 0.000 |
+| R0 | 1 | 10% | 0.249 | 0.526 | +0.276 | [+0.162, +0.355] | 0.000 |
+| R2 | 3 | 1% | 0.099 | 0.002 | -0.097 | [-0.138, -0.056] | 1.000 |
+| R2 | 3 | 5% | 0.180 | 0.034 | -0.146 | [-0.199, -0.080] | 1.000 |
+| R2 | 3 | 10% | 0.249 | 0.102 | -0.147 | [-0.214, -0.091] | 1.000 |
+| R2 model 1 alone | 1 | 5% | 0.180 | 0.063 | -0.117 | [-0.174, -0.007] | 0.984 |
+| R2 model 2 alone | 1 | 5% | 0.180 | 0.006 | -0.174 | [-0.232, -0.120] | 1.000 |
+| R2 model 3 alone | 1 | 5% | 0.180 | 0.033 | -0.147 | [-0.210, -0.085] | 1.000 |
+[2026-12-26 12:04:53] END   boot_repoM rc=0 (0 min)
+[2026-12-26 12:04:53] QUEUE Z2 DONE
+QUEUE_EXITED

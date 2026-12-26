@@ -1,0 +1,7 @@
+[2026-12-26 09:11:46] queue J1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25972643
+NVIDIA RTX 6000 Ada Generation, 14568 MiB, 49140 MiB
+[2026-12-26 09:11:46] J1: starting exp9-from-CJ tasks (job 25972643)
+[2026-12-26 09:11:46] START exp9cj_INJ_fall_s42 :: ./run.sh INJ all 42
+[2026-12-26 09:49:19] END   exp9cj_INJ_fall_s42 rc=0 (37 min)
+NVIDIA RTX 6000 Ada Generation, 15408 MiB
+[2026-12-26 09:49:19] START exp9cj_RPI_f0_s42 :: ./run.sh RPI 0 42

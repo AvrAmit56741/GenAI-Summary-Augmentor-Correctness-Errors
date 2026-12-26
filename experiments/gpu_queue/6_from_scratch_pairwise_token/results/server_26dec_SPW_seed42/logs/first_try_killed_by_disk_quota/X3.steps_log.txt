@@ -1,0 +1,4 @@
+[2026-12-26 09:05:38] queue X3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25972643
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-26 09:05:38] X3: starting exp5/exp6 tasks (job 25972643, 4h minimum left per task)
+[2026-12-26 09:05:38] START exp5_TKPW_s13 :: ./run.sh TKPW 13

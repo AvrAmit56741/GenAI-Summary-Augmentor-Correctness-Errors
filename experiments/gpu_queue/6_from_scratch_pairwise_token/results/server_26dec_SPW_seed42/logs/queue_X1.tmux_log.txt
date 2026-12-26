@@ -1,0 +1,240 @@
+[2026-12-26 08:33:46] queue X1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-26 08:33:46] X1: starting exp5/exp6 tasks (job 25900391, 4h minimum left per task)
+[2026-12-26 08:33:46] START exp6_SPW42_train :: ./6_from_scratch_pairwise_token/run.sh SPW 42
+train pairs 4000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init neodictabert extra pairs 0 x 1 without fold -1 faithful replay every 0 steps from 2661 rows
+Some weights of NeoBERTForSequenceClassification were not initialized from the model checkpoint at dicta-il/neodictabert and are newly initialized: ['classifier.bias', 'classifier.weight', 'dense.bias', 'dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{"step": 0, "loss": null, "train": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.535, "mean_copy": 0.535}, "minutes": 0.1, "held_k1": {"lower_005": 0.0, "auc": 0.501, "mean_orig": 0.543, "mean_copy": 0.544}, "held_k2": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.543, "mean_copy": 0.543}, "held_k3": {"lower_005": 0.0, "auc": 0.502, "mean_orig": 0.577, "mean_copy": 0.576}, "held_k4": {"lower_005": 0.0, "auc": 0.494, "mean_orig": 0.547, "mean_copy": 0.548}, "faithful_flagged": 0.403, "natural_accuracy": 0.595, "held_auc_mean": 0.499}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 1.517, "train": {"lower_005": 0.0, "auc": 0.496, "mean_orig": 0.357, "mean_copy": 0.358}, "minutes": 14.5, "held_k1": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.366, "mean_copy": 0.366}, "held_k2": {"lower_005": 0.0, "auc": 0.497, "mean_orig": 0.357, "mean_copy": 0.358}, "held_k3": {"lower_005": 0.0, "auc": 0.498, "mean_orig": 0.367, "mean_copy": 0.367}, "held_k4": {"lower_005": 0.0, "auc": 0.493, "mean_orig": 0.35, "mean_copy": 0.351}, "faithful_flagged": 0.958, "natural_accuracy": 0.855, "held_auc_mean": 0.497, "saved_best": true}
+{"step": 2000, "loss": 1.447, "train": {"lower_005": 0.05, "auc": 0.538, "mean_orig": 0.299, "mean_copy": 0.286}, "minutes": 28.9}
+GATE PASSED
+{"step": 3000, "loss": 0.725, "train": {"lower_005": 0.783, "auc": 0.898, "mean_orig": 0.799, "mean_copy": 0.241}, "minutes": 42.3, "held_k1": {"lower_005": 0.5, "auc": 0.762, "mean_orig": 0.79, "mean_copy": 0.504}, "held_k2": {"lower_005": 0.69, "auc": 0.826, "mean_orig": 0.793, "mean_copy": 0.382}, "held_k3": {"lower_005": 0.86, "auc": 0.904, "mean_orig": 0.794, "mean_copy": 0.272}, "held_k4": {"lower_005": 0.89, "auc": 0.928, "mean_orig": 0.808, "mean_copy": 0.234}, "faithful_flagged": 0.042, "natural_accuracy": 0.95, "held_auc_mean": 0.855, "saved_best": true}
+{"step": 4000, "loss": 0.484, "train": {"lower_005": 0.817, "auc": 0.954, "mean_orig": 0.901, "mean_copy": 0.215}, "minutes": 57.1, "held_k1": {"lower_005": 0.55, "auc": 0.814, "mean_orig": 0.854, "mean_copy": 0.456}, "held_k2": {"lower_005": 0.78, "auc": 0.881, "mean_orig": 0.851, "mean_copy": 0.333}, "held_k3": {"lower_005": 0.85, "auc": 0.906, "mean_orig": 0.779, "mean_copy": 0.207}, "held_k4": {"lower_005": 0.86, "auc": 0.932, "mean_orig": 0.845, "mean_copy": 0.215}, "faithful_flagged": 0.097, "natural_accuracy": 0.95, "held_auc_mean": 0.883, "saved_best": true}
+{"step": 5000, "loss": 0.363, "train": {"lower_005": 0.85, "auc": 0.946, "mean_orig": 0.924, "mean_copy": 0.114}, "minutes": 72.0, "held_k1": {"lower_005": 0.52, "auc": 0.833, "mean_orig": 0.694, "mean_copy": 0.238}, "held_k2": {"lower_005": 0.64, "auc": 0.898, "mean_orig": 0.704, "mean_copy": 0.128}, "held_k3": {"lower_005": 0.62, "auc": 0.926, "mean_orig": 0.625, "mean_copy": 0.073}, "held_k4": {"lower_005": 0.74, "auc": 0.962, "mean_orig": 0.718, "mean_copy": 0.018}, "faithful_flagged": 0.25, "natural_accuracy": 0.96, "held_auc_mean": 0.905, "saved_best": true}
+{"step": 6000, "loss": 0.325, "train": {"lower_005": 0.9, "auc": 0.947, "mean_orig": 0.954, "mean_copy": 0.11}, "minutes": 86.8, "held_k1": {"lower_005": 0.66, "auc": 0.853, "mean_orig": 0.607, "mean_copy": 0.168}, "held_k2": {"lower_005": 0.77, "auc": 0.923, "mean_orig": 0.637, "mean_copy": 0.082}, "held_k3": {"lower_005": 0.81, "auc": 0.946, "mean_orig": 0.589, "mean_copy": 0.051}, "held_k4": {"lower_005": 0.87, "auc": 0.971, "mean_orig": 0.645, "mean_copy": 0.024}, "faithful_flagged": 0.306, "natural_accuracy": 0.915, "held_auc_mean": 0.923, "saved_best": true}
+{"step": 7000, "loss": 0.293, "train": {"lower_005": 0.867, "auc": 0.936, "mean_orig": 0.947, "mean_copy": 0.108}, "minutes": 101.8, "held_k1": {"lower_005": 0.57, "auc": 0.849, "mean_orig": 0.826, "mean_copy": 0.319}, "held_k2": {"lower_005": 0.73, "auc": 0.919, "mean_orig": 0.802, "mean_copy": 0.163}, "held_k3": {"lower_005": 0.8, "auc": 0.945, "mean_orig": 0.782, "mean_copy": 0.083}, "held_k4": {"lower_005": 0.79, "auc": 0.973, "mean_orig": 0.798, "mean_copy": 0.071}, "faithful_flagged": 0.139, "natural_accuracy": 0.96, "held_auc_mean": 0.921}
+{"step": 8000, "loss": 0.29, "train": {"lower_005": 0.917, "auc": 0.962, "mean_orig": 0.914, "mean_copy": 0.077}, "minutes": 116.5, "held_k1": {"lower_005": 0.61, "auc": 0.848, "mean_orig": 0.842, "mean_copy": 0.324}, "held_k2": {"lower_005": 0.79, "auc": 0.923, "mean_orig": 0.824, "mean_copy": 0.185}, "held_k3": {"lower_005": 0.84, "auc": 0.952, "mean_orig": 0.804, "mean_copy": 0.096}, "held_k4": {"lower_005": 0.89, "auc": 0.967, "mean_orig": 0.856, "mean_copy": 0.082}, "faithful_flagged": 0.139, "natural_accuracy": 0.96, "held_auc_mean": 0.922}
+[2026-12-26 10:57:00] queue X1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-26 10:57:00] X1: starting exp5/exp6 tasks (job 25900391, 4h minimum left per task)
+[2026-12-26 10:57:00] START exp6_SPW42_train :: ./6_from_scratch_pairwise_token/run.sh SPW 42
+train pairs 4000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init neodictabert extra pairs 0 x 1 without fold -1 faithful replay every 0 steps from 2661 rows
+Some weights of NeoBERTForSequenceClassification were not initialized from the model checkpoint at dicta-il/neodictabert and are newly initialized: ['classifier.bias', 'classifier.weight', 'dense.bias', 'dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{"step": 0, "loss": null, "train": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.535, "mean_copy": 0.535}, "minutes": 0.2, "held_k1": {"lower_005": 0.0, "auc": 0.501, "mean_orig": 0.543, "mean_copy": 0.544}, "held_k2": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.543, "mean_copy": 0.543}, "held_k3": {"lower_005": 0.0, "auc": 0.502, "mean_orig": 0.577, "mean_copy": 0.576}, "held_k4": {"lower_005": 0.0, "auc": 0.494, "mean_orig": 0.547, "mean_copy": 0.548}, "faithful_flagged": 0.403, "natural_accuracy": 0.595, "held_auc_mean": 0.499}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 1.513, "train": {"lower_005": 0.0, "auc": 0.5, "mean_orig": 0.348, "mean_copy": 0.348}, "minutes": 14.8, "held_k1": {"lower_005": 0.0, "auc": 0.496, "mean_orig": 0.333, "mean_copy": 0.333}, "held_k2": {"lower_005": 0.0, "auc": 0.501, "mean_orig": 0.325, "mean_copy": 0.326}, "held_k3": {"lower_005": 0.0, "auc": 0.496, "mean_orig": 0.335, "mean_copy": 0.335}, "held_k4": {"lower_005": 0.0, "auc": 0.496, "mean_orig": 0.354, "mean_copy": 0.355}, "faithful_flagged": 0.986, "natural_accuracy": 0.84, "held_auc_mean": 0.497, "saved_best": true}
+{"step": 2000, "loss": 1.386, "train": {"lower_005": 0.233, "auc": 0.659, "mean_orig": 0.356, "mean_copy": 0.25}, "minutes": 29.7}
+GATE PASSED
+{"step": 3000, "loss": 0.845, "train": {"lower_005": 0.717, "auc": 0.887, "mean_orig": 0.741, "mean_copy": 0.21}, "minutes": 43.4, "held_k1": {"lower_005": 0.49, "auc": 0.717, "mean_orig": 0.708, "mean_copy": 0.404}, "held_k2": {"lower_005": 0.65, "auc": 0.801, "mean_orig": 0.721, "mean_copy": 0.315}, "held_k3": {"lower_005": 0.77, "auc": 0.86, "mean_orig": 0.644, "mean_copy": 0.182}, "held_k4": {"lower_005": 0.79, "auc": 0.878, "mean_orig": 0.693, "mean_copy": 0.195}, "faithful_flagged": 0.153, "natural_accuracy": 0.9, "held_auc_mean": 0.814, "saved_best": true}
+{"step": 4000, "loss": 0.526, "train": {"lower_005": 0.817, "auc": 0.924, "mean_orig": 0.599, "mean_copy": 0.095}, "minutes": 58.1, "held_k1": {"lower_005": 0.54, "auc": 0.756, "mean_orig": 0.49, "mean_copy": 0.224}, "held_k2": {"lower_005": 0.71, "auc": 0.834, "mean_orig": 0.494, "mean_copy": 0.149}, "held_k3": {"lower_005": 0.71, "auc": 0.872, "mean_orig": 0.431, "mean_copy": 0.087}, "held_k4": {"lower_005": 0.8, "auc": 0.922, "mean_orig": 0.442, "mean_copy": 0.058}, "faithful_flagged": 0.458, "natural_accuracy": 0.905, "held_auc_mean": 0.846, "saved_best": true}
+{"step": 5000, "loss": 0.395, "train": {"lower_005": 0.833, "auc": 0.944, "mean_orig": 0.883, "mean_copy": 0.153}, "minutes": 72.8, "held_k1": {"lower_005": 0.59, "auc": 0.795, "mean_orig": 0.795, "mean_copy": 0.419}, "held_k2": {"lower_005": 0.77, "auc": 0.871, "mean_orig": 0.809, "mean_copy": 0.273}, "held_k3": {"lower_005": 0.78, "auc": 0.89, "mean_orig": 0.742, "mean_copy": 0.165}, "held_k4": {"lower_005": 0.91, "auc": 0.949, "mean_orig": 0.771, "mean_copy": 0.109}, "faithful_flagged": 0.125, "natural_accuracy": 0.955, "held_auc_mean": 0.876, "saved_best": true}
+{"step": 6000, "loss": 0.302, "train": {"lower_005": 0.85, "auc": 0.956, "mean_orig": 0.913, "mean_copy": 0.096}, "minutes": 87.1, "held_k1": {"lower_005": 0.56, "auc": 0.793, "mean_orig": 0.867, "mean_copy": 0.429}, "held_k2": {"lower_005": 0.75, "auc": 0.877, "mean_orig": 0.881, "mean_copy": 0.282}, "held_k3": {"lower_005": 0.86, "auc": 0.927, "mean_orig": 0.847, "mean_copy": 0.173}, "held_k4": {"lower_005": 0.95, "auc": 0.973, "mean_orig": 0.899, "mean_copy": 0.085}, "faithful_flagged": 0.083, "natural_accuracy": 0.91, "held_auc_mean": 0.892, "saved_best": true}
+{"step": 7000, "loss": 0.32, "train": {"lower_005": 0.917, "auc": 0.969, "mean_orig": 0.95, "mean_copy": 0.102}, "minutes": 101.6, "held_k1": {"lower_005": 0.49, "auc": 0.796, "mean_orig": 0.88, "mean_copy": 0.455}, "held_k2": {"lower_005": 0.68, "auc": 0.873, "mean_orig": 0.895, "mean_copy": 0.269}, "held_k3": {"lower_005": 0.77, "auc": 0.921, "mean_orig": 0.845, "mean_copy": 0.154}, "held_k4": {"lower_005": 0.85, "auc": 0.952, "mean_orig": 0.91, "mean_copy": 0.114}, "faithful_flagged": 0.056, "natural_accuracy": 0.93, "held_auc_mean": 0.885}
+{"step": 8000, "loss": 0.307, "train": {"lower_005": 0.917, "auc": 0.984, "mean_orig": 0.939, "mean_copy": 0.052}, "minutes": 115.7, "held_k1": {"lower_005": 0.54, "auc": 0.794, "mean_orig": 0.81, "mean_copy": 0.375}, "held_k2": {"lower_005": 0.74, "auc": 0.886, "mean_orig": 0.821, "mean_copy": 0.192}, "held_k3": {"lower_005": 0.8, "auc": 0.929, "mean_orig": 0.782, "mean_copy": 0.116}, "held_k4": {"lower_005": 0.86, "auc": 0.97, "mean_orig": 0.806, "mean_copy": 0.04}, "faithful_flagged": 0.153, "natural_accuracy": 0.94, "held_auc_mean": 0.895, "saved_best": true}
+{"step": 9000, "loss": 0.216, "train": {"lower_005": 0.917, "auc": 0.988, "mean_orig": 0.945, "mean_copy": 0.065}, "minutes": 130.1, "held_k1": {"lower_005": 0.48, "auc": 0.804, "mean_orig": 0.835, "mean_copy": 0.42}, "held_k2": {"lower_005": 0.71, "auc": 0.886, "mean_orig": 0.833, "mean_copy": 0.205}, "held_k3": {"lower_005": 0.73, "auc": 0.93, "mean_orig": 0.801, "mean_copy": 0.13}, "held_k4": {"lower_005": 0.85, "auc": 0.963, "mean_orig": 0.843, "mean_copy": 0.049}, "faithful_flagged": 0.139, "natural_accuracy": 0.95, "held_auc_mean": 0.896, "saved_best": true}
+{"step": 10000, "loss": 0.206, "train": {"lower_005": 0.933, "auc": 0.984, "mean_orig": 0.991, "mean_copy": 0.067}, "minutes": 144.3, "held_k1": {"lower_005": 0.54, "auc": 0.8, "mean_orig": 0.815, "mean_copy": 0.404}, "held_k2": {"lower_005": 0.73, "auc": 0.865, "mean_orig": 0.79, "mean_copy": 0.219}, "held_k3": {"lower_005": 0.78, "auc": 0.906, "mean_orig": 0.792, "mean_copy": 0.121}, "held_k4": {"lower_005": 0.9, "auc": 0.943, "mean_orig": 0.783, "mean_copy": 0.081}, "faithful_flagged": 0.153, "natural_accuracy": 0.95, "held_auc_mean": 0.879}
+{"step": 11000, "loss": 0.178, "train": {"lower_005": 0.933, "auc": 0.994, "mean_orig": 0.996, "mean_copy": 0.066}, "minutes": 158.8, "held_k1": {"lower_005": 0.57, "auc": 0.814, "mean_orig": 0.816, "mean_copy": 0.351}, "held_k2": {"lower_005": 0.75, "auc": 0.876, "mean_orig": 0.796, "mean_copy": 0.199}, "held_k3": {"lower_005": 0.74, "auc": 0.904, "mean_orig": 0.761, "mean_copy": 0.103}, "held_k4": {"lower_005": 0.89, "auc": 0.956, "mean_orig": 0.771, "mean_copy": 0.041}, "faithful_flagged": 0.153, "natural_accuracy": 0.97, "held_auc_mean": 0.887}
+{"step": 12000, "loss": 0.176, "train": {"lower_005": 0.933, "auc": 0.993, "mean_orig": 0.997, "mean_copy": 0.066}, "minutes": 173.3, "held_k1": {"lower_005": 0.51, "auc": 0.806, "mean_orig": 0.793, "mean_copy": 0.341}, "held_k2": {"lower_005": 0.67, "auc": 0.87, "mean_orig": 0.774, "mean_copy": 0.195}, "held_k3": {"lower_005": 0.72, "auc": 0.903, "mean_orig": 0.746, "mean_copy": 0.1}, "held_k4": {"lower_005": 0.76, "auc": 0.955, "mean_orig": 0.736, "mean_copy": 0.039}, "faithful_flagged": 0.167, "natural_accuracy": 0.96, "held_auc_mean": 0.884}
+done
+done: ~/gpu_queue_runs/repo_A/experiments/gpu_queue/6_from_scratch_pairwise_token/outputs/verifier_SPW_seed42
+[2026-12-26 13:51:42] END   exp6_SPW42_train rc=0 (174 min)
+trimmed ~/gpu_queue_runs/repo_A/experiments/gpu_queue/6_from_scratch_pairwise_token/outputs/work_CPWF_seed42
+trimmed ~/gpu_queue_runs/repo_A/experiments/gpu_queue/6_from_scratch_pairwise_token/outputs/work_SPW_seed42
+[2026-12-26 13:51:42] START exp6_evaluate_gate :: flock ~/gpu_queue_runs/logs/exp6_evaluate.lock ./6_from_scratch_pairwise_token/run.sh evaluate
+=== SPW_seed42
+~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.596 [0.538, 0.652] | 0.835 [0.764, 0.894] | 0.860 [0.770, 0.936] | 0.955 [0.909, 0.991] | 0.740 [0.682, 0.790] | 0.402 [0.329, 0.475] | 0.563 [0.465, 0.658] | 0.901 [0.832, 0.958] | 0.582 [0.504, 0.656] | 0.463 [0.398, 0.527] |
+| SPW | 1 | 0.563 [0.495, 0.625] | 0.765 [0.677, 0.845] | 0.810 [0.694, 0.905] | 0.885 [0.798, 0.948] | 0.691 [0.616, 0.754] | 0.405 [0.332, 0.477] | 0.500 [0.412, 0.585] | 0.841 [0.733, 0.925] | 0.548 [0.471, 0.621] | 0.441 [0.381, 0.503] |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.841 [0.819, 0.866] | 0.957 [0.927, 0.981] | 0.968 [0.945, 0.988] | 0.988 [0.973, 0.999] | 0.908 [0.889, 0.925] | 0.747 [0.708, 0.790] | 0.832 [0.786, 0.886] | 0.974 [0.958, 0.989] | 0.837 [0.802, 0.872] | 0.780 [0.751, 0.814] |
+| SPW | 1 | 0.792 [0.765, 0.823] | 0.905 [0.865, 0.940] | 0.950 [0.922, 0.974] | 0.977 [0.962, 0.989] | 0.870 [0.845, 0.894] | 0.685 [0.649, 0.732] | 0.773 [0.725, 0.823] | 0.958 [0.932, 0.981] | 0.781 [0.744, 0.822] | 0.718 [0.687, 0.755] |
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.850 | 0.951 | 0.964 | 0.980 | 0.908 | 0.777 | 0.839 | 0.965 | 0.851 | 0.800 |
+| SPW | 1 | 0.786 | 0.899 | 0.946 | 0.959 | 0.861 | 0.703 | 0.745 | 0.940 | 0.782 | 0.719 |
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.614 | 0.855 | 0.910 | 0.965 | 0.762 | 0.429 | 0.570 | 0.918 | 0.614 | 0.482 |
+| SPW | 1 | 0.461 | 0.670 | 0.875 | 0.870 | 0.633 | 0.247 | 0.329 | 0.879 | 0.419 | 0.278 |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| CPWF | 42 | nan | 0.157 |
+| SPW | 42 | nan | 0.194 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| CPWF minus released | all_no_negation | +0.336 | [+0.253, +0.413] | +0.136 | [+0.095, +0.178] | 1 vs 1 |
+| CPWF minus released | k1_no_negation | +0.341 | [+0.278, +0.401] | +0.148 | [+0.118, +0.179] | 1 vs 1 |
+| CPWF minus released | hebrew_specific | +0.309 | [+0.247, +0.374] | +0.143 | [+0.107, +0.174] | 1 vs 1 |
+| CPWF minus released | all | +0.226 | [+0.167, +0.282] | +0.109 | [+0.082, +0.135] | 1 vs 1 |
+| SPW minus released | all_no_negation | +0.302 | [+0.204, +0.387] | +0.080 | [+0.040, +0.125] | 1 vs 1 |
+| SPW minus released | k1_no_negation | +0.319 | [+0.251, +0.383] | +0.085 | [+0.048, +0.122] | 1 vs 1 |
+| SPW minus released | hebrew_specific | +0.313 | [+0.244, +0.382] | +0.080 | [+0.044, +0.113] | 1 vs 1 |
+| SPW minus released | all | +0.178 | [+0.094, +0.253] | +0.071 | [+0.044, +0.099] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | CPWF (1) | SPW (1) |
+|---|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.999 pass | 0.989 pass |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.995 pass | 0.995 pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.559 pass | 0.515 pass |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.622 fail | 0.598 fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.862 | 0.891 |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.746 | 0.936 |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.249 | 0.324 |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.250 | 0.456 |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.059 fail | 0.167 fail |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.740 | 0.691 |
+|   one error | reported | 0.332 | 0.596 | 0.563 |
+|   two errors | reported | 0.560 | 0.835 | 0.765 |
+|   three errors | reported | 0.735 | 0.860 | 0.810 |
+|   four errors | reported | 0.790 | 0.955 | 0.885 |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.402 | 0.405 |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.908 | 0.870 |
+=== CPWF_seed42
+~/gpu_queue_runs/repo_A/experiments/verifier_retrain_sparse_errors/evaluate/../../../paper/results/eval/exp_k_sensitivity.py:88: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  x = d[d.version == "single"]; bk = x.groupby("kind").apply(lambda q: pd.Series(dict(n=len(q), flagged_5fa=(q.p < thr).mean() if thr == thr else np.nan, flagged_05=(q.p < 0.5).mean()))).reset_index().sort_values("flagged_5fa", ascending=False)
+# retrain_v2: results on held-out articles
+
+Evaluation file: `eval_balanced_heldout.csv`: 105 faithful summaries; pairs per group: k1 599, k2 200, k3 200, k4 200, all 1199, hebrew_specific 259, generic 158, negation 182, all_no_negation 673, k1_no_negation 417.
+Mean over seeds; 95% interval over articles in brackets; range over seeds in parentheses.
+
+## Primary: copy scored lower than its own original by more than 0.05 (share of pairs)
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.596 [0.538, 0.652] | 0.835 [0.764, 0.894] | 0.860 [0.770, 0.936] | 0.955 [0.909, 0.991] | 0.740 [0.682, 0.790] | 0.402 [0.329, 0.475] | 0.563 [0.465, 0.658] | 0.901 [0.832, 0.958] | 0.582 [0.504, 0.656] | 0.463 [0.398, 0.527] |
+| SPW | 1 | 0.563 [0.495, 0.625] | 0.765 [0.677, 0.845] | 0.810 [0.694, 0.905] | 0.885 [0.798, 0.948] | 0.691 [0.616, 0.754] | 0.405 [0.332, 0.477] | 0.500 [0.412, 0.585] | 0.841 [0.733, 0.925] | 0.548 [0.471, 0.621] | 0.441 [0.381, 0.503] |
+| released | 1 | 0.332 [0.283, 0.383] | 0.560 [0.457, 0.657] | 0.735 [0.652, 0.815] | 0.790 [0.694, 0.880] | 0.514 [0.455, 0.572] | 0.093 [0.058, 0.130] | 0.171 [0.094, 0.255] | 0.813 [0.753, 0.872] | 0.247 [0.177, 0.317] | 0.122 [0.084, 0.164] |
+
+## Paired AUC, originals against their copies
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.841 [0.819, 0.866] | 0.957 [0.927, 0.981] | 0.968 [0.945, 0.988] | 0.988 [0.973, 0.999] | 0.908 [0.889, 0.925] | 0.747 [0.708, 0.790] | 0.832 [0.786, 0.886] | 0.974 [0.958, 0.989] | 0.837 [0.802, 0.872] | 0.780 [0.751, 0.814] |
+| SPW | 1 | 0.792 [0.765, 0.823] | 0.905 [0.865, 0.940] | 0.950 [0.922, 0.974] | 0.977 [0.962, 0.989] | 0.870 [0.845, 0.894] | 0.685 [0.649, 0.732] | 0.773 [0.725, 0.823] | 0.958 [0.932, 0.981] | 0.781 [0.744, 0.822] | 0.718 [0.687, 0.755] |
+| released | 1 | 0.711 [0.685, 0.741] | 0.835 [0.787, 0.884] | 0.893 [0.850, 0.936] | 0.924 [0.873, 0.971] | 0.799 [0.768, 0.831] | 0.605 [0.582, 0.639] | 0.675 [0.620, 0.736] | 0.921 [0.889, 0.952] | 0.701 [0.655, 0.751] | 0.633 [0.605, 0.667] |
+
+## Secondary, unpaired: AUC against all faithful summaries
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.850 | 0.951 | 0.964 | 0.980 | 0.908 | 0.777 | 0.839 | 0.965 | 0.851 | 0.800 |
+| SPW | 1 | 0.786 | 0.899 | 0.946 | 0.959 | 0.861 | 0.703 | 0.745 | 0.940 | 0.782 | 0.719 |
+| released | 1 | 0.727 | 0.834 | 0.900 | 0.921 | 0.806 | 0.658 | 0.607 | 0.930 | 0.699 | 0.638 |
+
+## Secondary, unpaired: flagged at 5% false alarms
+
+| run | seeds | k1 | k2 | k3 | k4 | all | hebrew_specific | generic | negation | all_no_negation | k1_no_negation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CPWF | 1 | 0.614 | 0.855 | 0.910 | 0.965 | 0.762 | 0.429 | 0.570 | 0.918 | 0.614 | 0.482 |
+| SPW | 1 | 0.461 | 0.670 | 0.875 | 0.870 | 0.633 | 0.247 | 0.329 | 0.879 | 0.419 | 0.278 |
+| released | 1 | 0.444 | 0.640 | 0.800 | 0.845 | 0.603 | 0.236 | 0.297 | 0.868 | 0.377 | 0.259 |
+
+## Sanity checks per model
+
+| run | seed | AUC on the Hebrew-article part of the released test split | share of score variance explained by the article alone |
+|---|---|---|---|
+| CPWF | 42 | nan | 0.157 |
+| SPW | 42 | nan | 0.194 |
+| released | 0 | nan | 0.263 |
+
+## Planned comparisons (difference between two runs)
+
+| comparison | group | difference in primary measure | 95% interval | paired-AUC difference | 95% interval | seeds |
+|---|---|---|---|---|---|---|
+| CPWF minus released | all_no_negation | +0.336 | [+0.253, +0.413] | +0.136 | [+0.095, +0.178] | 1 vs 1 |
+| CPWF minus released | k1_no_negation | +0.341 | [+0.278, +0.401] | +0.148 | [+0.118, +0.179] | 1 vs 1 |
+| CPWF minus released | hebrew_specific | +0.309 | [+0.247, +0.374] | +0.143 | [+0.107, +0.174] | 1 vs 1 |
+| CPWF minus released | all | +0.226 | [+0.167, +0.282] | +0.109 | [+0.082, +0.135] | 1 vs 1 |
+| SPW minus released | all_no_negation | +0.302 | [+0.204, +0.387] | +0.080 | [+0.040, +0.125] | 1 vs 1 |
+| SPW minus released | k1_no_negation | +0.319 | [+0.251, +0.383] | +0.085 | [+0.048, +0.122] | 1 vs 1 |
+| SPW minus released | hebrew_specific | +0.313 | [+0.244, +0.382] | +0.080 | [+0.044, +0.113] | 1 vs 1 |
+| SPW minus released | all | +0.178 | [+0.094, +0.253] | +0.071 | [+0.044, +0.099] | 1 vs 1 |
+
+## Stage 1 (B1 seed 42)
+
+Not evaluated yet (needs the stage-1 model and the released verifier in results/scores).
+# Acceptance tests
+
+Mean over seeds; range in parentheses when there is more than one seed. Empty cell: not scored yet.
+A difference from the released model counts only if it is larger than the R0 difference (R0 = released data, new seed).
+
+| Test | Target | released | CPWF (1) | SPW (1) |
+|---|---|---|---|---|
+| Benchmark AUC, Injected | at least 0.98 | 0.995 pass | 0.999 pass | 0.989 pass |
+| Benchmark AUC, Natural | at least 0.98 | 0.995 pass | 0.995 pass | 0.995 pass |
+| Flagged at one edit, 5% false alarms | at least 0.50 | 0.179 fail | 0.559 pass | 0.515 pass |
+| Same summary, two sources (AUC) | at least 0.75 | 0.556 fail | 0.622 fail | 0.598 fail |
+| Injected AUC with the wrong article (600 pairs) | near 0.5 | 0.960 | 0.862 | 0.891 |
+| Injected AUC with no article (600 pairs) | reported | 0.946 | 0.746 | 0.936 |
+| Real erroneous summaries flagged, all 333 | reported | 0.075 | 0.249 | 0.324 |
+| Real erroneous summaries flagged, newer models (68) | reported | 0.015 | 0.250 | 0.456 |
+| False alarms on faithful Injected summaries (threshold 0.5) | at most 0.05 | 0.005 pass | 0.059 fail | 0.167 fail |
+| Held-out articles, 1-4 errors: copy scored below its own original by more than 0.05 | above the released model | 0.514 | 0.740 | 0.691 |
+|   one error | reported | 0.332 | 0.596 | 0.563 |
+|   two errors | reported | 0.560 | 0.835 | 0.765 |
+|   three errors | reported | 0.735 | 0.860 | 0.810 |
+|   four errors | reported | 0.790 | 0.955 | 0.885 |
+|   one error, Hebrew-specific families | reported | 0.093 | 0.402 | 0.405 |
+|   paired AUC, 1-4 errors | reported | 0.799 | 0.908 | 0.870 |
+[2026-12-26 14:03:25] END   exp6_evaluate_gate rc=0 (11 min)
+[2026-12-26 14:03:25] GATE exp6 SPW42: Injected AUC=0.9891179968701095 -> GO
+[2026-12-26 14:03:25] START exp5_TK_s7 :: ./run.sh TK 7
+train pairs 4000 selection pairs {'k1': 100, 'k2': 100, 'k3': 100, 'k4': 100} device cuda init NLI-hebrew-binary-correctness-metric extra pairs 0 x 1 without fold -1 faithful replay every 0 steps from 2661 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.533, "auc": 0.812, "mean_orig": 0.968, "mean_copy": 0.504}, "minutes": 0.2, "held_k1": {"lower_005": 0.24, "auc": 0.692, "mean_orig": 0.993, "mean_copy": 0.767}, "held_k2": {"lower_005": 0.5, "auc": 0.801, "mean_orig": 0.98, "mean_copy": 0.568}, "held_k3": {"lower_005": 0.64, "auc": 0.872, "mean_orig": 0.983, "mean_copy": 0.379}, "held_k4": {"lower_005": 0.72, "auc": 0.879, "mean_orig": 0.984, "mean_copy": 0.311}, "faithful_flagged": 0.0, "natural_accuracy": 0.95, "held_auc_mean": 0.811}
+{"step": 400, "loss": 1.394, "train": {"lower_005": 0.717, "auc": 0.862, "mean_orig": 0.499, "mean_copy": 0.113}, "minutes": 6.1}
+GATE PASSED
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1000, "loss": 0.317, "train": {"lower_005": 0.75, "auc": 0.899, "mean_orig": 0.832, "mean_copy": 0.224}, "minutes": 13.9, "held_k1": {"lower_005": 0.59, "auc": 0.815, "mean_orig": 0.843, "mean_copy": 0.444}, "held_k2": {"lower_005": 0.82, "auc": 0.899, "mean_orig": 0.847, "mean_copy": 0.244}, "held_k3": {"lower_005": 0.83, "auc": 0.911, "mean_orig": 0.806, "mean_copy": 0.169}, "held_k4": {"lower_005": 0.91, "auc": 0.923, "mean_orig": 0.832, "mean_copy": 0.18}, "faithful_flagged": 0.056, "natural_accuracy": 0.965, "held_auc_mean": 0.887, "saved_best": true}
+{"step": 2000, "loss": 0.244, "train": {"lower_005": 0.8, "auc": 0.934, "mean_orig": 0.808, "mean_copy": 0.119}, "minutes": 27.4, "held_k1": {"lower_005": 0.62, "auc": 0.811, "mean_orig": 0.644, "mean_copy": 0.253}, "held_k2": {"lower_005": 0.83, "auc": 0.906, "mean_orig": 0.696, "mean_copy": 0.139}, "held_k3": {"lower_005": 0.89, "auc": 0.946, "mean_orig": 0.643, "mean_copy": 0.066}, "held_k4": {"lower_005": 0.91, "auc": 0.944, "mean_orig": 0.654, "mean_copy": 0.079}, "faithful_flagged": 0.181, "natural_accuracy": 0.95, "held_auc_mean": 0.902, "saved_best": true}
+{"step": 3000, "loss": 0.211, "train": {"lower_005": 0.917, "auc": 0.969, "mean_orig": 0.905, "mean_copy": 0.111}, "minutes": 41.1, "held_k1": {"lower_005": 0.69, "auc": 0.833, "mean_orig": 0.685, "mean_copy": 0.255}, "held_k2": {"lower_005": 0.83, "auc": 0.927, "mean_orig": 0.715, "mean_copy": 0.127}, "held_k3": {"lower_005": 0.88, "auc": 0.946, "mean_orig": 0.678, "mean_copy": 0.078}, "held_k4": {"lower_005": 0.96, "auc": 0.973, "mean_orig": 0.738, "mean_copy": 0.051}, "faithful_flagged": 0.153, "natural_accuracy": 0.96, "held_auc_mean": 0.92, "saved_best": true}
+{"step": 4000, "loss": 0.175, "train": {"lower_005": 0.917, "auc": 0.976, "mean_orig": 0.933, "mean_copy": 0.081}, "minutes": 54.6, "held_k1": {"lower_005": 0.64, "auc": 0.843, "mean_orig": 0.681, "mean_copy": 0.224}, "held_k2": {"lower_005": 0.83, "auc": 0.935, "mean_orig": 0.751, "mean_copy": 0.115}, "held_k3": {"lower_005": 0.87, "auc": 0.96, "mean_orig": 0.682, "mean_copy": 0.054}, "held_k4": {"lower_005": 0.92, "auc": 0.977, "mean_orig": 0.735, "mean_copy": 0.039}, "faithful_flagged": 0.181, "natural_accuracy": 0.945, "held_auc_mean": 0.929, "saved_best": true}
+{"step": 5000, "loss": 0.155, "train": {"lower_005": 0.933, "auc": 0.981, "mean_orig": 0.93, "mean_copy": 0.066}, "minutes": 68.2, "held_k1": {"lower_005": 0.66, "auc": 0.858, "mean_orig": 0.662, "mean_copy": 0.189}, "held_k2": {"lower_005": 0.84, "auc": 0.946, "mean_orig": 0.72, "mean_copy": 0.087}, "held_k3": {"lower_005": 0.76, "auc": 0.952, "mean_orig": 0.646, "mean_copy": 0.051}, "held_k4": {"lower_005": 0.83, "auc": 0.977, "mean_orig": 0.648, "mean_copy": 0.022}, "faithful_flagged": 0.181, "natural_accuracy": 0.965, "held_auc_mean": 0.933, "saved_best": true}
+{"step": 6000, "loss": 0.114, "train": {"lower_005": 0.967, "auc": 0.997, "mean_orig": 0.952, "mean_copy": 0.033}, "minutes": 81.8, "held_k1": {"lower_005": 0.6, "auc": 0.852, "mean_orig": 0.535, "mean_copy": 0.106}, "held_k2": {"lower_005": 0.75, "auc": 0.952, "mean_orig": 0.551, "mean_copy": 0.029}, "held_k3": {"lower_005": 0.69, "auc": 0.945, "mean_orig": 0.506, "mean_copy": 0.013}, "held_k4": {"lower_005": 0.7, "auc": 0.973, "mean_orig": 0.557, "mean_copy": 0.003}, "faithful_flagged": 0.361, "natural_accuracy": 0.915, "held_auc_mean": 0.93}

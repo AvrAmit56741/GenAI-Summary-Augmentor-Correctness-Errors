@@ -1,0 +1,21 @@
+[2026-12-26 09:11:45] queue Z2 on <node>, CUDA_VISIBLE_DEVICES=0, job 25900391
+NVIDIA RTX 6000 Ada Generation, 16046 MiB, 49140 MiB
+[2026-12-26 09:11:45] START exp3_B1_seed13_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B1_seed13 B1_seed13
+[2026-12-26 10:10:26] END   exp3_B1_seed13_matched_fpr rc=0 (58 min)
+NVIDIA RTX 6000 Ada Generation, 16048 MiB
+[2026-12-26 10:10:26] START exp3_B1_seed7_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B1_seed7 B1_seed7
+[2026-12-26 11:06:22] END   exp3_B1_seed7_matched_fpr rc=0 (55 min)
+NVIDIA RTX 6000 Ada Generation, 15426 MiB
+[2026-12-26 11:06:22] START exp3_B2_seed42_matched_fpr :: matched ~/gpu_queue_runs/repo_M/experiments/verifier_retrain_sparse_errors/finetune/outputs/verifier_B2_seed42 B2_seed42
+[2026-12-26 12:04:00] END   exp3_B2_seed42_matched_fpr rc=0 (57 min)
+NVIDIA RTX 6000 Ada Generation, 16048 MiB
+[2026-12-26 12:04:00] START boot_exp9 :: ~/.conda/envs/mfact/bin/python ~/gpu_queue_runs/runner/paired_matched_bootstrap.py exp9 ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/results ~/gpu_queue_runs/analysis_26dec/paired_matched_exp9.txt INJ RPI RP
+[2026-12-26 12:04:30] END   boot_exp9 rc=0 (0 min)
+NVIDIA RTX 6000 Ada Generation, 16048 MiB
+[2026-12-26 12:04:30] START boot_repoA :: ~/.conda/envs/mfact/bin/python ~/gpu_queue_runs/runner/paired_matched_bootstrap.py matched ~/gpu_queue_runs/repo_A/paper/results/eval ~/gpu_queue_runs/analysis_26dec/paired_matched_exp4_exp6_exp7_exp8.txt PWF=PWF_seed42,PWF_seed13,PWF_seed7 CI=CI_seed42,CI_seed13,CI_seed7 CJ=CJ_seed42,CJ_seed13,CJ_seed7 CPWF=CPWF_seed42
+[2026-12-26 12:04:41] END   boot_repoA rc=0 (0 min)
+NVIDIA RTX 6000 Ada Generation, 16048 MiB
+[2026-12-26 12:04:42] START boot_repoM :: ~/.conda/envs/mfact/bin/python ~/gpu_queue_runs/runner/paired_matched_bootstrap.py matched ~/gpu_queue_runs/repo_M/paper/results/eval ~/gpu_queue_runs/analysis_26dec/paired_matched_exp3_exp5_exp1.txt B1=B1_seed42,B1_seed13,B1_seed7 B2=B2_seed42 TK=TK_seed42 TKPW=TKPW_seed42 R0=R0_seed13 R2=R2_seed42,R2_seed13,R2_seed7
+[2026-12-26 12:04:53] END   boot_repoM rc=0 (0 min)
+NVIDIA RTX 6000 Ada Generation, 16048 MiB
+[2026-12-26 12:04:53] QUEUE Z2 DONE

@@ -1,0 +1,10 @@
+[2026-12-26 09:05:38] queue X3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25972643
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-26 09:05:38] X3: starting exp5/exp6 tasks (job 25972643, 4h minimum left per task)
+[2026-12-26 09:05:38] START exp5_TKPW_s13 :: ./run.sh TKPW 13
+[2026-12-26 10:53:59] quota hit ~10:20-10:45: SPW42, TKPW13, exp9cj RPI f0 s42 died; partial logs in quota_hit_2612_1030, claims reset
+[2026-12-26 15:27:13] relaunch after freeing 44 GB (user approved)
+[2026-12-26 15:27:19] queue X3 on <node>, CUDA_VISIBLE_DEVICES=0, job 25972643
+NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB
+[2026-12-26 15:27:19] X3: starting exp5/exp6 tasks (job 25972643, 4h minimum left per task)
+[2026-12-26 15:27:19] START exp5_TKPW_s7 :: ./run.sh TKPW 7

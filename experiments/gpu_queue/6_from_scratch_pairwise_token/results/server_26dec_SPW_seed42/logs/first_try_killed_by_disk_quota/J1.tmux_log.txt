@@ -1,0 +1,20 @@
+[2026-12-26 09:11:46] queue J1 on <node>, CUDA_VISIBLE_DEVICES=0, job 25972643
+NVIDIA RTX 6000 Ada Generation, 14568 MiB, 49140 MiB
+[2026-12-26 09:11:46] J1: starting exp9-from-CJ tasks (job 25972643)
+[2026-12-26 09:11:46] START exp9cj_INJ_fall_s42 :: ./run.sh INJ all 42
+train pairs 600 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init verifier_CJ_seed42 extra pairs 0 x 1 without fold -1 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.683, "auc": 0.838, "mean_orig": 0.928, "mean_copy": 0.355}, "minutes": 0.3, "held_k1": {"lower_005": 0.52, "auc": 0.782, "mean_orig": 0.969, "mean_copy": 0.521}, "held_k2": {"lower_005": 0.6, "auc": 0.87, "mean_orig": 0.986, "mean_copy": 0.476}, "held_k3": {"lower_005": 0.68, "auc": 0.875, "mean_orig": 0.918, "mean_copy": 0.245}, "held_k4": {"lower_005": 0.8, "auc": 0.962, "mean_orig": 0.951, "mean_copy": 0.199}, "faithful_flagged": 0.02, "natural_accuracy": 0.96, "held_auc_mean": 0.872}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
+{"step": 1200, "loss": 0.449, "train": {"lower_005": 0.883, "auc": 0.974, "mean_orig": 0.905, "mean_copy": 0.127}, "minutes": 36.5, "held_k1": {"lower_005": 0.56, "auc": 0.859, "mean_orig": 0.922, "mean_copy": 0.406}, "held_k2": {"lower_005": 0.84, "auc": 0.906, "mean_orig": 0.924, "mean_copy": 0.236}, "held_k3": {"lower_005": 0.8, "auc": 0.907, "mean_orig": 0.935, "mean_copy": 0.204}, "held_k4": {"lower_005": 0.92, "auc": 0.962, "mean_orig": 0.928, "mean_copy": 0.141}, "faithful_flagged": 0.04, "natural_accuracy": 0.94, "held_auc_mean": 0.909, "saved_best": true}
+done
+done: ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs_from_CJ/verifier_INJ_foldall_seed42
+[2026-12-26 09:49:19] END   exp9cj_INJ_fall_s42 rc=0 (37 min)
+trimmed ~/gpu_queue_runs/repo_B/experiments/gpu_queue/9_train_on_real_errors/outputs_from_CJ/work_INJ_foldall_seed42
+[2026-12-26 09:49:19] START exp9cj_RPI_f0_s42 :: ./run.sh RPI 0 42
+train pairs 892 selection pairs {'k1': 25, 'k2': 25, 'k3': 25, 'k4': 25} device cuda init verifier_CJ_seed42 extra pairs 73 x 4 without fold 0 faithful replay every 1 steps from 2886 rows
+{"step": 0, "loss": null, "train": {"lower_005": 0.683, "auc": 0.838, "mean_orig": 0.928, "mean_copy": 0.355}, "minutes": 0.3, "held_k1": {"lower_005": 0.52, "auc": 0.782, "mean_orig": 0.969, "mean_copy": 0.521}, "held_k2": {"lower_005": 0.6, "auc": 0.87, "mean_orig": 0.986, "mean_copy": 0.476}, "held_k3": {"lower_005": 0.68, "auc": 0.875, "mean_orig": 0.918, "mean_copy": 0.245}, "held_k4": {"lower_005": 0.8, "auc": 0.962, "mean_orig": 0.951, "mean_copy": 0.199}, "faithful_flagged": 0.02, "natural_accuracy": 0.96, "held_auc_mean": 0.872}
+~/.conda/envs/mfact/lib/python3.10/site-packages/transformers/configuration_utils.py:397: UserWarning: Some non-default generation parameters are set in the model config. These should go into either a) `model.generation_config` (as opposed to `model.config`); OR b) a GenerationConfig file (https://huggingface.co/docs/transformers/generation_strategies#save-a-custom-decoding-strategy-with-your-model).This warning will become an exception in the future.
+Non-default generation parameters: {'max_length': 4096}
+  warnings.warn(
